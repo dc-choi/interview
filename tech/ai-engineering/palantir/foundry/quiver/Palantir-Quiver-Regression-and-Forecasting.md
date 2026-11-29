@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, quiver, regression, forecast, uncertainty]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Quiver 회귀, 예측과 분포 해석"]
 ---
@@ -26,7 +26,7 @@ Array만 저장하면 모델 종류, degree, coefficient 순서와 단위가 빠
 
 ## Forecast 모델과 학습 구간
 
-Forecast 입력과 출력은 time series이며 standard card를 지원하고 transform table transform은 지원하지 않는다. 모델 fitting의 학습 범위는 기본 전체 history이며 범위를 줄일 수 있다. Forecast 범위, coefficient bound와 loss function도 별도 설정이다.
+Forecast 입력과 출력은 time series이며 standard card를 지원하고 transform table transform은 지원하지 않는다. 모델 fitting의 학습 범위는 기본 전체 history이며 범위를 줄일 수 있다. Coefficient bound와 loss function도 별도 설정이다. 예측을 내다볼 구간은 따로 정하지 않고 x축을 축소해 본다(아래 편집기 동작).
 
 | 모델 | 설정의 의미 |
 |---|---|
@@ -36,7 +36,16 @@ Forecast 입력과 출력은 time series이며 standard card를 지원하고 tra
 | ODE | 1차/2차 미분방정식 형태. 실제 식과 초기조건은 모델 구성에서 확인 |
 | ARIMA | p(AR), d(differencing), q(MA), seasonal P/D/Q와 period |
 
-일별 데이터의 weekly seasonality 예시는 period 7이다. 관측 주기와 seasonality 단위를 먼저 맞춘다. Auto ARIMA는 maximum-likelihood 기반 fit을 선택하며 작은 term으로 generalization을 높이는 접근을 권한다. 자동 선택을 업무 지식과 미래 검증의 대체물로 사용하지 않는다.
+일별 데이터의 weekly seasonality 예시는 period 7이다. 관측 주기와 seasonality 단위를 먼저 맞춘다. Auto 옵션은 p, d, q(seasonal을 켜면 P, D, Q도)를 자동으로 정하며, auto 구성의 정확도를 높이려면 fit method로 Maximum likelihood를 고르라고 권한다. 즉 auto가 maximum likelihood를 저절로 쓰는 것이 아니라 별도로 고르는 선택지다. 수동으로 정할 때는 term이 적은 단순한 모델이 더 잘 일반화된다며 작은 값을 권한다. 자동 선택을 업무 지식과 미래 검증의 대체물로 사용하지 않는다.
+
+## Forecast 편집기의 동작
+
+- 생성된 forecast는 기본적으로 입력 plot의 전체 범위에 맞춰지고, 시간 축은 입력 plot과 같게 유지된다. 더 먼 미래를 보려면 x축을 축소(zoom out)한다.
+- **Use Training Time Range**를 켜고 time range parameter를 고르면 그 구간에만 맞춘다. 공식 예시는 전체 history 대신 2015~2020으로 학습 구간을 바꿔 기울기와 offset이 달라진다. 특정 시기가 미래를 더 잘 대표한다고 믿는다면 유용할 수 있다고 설명한다.
+- Coefficient에 경계를 걸면 경계를 건 계수 외의 계수도 함께 바뀔 수 있다. 공식 linear 예시에서는 기울기에 경계를 걸자 두 계수가 모두 바뀌었다.
+- 맞춘 계수는 편집기의 **Forecast Details**에서 확인한다. Constant는 `y = a`, linear는 `y = a*t + b`이고, linear 예시의 계수는 기울기 m과 offset c로 표시된다.
+- ODE forecast는 미지 계수를 `@`와 문자로 적어 governing equation을 입력한다. 지수 성장은 `@k * y`처럼 쓴다. Formula forecast의 공식 예시는 지수식과 사인 곡선이며, 기온처럼 일 단위와 연 단위 주기가 겹치는 물리 과정에 사인 곡선을 맞추는 용도를 든다. ARIMA는 요일별 쇼핑처럼 생활 패턴에서 오는 주기에 쓴다고 설명한다.
+- 결과는 time series plot이므로 Quiver의 다른 time series transform을 이어 적용할 수 있다.
 
 ## Loss 설명의 불일치
 
@@ -58,7 +67,7 @@ Reference profile/Bollinger band와 forecast를 구분한다. 전자는 관측�
 - [Palantir Quiver, Quiver / Detailed card index / Time series regression](https://www.palantir.com/docs/foundry/quiver/card-time-series-regression)
 - [Palantir Quiver, Quiver / Detailed card index / Time series regression coefficients](https://www.palantir.com/docs/foundry/quiver/card-time-series-regression-coefficients)
 - [Palantir Quiver, Quiver / Detailed card index / Time series scatter plot](https://www.palantir.com/docs/foundry/quiver/card-time-series-scatter-plot)
-- [Palantir Quiver, Quiver / Detailed card index / Time series forecast](https://www.palantir.com/docs/foundry/quiver/timeseries-forecast)
+- [Palantir Quiver, Quiver / Detailed card index / Time series forecast (같은 문서의 다른 경로)](https://www.palantir.com/docs/foundry/quiver/timeseries-forecast) — 2026-11-30 편집기 동작, auto ARIMA와 loss 설명 대조
 - [Palantir Quiver, Quiver / Time series / Time series X/Y plots](https://www.palantir.com/docs/foundry/quiver/xy-plots)
 
 ## 관련 문서

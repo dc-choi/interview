@@ -48,13 +48,13 @@ Approximate percentile의 분위수 인자는 0~1이며 accuracy 기본값은 10
 
 MaxBy/minBy는 window 상태에 필터를 적용한 뒤 극값 행에 projection을 적용한다. 필터를 통과한 행이 없으면 null을 내보낸다. 비교에서 null은 maxBy에 가장 작은 값, minBy에 가장 큰 값으로 취급된다. 단순 max/min 값과 원래 행의 다른 속성을 함께 가져오는 것은 다르다.
 
-Streaming pivot 표현식은 pivot 값별로 집계하고 `Map<K,V>`를 반환한다. Batch에서 column을 펼치는 변환과 같은 결과 구조라고 가정하지 않는다.
+Streaming pivot 표현식은 pivot 값별로 집계하고 `Map<K,V>`를 반환한다. Batch에서 column을 펼치는 변환과 같은 결과 구조라고 가정하지 않는다. 키 K는 `ComparableType`, 값 V는 `AnyType`이다. Pivot 인자도 표현식이라 키를 만들기 전에 정규화할 수 있다. 공식 예제는 `cleanString`의 `trim`을 적용해 앞뒤 공백이 다른 `a` 값들을 한 키로 합치고 `{a -> 4, b -> 2}`를 낸다. 정규화하지 않으면 표기만 다른 값이 서로 다른 키가 될 수 있으므로 키 정규화 여부를 집계 설계에 포함한다. 마지막 문장은 예제에서 끌어낸 설계 판단이다.
 
 ## 실행 모드
 
 Approximate median/percentile과 회귀 기울기는 Batch, covariance와 sample covariance는 Batch/Streaming, allOf/anyOf, rank, denseRank, percentRank와 lag/lead는 Batch/Faster로 표시된다. Rank 계열과 달리 rowNumber는 Batch/Faster/Streaming이다. MaxBy/minBy와 pivot 표현식은 Streaming 전용이다. Mode, median과 standard deviation은 Batch/Faster이고 sum, min/max, mean, rowCount, distinctCount, collectArray, collectDistinctArray, first/last, variance와 sample variance는 Batch/Faster/Streaming이다. 실행 엔진을 바꿀 때 수치 결과뿐 아니라 지원 연산 목록을 대조한다.
 
-이 절의 실행 모드와 sum, max, min, mean, median의 타입 선언과 예제는 2026-10-26 각 상세 페이지로 다시 대조했다. 나머지 내용은 다시 대조하지 않아 frontmatter의 `verified_at`은 유지한다.
+이 절의 실행 모드와 sum, max, min, mean, median의 타입 선언과 예제는 2026-10-26 각 상세 페이지로 다시 대조했다. 나머지 내용은 다시 대조하지 않아 frontmatter의 `verified_at`은 유지한다. Pivot의 타입 경계와 `cleanString` 예제는 2026-11-28 수집한 상세 페이지 본문으로 대조했다(예제의 앞뒤 공백은 HTML 원문에서만 보인다).
 
 ## 이전 버전 번역본의 경계
 
