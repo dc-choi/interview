@@ -2,7 +2,7 @@
 tags: [cs, algorithm, sorting]
 status: done
 category: "CS - 알고리즘"
-aliases: ["정렬", "Sorting", "계수 정렬", "Counting Sort", "기수 정렬", "Radix Sort", "버블 정렬", "선택 정렬", "삽입 정렬", "병합 정렬", "퀵 정렬", "힙 정렬", "Heap Sort", "분할 정복"]
+aliases: ["정렬", "Sorting", "계수 정렬", "Counting Sort", "기수 정렬", "Radix Sort", "버블 정렬", "콤 정렬", "Comb Sort", "선택 정렬", "삽입 정렬", "병합 정렬", "퀵 정렬", "힙 정렬", "Heap Sort", "분할 정복"]
 verified_at: 2026-10-05
 ---
 
@@ -36,6 +36,13 @@ verified_at: 2026-10-05
 인접한 두 원소를 비교해 순서가 어긋나면 교환하며 끝까지 훑는다. 한 번 순회할 때마다 가장 큰 값이 거품처럼 맨 뒤로 떠올라 자리를 확정한다(이름의 유래). 직관적이고 구현이 쉽지만 교환이 잦아 비효율적이다. 이미 정렬된 입력에서 교환이 한 번도 없으면 그 순회에서 멈추도록 최적화하면 최선 O(n)이 된다. 회차 i의 안쪽 비교 범위는 `0..n-2-i`로 한 칸씩 줄어, 조기 종료가 없으면 비교는 모두 `n(n-1)/2`번이다([[Algorithm-Complexity|시간복잡도]]의 삼각합). 앞 값이 뒤 값보다 클 때(`a[j] > a[j+1]`)만 교환하므로 같은 값은 서로를 넘지 않아 stable하다. 조건을 `>=`로 바꾸면 같은 값끼리 자리를 바꿔 안정성이 깨진다.
 
 회차 k가 끝나면 가장 큰 k개가 끝의 k칸에 최종 순서로 놓인다. `6 3 8 5 2 7 4 1`은 첫 회차 뒤 `3 6 5 2 7 4 1 8`, 둘째 회차 뒤 `3 5 2 6 4 1 7 8`이다. 이 불변식이 안쪽 범위를 회차마다 한 칸씩 줄여도 되는 근거다. 범위를 줄이지 않고 매 회차 `0..n-2`를 모두 비교하는 구현은 `(n-1)²`번 비교해(n = 8이면 28번 대신 49번) 같은 Θ(n²)에서 거의 두 배를 일한다. 교환 횟수는 입력의 inversion, 즉 앞에 있는 값이 뒤의 값보다 큰 쌍의 수와 같다. 인접한 두 값을 바꾸면 그 쌍의 inversion 하나만 사라지고 다른 쌍의 앞뒤 관계는 그대로이기 때문이다. 위 입력은 inversion이 19개라 정확히 19번 교환하고, 역순 입력은 `n(n-1)/2`번, 서로 다른 값의 무작위 순열은 평균 `n(n-1)/4`번 교환한다. 삽입 정렬이 원소를 미는 횟수도 inversion 수와 같지만, 밀기는 대입 한 번이고 교환은 대입 세 번이라 inversion이 많은 입력에서 버블 정렬이 쓰기를 더 많이 한다.
+
+### 콤 정렬 (Comb sort)
+버블 정렬의 인접 비교를 gap만큼 떨어진 쌍의 비교로 넓힌 변형이다. 한 회차에 `a[i]`와 `a[i+gap]`을 비교해 어긋나면 교환하고, 회차가 끝날 때마다 gap을 약 1.3으로 나눈다. gap이 1이 된 뒤에는 교환이 없는 회차가 나올 때까지 전체 범위를 비교하는 회차를 반복한다(범위를 줄이지 않는 버블 정렬과 같다). 버블 정렬은 gap이 늘 1인 콤 정렬로 볼 수 있다.
+
+버블 정렬에서 큰 값은 한 회차에 끝까지 가지만 뒤쪽의 작은 값은 회차마다 한 칸씩만 앞으로 온다. 콤 정렬은 큰 gap 단계에서 이런 값을 한 번에 멀리 옮겨, gap 1 단계에 남는 inversion을 줄인다. 원소 8개에서 n부터 gap = ⌊gap / 1.3⌋로 줄이면 6, 4, 3, 2, 1 순이다. 시작 gap은 구현마다 다르다(⌊n / 1.3⌋, 원소 수의 약 3/4 등).
+
+gap 1 단계는 버블 정렬과 같아 최악의 상한은 O(n²)이고, 추가 공간은 O(1)이다. 멀리 떨어진 쌍을 교환하므로 stable하지 않다. `[2a, 2b, 1]`은 gap 2 회차에서 2a와 1이 바뀌어 `[1, 2b, 2a]`가 된다. Dobosiewicz의 1980년 논문(An efficient variation of bubble sort)과 Box, Lacey의 1991년 Byte 기사(A fast, easy sort)가 대표 참고문헌이다.
 
 ### 선택 정렬 (Selection sort)
 전체에서 최솟값을 찾아 맨 앞과 교환하고, 다음 위치부터 같은 일을 반복한다. 한 순회마다 한 자리가 확정된다. 입력 상태와 무관하게 항상 전체를 훑으므로 비교는 늘 `n(n-1)/2`번이고 최선이든 최악이든 한결같이 O(n^2)이다. 교환은 회차당 한 번 이하라 최대 n-1번으로 적다(회차마다 제자리 교환까지 하는 구현은 n번으로 센다). 대신 멀리 떨어진 두 원소를 맞바꾸므로 같은 값의 순서가 뒤집힐 수 있다. `[2a, 2b, 1]`은 첫 회차에 2a와 1이 바뀌어 `[1, 2b, 2a]`가 된다.
@@ -150,6 +157,7 @@ C의 `qsort(base, n, size, cmp)`는 이름과 달리 C 표준과 POSIX 모두 �
 - YouTube, 쉬운코드, [divide and conquer와 merge sort](https://www.youtube.com/watch?v=aj3vw_KDmxc)
 - 부스트코스, 모두를 위한 컴퓨터 과학 (CS50 2019), [버블 정렬](https://www.boostcourse.org/cs112/lecture/119022), [선택 정렬](https://www.boostcourse.org/cs112/lecture/119023), [정렬 알고리즘의 실행시간](https://www.boostcourse.org/cs112/lecture/119024), [병합 정렬](https://www.boostcourse.org/cs112/lecture/119026)
 - [Princeton Algorithms, Elementary Sorts](https://algs4.cs.princeton.edu/21elementary/)
+- [NIST Dictionary of Algorithms and Data Structures, comb sort](https://xlinux.nist.gov/dads/HTML/combSort.html)
 - [바킹독의 실전 알고리즘 0x0E강, 정렬 I — YouTube, BaaarkingDog](https://www.youtube.com/watch?v=59fZkZO0Bo4)
 - [바킹독의 실전 알고리즘 0x0F강, 정렬 II — YouTube, BaaarkingDog](https://www.youtube.com/watch?v=dq5t1woLJMw)
 - [cppreference, std::sort](https://en.cppreference.com/w/cpp/algorithm/sort)

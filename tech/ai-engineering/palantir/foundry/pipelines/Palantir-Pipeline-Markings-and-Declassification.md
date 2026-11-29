@@ -1,7 +1,7 @@
 ---
 tags: [palantir, security, markings, pipeline]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Foundry pipeline Marking 제거"]
 ---
@@ -44,11 +44,25 @@ Propagate View Requirements가 꺼져 있으면 downstream viewer가 upstream Pr
 
 제거는 Project 내에서 input import 가까이 또는 export 직전처럼 검토하기 쉬운 경계에 둔다. User-scoped build가 필요한 제한과 schedule의 Project scope 가능 여부도 함께 점검한다. Policy 설정과 실제 데이터 제거의 정확성은 각각 확인해야 한다.
 
+## Pipeline Builder는 output 설정과 proposal로 제거한다
+
+Pipeline Builder에서 output의 상속 Marking을 지우는 것은 Code Repositories의 Marking 전파 중지(위의 `stop_propagating`, Pipeline Builder 문서는 `stop_propagation`으로 표기)와 같은 효과이며, input에서 오는 Marking 전파를 멈추는 것과 같다. 코드 대신 output의 Configure markings에서 지정한다. 두 경로 모두 protected branch와 Remove marking 권한자의 승인이 필요하지만, 승인자 조건, 승인 범위와 재승인은 두 문서가 다르게 설명한다(이 절 마지막 문단).
+
+- **사전 설정**: Manage branches의 Branch protection에서 protected branch 갱신에 proposal을 요구하고 merge 전 approval을 요구하도록 켠다. 이어 Security approvals 탭의 Allow changes to security markings in this pipeline을 켜며, 이 단계는 pipeline `Owner` role이 필요하다. 이 설정을 켠 동안에는 branch protection이나 code approval 요구를 끌 수 없고, protected branch에 Marking 제거가 남아 있으면 이 설정도 끌 수 없어 먼저 제거를 되돌려야 한다.
+- **제거 절차**: protected branch에서 branch를 만들고 Pipeline outputs의 해당 output을 Edit한 뒤 Configure markings에서 Marking을 지운다. 제거한 수는 output board의 방패 아이콘에 음수로 표시된다. Branch에서 build해도 원래 Marking이 남고, proposal이 merge되어 protected branch에 deploy된 뒤에야 적용된다.
+- **Organization**: Organization을 완전히 빼려면 그 Organization을 가진 input을 모두 제거 대상으로 지정해야 한다. Output은 자신이 속한 Project의 Organization을 상속하므로, 현재 Project에 붙은 Organization을 빼야 하면 output을 다른 Project로 옮긴다. 제거는 제거 시점에 input에 있던 Organization에만 적용되고, 이후 input의 Organization이 바뀌면 경고 아이콘이 뜬다.
+- **승인**: Proposal에는 Marking 제거 승인 절이 붙고, 제거한 Marking과 Organization마다 별도 check가 생긴다. Marking 제거의 승인자는 `Remove marking` 권한과 proposal `View` 접근만 있으면 되며 pipeline owner일 필요는 없다. 제거를 설정하는 사람도 해당 Marking의 `Remove marking` 권한이 필요하다. Organization 제거 승인에 필요한 권한은 Pipeline Builder 문서에 없으므로(Code Repositories는 Expand access 요구) 실제 환경에서 확인한다. 한 번의 승인은 그 사람이 검토 권한을 가진 모든 Marking에 적용된다.
+- **되돌리기**: 제거를 되돌리는 데는 상승된 권한이 필요하지 않다. Markings not propagated의 undo 후 저장, proposal 승인과 deploy를 거친다.
+- **Job group과 여러 protected branch**: 같은 job group의 output은 그룹 안 모든 input의 Marking을 상속하므로 한 output만 보고 제거 범위를 판단하지 않는다. 여러 branch가 protected이면 제거가 모든 protected branch를 대상으로 하고, 어느 branch에든 제거가 있으면 모든 branch의 제거를 멈춘 뒤에야 branch 보호를 바꿀 수 있다. Security approval 설정이 켜져 있는 동안에도 branch를 protect하거나 unprotect할 수 없으므로, 제거를 되돌리고 그 설정까지 끈 뒤 바꾼다.
+
+Code Repositories의 `stop_requiring`이 명시한 Organization에만 승인을 요구하는 것과 달리, 이 화면은 제거한 Marking과 Organization마다 check를 만든다. 두 경로를 섞어 운영하면 승인 범위의 차이를 따로 문서화한다.
+
 ## 출처
 
 - [Palantir, Remove inherited Markings and Organizations](https://www.palantir.com/docs/foundry/building-pipelines/remove-inherited-markings)
 - [Palantir, Guidance on removing markings](https://www.palantir.com/docs/foundry/building-pipelines/remove-markings)
 - [Palantir, Pipeline security](https://www.palantir.com/docs/foundry/building-pipelines/security-overview)
+- [Palantir, Remove markings and organizations from outputs](https://www.palantir.com/docs/foundry/pipeline-builder/outputs-remove-markings-and-organizations)
 
 ## 관련 문서
 
