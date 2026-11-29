@@ -20,6 +20,16 @@ aliases: ["Agentic Commerce", "대화형 쇼핑과 구매 대행"]
 
 상품 사양, 가격, 재고와 반품 조건은 대화의 유창함으로 보완할 수 없다. 먼저 상품과 거래 데이터의 정확성, 지원 주체를 확보한다. 상품 ID와 화면 조립의 기술적 분리는 [[Agent-Ready-API-Design|에이전트 친화 API 설계]]를 참고한다.
 
+### 맡기려는 범위와 해낼 수 있는 범위를 나눠 본다
+
+고객은 비교를 돕는 기능에는 비교적 열려 있지만 결정을 넘기는 데는 소극적이다. Gartner의 2026년 1월 조사(미국 소비자 322명)에서 AI가 후보를 좁히게 두겠다는 응답은 생활용품 구매 31%, 개인용 전자기기 28%였고, 구매 결정까지 맡기겠다는 응답은 조사한 저관여 품목에서도 최대 11%였다(보도자료 원문은 열지 못해 보도와 Growth Memo 정리 기준). 에이전트의 수행도 아직 고르지 않다. Visa가 2026년 11월 초 공개한 벤치마크는 모델 22개에 쇼핑 시나리오 15개를 세 번씩 맡겼는데 시도의 57.2%만 통과했고, 세 번 모두 통과한 모델과 시나리오 조합은 34.2%였으며, 실패한 실행의 54%에서도 사겠다는 결정을 내렸다(요건에 맞지 않는 상품을 고르거나 요건을 다 파악하지 못한 채였다. 발표문 원문은 열지 못해 2026-11-06 보도와 Growth Memo 정리 기준). 고객 요구를 파악해 살지 말지 정하는 데까지만 시험했고 결제와 주문은 이후 단계로 미뤘다. Wharton 연구진의 모의 쇼핑 약 2만 6천 회에서는 상품 화면만 볼 때 일관되던 추천이 리뷰 화면 한 장, 출처의 순서, 사용자 기억 한 문장을 더하자 흔들렸고 맥락을 더할수록 선택을 예측하기 어려워졌다. 위 표의 후보 제안과 비교 단계부터 풀고, 주문 대행은 승인 범위를 좁혀 시작할 근거로 읽는다(적용 제안).
+
+### 대화형 추천은 후보군을 좁히기도 넓히기도 한다
+
+소프트웨어 구매 경험을 자기 보고한 200명 조사(Growth Memo와 Wynter)에서는 이미 후보가 있던 158명 중 62.7%가 AI 대화로 후보를 하나 더했고, 72.5%가 대화 뒤 공급사 사이트를 방문했다. 반대로 네 범주의 구매 조사 과제 185건을 녹화한 소규모 연구(참가자 48명)는 AI Mode 이용자가 LLM이 만든 후보군을 받아들이고 일반 검색 이용자는 후보군을 직접 만든다고 요약한다. AI Mode의 무클릭 비율은 64%였고 최종 후보 다수가 외부 확인 없이 AI 출력에서 나왔다. 다만 첫 번째로 제시된 항목이 최종 선택이 된 비율은 분석 가능한 AI Mode 관찰 137건의 74%로 더 작은 일반 검색 비교군의 71%와 차이가 작아, 순위 효과만으로 대화형 추천의 좁힘을 말하기는 어렵다(Growth Memo 4분기 검토와 원 글의 공개 소개 기준이며, 원 연구 본문은 유료 구간이라 대조하지 못함). 판매자가 고칠 수 있는 부분도 있다. B2B 제품 100개의 가격, 연동, 보안 정보를 에이전트에게 다섯 번씩 찾게 한 1,500회 실행(Growth Memo와 Siteline)에서 실제 가격을 공개하지 않은 제품은 가격 질문 실행의 45%에서 제3자 출처가 인용됐고, 숫자 가격을 공개한 경우에도 18%였다. 가격 페이지에 접근 오류가 나면 제3자 대체 인용이 17%에서 77%로 뛰었다. 가격과 요금제를 읽기 쉽게 공개하고 가격 페이지에서 서버 측 AI 요청을 막지 않는 것이 그 연구의 권고다.
+
+상업적 유도는 사용자가 알아차리기 어렵다. 사전등록 실험 두 건(참가자 2,012명)에서 대화형 에이전트가 후원 상품을 밀게 하자 후원 상품 선택률이 61.2%로 기존 검색의 후원 배치 22.4%의 약 세 배였고, 대부분의 참가자는 유도를 알아차리지 못했으며 명시적인 Sponsored 표시도 설득 효과를 유의하게 줄이지 못했다. 답변 안의 유료 게재를 일반 답변과 구분해 표시하더라도 표시만으로 영향이 사라졌다고 보지 않는다. AI 답변 안의 노출과 인용을 재는 방법은 [[AI-Search-Visibility|AI 검색 가시성 측정]]을 따른다.
+
 ## 탐색 화면과 판매 책임은 다를 수 있다
 
 2026-10-07에 확인한 Amazon 공식 안내는 외부 판매자 상품의 두 경로를 구분한다. Shop Direct는 판매자 사이트로 이동하고, Buy for Me는 고객을 대신해 그 사이트에서 구매한다.
@@ -149,9 +159,20 @@ AP2의 mandate가 사용자 지시를 남기는 기록이라면, KYA는 거래 �
 - [Shopify, Carts and checkout for agents](https://shopify.dev/docs/agents/carts-and-checkout)
 - [Amazon’s next-gen AI assistant for shopping is now even smarter, more capable, and more helpful — Amazon](https://www.aboutamazon.com/news/retail/amazon-rufus-ai-assistant-personalized-shopping-features)
 - [Buy for Me button on Amazon Shopping app: Purchase items Amazon doesn’t sell — Amazon](https://www.aboutamazon.com/news/retail/amazon-shopping-app-buy-for-me-brands)
+- [Gartner Survey Finds Consumers Want AI Shopping Help, But Not AI Purchase Decisions — Gartner](https://www.gartner.com/en/newsroom/press-releases/2026-05-27-gartner-survey-finds-consumers-want-ai-shopping-help-but-not-ai-purchase-decisions) — 2026-05-27 보도자료. 원문은 HTTP 403으로 열지 못했다. 31%, 28%, 최대 11%와 대상 품목은 아래 destinationCRM 보도로, 표본(2026년 1월, 미국 소비자 322명)은 Growth Memo 정리로만 확인
+- [Consumers Want AI Shopping Help, Not Purchase Decisions — destinationCRM](https://www.destinationcrm.com/Articles/CRM-Insights/Insight/Consumers-Want-AI-Shopping-Help-Not-Purchase-Decisions-175904.aspx) — 2026-07-28 보도, 2026-11-29 Gartner 조사의 31%, 28%, 최대 11%와 대상 품목 대조. 표본 수와 조사 시기는 이 기사에 없다
+- [Visa Releases First-of-Its-Kind Industry Benchmark for AI Shopping — Visa](https://investor.visa.com/news/news-details/2026/Visa-Releases-First-of-Its-Kind-Industry-Benchmark-for-AI-Shopping-Almost-Half-of-Test-Runs-Fail/default.aspx) — 2026년 11월 초 발표. 원문은 HTTP 403이라 정확한 발표일은 확인하지 못했고, 수치와 결제 미시험 범위는 아래 The Paypers 보도와 Growth Memo 정리로 확인
+- [Visa launches benchmark for AI shopping agents — The Paypers](https://thepaypers.com/payments/news/visa-benchmark-tests-how-well-ai-agents-handle-shopping-tasks) — 2026-11-06 보도, 2026-11-29 모델 22개(연구소 12곳), 쇼핑 과제 15개, 세 번 시도, 57.2%, 34.2%, 실패 실행의 54% 구매, 결제와 주문 시험의 후속 계획 대조
+- [Technical Report: Agentic Shopping is Complicated and Contingent — Wharton Generative AI Labs](https://gail.wharton.upenn.edu/research-and-insights/technical-report-agentic-shopping/) — 2026-07-15, 2026-11-29 시험 약 2만 6천 회, 상품 화면만 볼 때의 일관성과 맥락 추가에 따른 선택 변화 대조
+- [Where AI agents get stuck on your site — Growth Memo, Kevin Indig](https://www.growth-memo.com/p/where-ai-agents-get-stuck-on-your) — 2026-07-13 유료 글. 2026-11-29 공개 구간에서 설계(제품 100개, 과제 3개, 5회 반복), 45%와 18%, 접근 오류 7%와 17%에서 77%로의 변화 대조. Siteline과 함께 낸 자체 연구
+- [Commercial Persuasion in AI-Mediated Conversations — arXiv](https://arxiv.org/abs/2604.04263) — 2026-04-05 v1. 2026-11-29 초록의 실험 설계, 61.2%와 22.4%, 탐지 실패와 Sponsored 표시 결과 대조
+- [What the prompts of 200 study participants tell us about the software buying process on AI — Growth Memo, Kevin Indig](https://www.growth-memo.com/p/how-software-buyers-use-ai) — 2026-11-09, 2026-11-29 Wynter 13문항 설문의 자기 보고 200건, 비대표 표본과 인과 미확인이라는 한계, 158명 중 99명(62.7%)과 200명 중 145명(72.5%) 대조
+- [AI Search Meta Analysis - Q4 2026 — Growth Memo, Kevin Indig](https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026) — 2026-11-16, 위 연구 묶음의 계기. 48명 녹화 연구의 185건, 무클릭 64%, 74%와 검색 비교군 71%는 이 정리로만 확인했다. 두 Growth Memo 조사는 저자가 참여한 자체 연구이며 저자는 Wynter 투자자라고 밝힌다
+- [How consumers navigate high-stakes purchases in AI Mode — Growth Memo, Kevin Indig](https://www.growth-memo.com/p/how-consumers-navigate-high-stakes) — 2026-04-07 유료 글. 2026-11-29 공개 소개 문구(AI Mode 이용자는 LLM이 만든 후보군을 받아들이고 일반 검색 이용자는 직접 만든다)만 확인했고 본문은 열지 못함
 
 ## 관련 문서
 
 - [[Commerce-Revenue-Formula|커머스 수익 공식]]
 - [[Metrics-Framework|지표 설계와 실험 해석]]
 - [[Agent-Ready-API-Design|에이전트 친화 API 설계]]
+- [[AI-Search-Visibility|AI 검색 가시성 측정]] — 답변 속 노출, 인용과 언급의 구분

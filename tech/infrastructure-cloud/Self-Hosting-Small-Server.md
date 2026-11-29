@@ -54,6 +54,22 @@ aliases: ["Small Server Self Hosting", "소형 서버 셀프호스팅", "Self-Ho
 
 같은 관찰은 기여의 우선순위로 이어진다. 많은 사람이 이미 쓰는 도구를 더 빠르게, 설치하기 쉽게, 운영하기 편하게, 가볍게 만드는 일은 새 앱 하나보다 많은 사용자에게 매일 돌아간다는 주장이다. 프로파일링, 큰 변경을 안전하게 만드는 테스트, 설치 시험, 오류 문구와 빠진 문서는 재능보다 인내가 필요한 일이라 AI 보조와 맞는다고 보되, 결과를 한 줄씩 확인할 사람이 있어야 한다는 조건이 붙는다. 코드를 쓰기 전에 메인테이너와 상의하고, 전후 측정치를 붙이고, 작고 시험된 변경으로 내고, AI 사용을 밝히고 깨진 것을 끝까지 고치라는 제출 기준은 [[AI-Slop-Quality-Gate#공유 자원의 관리자에게 넘어가는 검증 비용|공유 자원의 검증 비용]]과 같은 방향이다. 메인테이너가 거절하면 더 나은 설치 스크립트나 설정 안내로 다운스트림 사용자를 돕는 길이 남는다.
 
+## 구성을 저장소에 두고 업데이트를 PR로 받는다
+
+혼자 운영하는 서버의 업데이트 마찰은 새 버전 확인, 변경 기록과 문서 읽기, 서버 접속과 배포를 사람이 반복하는 데서 생긴다. Compose 파일, 스크립트와 OS 구성을 Git 저장소에 두면 이 반복을 저장소의 변경과 검토로 바꿀 수 있고, 구성이 코드이므로 코딩 에이전트가 일반 저장소처럼 고칠 수도 있다. 아래에서 Renovate, Forgejo Actions와 bootc의 동작은 2026-11-29 각 공식 문서로 확인했다. NixOS는 연결한 문서의 NixOS 26.05 매뉴얼 대조(2026-10-27)를 따르고, GitHub Actions의 동작은 이번에 따로 확인하지 않았다. 이 흐름을 직접 구축해 시험하지도 않았다.
+
+- **업데이트 감지(Renovate)**: Dockerfile과 Compose 파일(`docker-compose.yml`, `compose.yml`)의 이미지를 찾아 업데이트 PR을 연다. 태그만 적으면 게시자가 같은 태그의 내용을 바꿔도 알 수 없으므로 문서는 digest 고정을 권하고, 고정하면 같은 태그의 이미지가 갱신될 때마다 digest PR이 온다([[Supply-Chain-Security|공급망 보안]]의 digest 고정과 같은 이유). 기존 태그의 자릿수를 유지하고(`1.1`은 `1.2`로, `1.2.0`으로는 올리지 않음) `-alpine` 같은 접미사는 호환성 표시로 보고 바꾸지 않으며, 기본으로 major 업그레이드도 제안한다. digest 업데이트를 자동 병합하는 프리셋과 PR 없이 기본 브랜치에 바로 커밋하는 프리셋도 있다.
+- **빌드와 배포(GitHub Actions, Forgejo Actions)**: 병합이나 push가 워크플로를 실행해 이미지를 빌드하고 서버에 배포한다. Forgejo는 작업을 Forgejo Runner에 맡기며, 문서는 runner가 받은 작업을 실행하는 것이 호스트와 네트워크에 큰 보안 위협이 된다고 경고한다. runner가 서버에 들어가는 경로와 권한은 [[Single-Host-SPA-API-Deployment-SSH-Workflow|GitHub Actions에서 SSH로 단일 서버 배포하기]]를 따른다.
+- **OS 계층(NixOS, bootc)**: NixOS는 시스템 상태를 구성 파일로 선언하고 이전 구성으로 부팅해 되돌릴 수 있다([[Sovereign-Workplace-Stack#NixOS가 재구성 점검을 돕는 범위|NixOS의 재구성과 되돌리기]]). bootc는 커널을 포함한 OS를 OCI 컨테이너 이미지로 만들어 그 이미지로 제자리 업데이트한다. 실행 중인 시스템이 컨테이너 안에서 도는 것은 아니다. `bootc upgrade`는 새 이미지를 받아 다음 부팅용으로 대기시킬 뿐 실행 중인 시스템을 바꾸지 않고 `--apply`를 주면 재부팅까지 한다. `bootc rollback`은 부트로더 순서를 이전 배포로 바꾸고, 추적할 이미지를 바꾸는 `bootc switch`는 `/etc`와 `/var`의 상태(호스트 SSH 키, 홈 디렉터리)를 보존한다.
+
+2026-11-26 한 개인 블로그는 이 흐름의 사례를 적는다. 예전에는 노트북에서 버전을 바꿔 push한 뒤 서버에 SSH로 접속해 pull하고 배포했지만, 지금은 Renovate PR을 검토해 병합하면(때로 휴대폰에서) Actions가 빌드와 배포를 맡는다. VPS용 Debian 기반 bootc 이미지는 AI와 함께 반나절에 만들었고 AI 없이는 최소 일주일이 걸렸으리라고 추정한다. 이 도구들은 AI 없이도 쓸 수 있으며 AI는 조각을 맞추는 비용을 줄였다는 관찰이고, 작업 시간은 작성자의 경험과 추정이다. 같은 글은 에이전트가 인프라를 바꿔도 그 변경을 이해할 책임은 운영자에게 남고, 만들기 쉬워진 만큼 서비스가 늘면 유지할 대상도 는다고 경계한다.
+
+운영 제안:
+
+- 자동 병합은 digest와 patch 같은 좁은 범위에 두고 major는 변경 기록을 읽고 올린다([[Version-Upgrade-Difficulty|버전 업그레이드의 어려움]]).
+- 집 서버에 닿는 runner는 내가 쓴 워크플로만 실행하게 하고, 외부 기여를 받는 저장소의 작업을 같은 runner에서 돌리지 않는다.
+- 병합 전에 되돌릴 경로(이전 digest, NixOS의 이전 구성, `bootc rollback`)와 데이터 마이그레이션의 역방향 가능 여부를 확인한다.
+
 ## 전자 도서관의 파일과 동기화 상태
 
 셀프호스팅 독서 서비스는 책 파일뿐 아니라 사용자별 읽은 위치, 하이라이트, 평점과 접근 권한을 관리한다. 파일을 복사하는 것과 여러 기기의 상태를 일치시키는 것은 별개다. 오프라인 기기가 돌아왔을 때 충돌과 삭제가 어떻게 반영되는지, 서버와 기기의 버전 조합을 확인한다.
@@ -95,7 +111,7 @@ BookOrbit는 도서, import 폴더, 앱 데이터와 PostgreSQL을 포함한 모
 2. 설정, 데이터와 비밀 값을 구분해 백업한다.
 3. 호스트 장애를 감지할 수 있는 외부 관측 경로를 둔다.
 4. OS와 애플리케이션 갱신, 데이터 마이그레이션 및 복원을 연습한다.
-5. 관리 시간, 전력과 교체 장비까지 비용에 포함한다.
+5. 관리 시간, 전력과 교체 장비까지 비용에 포함한다. 디스크처럼 교체 주기가 있는 부품은 구매 시점에 따라 같은 용량의 가격이 두 배 넘게 달라질 수 있다([[Memory-Semiconductor-Cycle#HDD도 물량, 단가와 고객 구성으로 나눈다|HDD 가격과 공급 구조]]).
 
 이 절차는 사례에서 도출한 운영 제안이다. 28개 배포나 성능 재현은 수행하지 않았다.
 
@@ -115,6 +131,12 @@ BookOrbit는 도서, import 폴더, 앱 데이터와 PostgreSQL을 포함한 모
 - [MailFlow v4.5.1 — GitHub, maathimself/mailflow](https://github.com/maathimself/mailflow/releases/tag/v4.5.1) — 2026-11-20 릴리스 노트. Zoho와 Gmail의 세션 한도 대응
 - [MailFlow v4.1.2 — GitHub, maathimself/mailflow](https://github.com/maathimself/mailflow/releases/tag/v4.1.2) — 재시작으로 결과를 모르게 된 예약 발송의 처리
 - GeekNews, 2026-11-25 제공 요약: MailFlow - 여러 이메일 계정을 한곳에서 관리하는 셀프호스팅 웹메일 (토픽 번호 미확인, 원문 식별에 사용)
+- [AI made self-hosting fun again — Jan-Lukas Else](https://janlukas.blog/posts/ai-self-hosting) — 2026-11-26 개인 블로그, 2026-11-29 본문 대조. 배포 흐름의 전후와 소요 시간은 작성자의 경험과 추정
+- [AI 덕분에 셀프 호스팅이 다시 즐거워졌다 — GeekNews](https://news.hada.io/topic?id=37928) — 학습 계기. 토픽 번호는 2026-11-29 목록 페이지로 식별했고, 토픽 본문은 브라우저 확인 화면이라 읽지 못해 제공 발췌만 썼다(미대조)
+- [Renovate Docs, Docker](https://docs.renovatebot.com/docker/) — 2026-11-29 지원 파일, digest 고정과 갱신, 자동 병합 프리셋, 태그 자릿수와 접미사, major 기본값 확인
+- [Forgejo Docs, Forgejo Actions administrator guide](https://forgejo.org/docs/latest/admin/actions/) — 2026-11-29 runner의 작업 실행 구조와 보안 경고 확인
+- [bootc, Introduction](https://bootc.dev/bootc/) — 2026-11-29 OCI 이미지 기반 제자리 업데이트, 이미지 안의 커널, 실행 시스템의 형태 확인
+- [bootc, bootc-upgrades(7)](https://bootc.dev/bootc/bootc-upgrades.7.html) — 2026-11-29 upgrade의 대기와 `--apply`, rollback의 부트 순서 교체, switch의 `/etc`와 `/var` 보존 확인
 
 - [Immich, Backup and Restore](https://docs.immich.app/administration/backup-and-restore/)
 - [Vaultwarden README — Vaultwarden](https://github.com/dani-garcia/vaultwarden)
@@ -130,3 +152,5 @@ BookOrbit는 도서, import 폴더, 앱 데이터와 PostgreSQL을 포함한 모
 - [[AI-Slop-Quality-Gate|AI 슬롭과 판단 관문]] — 오픈소스 기여의 검증 비용과 제출 기준
 - [[Linux-File-System|Linux 파일과 운영 경로]]
 - [[컨테이너(Container)|컨테이너]]
+- [[Single-Host-SPA-API-Deployment-SSH-Workflow|GitHub Actions에서 SSH로 단일 서버 배포하기]] — runner의 서버 접근 경계
+- [[Dependency-Release-Cooldown|의존성 릴리스 쿨다운]] — 업데이트 PR을 여는 시점 늦추기

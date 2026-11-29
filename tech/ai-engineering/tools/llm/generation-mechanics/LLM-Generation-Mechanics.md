@@ -24,6 +24,7 @@ LLM은 학습 단계에서 데이터의 통계적 패턴을 가중치에 반영�
 - [[LLM-Training-Throughput|LLM 학습 처리량]]: 연산량에서 GPU 시간으로, MFU와 HFU, 활성값 체크포인팅의 메모리와 연산 교환, 메모리에 묶인 연산과 커널 융합, 혼합 정밀도 학습
 - [[AI-Generated-Text-Readability|AI 생성 글의 처리 난도]]: 처리 난도 대리 지표, 왕복 번역 기준선과 검증 가능한 보상의 정보 밀도 압력 가설, 명료성 결함 세 가지(숨은 행위자, 모호한 표현, 빈 문장)와 AI 탐지의 구분
 - [[Linear-Attention|선형 어텐션]]: 특징 맵, 정규화 분모, 인과 누적 상태와 softmax와의 차이, 공개 모델의 하이브리드 층 배치와 KV 캐시
+- [[Transformer-Residual-Connections|트랜스포머 잔차 연결]]: 고정 덧셈의 희석과 항등 사상, Hyper-Connections와 mHC, Attention Residuals, DeepCrossAttention의 층 라우팅과 깊이 방향 어텐션, 학습 스텝과 시간, 대역폭 비용, 사전학습 모델 적용과 채택 주장의 확인 범위
 - [[Diffusion-Language-Models|확산 언어 모델]]: 마스크 확산 학습, 단계별 확정과 remasking, 블록 확산의 가변 길이와 KV 캐시, 자기회귀와의 속도 비교 조건, Mercury 계열의 공개 범위, 수준별 생성(NCM)
 - [[Reasoning-Model-Test-Time-Compute|추론 모델의 사고 길이]]: 사고 토큰이 다음 계산의 입력이 되는 원리, 학습 시점과 추론 시점 계산, DeepSeek-R1-Zero의 규칙 보상과 GRPO, 과잉 사고의 효율 지표와 완화, 추론 시점 계산의 역 스케일링과 측정 설계
 - [[Latent-Reasoning|잠재 추론]]: 은닉 상태를 다음 입력으로 되먹이는 원리, 텍스트 사고 토큰과의 비교, 도구 호출과 가독성 한계, 어댑터와 KV 작업 메모리를 쓰는 하이브리드 에이전트, 측정 조건과 서빙 제약, 층을 반복하는 트랜스포머의 직렬 깊이와 CoT 감시, 이미 학습한 모델을 반복형으로 바꾼 GLM-5.4의 게이트와 KV 캐시 공유

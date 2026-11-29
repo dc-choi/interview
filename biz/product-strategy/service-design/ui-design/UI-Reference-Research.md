@@ -50,6 +50,10 @@ CTA 사례를 찾았다는 사실은 전환율 상승의 근거가 아니다. �
 
 수상 점수(심사위원과 일부 회원의 점수)와 큐레이터의 선택은 평가자의 판단이다. 심사 기준에 사용성과 콘텐츠가 들어 있어도 목표 고객의 전환이나 과업 성공을 측정한 결과는 아니며, 수상작이 실제 운영 중인 서비스가 아닐 수도 있다.
 
+### 플랫폼 설계 지침의 판을 비교한다
+
+갤러리가 개별 사이트의 결과물이라면 플랫폼 회사의 UI 스타일 가이드는 그 플랫폼이 정한 원칙을 문서로 남긴 1차 자료다. Marcin Wichary의 아카이브(2026-11-29 확인 시 86종, 2026-11-26 갱신)는 1980년 Lisa 지침부터 Macintosh와 Aqua, iOS와 Android(2012 Android Design과 Material Design 판들), Windows(1986~2015와 현재 사이트), CDE와 OPEN LOOK 같은 UNIX 데스크톱, Newton, Palm OS와 webOS처럼 사라진 플랫폼까지 PDF, 웹 미러, Internet Archive와 Wayback Machine 사본으로 모으고 전체 ZIP도 제공한다. 일부 웹 미러는 읽기 좋게 손봤다고 밝힌다. 현재 지침만 보면 원칙과 그 시기의 시각 스타일이 섞여 보이므로, 같은 플랫폼의 이전 판과 나란히 놓고 판이 바뀌어도 남은 규칙과 바뀐 표현을 나눠 적는다(적용 제안). 보관본은 과거 판이라 새 화면의 기준은 현재 공식 지침으로 다시 확인한다.
+
 ## 레퍼런스를 설계 요구로 바꾼다
 
 ### 갤러리와 제작 도구를 구분한다
@@ -159,6 +163,8 @@ Landbook의 2026-10-21 공개 안내에는 무료 Basic과 유료 Pro가 나뉘�
 - [One Page Love](https://onepagelove.com/) — 2008년부터의 선정과 사이트, 영역 예시 수, 2026-11-01 확인
 - [Inspiration — One Page Love](https://onepagelove.com/inspiration) — 장르, 스타일, 플랫폼, 기술과 색 필터, 2026-11-01 확인
 - [SiteInspire](https://www.siteinspire.com/) — 분류 탭과 제작자 프로필 연결, 2026-11-01 확인
+- [UI style guides — Aresluna, Marcin Wichary](https://aresluna.org/ui-style-guides/) — 2026-11-29 수록 수, 플랫폼별 연도, 자료 형식과 미러 손질 안내 확인. 2026-11-27 GeekNews 발췌는 69종으로 적었다
+- [1980년대부터 현재까지, UI 디자인 가이드 69종 모음 — GeekNews](https://news.hada.io/topic?id=37889)
 - [Dribbble, Terms of Service](https://dribbble.com/terms) — 2025-03-17 갱신본의 업로더 권리, 다른 이용자의 라이선스 범위와 복사 금지, 2026-11-01 확인
 - [Dribbble, Community Guidelines](https://dribbble.com/guidelines) — 허락 없는 디자인 작업 사용 금지, 2026-11-01 확인
 - [Adobe, General Terms of Use](https://www.adobe.com/legal/terms.html) — 콘텐츠 권리와 소유권 유지(4.2), 스크레이핑과 데이터 마이닝 금지(6.18). 글로벌판 2025-10-03 게시, 한국 접속 시 2024-06-18 게시 한국판 표시, 2026-11-01 확인

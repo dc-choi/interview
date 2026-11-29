@@ -17,7 +17,8 @@ aliases: ["CICD Pipeline", "CI 파이프라인 구현"]
 - [[GitLab-Secrets-Manager|GitLab Secrets Manager]]: job 단위 시크릿 요청, 환경, 브랜치와 보호 브랜치 범위, 다른 그룹 fork의 job 실패, 권한과 조회 감사의 저장 조건, 이전 시 삭제
 - [[Monorepo-CICD|모노레포 CI/CD]]: 아티팩트 기준 3파이프라인 독립, pnpm workspace, Turborepo 캐시 무효화 전파, 숨은 의존성과 읽은 파일 검증(ABFS), fan-in/out, 순환 의존 Tarjan SCC와 플랫폼 건강 지표
 - [[Docker-Image-Pipeline|Docker image build pipeline]]: 이미지 빌드, 태깅, 레지스트리
-- [[Dependency-Management|의존성 관리]]: Lock 파일, Poetry, pnpm, Gradle, Semver, 취약점 스캔
+- [[Dependency-Management|의존성 관리]]: Lock 파일, Semver, 취약점 스캔, Dev와 Prod 의존성, 설치 결과와 빌드 산출물의 판별과 정리
+  - [[Dependency-Management-Language-Tools|언어별 의존성 관리 도구]]: Python(pip, Poetry, uv와 가상 환경), JavaScript/TypeScript(npm, Yarn, pnpm, package.json 특수 필드와 overrides), Java/Kotlin(Maven 좌표와 표준 디렉터리, Gradle), Go, Rust
 - [[Pnpm-Install-Cache-Boundaries|pnpm 설치 캐시의 재사용 경계]]: 빌드 결과 캐시 제외, 설치 단계별 시간과 스토어 업로드 구분
 - [[Dependency-Catalogs|의존성 카탈로그]]: 선언 버전 통합, pnpm/Yarn 지원 범위, 카탈로그 발행과 서비스 전환 정책
 - [[Mise-Project-Toolchain|mise 프로젝트 도구 관리]]: 버전 요청과 lock, 셸과 자식 프로세스, 설정 우선순위, 신뢰와 bootstrap 재실행

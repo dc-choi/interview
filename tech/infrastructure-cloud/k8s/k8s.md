@@ -12,7 +12,7 @@ workload와 Service, 설정과 storage, traffic 진입과 배포, 리소스 적�
 ## 목차
 - [x] [[K8s-OpenKruise-SidecarSet|OpenKruise SidecarSet (생성 시 주입, 이미지 업데이트, native sidecar 제약과 단계적 배포)]]
 - [x] [[K8s-CKA-Operations-Practice|CKA 운영 실습 (공식 범위, 약점 lab과 모의 과제, host/context 확인, 결과 검증과 허용 자료)]]
-- [x] [[K8s-Core-Workloads-and-Service-Architecture|Control plane과 node component (API server, etcd, scheduler, kubelet, kube-proxy, apply에서 Running까지, cluster DNS와 ndots, VPC DNS 한도, 버전 skew와 in-place, blue/green 업그레이드)]]
+- [x] [[K8s-Core-Workloads-and-Service-Architecture|Control plane과 node component (API server, etcd, scheduler, kubelet, kube-proxy, apply에서 Running까지, cluster DNS와 ndots, VPC DNS 한도, 버전 skew와 in-place, blue/green 업그레이드)]] — 브라우저 탭을 node로 쓰는 Tabernetes의 즉시 node 제거, RuntimeClass 배치, 믿을 수 없는 node와 TCP probe의 한계
 - [x] [[K8s-Core-Workloads-and-Service|Core workload와 Service (Pod, Deployment, RollingUpdate와 Recreate, selector 불일치, EndpointSlice, Namespace)]]
 - [x] [[K8s-Configuration-Storage-and-Probes|Configuration, storage와 probe (ConfigMap 소비 형태, Secret, PV/PVC, probe 판정과 감지 시간, QoS와 eviction)]]
 - [x] [[K8s-StorageClass-Volume-Binding|StorageClass volume binding mode (Immediate와 WaitForFirstConsumer, topology 제약과 Pending, nodeName 함정, local volume)]]

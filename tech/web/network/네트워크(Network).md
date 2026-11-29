@@ -37,7 +37,7 @@ OSI 7계층과 캡슐화, IP 헤더, 스위치와 라우팅, TLS, 패킷 캡처,
 - [x] [[TCP|TCP (tcp/ 서브폴더) — 헤더 구조, 핸드셰이크, 흐름/오류 제어, SACK, 혼잡 제어, Nagle과 Delayed ACK]]
 - [x] [[Routing-Protocols|정적 라우팅과 RIP, OSPF, BGP (RIP 타이머와 수렴, LSA와 SPF 비용, AS 분리와 IGP/BGP 결합)]]
 - [x] [[Routing-Table-and-Interface-Selection|호스트 라우팅 테이블과 인터페이스 선택 (longest prefix match, 메트릭, OS별 확인 명령)]]
-- [x] [[IPv4-NAT-and-Traversal|공유기의 NAT/NAPT 매핑, 정적/동적 NAT와 PAT 비교, 방화벽과의 차이, Cone 분류 해석, STUN/TURN/ICE 통과 전략, 공개 키로 상대를 지정하는 QUIC 연결 iroh]]
+- [x] [[IPv4-NAT-and-Traversal|공유기의 NAT/NAPT 매핑, 정적/동적 NAT와 PAT 비교, 방화벽과의 차이, Cone 분류 해석, STUN/TURN/ICE 통과 전략, 공개 키로 상대를 지정하는 QUIC 연결 iroh]] — 컴퓨터가 DHCP와 NAT를 맡는 연결 공유, Bluetooth PAN의 NAP와 PANU 방향과 구형 휴대폰 사례
 - [x] [[Application-Layer-Protocols|DHCP, DNS, SSH, FTP, SMTP, POP3, IMAP 프로토콜 지도 (DORA 주소 지정, SSH 공개키 서명 인증과 양자 내성 알고리즘, 화면 원격의 페어링, 메일 포트와 TLS, SMTP 수락과 배달 실패)]]
 - [x] [[Loopback-And-Localhost|Loopback, Localhost 동작 원리 (127.0.0.1, ::1, loopback NIC, 커널 내 처리, 디버깅, 로컬 서비스 공유 터널)]]
 - [x] [[Browser-URL-Flow|브라우저 URL 입력 프로세스 (DNS→ARP→TCP/TLS→HTTP→렌더링, Core Web Vitals)]]

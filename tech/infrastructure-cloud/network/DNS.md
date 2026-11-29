@@ -230,3 +230,4 @@ nslookup -type=AAAA naver.com
 - [[CDN]]
 - [[Load-Balancer]]
 - [[Browser-URL-Flow]]
+- [[Filename-Like-TLD-Confusion|파일 이름과 겹치는 최상위 도메인의 혼동]] — .zip, .php처럼 파일 확장자와 같은 TLD의 위험과 새 gTLD 의견 절차

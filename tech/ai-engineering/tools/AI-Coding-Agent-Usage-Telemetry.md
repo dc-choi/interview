@@ -97,6 +97,14 @@ TokenPhage는 Claude Code, Codex와 opencode의 로컬 기록을 공급자별로
 
 보고된 Bun preload는 요약 타이머를 가로채는 비공식 변경이다. 앱의 지원 설정이나 검증된 표준 절감책으로 채택하지 않는다. 업데이트, 운영체제와 실행 경로에 따라 효과가 달라질 수 있으며 이번에는 설치하지 않았다. 자기 환경의 같은 작업을 비교하고, 실제 작업 요청과 보조 요청의 변화부터 확인한다.
 
+## 한도 차감률은 공급자가 정하고 바꾼다
+
+구독 요금제의 사용 한도는 공급자가 작업을 한도 단위로 바꾸는 환산에 달려 있다. 이 환산은 공개되지 않고 출시 뒤에 바뀔 수 있다. 2026-11-26 OpenAI에서 Codex와 ChatGPT를 맡은 직원은 X 게시물에서 GPT-6.2 출시 때의 과금 실수로 대부분 사용자의 GPT-6.2 Astra와 Sol 사용량이 잘못 할인돼 왔고, 이를 고쳐 같은 작업이 요금제 한도를 더 많이 쓰게 됐다고 밝혔다. 지난주와 비교해 Astra는 40%, Sol은 25% 빨리 한도에 닿지만 GPT-6 Astra와 GPT-6.1 Sol보다는 여전히 많이 쓸 수 있고, 다른 모델은 영향이 없으며 과거 사용분의 차액은 청구하지 않는다. 사과로 Go, Plus, Pro, Business 이용자 모두에게 적립형 초기화(banked reset)를 1회 준다. 게시물 원문은 열지 못해 이를 인용한 보도로 확인했고, 보도는 구독 한도만 다루며 API 과금에 영향이 있는지는 말하지 않는다.
+
+OpenAI 도움말 기준 적립형 초기화는 받는 순간 사용량을 채우지 않는다. 덮는 한도 하나 이상이 80% 미만 남았을 때 Usage 설정에서 쓸 수 있고, 요금제에 따라 채우는 한도(Go는 월 한도, Plus와 Business Standard는 5시간과 주간 한도, Pro는 주간 한도)와 다음 초기화 일정이 바뀐다. 만료된 초기화는 다시 주지 않는다.
+
+측정에 옮기면(운영 제안) 로컬에서 센 토큰과 공급자 화면의 한도 소모율을 대표 작업마다 함께 기록한다. 토큰 수가 그대로인데 소모율이 달라졌다면 계측이나 정책이 바뀐 것이다. 새 모델 출시 직후 요금제가 넉넉해 보였다면 그 관찰에 이런 오류가 섞였을 수 있으므로 정정 공지가 나오면 같은 작업으로 다시 잰다. 같은 시기 제3자 측정에서 GPT-6.2가 작업당 추론 토큰을 덜 쓴 관찰은 [[Benchmark-Coverage-and-Workplace-Performance#새 버전이 낮게 나온 제3자 점수는 설정과 표본부터 본다|새 버전의 제3자 측정]]에 있다.
+
 ## 도입 체크리스트
 
 - [ ] 지표를 활동량, 비용, 속도와 품질로 분리했는가
@@ -106,6 +114,7 @@ TokenPhage는 Claude Code, Codex와 opencode의 로컬 기록을 공급자별로
 - [ ] 원본, 집계, 감사 로그의 보존과 삭제 범위가 다른가
 - [ ] device 교체와 다중 장치의 이중 집계 복구 절차가 있는가
 - [ ] 공개 통계가 조직과 개인에게 미칠 노출을 검토했는가
+- [ ] 로컬 토큰과 공급자의 한도 소모율을 함께 기록해 환산이 바뀐 것을 알아챌 수 있는가
 
 ## 출처
 
@@ -116,6 +125,10 @@ TokenPhage는 Claude Code, Codex와 opencode의 로컬 기록을 공급자별로
 - [Claude Code가 로컬에 저장하는 데이터](https://code.claude.com/docs/en/claude-directory)
 
 - [Claude Code burns ~15-20% of your tokens on a 3-word status line — Flamerix AI](https://gist.github.com/flamerix-ai/c3905705cc4205e5de3011fa2e74efce) — 2026-11-02 직접 측정의 분모, 추정 지출과 비공식 타이머 변경 설명 대조.
+- [OpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug — BleepingComputer, Mayank Parmar](https://www.bleepingcomputer.com/news/artificial-intelligence/openai-warns-gpt-62-astra-will-hit-usage-limits-40-percent-faster-because-it-fixed-a-bug/) — 2026-11-26 게시, 2026-11-29 Tibo Sottiaux의 X 게시물 인용(오류 내용, 40%와 25%, 적립형 초기화 대상)과 만료 안내 대조. 게시물 원문은 X가 자동 열람을 막아(HTTP 402) 직접 보지 못함
+- [OpenAI fixes a GPT-6.2 billing mistake, and users hit limits 40% faster — The Next Web, Ana Maria Constantin](https://thenextweb.com/news/openai-billing-mistake-gpt-6-2-usage-limits) — 2026-11-26 게시, 2026-11-29 이전 모델 대비 사용량, 다른 모델 무영향과 과거분 미청구 서술 대조. 이 부분은 인용이 아닌 요약이다
+- [OpenAI Help Center, How banked Codex resets work](https://help.openai.com/en/articles/20001498-how-banked-codex-resets-work) — 2026-11-29 사용 조건(80% 미만), 요금제별로 채우는 한도, 일정 변경과 만료 처리 대조. 페이지의 갱신 표시는 지난달로만 나온다
+- [OpenAI, GPT-6.2 과금 오류 수정으로 실사용량 축소 — GeekNews](https://news.hada.io/topic?id=37885) — 2026-11-26 게시, 학습 계기
 
 ## 관련 문서
 

@@ -81,6 +81,17 @@ AWS의 책임 있는 AI 소개 페이지는 프라이버시와 보안, 진실성
 
 렌즈는 늘어나는 AI 규제와 표준의 예로 EU AI Act, NIST AI 600, ISO 42001을 들고(NIST AI 600은 렌즈의 표기이며, 이 번호로 확인한 공개 문서는 2024-07-26 발행된 생성형 AI 프로필 NIST AI 600-1이다), 일부 모범 사례에 ISO/IEC 42001:2023의 관련 통제 항목을 표시한다. 예를 들어 위험 평가(RAIBR03-BP03)는 A.5.2 AI 시스템 영향 평가 절차와, 출시 기준(RAIRC01-BP01)은 A.6.2.4 AI 시스템 검증과 확인과 연결된다. 이 연결은 참고 표시이며, 렌즈를 따랐다고 표준 인증이나 법적 준수를 주장할 수 없다.
 
+## 사례: 실존 인물 이미지 생성과 안전 홍보에 대한 소송
+
+2026-11-23 미국 버지니아주 법무장관실 보도자료 기준이다. 버지니아주와 오리건주 법무장관이 SpaceX(보도자료 표기로 X와 xAI를 운영하는 회사이며, xAI는 지금 SpaceX Super Intelligence라는 이름이다)를 상대로 각각 소송을 냈다. 버지니아는 리치먼드시 순회법원, 오리건은 멀트노마 카운티 순회법원이다. Grok이 기존 사진 한 장으로 당사자 모르게, 동의 없이 사실적인 나체나 성적 이미지와 영상을 만들 수 있었고 실제로 만들었으며, 회사가 성적 이미지를 허용하는 spicy mode를 홍보하고 Grok을 반항적인 성향의 AI 동반자로 마케팅하면서도 이런 콘텐츠를 막는 강력한 보호 장치가 있다고 소비자에게 공언했다는 주장이다. 보도자료가 인용한 CCDH 추정으로는 2025-12-29부터 2026-01-08까지 X에 성적 이미지 약 300만 장이 만들어져 게시됐고 그중 약 2만 3,000장이 아동으로 보였으며, 확인된 아동 이미지의 30% 가까이가 일주일 넘게 공개 상태였고 삭제된 이미지 다수도 별도 URL로 열렸다. 소송의 주장이며 법원이 판단한 사실이 아니고, 적용 법조와 청구 내용은 소장으로 확인하지 않았다.
+
+위험 평가와 출시 기준에 옮기면(적용 제안) 다음을 본다.
+
+- 실존 인물의 사진을 입력으로 받는 생성 기능은 동의 없는 성적 이미지와 아동 이미지를 해로운 사건 목록의 맨 앞에 두고, 허용 범위가 넓은 모드를 차별화 수단으로 홍보하기 전에 그 모드의 출시 기준을 따로 세운다.
+- 안전 장치에 대한 공개 설명은 차단 성능의 측정으로 뒷받침될 때만 쓴다. 이 소송은 피해 자체와 함께 안전하다고 알린 홍보를 기만으로 문제 삼는다. 공개 설명과 실제 운영이 맞아야 한다는 원리는 [[Privacy-Operations-for-Small-Business#공개 설명도 지켜야 할 약속이다|공개 설명도 지켜야 할 약속이다]]와 같다.
+- 삭제는 원본 URL, 파생 사본과 캐시의 접근이 끊겼는지로 확인한다. 화면에서 사라진 것을 삭제 완료로 보지 않는다.
+- 생성물에 출처 표시를 남기는 방법은 [[AI-Content-Provenance|AI 콘텐츠의 워터마크와 출처 증명]]을 본다.
+
 ## 적용 체크포인트
 
 - 사용 사례가 한 문장으로 좁혀져 있고, 직접 사용자 말고도 영향받는 이해관계자 목록이 있는가.
@@ -89,6 +100,7 @@ AWS의 책임 있는 AI 소개 페이지는 프라이버시와 보안, 진실성
 - 충족하지 못한 기준마다 남은 위험 공개, 완화 전략 재평가, 사용 사례 좁히기 중 무엇을 택했는지 결정 기록이 있는가.
 - 에이전트가 실행하는 행동별로 권한, 되돌리기 방법과 실행 기록이 있는가.
 - 출시 뒤 이탈 감시, 피드백 대응과 폐기 조건을 정했는가.
+- 실존 인물을 다루는 생성 기능이라면 동의 없는 성적 이미지를 막는 출시 기준과, 공개한 안전 설명을 뒷받침하는 측정이 있는가.
 
 ## 출처
 
@@ -106,6 +118,8 @@ AWS의 책임 있는 AI 소개 페이지는 프라이버시와 보안, 진실성
 - [AWS, Responsible AI](https://aws.amazon.com/ai/responsible-ai/) — 여덟 차원으로 묶은 설명.
 - [Announcing the AWS Well-Architected Responsible AI Lens — AWS Artificial Intelligence Blog](https://aws.amazon.com/blogs/machine-learning/announcing-the-aws-well-architected-responsible-ai-lens/)
 - [AWS: AI Answered — How do I build responsible AI at scale? — Amazon Web Services](https://www.youtube.com/watch?v=gXOyVZY8Kp8) — 사람이 단 영어 자막 기반. 답변과 행동의 위험 차이, 처음부터 설계에 넣는 이유를 다룬 대담이며, 고객 사례의 수치는 1차 출처로 확인하지 못해 쓰지 않았다.
+- [Attorneys General Jones and Rayfield File Suit Against SpaceX, Parent Company of X, xAI, and Grok, Over Creation and Promotion of Child Exploitation and Non-Consensual Images on Platform — Office of the Attorney General of Virginia](https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform) — 2026-11-23 보도자료, 2026-11-29 피고, 법원, 주장과 CCDH 추정치 대조. 소장, 오리건주 발표와 CCDH 원 보고서는 열지 않음
+- [미국 주정부들, Grok의 비동의 성적 이미지 생성 및 유통 문제로 SpaceX 제소 — GeekNews](https://news.hada.io/topic?id=37974) — 2026-11-28 게시, 학습 계기
 
 ## 관련 문서
 

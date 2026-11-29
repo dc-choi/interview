@@ -135,7 +135,7 @@ Schönhage와 Strassen은 1971년 이 상한을 낸 논문에서 실제 복잡�
 
 점근적으로 빠르다고 실제 크기에서 빠른 것은 아니다. Harvey와 van der Hoeven은 상수를 줄이거나 실용적인 곱셈 알고리즘을 보이려 하지 않았다고 밝혔다. GMP 6.3.0은 크기가 같은 두 수를 곱할 때 크기가 커짐에 따라 basecase, Karatsuba, Toom 네 가지, FFT의 일곱 알고리즘을 임계값마다 바꿔 쓰고, 가장 큰 크기에서 쓰는 FFT도 Schönhage–Strassen을 따른 방식이다.
 
-AI가 낸 개선 주장도 같은 기준으로 읽는다. OpenAI 내부 모델이 만든 원고로 2026-10-06 공개된 Integer multiplication below n log n(2026-09-23자)은 고정된 유한 알파벳과 고정된 수의 1차원 tape를 쓰는 결정론적 Turing machine 하나가 모든 입력 길이에서 정확한 곱을 최악 O(n (lg n)^(1−κ)), κ = 2⁻¹⁸² 시간에 계산한다고 주장하고, 이 모델에서 Schönhage–Strassen의 n log n 최적성 추측을 반증한다고 적는다. 줄어드는 것은 log n 인자의 지수뿐이고 그 폭이 2⁻¹⁸²다. 원고 스스로도 구성의 상수와 임계값이 매우 크며 bit complexity 상한을 세우려는 알고리즘이라고 밝힌다. 또 위 전치 환원과 결합하면 k×k 이진 행렬 전치도 O(k² (lg k)^(1−κ))에 된다고 적으므로, 주장이 맞으면 조건부 하한이 기댄 전치 가정도 성립하지 않는다. 2026-10-18 확인 기준으로 이 원고는 저장소의 preprint이고 주 결과가 Lean으로 형식화된 원고 목록에 없으며, 이 틀을 가정해 κ를 약 0.0017까지 키웠다는 커뮤니티 저장소도 결과가 원래 틀에 조건부이고 곱셈 정리 전체를 Lean으로 증명한 것이 아니라고 밝힌다.
+AI가 낸 개선 주장도 같은 기준으로 읽는다. OpenAI 내부 모델이 만든 원고로 2026-10-06 공개된 Integer multiplication below n log n(2026-09-23자)은 고정된 유한 알파벳과 고정된 수의 1차원 tape를 쓰는 결정론적 Turing machine 하나가 모든 입력 길이에서 정확한 곱을 최악 O(n (lg n)^(1−κ)), κ = 2⁻¹⁸² 시간에 계산한다고 주장하고, 이 모델에서 Schönhage–Strassen의 n log n 최적성 추측을 반증한다고 적는다. 줄어드는 것은 log n 인자의 지수뿐이고 그 폭이 2⁻¹⁸²다. 원고 스스로도 구성의 상수와 임계값이 매우 크며 bit complexity 상한을 세우려는 알고리즘이라고 밝힌다. 또 위 전치 환원과 결합하면 k×k 이진 행렬 전치도 O(k² (lg k)^(1−κ))에 된다고 적으므로, 주장이 맞으면 조건부 하한이 기댄 전치 가정도 성립하지 않는다. 2026-10-18 확인 기준으로 이 원고는 저장소의 preprint이고 주 결과가 Lean으로 형식화된 원고 목록에 없으며, 이 틀을 가정해 κ를 약 0.0017까지 키웠다는 커뮤니티 저장소도 결과가 원래 틀에 조건부이고 곱셈 정리 전체를 Lean으로 증명한 것이 아니라고 밝힌다. 같은 저장소의 2026-11-24 원고는 n(1 + log n)^(1/2+o(1)) 시간의 상한과 variable-count Weak ETH를 가정한 Ω(n√(log n)) 하한을 주장하고, README는 Lean 개발이 상한 알고리즘과 이 가정 아래의 하한까지 증명한다고 적는다. 이 가정은 0 < δ < 1인 어떤 고정된 δ를 골라도 변수 v개의 3-SAT을 2^O(v^(1−δ)) 곱하기 다항식 시간에 푸는 결정론적 알고리즘이 없다는 것이고, 원고는 부분지수 3-SAT 알고리즘의 ETH 반증 주장이 이 약한 가정과 양립한다고 적는다(2026-11-29 README와 서론 확인, 하한은 조건부. 같은 묶음의 행렬 곱셈과 FFT 결과는 [[Matrix-Multiplication-Exponent|행렬 곱셈 지수 ω]]).
 
 이런 주장이 교과서의 상한이 되려면 정확한 진술(무엇의 지수가 얼마나 줄었는지, 결정론적 최악 시간인지), 계산 모델, 저자와 독립된 검토나 주 결과 전체의 형식 검증을 확인해야 한다. AI 수학 결과의 공개와 검증 현황은 [[AI-Capability-and-Cost-Trends#연구 결과|AI 능력과 비용 추세 읽기]]에서 다룬다.
 
@@ -183,6 +183,7 @@ AI가 낸 개선 주장도 같은 기준으로 읽는다. OpenAI 내부 모델�
 - [GNU MP 6.3.0 Manual, FFT Multiplication](https://gmplib.org/manual/FFT-Multiplication)
 - [math — GitHub, OpenAI](https://github.com/openai/math)
 - [Integer multiplication below n log n — GitHub, OpenAI](https://github.com/openai/math/tree/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026)
+- [The logarithmic exponent of integer multiplication on tapes — GitHub, OpenAI](https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026) — 2026-11-24판, 2026-11-29 README의 상한, 조건부 하한과 형식화 범위, 서론의 Weak ETH 정의와 이전 결과 절의 ETH 반증 주장과의 관계 확인. 증명과 Lean 코드는 읽지 않음
 - [math formalization.yaml — GitHub, OpenAI](https://github.com/openai/math/blob/main/lean/formalization.yaml)
 - [integer-mult-bounds — GitHub, CrocSwap](https://github.com/CrocSwap/integer-mult-bounds)
 
@@ -191,5 +192,6 @@ AI가 낸 개선 주장도 같은 기준으로 읽는다. OpenAI 내부 모델�
 - [[Algorithm-Searching|선형 검색과 이진 검색]]
 - [[Bitmask-DP-and-TSP|비트마스크 DP와 외판원 문제]]
 - [[P-vs-NP-Implications|P 대 NP의 함의]]
+- [[Matrix-Multiplication-Exponent|행렬 곱셈 지수 ω]] — 상한과 하한, 계산 모델의 차이
 - [[Problem-Solving-Techniques|코딩 테스트 문제 해결 기법]]
 - [[AI-Capability-and-Cost-Trends|AI 능력과 비용 추세 읽기]]

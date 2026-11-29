@@ -3,7 +3,7 @@ tags: [ai, local-llm, moe, inference, distributed, mlx, rdma]
 status: done
 verified_at: 2026-11-18
 category: "AI엔지니어링(AIEngineering)"
-aliases: ["Local Inference Deployment Cases", "Janas", "Apple Minions", "Uzu", "LFM2.5-24B-A2B", "Muse Spark Open", "MLX Distributed Inference", "JACCL", "PS5LM", "Edge0-145B", "Apple Harbor", "Colibri"]
+aliases: ["Local Inference Deployment Cases", "Janas", "Apple Minions", "Uzu", "LFM2.5-24B-A2B", "Muse Spark Open", "MLX Distributed Inference", "JACCL", "PS5LM", "Edge0-145B", "Apple Harbor", "Colibri", "llm.asm", "베어메탈 Qwen"]
 ---
 
 # 로컬 AI 추론의 메모리, 저장 계층과 분산 실행
@@ -107,6 +107,16 @@ Mirai가 공개한 벤치마크(2026-10-18 측정, Apple M5 Max 128GB, Uzu 0.6.9
 
 프로젝트가 PS5 Slim에서 보고한 속도는 Qwen 3.5 0.8B Q4_K_M(0.5GB) 207 tok/s, Qwen 3.5 9B Q4_K_M(5.3GB) 55 tok/s, Qwen 3.8 27B UD-Q2_K_XL(9.2GB)의 64k 문맥에서 약 20 tok/s이고, 결정 모델 d1 Omni 600M은 질문 3개를 0.3초에 답했다. 입력 길이와 측정 구간을 밝히지 않았으므로 생성 속도로만 읽는다. 27B 모델은 2비트 계열 양자화로 11.4GB 예산에 맞춘 결과라 응답 품질을 따로 확인한다. 이 문서에서 재현하지 않았다.
 
+## 베어메탈 Qwen: OS 없이 부팅해 CPU로 실행한다
+
+2026-11-29 프로젝트 저장소(llm.asm의 02-baremetal-os) README 대조 기준이다. Linux나 Windows 없이 부팅해 Qwen3-0.6B를 CPU로 실행하는 x86-64 OS이며 C, Rust와 libc 없이 어셈블리로 썼다.
+
+- **크기와 요구 사항:** 기본 빌드(`FAST_Q8=1`)의 커널은 24,252바이트이고, 모델은 Multiboot 모듈로 따로 넘기는 614MiB 파일(Q8, FP16 스케일)이다. AVX2, FMA와 F16C를 지원하는 x86-64 CPU가 필요하고, 디스크 없이 BIOS와 UEFI에서 부팅하는 ISO도 만든다.
+- **대화:** 콜드 부팅 74~94ms 뒤 대화를 시작하고 턴 사이에 KV 캐시를 유지해 새 턴의 토큰만 프리필한다. 문맥은 기본 2,048토큰이고 차면 캐시를 비우며 알린다. 기본 샘플링은 greedy(temperature 0)다. 입출력은 직렬 포트, VGA 화면과 PS/2 키보드뿐이고 네트워크와 디스크 드라이버는 없다.
+- **정확성과 확장:** AMD EPYC 7642의 QEMU KVM에서 1~32 vCPU 모두 Linux용 어셈블리 구현(Phase 1)과 생성 토큰, 출력 바이트가 같았다. 디코드는 1 vCPU 23.46, 8 vCPU 118.97, 16 vCPU 134.94 tok/s였고 24와 32 vCPU는 133.07과 132.43으로 더 늘지 않았다. 16 vCPU 뒤의 정체는 디코드가 코어 수보다 메모리 대역폭에 묶인다는 설명과 맞지만 프로젝트가 원인을 분석하지는 않았다(이 문서의 해석, [[LLM-Inference-Bottlenecks#프리필과 디코드는 병목이 다르다|프리필과 디코드]]).
+- **성능 주장:** 게스트 RAM을 2MiB 큰 페이지로 identity 매핑해 614MiB 모델을 읽을 때 4KiB 페이지 테이블 탐색을 피하므로 Linux의 `mmap()` 판과 llama.cpp CPU Q8_0보다 모든 스레드 수에서 빠르다고 적지만, 이 페이지에는 비교 수치가 없고 원인만 떼어 잰 실험도 없다. 큰 페이지와 TLB의 관계는 [[Virtual-Memory-Paging|가상 메모리와 페이징]]을 본다.
+- **적용 제안:** OS를 걷어 내면 부팅 시간과 공격 표면이 줄지만 네트워크, 저장, 갱신과 감시를 직접 만들어야 하므로 실험이나 단일 용도 장비의 선택지로 본다. 0.6B 모델의 응답 품질은 따로 평가한다.
+
 ## 로컬 에이전트 모델 사례
 
 ### Saluki: 양자화 크기와 도구 호출 평가를 나누어 읽는다
@@ -169,6 +179,8 @@ Mirai가 공개한 벤치마크(2026-10-18 측정, Apple M5 Max 128GB, Uzu 0.6.9
 - [Apple has new Mac app coming to make running local AI models easy — 9to5Mac, Ryan Christoffel](https://9to5mac.com/2026/11/10/apple-has-new-mac-app-coming-to-make-running-local-ai-models-easy/) — 2026-11-10 게시. 유출 정보에 근거한 보도이며 Apple의 공식 발표가 아니다
 - [Apple, 여러 Mac을 묶어 로컬 AI 모델을 실행하는 Harbor 준비 중 — GeekNews](https://news.hada.io/topic?id=36982)
 - [PS5LM - 탈옥한 PS5에서 llama.cpp로 모든 GGUF 모델을 콘솔에서 네이티브 실행 — GeekNews](https://news.hada.io/topic?id=35496) — 2026-10-17 소개 글
+- [llm.asm 02-baremetal-os — GitHub, alesha-pro](https://github.com/alesha-pro/llm.asm/tree/main/02-baremetal-os) — 2026-11-29 README의 커널과 모델 크기, CPU 요구, 부팅과 다중 턴 동작, KVM 확장 표와 Phase 1 일치, 성능 주장의 근거 문장 대조. 빌드와 실행은 하지 않았고 라이선스 표기는 확인하지 못함
+- [베어메탈 Qwen - 순수 어셈블리 24KB OS에서 Qwen3-0.6B 실행 — GeekNews](https://news.hada.io/topic?id=37891) — 2026-11-26 게시, 학습 계기
 - 사용자 제공 GeekNews 발췌: 2026-10-12 로컬 AI 대전환, 2026-10-14 Janas와 Minions, 2026-10-16 LFM2.5와 Muse Spark Open. 시장 전망과 미대조 세부 수치는 본문에 별도 표시했다.
 
 ## 관련 문서

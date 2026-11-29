@@ -1,7 +1,7 @@
 ---
 tags: [cs, algorithm, complexity, np-hard, crypto, optimization]
 status: done
-verified_at: 2026-11-24
+verified_at: 2026-11-29
 category: "CS - 알고리즘"
 aliases: ["P vs NP Implications", "P 대 NP의 함의", "Cook-Levin 정리", "평균 사례 난이도", "Impagliazzo의 다섯 세계", "Optiland"]
 ---
@@ -71,6 +71,8 @@ P ≠ NP를 보이려면 지금까지 나온 알고리즘이 아니라 존재할
 
 William Gasarch가 2018년에 진행한 세 번째 설문(2019 SIGACT News 게재)에서 응답자 124명 가운데 109명(88%)이 P ≠ NP, 15명(12%)이 P = NP라고 답했다. P ≠ NP 응답은 2002년 설문의 61%, 2012년 설문의 83%보다 늘었다. 요청에 응한 사람들의 답이라 무작위 표본이 아니며, 의견의 분포이지 증거는 아니다.
 
+대수 회로판에서는 분리 주장이 나왔다. P 대 NP의 대수 회로판인 VP ≠ VNP의 증명을 Anthropic은 2026-11-23 21:43 UTC에, OpenAI는 약 4시간 뒤인 11-24 01:30 UTC(저장소의 11월 23일판)에 각자 원고와 Lean 형식화로 저장소에 올렸다. OpenAI의 Lean 파일은 이항 게이트 모델에서 각 체마다 두 클래스가 다르다는 정리를 담는다. Anthropic 저장소는 이 결과가 P 대 NP를 해결하지 않으며 사람 수학자가 증명을 확인하지 않았다고 적는다. OpenAI가 이튿날 행렬 곱셈 지수의 하한(ω = 9/4)까지 주장하자 Aaronson은 2026-11-25 블로그에서 처음으로 P ≠ NP의 증명이 멀지 않다고 뼛속으로 느낀다고 적었다. 개인의 체감이며 증거가 아니다. 두 주장의 범위와 계산 모델은 [[Matrix-Multiplication-Exponent|행렬 곱셈 지수 ω]]에 있다.
+
 ## AI 시대의 확인 비용
 
 찾는 비용이 내려가면 병목은 확인과 질문 설정으로 옮겨 간다. AI가 1주 만에 찾은 암호 분석 개선을 연구자 두 명이 확신하는 데 한 달 가까이 걸린 사례는 [[AI-Research-Innovation-Evaluation#연구 에이전트의 산출물은 주장 단위로 검증한다|연구 에이전트 산출물의 검증]]에 있다. 기계 검사를 통과한 증명도 형식 진술이 원래 질문과 같은지는 사람이 확인한다([[AI-Assisted-Mathematical-Research#Lean이 확인하는 것과 확인하지 않는 것|Lean이 확인하는 것과 확인하지 않는 것]]).
@@ -91,6 +93,9 @@ William Gasarch가 2018년에 진행한 세 번째 설문(2019 SIGACT News 게�
 - [The Exponential Time Refutation — Computational Complexity, Lance Fortnow](https://blog.computationalcomplexity.org/2026/10/the-exponential-time-refutation.html) — 2026-10-28. 2026-11-24 적용 범위, 환원의 변수 증가와 직접 검증하지 않았다는 표시 확인
 - [Another Step Towards Optiland — Computational Complexity, Lance Fortnow](https://blog.computationalcomplexity.org/2026/11/another-step-towards-optiland.html) — 2026-11-04. 2026-11-24 2022 CACM 글의 Optiland 주장, 예측 포기와 새 기법이 필요하다는 발언 확인
 - [The stochastic parrots have apparently proved the Riemann Hypothesis — Shtetl-Optimized, Scott Aaronson](https://scottaaronson.blog/?p=10344) — 2026-11-20. 2026-11-24 P 대 NP를 최종 보스로 꼽은 문장만 확인
+- [vp-vnp README — GitHub, Anthropic](https://github.com/anthropics/formal-math/blob/main/vp-vnp/README.md) — 2026-11-29 진술, 사람 검토 없음과 P 대 NP 비해결 문장 확인. 공개 시각은 병합 기록(PR #51, 2026-11-23 21:43 UTC)으로 확인
+- [VP and VNP are different — GitHub, OpenAI](https://github.com/openai/math/tree/main/preprints/VP-and-VNP-are-different-November-23-2026) — 2026-11-23판. 2026-11-29 README의 하한 진술, README가 연결한 Lean 파일(`lean/OAI/Computability/VPVNP/ClassSeparation.lean`)의 정리 진술과 추가 기록(PR #5 병합, 2026-11-24 01:30 UTC) 확인. 빌드는 실행하지 않음
+- [HOLY SHIT HOLY SHIT HOLY SHIT HOLY SHIT — Shtetl-Optimized, Scott Aaronson](https://scottaaronson.blog/?p=10379) — 2026-11-25. 2026-11-29 P ≠ NP 증명이 멀지 않다고 느낀다는 문장 확인
 - [The Third P =? NP Poll — SIGACT News Complexity Theory Column 100, William I. Gasarch](https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pollpaper3.pdf) — 2019(조사는 2018). 2026-11-24 응답 수, 연도별 분포와 조사 방식 확인
 - [korea81998 — University of Waterloo, William Cook 외](https://www.math.uwaterloo.ca/tsp/korea/) — 2026-11-24 인스턴스 규모, 후보 tour 수와 계산 기간 확인
 - [리만 가설을 푼 AI가 P 대 NP까지 풀면 생기는 일 — YouTube, 데이너스: 기업 AX 교육 전문](https://www.youtube.com/watch?v=JZKMtoTAEc8) — 2026-11-24 업로드 공개, 2026-11-24 음성 인식 전사 전체 확인. 찾기와 확인의 비대칭, 세 갈래 미래의 틀과 학습 계기. 연구 주장과 수치는 위 1차 출처로 따로 대조했고, 리만 가설 형식 증명의 줄 수와 소요 기간, 예측 시장의 확률은 옮기지 않았다
@@ -102,4 +107,5 @@ William Gasarch가 2018년에 진행한 세 번째 설문(2019 SIGACT News 게�
 - [[Computability-and-Turing-Machine|계산 가능성과 튜링 기계]]
 - [[Public-Key-Cryptography|공개키 암호]]
 - [[AI-Assisted-Mathematical-Research|AI 보조 수학 연구]]
+- [[Matrix-Multiplication-Exponent|행렬 곱셈 지수 ω]] — 계산 모델별 하한과 VP ≠ VNP 주장
 - [[알고리즘(Algorithm)|알고리즘 인덱스]]

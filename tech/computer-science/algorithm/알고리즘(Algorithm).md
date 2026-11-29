@@ -16,6 +16,7 @@ aliases: ["Algorithm"]
 - [x] [[Search-Problem-Formulation|탐색 문제의 정식화와 탐색 전략]] — 상태와 전이 모델, frontier와 탐색 집합, 무정보와 정보 탐색, 탐욕적 최우선 탐색과 A*, 양방향 탐색과 가중 A*, 중복 규칙과 목표 판정 시점
 - [x] [[Algorithm-Complexity|시간복잡도와 Big O, 케이스별 분석, 함수 호출 비용, P-NP (결정 문제, 최적화 문제)]]
 - [x] [[P-vs-NP-Implications|P 대 NP의 함의]] — Cook–Levin 정리, 환원의 크기와 ETH 반증 주장의 범위, 최악과 평균 난이도, 일방향 함수와 공개키 암호, Impagliazzo의 다섯 세계, Optiland와 최적으로 푼 대형 TSP, 증명 장벽과 전문가 설문
+- [x] [[Matrix-Multiplication-Exponent|행렬 곱셈 지수 ω]] — Strassen과 상한의 역사, rank 하한이 2에 머문 이유, 2026 ω = 9/4 주장의 모델과 형식화 범위, FFT 선형 회로 하한의 계수 조건, VP ≠ VNP 주장
 - [x] [[Algorithm-Recursion|재귀 (기저 조건, 무한 재귀 경고, 콜스택, 하향식 계산, 분할 정복의 병렬 합산과 work, span)]]
 - [x] [[Algorithm-Searching|검색 (선형 검색, 이진 검색, 정렬해 두고 찾을지 판단, 레코드 검색)]]
 - [x] [[Algorithm-Sorting|정렬 (버블, 선택, 삽입, 병합, 퀵, 힙, 비교 정렬의 하한)]]

@@ -47,7 +47,7 @@ aliases: ["OS&런타임(OS&Runtime)", "OS & Runtime"]
 - [x] [[Epoll-Kqueue|epoll / kqueue]] — 기존 보강: [[libuv-Architecture#OS 알림과 실행 모델|libuv의 OS별 이벤트 제공자]], 언어 런타임의 polling API(PHP 8.6 `Io\Poll`)
 - [x] [[Kernel-Bypass-Networking|커널 우회 네트워킹]] — 연결당 커널 메모리와 프로세스 비용, TUN/TAP, AF_XDP, DPDK의 장치 소유권, 사용자 공간 TCP/IP 스택의 빠진 기능과 관측 공백
 - [x] [[Linux-Netfilter-and-iptables|netfilter와 iptables (hook, table, chain, conntrack, 규칙 운영, 컨테이너 경로)]] — 기존 보강: [[Docker-Bridge-Networking#netfilter, iptables와 nftables|Docker의 firewall backend]]
-- [x] [[Linux-Kernel-CVE-Patching|리눅스 커널 보안 업데이트]] — Ubuntu CVE 상태 값과 priority, 커널 패키지 종류별 수정 시점, 지원 기간, 완화와 Livepatch의 한계, 적용 확인 순서
+- [x] [[Linux-Kernel-CVE-Patching|리눅스 커널 보안 업데이트]] — Ubuntu CVE 상태 값과 priority, 커널 패키지 종류별 수정 시점, 지원 기간, 완화와 Livepatch의 한계, 적용 확인 순서, 배포판별 수정 도착 시점(NoisyTCP 등 2026-11 사례), 지연 요인으로 제기된 출시 주기와 커널 기반의 설명과 반례, Pro와 Legacy add-on 저장소로만 오는 수정
 
 ## Runtime 체크리스트
 - [x] [[Debugging-Profiling-Memory#Heap Snapshot|Heap Snapshot (생성, DevTools 로드, Comparison 분석)]]

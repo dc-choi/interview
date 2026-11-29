@@ -65,8 +65,9 @@ SaaS 대시보드처럼 정보가 빽빽한 화면에서 모든 카드에 강한
 | Instrument Serif | 큰 크기를 위한 폭이 좁은 display serif다. 제목 후보로 검토하고 작은 본문에도 적합하다고 자동 확대하지 않는다 | [공식 저장소](https://github.com/Instrument/instrument-serif) |
 | Satoshi, General Sans | Fontshare 공식 목록의 검색 색인에서 배포와 Closed Source 표시를 확인했다. 다른 서체와 라이선스가 같다고 가정하지 않는다 | [Satoshi](https://www.fontshare.com/?q=Satoshi), [General Sans](https://www.fontshare.com/?q=General+Sans) |
 | Pretendard | Inter, 본고딕(Source Han Sans)과 M PLUS 1p를 바탕으로 다듬은 한글 포함 서체로 9가지 굵기와 가변 글꼴, 웹폰트 용량을 줄이는 동적 서브셋을 제공한다(2026-10-12 확인). 한글과 라틴 문자가 섞인 실제 문구에서 크기와 굵기의 균형을 비교한다 | [공식 저장소](https://github.com/orioncactus/pretendard) |
+| Intel One Mono | 코드용 고정폭 서체다. 저시력과 법적 실명 개발자 패널이 설계 단계마다 피드백했고, 판독성을 높여 개발자의 피로와 눈의 긴장, 코딩 오류를 줄이는 것을 목표로 한다. 라틴 문자 200개 이상 언어, 4가지 굵기와 이탤릭을 제공하고 프로그래밍 합자는 기본으로 꺼져 있어 `ss01`로 켠다. 공식 TTF, WOFF, WOFF2는 화면 표시용으로 수동 힌팅했고 권장 최소 크기는 화면 9px, 인쇄 7pt다(2026-11-29 확인, 릴리스 1.5). 혼동하기 쉬운 글자와 연산자가 든 실제 코드로 비교한다 | [공식 저장소](https://github.com/intel/intel-one-mono) |
 
-Inter, Space Grotesk와 Instrument Serif의 공식 배포는 SIL Open Font License 1.1을 명시한다. Pretendard의 LICENSE도 SIL Open Font License 1.1이며 바탕 서체들의 저작권 고지를 함께 담고, README는 글꼴 단독 판매를 제외한 상업적 사용, 수정과 재배포를 허용한다고 안내한다. Satoshi와 General Sans의 개별 라이선스 전문은 확인하지 못했으므로 허용 범위를 여기서 확정하지 않는다. 상업 이용, 수정, 재배포와 웹폰트 자체 호스팅 조건은 실제로 받을 파일의 라이선스로 확인한다. 비용 없이 내려받을 수 있다는 안내와 오픈소스 여부도 구분한다. 라이선스 유형별 조건과 고객 납품 때 확인할 것은 [[Font-Licensing-for-Client-Work|외주 납품의 폰트 라이선스]]에서 다룬다.
+Inter, Space Grotesk와 Instrument Serif의 공식 배포는 SIL Open Font License 1.1을 명시하고, 2026-11-29 확인한 라이선스 파일의 저작권 문구에 예약 글꼴 이름을 두지 않는다. Intel One Mono도 OFL 1.1이지만 `Intel`을 예약 글꼴 이름으로 지정해, 소스를 고쳐 빌드하거나 서브셋한 수정본은 서면 허락 없이 그 이름을 주 글꼴 이름에 쓸 수 없다([[Font-Licensing-for-Client-Work#SIL Open Font License 1.1|RFN 조건]]). Pretendard의 LICENSE도 SIL Open Font License 1.1이며 `Pretendard`와 바탕 서체 고지의 `Source`, `Inter`, `M PLUS 1`을 예약 글꼴 이름으로 적어 같은 조건이 걸린다. 이 고지는 바탕 서체 저장소의 현재 라이선스와 다르다. Inter는 2020-08에 예약 이름을 지우고 상표 안내로 바꿨고(저장소 커밋 이력), M+ FONTS 저장소의 OFL.txt에도 예약 이름이 없다. README가 M PLUS 1p라 부르는 바탕 서체가 LICENSE에서는 M+ FONTS Project의 `M PLUS 1` 예약 이름으로 적혀 있다. 수정본의 이름은 Pretendard LICENSE에 적힌 이름을 기준으로 피한다(적용 제안). README는 글꼴 단독 판매를 제외한 상업적 사용, 수정과 재배포를 허용한다고 안내한다. Satoshi와 General Sans의 개별 라이선스 전문은 확인하지 못했으므로 허용 범위를 여기서 확정하지 않는다. 상업 이용, 수정, 재배포와 웹폰트 자체 호스팅 조건은 실제로 받을 파일의 라이선스로 확인한다. 비용 없이 내려받을 수 있다는 안내와 오픈소스 여부도 구분한다. 라이선스 유형별 조건과 고객 납품 때 확인할 것은 [[Font-Licensing-for-Client-Work|외주 납품의 폰트 라이선스]]에서 다룬다.
 
 실무 비교는 다음 순서로 진행할 수 있다. 이는 제작사의 성능 보장이 아닌 적용 체크리스트다.
 
@@ -145,7 +146,9 @@ Inter, Space Grotesk와 Instrument Serif의 공식 배포는 SIL Open Font Licen
 - [Instrument Serif — Instrument](https://github.com/Instrument/instrument-serif)
 - [Fontshare, Satoshi 목록](https://www.fontshare.com/?q=Satoshi)
 - [Fontshare, General Sans 목록](https://www.fontshare.com/?q=General+Sans)
-- [Pretendard — 공식 프로젝트 저장소](https://github.com/orioncactus/pretendard) — 2026-10-12 README와 LICENSE 확인
+- [Pretendard — 공식 프로젝트 저장소](https://github.com/orioncactus/pretendard) — 2026-10-12 README와 LICENSE 확인. 2026-11-29 LICENSE의 예약 글꼴 이름을 다시 확인했고, 같은 날 Inter(LICENSE.txt와 그 커밋 이력), Space Grotesk, Instrument Serif, M+ FONTS(coz-m/MPLUS_FONTS의 OFL.txt) 라이선스 파일의 저작권 문구도 대조했다
+- [Intel One Mono — 공식 프로젝트 저장소](https://github.com/intel/intel-one-mono) — 2026-11-29 README의 설계 목표와 패널, 형식, 권장 크기, OpenType 기능과 힌팅, OFL.txt의 예약 글꼴 이름 확인. 오류 감소 효과는 검증하지 않았다
+- [Intel One Mono - 개발자 가독성을 고려한 고정폭 글꼴 — GeekNews](https://news.hada.io/topic?id=37899)
 - [Apple Human Interface Guidelines, Materials](https://developer.apple.com/design/human-interface-guidelines/materials) — 2026-10-12 확인, 2025-09-09 Liquid Glass 지침 갱신판
 - [Microsoft Learn, Acrylic material](https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic) — 2026-10-12 확인, 2026-10-02 갱신판
 - [Glassmorphism: Definition and Best Practices — Nielsen Norman Group, Megan Brown](https://www.nngroup.com/articles/glassmorphism/)

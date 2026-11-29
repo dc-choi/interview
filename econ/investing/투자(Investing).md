@@ -19,7 +19,7 @@ aliases: ["투자(Investing)", "Investing Map"]
 - [[Investing-Principles|투자의 기본 원칙]] — 복리, 인플레이션과 자금의 목적, 위험과 수익, 시간지평, 데이 트레이딩의 성과 근거, 경제 성장률과 주식 수익률의 국가 간 비교, 비용 관리 ✅
 
 ### 2. 설계
-- [[Memory-Semiconductor-Cycle|메모리와 반도체 장비의 업황 구분]] — 가격 수준과 상승률, 제조사와 장비사의 지표, 공시와 주가 예측의 경계
+- [[Memory-Semiconductor-Cycle|메모리와 반도체 장비의 업황 구분]] — 가격 수준과 상승률, 제조사와 장비사의 지표, 공시와 주가 예측의 경계, HDD의 엑사바이트와 단가 분해, 클라우드 89% 매출 구성과 소매 가격 사례
 - [[Semiconductor-Equipment-Localization|반도체 장비 국산화와 공급사 경쟁]] — 공정 단계별 장비 비교, 고객 검증과 교체 장벽, 국산화 요건 보도와 해외 장비사의 지역별 매출
 - [[ISA-Renewal-and-Reopening|ISA 유지와 재가입 비교]] — 세후 잔액과 재납입 한도, 일부 인출, 자격과 만기 확인
 - [[Asset-Allocation-Diversification|자산배분과 분산투자]] — 자산군, 상관관계, 리밸런싱, 생애주기 배분 ✅

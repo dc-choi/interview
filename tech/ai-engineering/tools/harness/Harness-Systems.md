@@ -15,7 +15,7 @@ aliases: ["Harness Systems", "하네스 시스템"]
 - [[Harness-Adoption-Ladder|하네스 도입 계단]]: Lv.0에서 Lv.5까지의 성숙도와 얹는 순서, 다섯 단계 파이프라인과 네 게이트, 대조 가능한 계획 파일, 한 사람의 도입 6단계 사례
 - [[BMad-Method|BMad Method]]: 역할별 에이전트와 파일 산출물로 나눈 기성 워크플로우, v6에서 v7로의 전환, story 단위 plan과 리뷰 기록, 무인 실행으로 확장할 때의 실천
 - [[AI-DLC|AI-DLC]]: AWS의 AI 주도 개발 수명주기, 계획과 질문 뒤 사람 검증의 반복, Inception, Construction, Operations와 Mob 의식, bolt와 Unit of Work, 도구 중립 aidlc-workflows, 조율 비용과 자율 범위에 대한 운영 관점
-- [[Pstack|pstack]]: 작업별 playbook과 원칙 skill 묶음, 프로젝트 전용 검증 skill의 생성과 유지(기능 지도의 네 절, drift, 도구 공백, 제품 버그 분류), 검증 수단이 병렬화를 여는 순서, 반복 실수를 아키텍처부터 문서 순으로 강제 층에 내리는 correct와 제약 주석을 옮기는 no-comments, skill 변경의 눈가림 평가, 시작 전 의도 재진술
+- [[Pstack|pstack]]: 작업별 playbook과 원칙 skill 묶음, 프로젝트 전용 검증 skill의 생성과 유지(기능 지도의 네 절, drift, 도구 공백, 제품 버그 분류), 검증 수단이 병렬화를 여는 순서, 실행 검증 위에 TLA+, Lean과 UI 속성 기반 테스트를 얹는 검증 층과 토큰의 검증 비중, 릴리스 퍼징 루프, 반복 실수를 아키텍처부터 문서 순으로 강제 층에 내리는 correct와 제약 주석을 옮기는 no-comments, skill 변경의 눈가림 평가, 시작 전 의도 재진술
 - [[Tstack|tstack]]: 코드 작성 뒤의 증명, 리뷰, PR 작성, CI와 리뷰 봇 감시, 병합을 맡기는 skill 9개, 병합 결정만 사람에게 남기는 full-stop과 full-send의 차이, 세션 안 관찰 증거와 병합 관문, 단일 감시자 pr-wait, 세 제공사 모델의 council 리뷰
 - [[Spec-Decision-Records|에이전트 작업의 스펙과 결정 기록]]: 의도, 맥락, 시행착오 손실, plan과 decisions 두 문서, 결정의 출처와 영향도 태그와 누적 번호, 항상 적용할 rule과 온디맨드 스킬의 배치, 날짜 태그 릴리스, 자동 현황 문서, 규칙을 덜 때의 A/B 확인
 - [[Spec-Driven-Development|코딩 에이전트와 스펙 주도 개발]]: 프로젝트 헌법(미션, 기술 스택, 로드맵)과 기존 코드에서의 역추출, 브랜치 단위 기능 루프(plan, requirements, validation), 재계획과 헌법 변경의 별도 브랜치, 검토 피로를 줄이는 시작 점검, Spec Kit과 OpenSpec의 흐름, 에이전트를 바꿔도 남는 워크플로우

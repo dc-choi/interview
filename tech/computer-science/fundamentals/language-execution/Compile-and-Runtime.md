@@ -1,9 +1,9 @@
 ---
-tags: [cs, compile, runtime, jvm, rust]
+tags: [cs, compile, runtime, jvm, rust, jit]
 status: done
 verified_at: 2026-10-27
 category: "CS&프로그래밍(CS&Programming)"
-aliases: ["컴파일과 런타임"]
+aliases: ["컴파일과 런타임", "개발 반복용 JIT", "Relax Rust JIT"]
 ---
 
 # 컴파일과런타임
@@ -87,6 +87,18 @@ Java compiler는 JVM class file을 만들 수 있고 JVM 구현은 이를 해석
 - VM을 쓴다고 반드시 느리거나, 한 번 만든 산출물이 모든 환경에서 그대로 실행되는 것은 아니다.
 - startup, steady-state throughput, latency, memory, binary size와 배포 편의는 서로 다른 평가 축이다.
 
+### 개발 반복용 JIT: AOT 언어를 실행하면서 컴파일하기
+
+AOT 언어도 구현을 바꾸면 번역 시점을 실행 중으로 옮길 수 있다. Relax(Makepad 프로젝트, MIT)는 Cargo 패키지를 rustc, LLVM과 링커 없이 소스에서 바로 실행하는 실험적 Rust 라이브 컴파일러이자 JIT 런타임이다. 아래는 2026-11-29 확인한 저장소 README 기준이며 직접 실행하지 않았다.
+
+- **계층형 컴파일:** 함수는 처음 호출될 때 인터프리터나 O1로 컴파일되고, 자주 실행되면 백그라운드에서 O3로 다시 컴파일돼 교체된다. 캐시는 모든 결과를 입력의 해시로 찾으므로 적중한 결과가 새로 컴파일한 결과와 같다는 설계다.
+- **상태를 유지한 교체:** 저장하면 바뀐 함수만 다시 검사하고 컴파일해 실행 중인 프로세스에 끼워 넣는다. 교체되는 것은 함수 본문이고, 구조체 배치, import, trait와 impl 헤더, 매크로가 바뀌면 재시작해야 한다. 스택에 남아 있을 수 있는 기계어는 해제하거나 고쳐 쓰지 않아 교체가 안전한 대신 코드는 계속 쌓인다. `hello` 패키지의 코드 캐시만 120~190MB다.
+- **검사를 실행 옆으로 미룬다:** 함수마다 실행 전에 타입을 검사하고 대여 검사는 백그라운드에서 돌린다(`--check-first`면 기다린다). 첫 실행이 빨라지는 대신 대여 오류가 실행이 시작된 뒤에 드러날 수 있다(해석).
+- **제작자 측정:** 대형 3D 게임을 클린 체크아웃에서 첫 화면까지 M4 MacBook으로 11초에 띄웠고(비교 대상인 rustc 빌드의 약 3분은 측정 조건이 README에 없다), 컴파일 결과가 남은 두 번째 실행은 1.15초였다. 저장 뒤 92개 테스트 결과가 돌아오기까지는 2.2초였다. 이 수치의 기기는 밝히지 않았고, README의 다른 표는 같은 수치를 devhub가 warm 상태의 머신에서 테스트 실행을 살려 둔 조건으로 적는다. `relax test --live`는 테스트를 warm 상태로 두고 바뀐 함수에 들어간 테스트만 다시 돌린다. 대신 최적화된 코드는 rustc `--release`보다 느렸다. 21개 작업의 기하평균은 일반 CPU 대상 `cargo build --release` 대비 x64 1.12배, arm64 1.24배의 시간이고, `-C target-cpu=native` 빌드 대비 각각 1.22배, 1.25배다(2026-11-12, rustc 1.99.1, 3회 중앙값, 티어 상승 뒤 정상 상태). Relax는 늘 실행 중인 CPU에 맞춰 컴파일하므로 README는 native 쪽을 같은 조건의 비교로 보며, x64에서 일반 CPU 대비로 크게 앞선 두 작업(강체 물리, 게임 시뮬레이션 틱)도 native 대비에서는 뒤진다.
+- **한계:** AI가 생성한 Rust 재구현이라 Rust 프로젝트와 무관하고 rustc의 안전 보장을 자동으로 물려받지 않는다. 아직 실행되지 않는 crate가 있고, Makepad 바깥 프로젝트에서는 가볍게만 시험했으며 Windows는 시험하지 않았다. `relax check`는 아직 `cargo check`보다 빠르지 않다.
+
+개발 루프의 JIT는 위 표의 warm-up과 컴파일 비용에 구현 정확성이라는 축을 더한다. README도 배포물은 `cargo build --release`로 만들라고 하므로, 개발 중 실행 결과를 배포 빌드의 검증으로 대신하지 않고 CI와 배포는 공식 컴파일러 산출물로 확인한다(적용 제안).
+
 ### 인터프리터를 이루는 부품: 손으로 쓴 BASIC
 
 BASIC 인터프리터는 몇 개의 고정 부품과 명령마다의 루틴으로 나눌 수 있다. 줄 편집기, 키워드를 짧은 토큰으로 줄여 저장하는 토큰화기, 토큰을 하나씩 꺼내 해당 루틴을 부르는 인출과 실행 루프, 수식 평가기, 변수 접근, 오류 출력, 처음 시작(cold boot)과 복구용 재시작(warm boot)이 고정 부품이고, 명령 이름과 진입점을 잇는 표와 오류 메시지 표가 둘을 연결한다. 부품마다 크기가 작아 따로 작성할 수 있다. 토큰화한 프로그램을 실행하므로 이 경우도 소스 글자를 한 줄씩 읽는 방식이 아니다.
@@ -158,3 +170,5 @@ Bytecode와 source의 이식성은 runtime 자체가 모든 OS에서 같은 바�
 - [Apple II History, And Then There Was Apple](https://apple2history.org/museum-a-l/articles/ca8610/) — Call-A.P.P.L.E. 1986년 10월호에 실린 워즈니악의 Apple World 연설 전사. 2026-11-16 BASIC 절의 손 어셈블, 시분할 비용, ALGOL 시뮬레이터, 손으로 쓴 사본 하나 발언 대조
 - [Apple II History, 3. The Apple II](https://apple2history.org/history/ah03/) — Integer BASIC의 어셈블리 소스 목록이 Apple에 없었다는 서술
 - [GeekNews, Woz는 컴퓨터를 만들기도 전에 어떻게 Apple 1 BASIC을 작성했을까?](https://news.hada.io/topic?id=37196)
+- [makepad/relax, README](https://github.com/makepad/relax) — 2026-11-29 계층형 컴파일, 라이브 교체와 재시작 조건, 메모리, stock과 native 두 기준선의 측정 조건과 한계 대조. 실행해 보지 않았고 rustc 약 3분의 측정 조건은 확인하지 못했다
+- [GeekNews, Relax - Rust 코드를 바로 실행하고 수정 사항을 반영하는 JIT 컴파일러](https://news.hada.io/topic?id=37860)

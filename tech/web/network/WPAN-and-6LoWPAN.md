@@ -195,3 +195,4 @@ IPv6는 링크 MTU로 최소 1280옥텟을 요구하는데 802.15.4 물리 계�
 - [[Network-Encapsulation|캡슐화와 데이터 단위]]
 - [[ICMP|ICMP와 Neighbor Discovery]]
 - [[IoT-Device-and-Firmware-Security|IoT 기기와 펌웨어 보안]]
+- [[IPv4-NAT-and-Traversal#컴퓨터가 공유기를 맡는 연결 공유: Bluetooth PAN의 방향|Bluetooth PAN의 NAP와 PANU]] — L2CAP 위 BNEP로 IP 연결을 공유하는 방향

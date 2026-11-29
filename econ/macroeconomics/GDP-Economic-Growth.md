@@ -178,5 +178,6 @@ IMF DataMapper의 PPP 기준 1인당 GDP(국제달러, 2026-11-03 조회, 2026�
 
 - [[Inflation|인플레이션과 디플레이션]] — 명목과 실질을 가르는 물가
 - [[Business-Cycle|경기순환]] — 실제 GDP가 잠재 주위로 진동
+- [[Long-Run-Growth-Facts|장기 경제성장의 사실들]] — 맬서스 정체, 대분기, 선두국의 연 2% 성장과 따라잡기
 - [[Reading-Economic-Indicators|경제지표 캘린더 읽는 법]] — 수출 호황기의 실질 GDP, GDI와 체감 경기 분해
 - [[거시경제(Macroeconomics)]] — 지도

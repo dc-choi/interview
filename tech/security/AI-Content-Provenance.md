@@ -63,6 +63,12 @@ C2PA Content Credentials는 출처 정보의 서명과 변조 여부, 해당 콘
 
 Claude의 파일 표시는 지원되는 파일 형식과 제품 기능에 따라 적용된다. 텍스트 워터마크 지원과 C2PA 지원도 모델별로 다를 수 있으므로, 모든 과거 모델과 모든 파일에 같은 표시가 붙는다고 일반화하지 않는다.
 
+### 편집 도구가 생성 기능을 쓰면 AI 표시가 따라온다
+
+사진을 고친 도구가 생성형 기능을 썼다면 파일에 AI 생성이라는 출처 표시가 붙을 수 있다. DPReview의 2026-11-25 보도에 따르면 The New York Times는 프리랜서 사진가에게 당분간 최신 Photoshop 대신 이전 버전을 쓰라고 알렸고, 일부 기능이 사용자가 알아채기 어려운 방식으로 생성형 AI를 쓸 수 있으며 그 결과 사진을 AI 생성물로 식별하는 메타데이터가 붙을 수 있다는 이유를 들었다(소셜 미디어에 올라온 이메일을 The Verge가 확인했다는 보도). 제거 도구(Remove tool)와 생성형 채우기(Generative Fill)는 오래전부터 생성형 AI를 썼고 Camera Raw로도 퍼지고 있으며, 플랫폼은 대체로 사소한 편집과 통째 생성을 구분하지 않아 영문을 모른 채 AI 표시가 붙은 사례가 있다는 것이 같은 기사의 설명이다. 신문사의 정책 문서와 Adobe가 기능별로 남기는 메타데이터는 확인하지 않았다.
+
+운영 제안: AI 생성 이미지를 쓰지 않는 조직은 금지 목록을 생성 서비스 이름이 아니라 실제로 쓰는 편집 도구의 기능과 버전 단위로 정한다. 도구를 업데이트할 때마다 어떤 기능이 생성 모델을 부르고 어떤 출처 표시를 남기는지 시험 파일로 확인하고, 납품과 게시 전에 파일의 출처 정보를 검사한다. AI 표시는 생성 기능을 쓴 흔적일 수 있지만 사진 내용을 얼마나 바꿨는지는 알려 주지 않으므로 원본과 편집 단계의 기록을 함께 보관한다([[AI-Creative-Service-Delivery#후처리와 생성의 경계를 증명할 자료를 남긴다|후처리와 생성의 경계]]).
+
 ### OpenAI의 출처 확인 API는 이미지와 오디오가 중심이다
 
 2026-10-21 OpenAI 개발자 문서의 Content provenance 가이드를 대조했다. API를 실제로 호출해 시험하지는 않았다.
@@ -129,6 +135,8 @@ Claude의 파일 표시는 지원되는 파일 형식과 제품 기능에 따라
 - [watermarks-remover — GitHub, guillaumemeyer](https://github.com/guillaumemeyer/watermarks-remover)
 - [Progress on provable inference for large language models — Anthropic](https://www.anthropic.com/research/provable-inference) — 2026-11-02 게시, 2026-11-09 증명 범위, 측정값, 한계와 신뢰 가정 대조
 - [Introducing Pangram Image 1.0 — Pangram](https://pangram.com/blog/introducing-pangram-image-1-0) — 2026-11-04 게시, 공급자 자체 평가. 차트에만 있는 비교 결과는 확인하지 못함
+- [The New York Times tells photographers not to use the latest Photoshop — DPReview, Mitchell Clark](https://www.dpreview.com/news/new-york-times-adobe-photoshop-2027-restriction-ai/) — 2026-11-25 게시, 2026-11-29 지시 대상과 이유, 생성 기능의 범위와 플랫폼 표시 설명 대조. 이메일 전문과 The Verge 기사는 보지 않음
+- [뉴욕타임스, 사진가들에게 최신 Photoshop 사용 금지 통보 — GeekNews](https://news.hada.io/topic?id=37857) — 2026-11-26 게시, 학습 계기
 
 ## 관련 문서
 

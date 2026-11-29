@@ -81,6 +81,14 @@ aliases: ["Category Expansion", "카테고리 확장", "Cannibalization", "카�
 
 새 카테고리의 목적이 본업을 더 자주 쓰게 하는 데 있으면 성과 기준을 카테고리 단독 매출 대신 본업 기여로 둘 수 있다. 이때 방문 증가만으로 성과를 인정하지 않는다. 새 카테고리를 쓴 사용자와 안 쓴 사용자를 단순 비교하면 원래 활발한 사용자가 새 기능도 쓰는 선택 편향이 섞이므로, 노출을 나눈 실험으로 본업 핵심 거래의 증분을 확인하고 실험이 어려우면 비교 방법의 한계를 적는다. 카테고리 자체의 공헌이익과 프로모션 비용도 함께 본다. 앱 안의 탭으로 운영되는 서비스는 운영사 집계와 외부 패널 추정치의 집계 단위가 다를 수 있어 한 순위로 비교하지 않는다. 신규 탭의 재배분과 증분은 [[Metrics-Framework|지표 설계]], 방문과 거래의 차이는 [[Platform-Power|플랫폼 파워]]의 DAU 함정을 따른다.
 
+## 만들기 쉬워진 제품군 확장은 유통과 운영 부담에서 갈린다
+
+개발 도구 분석 글의 관찰로는 AI 코딩으로 기능을 만드는 비용이 내려가면서 개발 도구 회사들이 본업을 버리지 않고 다른 회사의 제품 범주를 더하는 확장이 늘었다(증가를 잰 자료가 아니라 아래 사례에서 나온 관찰). 인증 서비스 WorkOS는 사내 앱 플랫폼 Atlas(2026-11-16 얼리 액세스)를, 빌드 서비스 Depot은 GitHub로 커밋을 복제해 주는 Git 호스팅 Depot Code(2026-07-09 비공개 베타)를, 이슈 추적 도구 Linear는 이슈 추적의 종말을 선언하며 에이전트와 코드 리뷰 기능(2026-03-24)을, 배포 플랫폼 Vercel은 CI(2026-10-28 베타)를 내놓았고, 터미널 Warp는 클라우드 에이전트 플랫폼으로 넓혔다. 예전에는 상장을 앞둔 큰 회사가 하던 다제품 확장을 작은 회사도 시도하는 셈이다. 고객도 단순한 업무 도구는 사지 않고 직접 만든다는 주장(분석 글이 인용한 팟캐스트 발언, 원 발언은 미대조)이 이런 확장의 배경으로 거론된다.
+
+개발 도구 분석가의 해석(2026-11-24)은 기능을 만드는 일이 원래 확장 비용의 큰 부분이 아니었다는 것이다. 제품을 하나 더할 때마다 고객 지원 대기열, 온콜 당번, 보안 공격면, SLA와 규제 준수 부담이 늘고, 그 제품을 팔고 쓰게 만드는 GTM이 따로 필요하다. 그래서 성패는 이미 가진 유통을 따라가는지에 달렸다고 본다. Vercel이 CI를 더할 수 있는 것은 고객의 소프트웨어가 이미 그 플랫폼으로 배포되기 때문이고, 이슈 추적을 팔던 영업 대화가 샌드박스 판매로 저절로 옮겨 가지는 않는다. 앞으로 몇 년간 성과 없는 두 번째 제품이 많이 나오고 기존 유통 위에 얹은 소수만 남는다는 것은 이 분석의 전망이며 측정 결과가 아니다.
+
+적용 제안: 새 제품의 첫 고객이 기존 고객의 어떤 사용 흐름에서 나오는지와 기존 영업, 지원 경로를 그대로 쓸 수 있는지를 먼저 적는다. 제품별 지원, 온콜, 보안 검토와 규제 준수의 고정 운영 비용을 출시 전에 추정하고, 개발 기간만으로 확장 비용을 계산하지 않는다. 성과는 기존 고객의 교차 채택과 새 제품의 단독 유지로 나눠 보며, 출시나 베타 공개를 확장 성공으로 보지 않는다.
+
 ## 본업 리스크 분산형 다각화
 
 확장이 항상 인접 카테고리의 시너지를 노리는 것은 아니다 — 본업의 구조적 리스크를 분산하려는 다각화도 있다. 이때 진출 시장을 고르는 기준:
@@ -168,6 +176,13 @@ CJ대한통운은 2026-09-30 토스와 물류 사업 협업 업무협약을 맺�
 - [토스쇼핑 파트너 개발 문서, 도착보장 시작하기](https://shopping-docs.toss.im/shopping-operations/fulfillment/getting-started) — 2026-10-27 확인, 물류사와의 별도 계약과 물류사별 신청 방법
 - [토스쇼핑 파트너 개발 문서, 도착보장 주문 처리하기](https://shopping-docs.toss.im/shopping-operations/fulfillment/order-flow) — 2026-10-27 확인, 도착 예정일 계산 주체, 지연 보상의 판매자 미청구, 반품과 교환 제외, 물류비 직접 정산
 - [토스쇼핑 파트너 개발 문서, 도착보장 서비스 자주 묻는 질문](https://shopping-docs.toss.im/shopping-operations/support/faq-1) — 2026-10-27 확인, 상품 단위 설정, 지연 보상의 판매자 미청구와 물류비 직접 정산
+- [Everyone is doing everything — Console, David Mytton](https://console.dev/analysis/everyone-is-doing-everything) — 2026-11-24, 2026-11-29 본문 대조. 사례 목록, 제품별 운영 부담, 유통 논점과 전망의 출처. WorkOS, Depot과 Warp가 과거 Console 뉴스레터 광고주였고 이 분석은 후원받지 않았다고 밝힌다. 인용된 팟캐스트 페이지는 열리지 않아 원 발언을 대조하지 못함
+- [WorkOS Atlas: A secure home for the internal apps your team builds with AI — WorkOS](https://workos.com/blog/atlas-apps) — 2026-11-16, 2026-11-29 얼리 액세스 공개와 사내 앱의 로그인, 데이터 연결, 접근 관리 범위 확인
+- [Now available: Depot Code in private beta — Depot](https://depot.dev/blog/now-available-depot-code-beta) — 2026-07-09, 2026-11-29 비공개 베타와 GitHub로의 커밋 복제 확인
+- [Issue tracking is dead — Linear](https://linear.app/next) — 2026-03-24, 2026-11-29 선언과 에이전트, 자동화, 코드 리뷰 기능 확인
+- [Introducing Vercel CI — Vercel](https://vercel.com/blog/introducing-vercel-ci) — 2026-10-28, 2026-11-29 베타 공개 확인
+- [The most flexible way to build your software factory — Warp](https://www.warp.dev/oz) — 2026-11-29 클라우드 에이전트 제품 소개 확인
+- [모두가 모든 것을 만들고 있다 — GeekNews](https://news.hada.io/topic?id=37978) — 학습 계기
 
 ## 관련 문서
 

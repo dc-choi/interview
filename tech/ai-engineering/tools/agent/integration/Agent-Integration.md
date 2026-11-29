@@ -14,6 +14,7 @@ aliases: ["Agent Integration", "에이전트와 업무 시스템 연결"]
 - [[Agent-Ready-API-Design|에이전트 친화 API 설계]]: 사람+AI 공용 인터페이스, 명령 발견과 실패 계약(OpenAI CLI의 기본 텍스트 출력과 신뢰하지 않는 stdin 포함), 상품 ID 반환과 화면 조립 분리, 출력 밀도, Vibe Test 공정성
 - [[Agent-Ready-Data|에이전트용 데이터 준비]]: 5속성 Trusted/Contextual/Traceable/Governed/Operational, 계약 검증 게이트와 격리, agentic lineage, 위임 접근과 JIT 자격증명, 지표 정의를 코드로, 능력 선언과 가역성 3등급, 단계적 자율성 4단계와 승격 증거
 - [[Agent-Email-Interface|이메일 에이전트 인터페이스]]: 비동기 궁합, 주소=라우팅 키, 엔티티별 DO 격리, HITL 발신 게이트, 단일 신뢰 경계 명시, MCP vs CLI vs 스킬
+- [[SaaS-Agent-Access-Policy|SaaS 플랫폼의 에이전트 접근 정책]]: Google Workspace의 MCP 의무화(2027-02-01)와 에이전트 OAuth 표시, 파생 데이터 30일 보관과 학습 금지, Standard 하루 5,000 요청과 2027-04-01 과금, Gmail 발송 도구의 엇갈린 공개 범위와 form elicitation 승인, Slack의 배포 경로 기준과 비교
 - [[Public-Data-API-Grounding|공공 데이터 API로 에이전트 답변의 근거 연결]]: 공시, 통계, 법령, 사업자 상태, 실거래가, 학술 문헌의 공식 Open API, 원천과 집계 서비스의 차이, 실시간과 최신의 차이, 원천 식별 체계 입력, 키 보관, 0건과 실패 구분, 기준 시점 표기
 - [[Agent-Data-Analysis-Workflow|에이전트 데이터 분석과 보고서]] — 계획, 계산과 보고서 검산, 데이터 에이전트 pass@1과 질문별 프롬프트, 시맨틱 레이어와 권한
 - [[Data-Agent-Analysis-Scenarios|데이터 분석 에이전트의 단계와 분석 시나리오]]: 조회, 원인 분석, 조치 제안별 자산, 차이 분해의 순서와 검산, 검토 가능한 분석 시나리오 그래프, 문서 인과 관계의 후보 처리와 원인 추적, 과제 선정(발표 기준)

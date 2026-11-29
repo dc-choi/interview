@@ -69,6 +69,10 @@ unkernel(Pooya Parsa, GPL-2.0-or-later이고 페이지에 끼워 넣는 JavaScri
 
 **사례: trynix.** Farid Zakaria의 2026-11-23 글에 따르면 Nix 패키지 30만 개 이상의 버전을 브라우저에서 실행하는 trynix.dev가 실행 엔진을 qemu-wasm에서 unkernel로 바꿨다. 저자의 첫 실행 벤치마크는 작업에 따라 2~32배 빨라졌고, 커널 작업 비중이 큰 첫 실행에서 차이가 컸다고 적는다(`hello`, `rg --version`, Python 계산 등 6개 작업, 로그 축 차트, 브라우저와 기기 조건은 밝히지 않음). Wayland 창은 페이지의 합성기가 그리고, 게스트에 설치된 Mesa의 virgl 드라이버가 wasm으로 컴파일한 virglrenderer를 거쳐 브라우저 WebGL2로 렌더링하며(unkernel README 기준이다. 글은 virgl 드라이버만 넣은 최소 Mesa 빌드를 WebAssembly로 컴파일했다고 적어 README와 표현이 다르다), ALSA 사운드 카드와 Wisp 중계로 소리와 네트워크를 쓴다. trynix 안의 Firefox가 trynix.dev를 열고 다시 Firefox를 띄운 중첩 시연은 안쪽 Firefox의 JIT를 끄는 등의 조건에서 4시간 넘게 걸렸다고 밝힌다(무엇에 걸린 시간인지는 글에 없다). 실행됐다는 시연과 실용적 속도는 다르다(아래 판단 기준).
 
+**브라우저가 정하는 구성.** 2026-11-29 다시 확인한 README는 페이지 판의 구성을 더 적는다. CPU를 여러 개 주면 SMP 커널이 CPU마다 Web Worker 하나를 써서 공유 메모리 하나 위에서 돈다. 한 CPU가 다른 CPU를 기다리며 멈춰야 하는데 페이지의 메인 스레드는 그렇게 멈출 수 없어서, 브라우저에서는 교차 출처 격리된 페이지와 worker 모드가 필요하다([[Low-Latency-Audio#웹에서 공유 메모리를 쓰기 위한 격리 조건|교차 출처 격리]]). Node에서 `cpus: 4`는 병렬 작업을 약 3배 빠르게 하지만 8이나 16은 더 얻는 것이 적고, CPU 하나마다 부팅 시간이 늘고 게스트 메모리 9MiB가 든다(제작자 측정, SDK의 worker 모드는 실험 단계라고 적는다). 루트 파일 시스템은 읽기 전용 배포판 이미지 위의 overlay이고, 페이지는 변경을 배포판별로 IndexedDB의 영속 디스크에 둬 새로 고쳐도 남긴다. README는 망가뜨린 시스템을 안전 모드로 복구한다고만 적고, 게스트 README는 변경 때문에 부팅하지 못하면 그 부팅이 안전 모드로 돌고, 변경은 데이터 디스크(`/data/distros/<배포판>/upper`)에 남아 고칠 수 있으며 다음 부팅마다 다시 시도한다고 적는다. 페이지 소스는 안전 모드를 `/data`는 그대로 붙인 채 변경 없는 배포판 이미지를 루트로 쓰는 부팅으로 설명하고, 설정의 Safe mode 버튼으로 직접 들어가면 나올 때까지 그렇게 부팅한다. Wisp 프록시는 게스트 연결의 주소와 오가는 바이트를 보며(HTTPS 스트림의 내용은 보지 못한다), 기본 프록시를 쓸지 직접 운영할지는 그래서 신뢰의 선택이다(README 설명에서 도출한 해석). 들어오는 연결은 없으므로 게스트 안의 서버에는 vsock 위의 `vm.connect()`, `vm.fetch()`나 CLI의 `--forward`로 닿는다.
+
+**사례: tabc.** tabc(MIT, Farid Zakaria)는 runc 자리에 들어가는 OCI 런타임이다. Docker나 Podman이 `tabc create`를 부르면 감독 프로세스가 headless Chromium을 띄우고 그 탭에서 unkernel을 부팅해 컨테이너를 실행하며, 엔진은 감독 프로세스를 컨테이너로 여겨 pid, 종료 상태와 표준 입출력을 그에게서 받는다. 게스트가 여는 파일은 감독 프로세스가 이미지 레이어에서 바로 읽어 주므로 이미지를 풀지 않고, 프로그램의 연결은 WebSocket으로 감독 프로세스에 넘어가 컨테이너의 네트워크 네임스페이스 안에서 열린다. 게스트가 aarch64이므로 이미지에 `linux/arm64` 판이 있어야 한다(2026-11-29 README 기준, 실행하지 않았다). 런타임 계약만 지키면 실행 장소가 탭이어도 엔진과 Compose를 그대로 쓴다는 사례이며, 이 런타임으로 탭을 Kubernetes node로 쓰는 경우는 [[K8s-Core-Workloads-and-Service-Architecture#사례: 브라우저 탭을 node로 쓰는 Tabernetes|Tabernetes]]에 있다.
+
 ## 판단 기준
 
 - 비공식 실행 시연은 시연에서 보인 범위가 실행됐다는 뜻이다. 정식 지원, 안정적인 성능, 쉬운 설치나 업데이트 뒤의 호환을 뜻하지 않는다.
@@ -78,9 +82,12 @@ unkernel(Pooya Parsa, GPL-2.0-or-later이고 페이지에 끼워 넣는 JavaScri
 ## 출처
 
 - [winevdm on 64-bit Windows — GitHub, otya128/winevdm](https://github.com/otya128/winevdm) — 2026-11-02 README의 구성, 실행과 DOS 지원 한계를 확인.
-- [unkernel — GitHub, pithings/unkernel](https://github.com/pithings/unkernel) — 2026-11-25 README의 방식 분류, 구조, 측정과 알려진 한계를 확인. 직접 실행하지 않았다
+- [unkernel — GitHub, pithings/unkernel](https://github.com/pithings/unkernel) — 2026-11-25 README의 방식 분류, 구조, 측정과 알려진 한계를 확인. 2026-11-29 SMP와 worker 조건, overlay 루트와 영속 디스크, Wisp가 보는 범위, vsock 경로와 라이선스를 다시 대조했다. 직접 실행하지 않았다
+- [unkernel guest/common/README — GitHub, pithings/unkernel](https://github.com/pithings/unkernel/blob/main/guest/common/README) — 2026-11-29 안전 모드가 켜지는 조건과 변경이 남는 위치 대조. 이미지 루트로 부팅한다는 설명은 같은 저장소의 [web/src/ui.ts](https://github.com/pithings/unkernel/blob/main/web/src/ui.ts)(안전 모드 전환 함수의 주석과 확인 문구), 직접 고르는 버튼은 [web/src/components/Settings.tsx](https://github.com/pithings/unkernel/blob/main/web/src/components/Settings.tsx)의 `data-safe` 버튼에서 확인했다
+- [Unkernel: 실제 Linux 커널을 WebAssembly로 컴파일 — GeekNews](https://news.hada.io/topic?id=37993)
+- [tabc — GitHub, fzakaria/tabc](https://github.com/fzakaria/tabc) — 2026-11-29 README의 OCI 런타임 동작, 이미지 읽기와 네트워크 경로, arm64 요구 대조. 실행하지 않았다
 - [2035 came early — Farid Zakaria](https://fzakaria.com/2026/11/23/2035-came-early) — 2026-11-23 게시. trynix의 엔진 교체, 첫 실행 벤치마크와 그래픽, 소리, 네트워크 구성
-- 사용자 제공 GeekNews 알림(2026-11-25): 2035년이 일찍 찾아왔다. 학습 계기이며 게시물 번호는 확인하지 못했다
+- [2035년이 일찍 찾아왔다 — GeekNews](https://news.hada.io/topic?id=37769) — 2026-11-24 게시, 사용자 제공 알림(2026-11-25)의 글로 학습 계기. 2026-11-29 글을 열어 제목과 원문 링크(위 Farid Zakaria 글)를 확인했다
 
 - [Apple Developer, Game Porting Toolkit](https://developer.apple.com/games/game-porting-toolkit/)
 - [Apple Developer, Metal shader converter](https://developer.apple.com/metal/shader-converter/)

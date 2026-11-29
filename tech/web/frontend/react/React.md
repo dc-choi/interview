@@ -16,7 +16,7 @@ React 지식은 JSX 문법보다 state를 어디에 두고, render를 순수하�
 - [[React-Core-Mental-Model|핵심 mental model, JSX, component, props와 state]]
 - [[React-UI|UI 구성]] — component, JSX, 조건과 목록, 순수성, render tree와 module tree
 - [[React-State|state와 동기화 (Effect, 영속화, 공유 state, server state)]]
-- [[React-Tooling-and-Project-Setup|프로젝트 생성, Vite, CRA 전환과 도구 설정]]
+- [[React-Tooling-and-Project-Setup|프로젝트 생성, Vite, CRA 전환과 도구 설정]] — Prettier 호환 네이티브 포매터로 바꿀 때의 호환 비율, 재실행 안정성과 벤치마크 조건
 - [[React-Tooling|빌드, lint와 성능 도구]] — Compiler, 17개 lint 규칙과 Performance tracks
 - [[React-DOM|React DOM]] — HTML, events, form, resource, root와 SSR
 - [[React-Server-Boundaries|서버와 client 경계]] — Server Components, Server Functions와 직렬화

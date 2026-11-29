@@ -3,7 +3,7 @@ tags: [web, frontend, performance, browser, compositor, web-worker]
 status: done
 verified_at: 2026-11-25
 category: "웹&네트워크(Web&Network)"
-aliases: ["Browser Main Thread Offloading", "메인 스레드 밖으로 보내기", "FLIP", "Layout Thrashing", "레이아웃 스래싱", "List Virtualization", "DOM Recycling", "가상 스크롤"]
+aliases: ["Browser Main Thread Offloading", "메인 스레드 밖으로 보내기", "FLIP", "Layout Thrashing", "레이아웃 스래싱", "List Virtualization", "DOM Recycling", "가상 스크롤", "OffscreenCanvas", "iOS Safari 120Hz"]
 ---
 
 # 메인 스레드 밖으로 보내기와 일 없애기
@@ -91,6 +91,16 @@ worker.postMessage({ buffer: pixels.buffer, width, height }, [pixels.buffer]);
 
 바이너리 데이터와 워커의 언어 수준 동작은 [[JavaScript-Binary-Data-and-Workers]], Node.js의 대응 개념은 [[Worker-Threads-Core]]에 있다.
 
+### 입력은 컴포지터 스크롤로, 그리기는 워커의 OffscreenCanvas로: iOS Safari 사례
+
+iOS Safari는 120Hz 화면에서도 기본으로 `requestAnimationFrame`을 60Hz로 묶고 일반 페이지의 touch와 pointer 이벤트도 같은 빈도로 보낸다. 개발자 설정의 기능 플래그 `Prefer Page Rendering Updates near 60fps`를 끄면 풀리지만 사용자에게 요구할 수는 없다. 두 문장은 아래 글의 작성자 측정과 WebKit 버그 트래커의 사용자 보고 기준이며 Apple 공식 문서로는 확인하지 못했다. 2026-11-20 한 개발자 글이 설정 변경 없이 이 제한을 넘는 방법을 보였지만, 구현 세부에 기대므로 앱 전체를 이렇게 만들 방법은 아니다(작성자도 같은 결론이다).
+
+- **입력: 스크롤 영역을 컨트롤러로.** 스크롤은 컴포지터가 JavaScript 왕복 없이 처리하므로, 스크롤 컨테이너의 위치를 화면 주사율에 맞춰 읽으면 네이티브 관성, 바운스와 스냅을 그대로 얻는 입력 장치가 된다. 작성자 측정에서 관성 스크롤 중 `scroll` 이벤트는 초당 5~26회뿐이라 `scrollTop`을 직접 읽었고, `MessageChannel`과 `setTimeout`으로 읽는 시점을 rAF 타임스탬프에 맞춰도 초당 서로 다른 위치는 80개, 빈 rAF 루프를 더해 90개였다. 남은 제한은 ProMotion이 90Hz로 충분하다고 고른 것이어서, 보이지 않는 작은 스크롤러를 예상되는 상호작용 동안만 움직여 디스플레이를 120Hz로 올린다. `scrollTop`이 정수로 반올림되는 손실은 스크롤 면을 기기 픽셀 비율만큼 키우고 컨테이너를 그 역수로 줄여 보정한다.
+- **그리기: 워커의 OffscreenCanvas.** 입력을 120Hz로 받아도 DOM 갱신은 60Hz에 묶인다. `<canvas>`의 `transferControlToOffscreen()`으로 워커에 넘긴 OffscreenCanvas는 WebKit에서 페이지의 다음 렌더링을 기다리지 않고 프레임을 내보낸다. HTML 표준은 placeholder canvas를 화면에 반영할 때 window 이벤트 루프의 그래픽 갱신 단계를 건너뛰는 지름길을 구현에 권하며(encouraged), 워커가 그리고 메인 스레드가 바쁠 때 표시 지연을 크게 줄일 수 있다고 설명한다. 요구가 아닌 권장이므로 메인 스레드의 렌더링을 기다리도록 바뀌어도 표준 위반이 아니다.
+- **측정과 위험(작성자 측정):** iPhone 18 Pro를 240fps로 촬영해 3초 드래그를 비교하니 컨트롤러 방식이 평균 118fps, pointer 이벤트가 60fps였고, 보통 30fps로 묶이는 저전력 모드에서도 60fps가 나왔다. 이 경로는 WebKit의 현재 구현에 기대며, 작성자는 Apple이 비슷한 우회 기법(`web-haptics`)을 공개 직후 막은 전례를 든다(확인하지 못했다).
+
+일반 원칙으로 보면 위 스레드 분담을 그대로 쓴 것이다. 입력의 물리는 컴포지터에, 그리기는 워커에 두고 메인 스레드는 상태 계산만 맡는다. 구현 세부에 기댄 우회는 기능 감지와 일반 DOM 갱신 경로를 함께 두고, 디스플레이를 120Hz로 붙잡아 두는 전력 비용도 따진다(적용 제안).
+
 ## 일 자체를 없애기
 
 유입이 최대 처리량을 넘으면 아무리 모아도 밀린 일은 쌓이고, 브라우저가 서버에 천천히 보내라고 요청할 수단도 마땅치 않다. 받은 일을 전부 하겠다는 전제를 버린다.
@@ -123,6 +133,7 @@ DOM 노드 하나는 싸지만 공짜가 아니다. 노드마다 메모리, 레�
 - `will-change`를 상시로 두면 안 되는 이유
 - 강제 동기 레이아웃과 레이아웃 스래싱, 읽기와 쓰기를 모으는 해법
 - 워커가 유리한 작업과 손해인 작업, 구조화 복제와 transferable 전송의 차이
+- 스크롤 컨테이너를 입력 장치로, 워커의 OffscreenCanvas를 출력으로 쓰면 iOS Safari의 60Hz 제한을 넘는 이유와 구현 세부에 기댄 우회의 위험
 - 배압 상황에서 버리기, 합치기, 생략하기를 고르는 기준
 - 10만 행 목록에서 렌더링 노드 수를 데이터 건수와 떼어 놓는 방법과 overscan을 크게 잡으면 안 되는 이유
 
@@ -137,6 +148,10 @@ DOM 노드 하나는 싸지만 공짜가 아니다. 노드마다 메모리, 레�
 - [Virtualize large lists with react-window — web.dev](https://web.dev/articles/virtualize-long-lists-react-window)
 - [react-window — GitHub, Brian Vaughn](https://github.com/bvaughn/react-window)
 - [DOM 풀링 방식의 데이터 그리드와 웹 컴포넌트 제작기 — 하찮은오후](https://www.youtube.com/watch?v=ZOJVdVnAH1M)
+- [Bypassing iOS Safari's 60 FPS Limit to Build Web Applications That Feel Native — rida.dev, Rida F'kih](https://rida.dev/blog/bypassing-ios-safari-60-fps-limit) — 2026-11-20 게시. 스크롤 컨트롤러, 읽기 빈도, ProMotion, OffscreenCanvas 경로와 240fps 촬영 측정. 측정은 작성자 기기 기준이고 `web-haptics` 전례는 확인하지 못했다
+- [HTML Standard, The canvas element](https://html.spec.whatwg.org/multipage/canvas.html) — 2026-11-29 placeholder canvas 갱신의 지름길이 권장(encouraged)이라는 문장 대조
+- [WebKit Bugzilla, Bug 272226](https://bugs.webkit.org/show_bug.cgi?id=272226) — `Prefer Page Rendering Updates near 60fps` 플래그가 iPhone과 iPad에서 기본으로 켜져 있다는 사용자 보고(2024-04-09 댓글). WebKit의 공식 설명은 아니다
+- [iOS Safari의 60 FPS 제한을 우회해 네이티브처럼 느껴지는 웹 애플리케이션 만들기 — GeekNews](https://news.hada.io/topic?id=37832)
 
 ## 관련 문서
 

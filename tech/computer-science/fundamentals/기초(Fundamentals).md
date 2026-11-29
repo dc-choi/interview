@@ -48,6 +48,7 @@ aliases: ["CS Fundamentals"]
 - [x] [[Computability-and-Turing-Machine|계산 가능성과 튜링 기계 (효과적 방법, 범용 기계, 대각선 논증과 결정 문제, 정지 문제, 괴델과 처치, 명제와 타입, 라이스 정리)]]
 - [x] [[Calculus-Limits-and-Derivatives|미분 (평균 변화율과 극한, 조임 정리와 연속, 사잇값 정리, 도함수와 미분 가능성, 평균값 정리, 미분 규칙, 최댓값과 최솟값, 수치 미분의 오차)]]
 - [x] [[Calculus-Integrals-and-Fundamental-Theorem|적분 (리만 합과 정적분, 부호 있는 누적, 부정적분과 적분상수, 미적분의 기본정리, 치환적분과 부분적분, 평균, 넓이, 부피와 곡선 길이, 수치 적분의 오차)]]
+- [x] [[Riemann-Hypothesis-and-Prime-Counting|리만 가설 (소수 계수 함수와 로그 적분, 소수 정리, 영점과 오차의 관계, Schoenfeld 상한, 수치 검증과 비율 하한, 증명의 함의와 Clay 판정 조건)]]
 - [x] [[CS-Probability-Statistics|확률과 통계 (측정 척도와 정돈된 데이터, 기술통계, 이산 확률분포, 조건부확률과 베이즈, 베이즈 네트워크 추론, 은닉 마르코프 모형, 신뢰구간, 가설검정, 종합 점수와 순위)]]
 
 ## 출처

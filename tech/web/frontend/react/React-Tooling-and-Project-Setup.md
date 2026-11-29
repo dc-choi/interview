@@ -3,7 +3,7 @@ tags: [web, frontend, react, vite, eslint, prettier]
 status: done
 verified_at: 2026-10-01
 category: "웹&네트워크(Web&Network)"
-aliases: ["React Tooling", "React 프로젝트 설정"]
+aliases: ["React Tooling", "React 프로젝트 설정", "Prettier 호환 포매터", "tidy formatter"]
 ---
 
 # React project tooling과 설정
@@ -100,6 +100,17 @@ CRA의 `react-scripts`, `eject`, `REACT_APP_*` 규칙을 Vite에 그대로 옮�
 }
 ```
 
+### Prettier 호환 포매터로 바꿀 때
+
+Prettier와 같은 출력을 목표로 하는 네이티브 포매터가 있다(oxfmt, tidy 등). 실행에 Node가 필요한지는 도구와 언어마다 다르다. oxfmt는 JavaScript, TypeScript, CSS, Markdown, HTML, Vue 등은 Rust로 직접 포맷하지만 Angular, Svelte, MDX, Handlebars 등은 번들한 Prettier에 맡겨 Node.js가 필요하고, GitHub 릴리스의 단독 바이너리는 그 파일을 건너뛴다(oxc 공식 문서, 2026-11-29 확인). 이 범위는 버전마다 다르다. oxfmt 릴리스 노트는 0.76.0(2026-11-03)에서 HTML, 0.77.0(2026-11-06)에서 Vue를 자체 포매터로 옮겼다고 적고(BREAKING 항목), 그 전인 0.75.0으로 잰 tidy 벤치(2026-11-03)의 스크립트 주석은 oxfmt가 HTML, Vue와 Handlebars를 Node의 Prettier 플러그인으로 처리한다고 적는다. tidy(Rust, MIT)는 Node에 위임하지 않는 단일 바이너리로 웹 언어와 Markdown, YAML, GraphQL에 더해 XML, TOML, Dockerfile, INI를 플러그인 없이 처리하고, HTML과 Vue 안의 스타일과 스크립트, Markdown 코드 블록, JavaScript 템플릿 리터럴 안의 CSS, GraphQL, HTML과 Markdown도 정리한다. 아래 tidy 서술은 2026-11-29 README와 저장소의 벤치 결과 기준이며 실행해 보지 않았다.
+
+- **호환은 언어와 옵션별 수치다:** README는 자체 벤치 코퍼스에서 JavaScript 3,906개 파일 전부와 TypeScript 3,309개 중 3,308개가 Prettier 출력과 같았다고 적는다(JSDoc 서식을 끈 조건). 교체 전에는 자기 저장소에 새 도구를 돌려 기존 포매터와의 diff부터 본다(적용 제안).
+- **의도한 차이와 재실행 안정성:** Prettier 출력이 코드의 의미를 바꾸거나 다음 실행에서 또 바뀌는 경우는 일부러 다르게 출력하고 `docs/deviations.md`에 예시와 함께 적는다. JSDoc 주석 서식도 prettier-plugin-jsdoc처럼 기본으로 켜져 있어(`"js": { "jsdoc": false }`로 끈다), 기본 설정 그대로는 JSDoc이 있는 파일에서 위 일치 비율과 달리 Prettier와 출력이 다를 수 있다. 다시 돌릴 때마다 결과가 바뀌는 포매터는 이미 정리한 코드에서도 CI 형식 검사를 실패시키므로, 정리한 결과를 한 번 더 돌려 그대로인지 확인하는 것도 교체 검증에 넣는다(해석).
+- **설정과 CI:** `tidy init`은 기존 Prettier나 oxfmt 설정을 옮기고, 각 파일에는 `.editorconfig`를 바탕으로 가장 가까운 `tidy.json`, `tidy.jsonc`나 `tidy.toml`을 그 위에 적용한다. `tidy check`는 정리되지 않은 파일이 있으면 종료 코드 1로 끝난다.
+- **속도(제작자 측정):** 저장소의 벤치 결과(2026-11-03, M1 Max 10코어, Prettier 3.9.9)에서 모든 코어로 검사만 한 결과 JavaScript 3,906개는 tidy 78ms 대 Prettier 8,528ms, TypeScript 3,309개는 58ms 대 7,523ms였다(두 실행 순서의 평균, 내장 코드 제외). README 첫머리와 표 마지막 행의 XML 제외 묶음(12,071개, tidy 280ms 대 Prettier 18,548ms)은 언어별 행의 합계가 아니라 별도 묶음의 측정이다. 벤치 스크립트는 이 묶음을 JSON, CSS, Markdown, YAML, TOML, GraphQL 등의 코퍼스로 만들고 JavaScript와 TypeScript 코퍼스는 넣지 않으며(포함한 코퍼스의 파일 수를 더하면 12,071개다), Prettier는 그중 TOML 파일을 건너뛴다고 적는다. 캐시 조건은 밝히지 않았다.
+
+포매터를 바꾸면 형식 규칙의 책임자가 바뀌므로 위의 ESLint 충돌 해소와 import 정렬 책임도 새 도구를 기준으로 다시 정한다(적용 제안).
+
 ## 개발 도구로 관찰하기
 
 Editor는 JSX/TSX 지원, 자동 완성, Hooks lint와 저장 시 formatting을 맞춘다. `eslint-plugin-react-hooks`로 호출 규칙과 의존성을 검사한다. 오래된 CRA preset 예시를 현재 프로젝트에 그대로 복사하지 않고 설치한 도구의 설정을 따른다.
@@ -140,6 +151,11 @@ TypeScript 설정은 [[TS-React-Type-Contracts#설정과 타입 검사|타입 �
 - [Node.js, Previous Releases](https://nodejs.org/en/about/previous-releases)
 - [ESLint, Configuration Files](https://eslint.org/docs/latest/use/configure/configuration-files)
 - [Prettier, Integrating with Linters](https://prettier.io/docs/integrating-with-linters)
+- [lukeed/tidy, README](https://github.com/lukeed/tidy) — 2026-11-29 지원 언어, Prettier 일치 비율, 의도한 차이와 JSDoc 기본값, 설정 이전과 벤치마크 조건 대조. 벤치마크는 제작자 측정이다
+- [lukeed/tidy, bench/results/format](https://github.com/lukeed/tidy/tree/main/bench/results/format) — 2026-11-03 측정의 기기, 도구 버전과 코퍼스별 파일 수. `all-but-xml` 묶음의 구성과 Prettier의 TOML 건너뛰기는 [bench/run.ts](https://github.com/lukeed/tidy/blob/main/bench/run.ts) 주석과 코드로 확인했다
+- [Oxc, Oxfmt Language support](https://oxc.rs/docs/guide/usage/formatter/language-support.html) — 2026-11-29 Rust로 직접 포맷하는 언어, 번들한 Prettier에 맡기는 언어의 Node.js 요구와 단독 바이너리의 건너뛰기 대조
+- [oxfmt v0.76.0 릴리스 — oxc-project](https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.76.0), [oxfmt v0.77.0 릴리스 — oxc-project](https://github.com/oxc-project/oxc/releases/tag/oxfmt_v0.77.0) — 2026-11-29 HTML과 Vue를 `oxc_formatter_htmlish`로 포맷하게 바꾼 BREAKING 항목 대조
+- [GeekNews, tidy - Prettier 스타일로 코드를 정리하는 Rust 기반 고속 포매터](https://news.hada.io/topic?id=37927)
 - IT Share, [Node.js와 VS Code 설치](https://www.inflearn.com/courses/lecture?courseId=331070&unitId=161782)
 - IT Share, [Create React App project 생성](https://www.inflearn.com/courses/lecture?courseId=331070&unitId=161783)
 - IT Share, [Create React App 구조](https://www.inflearn.com/courses/lecture?courseId=331070&unitId=161784)

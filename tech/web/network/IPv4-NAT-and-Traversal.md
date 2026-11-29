@@ -2,7 +2,7 @@
 tags: [web, network, ipv4, nat, napt, pat, stun, turn, ice, quic, iroh]
 status: done
 category: "웹&네트워크(Web&Network)"
-aliases: ["IPv4 NAT and Traversal", "NAT PAT", "NAT Traversal", "홀 펀칭", "STUN TURN ICE", "iroh"]
+aliases: ["IPv4 NAT and Traversal", "NAT PAT", "NAT Traversal", "홀 펀칭", "STUN TURN ICE", "iroh", "인터넷 연결 공유", "Bluetooth PAN", "역방향 테더링"]
 verified_at: 2026-10-27
 ---
 
@@ -48,6 +48,14 @@ NAT는 한 주소 영역의 IP를 다른 영역의 IP로 바꾼다. 가정과 �
 매핑 조회에는 프로토콜, 외부 주소와 포트 등이 관여하며 구현에 따라 원격 주소와 포트도 구분한다. 모든 NAT가 목적지 포트 하나만으로 조회하거나 항상 임의의 새 포트를 선택하는 것은 아니다. UDP의 매핑 방식과 외부 패킷 허용 조건은 RFC 4787에서 별도로 구분한다.
 
 공유기의 WAN 주소가 반드시 공인 주소인 것도 아니다. 상위 공유기나 통신사의 CGN을 거치면 다중 NAT가 될 수 있어, 외부 접속을 열 때 각 변환 구간을 확인해야 한다.
+
+### 컴퓨터가 공유기를 맡는 연결 공유: Bluetooth PAN의 방향
+
+공유기의 DHCP와 NAT는 일반 컴퓨터도 맡을 수 있다. NetworkManager의 `ipv4.method shared`는 주소를 따로 주지 않으면 그 인터페이스에 `10.42.x.1/24`를 붙이고 DHCP 서버와 DNS forwarder를 띄우며, 연결된 기기의 주소를 현재 기본 연결의 주소로 바꾸는 NAT를 설정한다(NetworkManager 설정 문서 기준).
+
+Bluetooth에서도 같은 구성이 된다. Bluetooth SIG의 PAN 프로파일은 Network Access Point(NAP), Group Ad-hoc Network(GN)와 PAN User(PANU)의 세 역할을 정의하고, 데이터는 IEEE 802.3/Ethernet 캡슐화가 다루는 프로토콜을 L2CAP 위에 바로 싣는 BNEP로 오간다([[WPAN-and-6LoWPAN#Bluetooth의 L2CAP|L2CAP]]). 흔한 휴대폰 테더링에서는 휴대폰이 NAP다. 방향을 바꿔 인터넷에 연결된 컴퓨터를 NAP로 두면 휴대폰이 PANU로 붙어 컴퓨터의 연결을 쓴다. 이때는 휴대폰이 PANU 역할을 지원해야 하고, 구형 단말은 지원 여부를 문서에 적지 않은 경우가 있다.
+
+사례: 2G 종료로 모바일 데이터를 못 쓰게 된 Sony Ericsson S500i를 Raspberry Pi 5(Debian 13 기반 Raspberry Pi OS)의 BlueZ와 NetworkManager로 다시 연결한 2026-11-23 글은 `nmcli connection add type bluetooth ifname btnap0 bluetooth.type nap ipv4.method shared ipv6.method disabled`(연결 이름 지정 생략)로 NAP를 만들고, 연결 중 `bridge link show master btnap0`에서 `bnep0`이 forwarding으로 보이는 것으로 PAN 링크를 확인했다. 글 작성자는 S500i의 PANU 지원을 확인해 줄 자료를 찾지 못해 직접 시험했고, Sony Ericsson도 S500i 문서에 이를 적지 않았다고 쓴다. 연결 뒤에도 기본 브라우저의 기본 링크는 대부분 열리지 않았고, 암호화와 페이지 처리를 Opera의 프록시 서버가 맡는 Opera Mini 4.5로는 HTTPS만 제공하는 사이트도 열렸으며, 현대 페이지를 단순 HTML로 바꾸는 FrogFind도 동작했다. 프록시가 암호화를 대신하면 TLS가 단말이 아니라 프록시에서 끝나므로 프록시 운영자가 내용을 볼 수 있다(구조에서 도출한 해석).
 
 ## NAT가 해결하고 깨뜨리는 것
 
@@ -129,6 +137,11 @@ BLAKE3 content addressing으로 큰 blob을 검증하며 스트리밍하는 iroh
 - [RFC 4787 — NAT Behavioral Requirements for Unicast UDP](https://www.rfc-editor.org/rfc/rfc4787.html)
 - [RFC 5128 — State of Peer-to-Peer Communication across NATs](https://www.rfc-editor.org/rfc/rfc5128.html)
 - [Enable internet access for a VPC using an internet gateway — AWS Documentation](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html)
+- [nm-settings-nmcli — NetworkManager](https://networkmanager.dev/docs/api/latest/nm-settings-nmcli.html) — 2026-11-29 `ipv4.method shared`의 주소, DHCP, DNS forwarder와 NAT, `bluetooth.type` 값 대조
+- [Personal Area Networking Profile 1.0 — Bluetooth SIG](https://www.bluetooth.com/specifications/specs/personal-area-networking-profile-1-0/) — 2026-11-29 세 역할 대조. 규격 본문은 읽지 않았다
+- [Bluetooth Network Encapsulation Protocol 1.0 — Bluetooth SIG](https://www.bluetooth.com/specifications/specs/bluetooth-network-encapsulation-protocol-1-0/) — 2026-11-29 Ethernet 캡슐화 프로토콜과 L2CAP 위 전송 대조
+- [Getting old Java phones online again — Antcating's Chaos Lab](https://antcating.github.io/2026/11/23/getting-old-java-phones-online-again.html) — 2026-11-23 게시. NAP 구성 명령, 확인 방법과 브라우저 시험은 작성자 기기 기준이며 재현하지 않았다. 2026-11-29 PANU 지원을 확인하지 못했다는 대목과 제조사 문서 서술을 원문으로 다시 대조했다
+- [오래된 Java 휴대폰을 다시 인터넷에 연결하기 — GeekNews](https://news.hada.io/topic?id=37861)
 - [RFC 8445 — Interactive Connectivity Establishment](https://www.rfc-editor.org/rfc/rfc8445.html)
 - [RFC 8489 — Session Traversal Utilities for NAT](https://www.rfc-editor.org/rfc/rfc8489.html)
 - [RFC 8656 — Traversal Using Relays around NAT](https://www.rfc-editor.org/rfc/rfc8656.html)

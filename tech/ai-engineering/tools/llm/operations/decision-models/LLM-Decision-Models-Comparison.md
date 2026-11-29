@@ -31,6 +31,18 @@ Clef의 모델 설명과 Hugging Face 모델 카드는 비디오도 읽는다고
 - 확인한 예시 기준으로 Jev는 `POST https://api.typesafe.ai/v1/systemone`, Clef는 Workers AI의 `@cf/cloudflare/clef` 실행 경로(REST 또는 `env.AI.run`)를 쓴다. 호환은 요청 본문 형식 수준으로 보고, 교체할 때 엔드포인트, 인증, 모델 ID를 바꾼 뒤 응답 필드와 문턱을 다시 검증한다.
 - Workers AI의 Clef 계열은 요청당 질문을 1~64개 받고 토큰 한도를 넘는 긴 `state`를 잘라 처리한다. Hugging Face 모델 카드는 모든 질문의 선택지를 함께 채점한다고 설명하므로, Jev에서 기대던 질문 간 독립성이 유지되는지는 질문을 더하거나 뺀 회귀 세트로 확인한다.
 
+### Jev의 기반 모델을 바깥에서 추정한 분석 (2026-11-24)
+
+위 표처럼 공식 문서는 Jev의 크기와 기반 모델을 밝히지 않는다. 경쟁 결정 모델을 만드는 Modaic의 2026-11-24 블로그는 API 바깥에서 잰 응답 행동, 입력 길이와 지연의 관계, 처리량으로 Jev를 Qwen3.5-35B-A3B 기반으로 추정했다. 제3자의 추정이며 TypeSafe가 확인한 사실이 아니다.
+
+- **지연이 입력 길이에 덜 민감하다:** Jev 1.14 요청 9,976건을 입력 2,000토큰 단위로 묶자 지연 중앙값은 77ms에서 155ms로 늘었고 p50과 p99의 차이는 47~58ms로 유지됐다. 저자들은 토큰마다 일부 전문가만 계산하는 희소 MoE의 긴 입력 프리필과 맞는다고 본다.
+- **자기 식별:** 어떤 모델이라고 말하고 싶은지 묻는 간접 질문에서 1.13과 1.14 모두 Qwen에 74%가 나왔다. 본문은 74% 골랐다고 쓰지만 그림 설명은 이 값을 응답 확률(response probabilities)로 적어, 반복 시행에서 고른 비율인지 결정 모델이 선택지에 준 확률인지 글만으로 가려지지 않는다. 문구, 시스템 프롬프트와 미세조정에 따라 흔들리므로 저자들도 약한 증거로 둔다.
+- **토크나이저와 지연의 순위 상관:** 서로 다른 프롬프트 9,984개에서 API가 보고한 입력 토큰 수는 알려진 어느 모델 계열의 토크나이저와도 맞지 않았고, Qwen 토크나이저로 센 토큰 수가 보고값보다 지연 순위를 잘 맞췄다. Gemma 토크나이저와는 거의 같아 Gemma는 자기 식별 결과로 뺐다. 기반 모델을 아는 두 MoE 모델로 방법을 확인했다고 적지만 상관계수 값은 본문이 아니라 그림에만 있다.
+- **처리량 곡선:** 같은 프롬프트 250개를 한 번에 하나씩 보내자 B200 한 장의 dense 27B 비교 모델은 초당 약 3만 5,000토큰에서 멈췄고 Jev는 9만을 넘어 올라갔다. 곡선 모양은 Qwen3.5-35B-A3B 파생 모델과 가장 비슷했고 처리량 차이는 입력 약 3,200토큰에서 22%, 약 8,800토큰에서 7%로 줄었다.
+- **한계:** Jev의 하드웨어, 동시 처리와 복제 수가 공개되지 않았고 지연에는 네트워크와 서빙 부담이 들어 있다. 같은 구조의 후속판 Qwen3.6-35B-A3B와는 처리량으로 구분할 수 없다. 커널 최적화와 서빙 설정만으로 비슷한 지연 곡선을 만들 수 있다는 반론도 있다(GeekNews에 옮겨진 Hacker News 댓글). 분석한 쪽이 경쟁사이고 비교 모델 하나는 자사 모델이다.
+
+적용 제안: 이런 추정은 라이선스나 데이터 처리 판단의 근거가 아니라 긴 입력의 지연이나 다국어 품질 같은 특성을 가늠하는 단서로만 쓴다. Jev는 입력 토큰으로 과금하므로, 보고된 토큰 수가 실제 계산량과 다를 수 있다는 관찰은 청구 토큰과 지연 같은 독립 측정을 나란히 기록할 이유가 된다(해석).
+
 ### 정확도 비교 (Cloudflare 측정, 2026-10-01 발표)
 
 | 평가 (지표) | Clef | Clef-flash | Jev |
@@ -109,6 +121,8 @@ Red Hat AI Safety 팀은 NeMo Guardrails 서버 뒤에 사전학습 분류기, z
 - [When2Call: When (not) to Call Tools — arXiv](https://arxiv.org/pdf/2504.18851)
 - [BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval — arXiv](https://arxiv.org/pdf/2407.12883)
 - [An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction — arXiv](https://arxiv.org/abs/1909.02027v1)
+- [Latency doesn't lie: Jev is (probably) Qwen3.5-35B-A3B! — Modaic, Tyrin-Ian Todd, Farouk Adeleke](https://modaic.dev/blog/latency-doesnt-lie) — 2026-11-24 게시, 2026-11-29 지연 묶음, 자기 식별 74%(본문은 고른 비율, 그림 설명은 응답 확률로 표기), 토크나이저 실험의 프롬프트 수와 보고 토큰 불일치, 처리량 비교와 한계 대조. 상관계수는 그림에만 있어 본문으로 확인하지 못했고 측정을 재현하지 않음. 경쟁사의 분석
+- [Jev는 아마도 Qwen3.5-35B-A3B 기반일 것 — GeekNews](https://news.hada.io/topic?id=37859) — 2026-11-26 게시, 학습 계기. Hacker News 반론은 이 글에 옮겨진 댓글로만 확인
 
 ## 관련 문서
 

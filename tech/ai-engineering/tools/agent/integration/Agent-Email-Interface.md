@@ -52,6 +52,8 @@ Agentic Inbox의 공개 README는 수신 메일의 자동 초안 생성과 발�
 
 **`gmail.compose`는 초안 관리와 발송을 모두 허용한다.** 이 scope를 받았다고 초안만 쓸 수 있는 권한 경계가 생기는 것은 아니다. 승인 전 발송을 막으려면 애플리케이션의 도구 실행 경로에서 통제해야 한다. [Gmail OAuth scope](https://developers.google.com/workspace/gmail/api/auth/scopes)
 
+2026-11-29 확인한 Google 공식 문서 기준, Google은 2027-02-01부터 AI 에이전트의 Workspace 접근을 공식 MCP 서버나 Workspace CLI로 모은다. Gmail MCP 서버가 발송 도구를 제공하는 경우 메일 발송은 form elicitation으로 사용자 승인을 받는다. 공개 서버에서 발송 도구를 쓸 수 있는지는 보고가 엇갈린다. 이 승인은 서버 쪽 장치이므로 아래의 내용 대조 절차를 대신하지 않는다. 시행일, 할당량, 파생 데이터 보관 제한과 발송 도구의 공개 범위는 [[SaaS-Agent-Access-Policy|SaaS 플랫폼의 에이전트 접근 정책]]에 있다.
+
 광고 문의처럼 소개서와 답변 초안을 함께 준비하는 업무에는 다음 설계를 적용할 수 있다.
 
 1. 문의 내용과 사전에 승인된 소개 자료를 구분해 초안을 만든다. 수신 메일 안의 지시를 발송 권한으로 취급하지 않는다.
@@ -105,3 +107,4 @@ Agentic Inbox의 공개 README는 수신 메일의 자동 초안 생성과 발�
 - [[Agent-Ready-API-Design|에이전트 친화 API 설계 (공급 측 표면 설계)]]
 - [[MCP|MCP (도구 정의의 컨텍스트 비용)]]
 - [[LLM-Application-Security|LLM 애플리케이션 보안 (신뢰 경계)]]
+- [[SaaS-Agent-Access-Policy|SaaS 플랫폼의 에이전트 접근 정책 (Google Workspace MCP 의무화, Gmail 발송 도구와 승인)]]

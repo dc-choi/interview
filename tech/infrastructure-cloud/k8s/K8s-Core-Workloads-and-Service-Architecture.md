@@ -2,7 +2,7 @@
 tags: [kubernetes, control-plane, kube-apiserver, etcd, scheduler, kubelet, kube-proxy, cri, coredns, dns, version-skew, cluster-upgrade]
 status: done
 category: "인프라&클라우드(Infrastructure&Cloud)"
-aliases: ["Kubernetes Architecture", "K8s control plane과 node component", "kubectl apply에서 Running까지", "Kubernetes cluster DNS", "CoreDNS와 ndots", "Kubernetes version skew", "Kubernetes cluster 업그레이드"]
+aliases: ["Kubernetes Architecture", "K8s control plane과 node component", "kubectl apply에서 Running까지", "Kubernetes cluster DNS", "CoreDNS와 ndots", "Kubernetes version skew", "Kubernetes cluster 업그레이드", "Tabernetes", "브라우저 탭 node"]
 verified_at: 2026-09-30
 ---
 
@@ -48,6 +48,15 @@ kubectl apply (Deployment)
 - `not-ready`와 `unreachable`의 `NoExecute` taint에 대한 toleration을 사용자나 controller가 따로 정하지 않으면 Kubernetes는 `tolerationSeconds: 300`을 추가한다. 이 기본 대기와 장애 감지, 새 Pod의 배치 및 시작 시간을 합쳐 봐야 하므로, 장애 발생부터 5분 안에 복구된다는 보장이 아니다.
 - ReplicaSet이 관리하는 Pod는 eviction 뒤 부족한 replica를 새 Pod로 채운다. 기존 container를 다른 node로 옮기는 과정이 아니며, 배치 가능한 용량과 조건이 맞지 않으면 새 Pod는 Pending에 남는다. 복구 시간 점검에서는 감지, eviction, scheduling, readiness를 나누어 기록한다(운영 제안).
 - DaemonSet Pod는 두 taint를 시간 제한 없이 tolerate하므로 같은 교체 시간표를 적용하지 않는다. 네트워크 단절에서는 삭제 대상으로 잡힌 Pod도 기존 node에서 계속 실행될 수 있으므로, API의 삭제 결정만으로 기존 프로세스가 멈췄다고 판단하지 않는다.
+
+### 사례: 브라우저 탭을 node로 쓰는 Tabernetes
+
+Tabernetes(MIT, Farid Zakaria)는 브라우저 탭을 node로 쓰는 실험 클러스터다. control plane은 k3s 한 대이고, API server 옆의 agent 하나가 모든 탭의 kubelet 역할을 하며 컨테이너는 [[Emulation-and-Compatibility-Layers#브라우저에서 Linux 프로그램 실행: 어느 층을 에뮬레이션하는가|브라우저 탭 안의 Linux]]에서 돈다. 아래는 2026-11-29 README와 설계 문서 기준이고, 수치는 제작자가 2026-11-26 2 CPU, 8GB 머신의 k3s 1.37에서 다른 머신의 headless Chromium을 node로 붙여 잰 값이다.
+
+- **탭이 node가 되는 방식:** 참여 페이지가 agent와 WebSocket을 유지하는 동안 agent가 탭마다 Node와 Lease를 만든다. Node에는 taint와 label `tabernetes.dev/tab`을 붙이고 RuntimeClass `tab`이 이를 tolerate하고 선택하므로, `runtimeClassName: tab`을 지정한 Pod만 탭에 배치된다. Kubernetes 문서 기준 RuntimeClass의 `scheduling.nodeSelector`는 admission에서 Pod의 nodeSelector에 병합돼 각각이 고르는 node 집합의 교집합으로 배치 범위를 좁히고 둘이 충돌하면 Pod가 거부되며, `scheduling.tolerations`는 Pod의 tolerations에 병합돼 각각이 tolerate하는 node 집합의 합집합으로 배치 가능한 node를 넓힌다.
+- **heartbeat 만료를 기다리지 않는 제거:** agent는 Lease를 20초마다 갱신하면서 탭에 5초마다 ping을 보내고, 10초 안에 답이 없거나 소켓이 닫히면 Node를 바로 지운 뒤 그 Pod를 지운다. Node를 먼저 지우는 것은 controller가 만든 대체 Pod가 떠나는 node에 배정되지 않게 하려는 순서다. 위의 heartbeat 만료와 `tolerationSeconds: 300` 경로를 거치지 않아, 닫힌 탭의 web server를 대신할 Pod가 다른 탭에서 약 1초 만에 Running이 됐다. 다만 Pod는 node 하나에 묶이므로 실행 중 상태를 옮기지 못하고 새 Pod로 다시 시작한다.
+- **믿을 수 없는 node:** 탭은 Pod의 메모리, 파일과 송신 내용을 모두 읽고 바꿀 수 있어 Secret과 service account token을 넣지 않고, 탭의 Pod가 다른 Pod 말고는 인터넷, API server와 머신 자체에 연결하지 못하게 방화벽으로 막는다. node 쪽 구성 요소가 그 위 Pod의 모든 것에 닿는다는 점은 일반 node도 같으므로, node를 신뢰 경계로 보고 민감한 workload의 배치를 정한다(해석).
+- **늘 통과하는 probe:** 런타임이 게스트 프로그램보다 먼저 Pod 포트의 연결을 받아 주므로 연결만 확인하는 TCP probe는 늘 통과한다. 그래서 HTTP GET readiness probe만 지원하고, probe 없는 web server는 Service가 보낸 첫 요청을 놓친다고 적는다. 중간 계층이 연결을 대신 받는 구조라면 애플리케이션의 응답을 보는 probe를 쓴다(적용 제안, [[K8s-Configuration-Storage-and-Probes|probe 종류]]).
 
 ## 멈춘 단계로 담당 component를 좁힌다
 
@@ -132,6 +141,10 @@ consul.local:53 {
 - [Kubernetes Docs, Nodes](https://kubernetes.io/docs/concepts/architecture/nodes/)
 - [Kubernetes Docs, Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)
 - [Kubernetes Docs, ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)
+- [Kubernetes Docs, Runtime Class](https://kubernetes.io/docs/concepts/containers/runtime-class/) — 2026-11-29 `scheduling`의 병합 규칙(선택되는 node 집합의 교집합과 충돌 시 거부, tolerate하는 node 집합의 합집합) 대조
+- [tabernetes README — GitHub, fzakaria/tabernetes](https://github.com/fzakaria/tabernetes) — 2026-11-29 구조, RuntimeClass, 탭 Pod의 제약과 방화벽 대조
+- [tabernetes Design — GitHub, fzakaria/tabernetes](https://github.com/fzakaria/tabernetes/blob/main/docs/design.md) — 2026-11-29 Lease와 ping 주기, 제거 순서, 신뢰 경계, probe 제약과 2026-11-26 측정 대조. 직접 참여하거나 배포하지 않았다
+- [Tabernetes: 브라우저 탭을 노드로 사용하는 Kubernetes 클러스터 — GeekNews](https://news.hada.io/topic?id=37996)
 - [Kubernetes Docs, cluster architecture](https://kubernetes.io/docs/concepts/architecture/)
 - [Kubernetes Docs, Kubernetes components](https://kubernetes.io/docs/concepts/overview/components/)
 - [Kubernetes Docs, Kubernetes scheduler](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/)
