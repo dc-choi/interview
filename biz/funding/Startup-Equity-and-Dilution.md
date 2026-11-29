@@ -10,7 +10,7 @@ verified_at: 2026-10-02
 
 지분 투자는 회사에 들어오는 돈, 기존 주주의 지분 변화, 투자자가 얻는 권리를 함께 보는 결정이다. 이 문서는 계산과 계약 검토의 기초를 다룬다. 사용자의 투자 계획이나 현재 주주 구성을 전제하지 않는다.
 
-지분 계산과 계약 구조의 검증 기준은 2026-10-02다. SEC 자료는 용어와 계산 원리를, YC 자료는 해당 SAFE 양식의 구조를 확인하는 데 사용했다. 미국의 발행 규제나 계약 효력을 한국 회사에 적용하지 않는다. 한국 계약은 준거법, 정관, 실제 문서와 발행 절차를 별도로 확인한다. 2026-10-24에는 한국모태펀드의 간접 출자와 회수 구조만 추가로 대조했다. 2026-10-27에는 해외 투자 관행의 관찰기를 회수 조건 절의 사례로 추가했고, 그 내용은 법령이나 계약서로 대조하지 않았다.
+지분 계산과 계약 구조의 검증 기준은 2026-10-02다. SEC 자료는 용어와 계산 원리를, YC 자료는 해당 SAFE 양식의 구조를 확인하는 데 사용했다. 미국의 발행 규제나 계약 효력을 한국 회사에 적용하지 않는다. 한국 계약은 준거법, 정관, 실제 문서와 발행 절차를 별도로 확인한다. 2026-10-24에는 한국모태펀드의 간접 출자와 회수 구조만 추가로 대조했다. 2026-10-27에는 해외 투자 관행의 관찰기를 회수 조건 절의 사례로 추가했고, 그 내용은 법령이나 계약서로 대조하지 않았다. 2026-11-30에는 공개된 액셀러레이터 조건 문구를 SAFE 절의 계산 예시로 추가했고 운영사 페이지와만 대조했다.
 
 ## 신주와 구주: 회사에 들어오는 돈부터 구분
 
@@ -94,6 +94,16 @@ SAFE는 특정 사건이 생기면 미래 지분을 받도록 약정하는 계�
 
 YC는 미국 회사용 양식과 일부 비미국 관할 양식을 구분한다. 해당 페이지의 양식을 한국 회사에 그대로 적용할 수 있다고 판단하지 않는다. 국내 조건부지분인수계약의 법적 요건, 세무와 회계 처리는 이 문서에서 검증하지 않았다.
 
+### 표준 조건 문구를 기업가치로 바꿔 읽기
+
+액셀러레이터와 펠로십은 조건을 `금액 for 지분% upfront in a SAFE`처럼 한 줄로 공개하기도 한다. 2026-11-30 열람한 a16z speedrun 페이지가 예다. 본 프로그램은 `$500K for 10%`에 18개월 안의 다음 라운드에서 `$500K`를 더해 최대 `$1M`(FAQ는 이 후속분을 `$2M+` qualifying round로 한정하고 `subject to terms`라고 적었다), 같은 운영사의 Alpha Fellowship 창업 트랙은 `$150K for 5%`에 18개월 안의 다음 라운드에서 `$100K`를 더해 최대 `$250K`다. 두 페이지 모두 pro rata 권리와 옵션 풀 설정을 요구하고 이사회 자리는 받지 않는다고 적었다. 그 밖의 SAFE 세부 조건은 공개하지 않았다.
+
+- **암시 기업가치**: `투자금 / 지분율`로 계산한다. `$150K / 5% = $3M`, `$500K / 10% = $5M`이다. 지분율이 SAFE 자금 반영 후 기준이면 이것이 post-money이고, 다른 SAFE나 전환증권이 없다면 pre-money는 `$3M - $150K = $2.85M`이다. 페이지에 post-money 여부, valuation cap과 할인이 없으므로 이 계산은 공개 문구에서 나온 가정이며 실제 전환 지분은 계약서로 확인한다.
+- **후속 투자분**: 페이지는 `in your next round` 추가 금액의 가격을 밝히지 않았다. 그 라운드의 조건을 따른다고 보는 것은 문구 해석이며, 첫 SAFE와 같은 가격에 지분을 더 산다고 가정하지 않는다. 대상 라운드의 기준(금액 하한 등)과 받을 조건(Alpha FAQ의 풀타임 지속 등)도 서명 전에 확인한다.
+- **옵션 풀**: 풀을 언제 만드는지에 따라 희석을 누가 부담하는지가 달라진다(앞 절의 Cap table 분모). YC형 post-money SAFE라면 priced round 전에 있던 풀은 cap 기준 분모에 들어가 창업자가 희석을 지고, 그 라운드에서 새로 만들거나 늘린 풀은 SAFE 보유자도 함께 희석된다. speedrun의 SAFE 양식은 공개되지 않았으므로 실제 계약으로 확인한다.
+- **크레딧**: 클라우드, AI 도구 크레딧은 현금 투자가 아니다. 쓸 수 있는 서비스와 만료 조건은 [[Cloud-Credits-and-Runway|클라우드 크레딧과 런웨이]]에서 따로 본다.
+- **기수별 조건**: 금액, 자격과 일정은 기수마다 바뀐다. 계산 예시로만 쓰고 지원 전에는 당시 공고를 다시 연다.
+
 ## 정책 재원과 회사에 대한 투자를 구분한다
 
 한국모태펀드는 여러 출자자의 재원을 모아 투자조합에 출자하고, 그 조합이 중소기업과 벤처기업에 투자하는 Fund of Funds 구조다. 정부의 재원 공급, 모태펀드의 조합 출자, 조합의 기업 투자는 서로 다른 단계다. 모태펀드 전체 규모를 개별 회사가 받을 금액으로 읽거나 출자 발표를 회사 투자 확정으로 해석하지 않는다.
@@ -148,6 +158,9 @@ YC는 미국 회사용 양식과 일부 비미국 관할 양식을 구분한다.
 - [Raising Later-Stage Capital — U.S. Securities and Exchange Commission](https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/raising-later-stage-capital)
 - [SAFE — Y Combinator](https://www.ycombinator.com/safe)
 - [Y Combinator, Post-Money SAFE User Guide](https://bookface-static.ycombinator.com/assets/ycdc/SAFE%20User%20Guide-a47c6588327d73aa2799e61ed7c2cae9f1a0ee9acfa9c43b62039dc06e715832.pdf)
+- [Alpha Fellowship — a16z speedrun](https://speedrun.a16z.com/alpha) — 2026-11-30 열람, 창업 트랙의 투자 금액, 지분율, 후속 투자와 크레딧 조건
+- [The Deal — a16z speedrun](https://speedrun.a16z.com/the-deal) — 2026-11-30 열람, 본 프로그램의 투자 금액과 지분율, pro rata, 옵션 풀과 이사회 조건
+- [FAQ — a16z speedrun](https://speedrun.a16z.com/faq) — 2026-11-30 열람, 본 프로그램 후속 투자의 qualifying round와 subject to terms 조건
 - [2026년 개정 벤처투자 표준계약서 및 해설서 배포 안내 — 한국벤처캐피탈협회](https://www.kvca.or.kr/Program/board/listbody.html?a_cd=12&a_gb=board&a_item=0&page=1&po_no=7310&sm=4_3&tm_num=1)
 - [How China's Venture Ecosystem Works — X, Bohan](https://x.com/loubohan/status/2082143914924851449) — 2026-07-28 게시, 2026-10-27 원문 전체 대조. 서구 VC 파트너의 현지 방문 관찰기이며 법령, 계약서와 통계로 검증하지 않음
 - [중국의 벤처 생태계는 어떻게 작동하는가 — GeekNews](https://news.hada.io/topic?id=36012)
