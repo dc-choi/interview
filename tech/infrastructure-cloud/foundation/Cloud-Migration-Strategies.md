@@ -16,6 +16,7 @@ verified_at: 2026-09-30
 | 옮기는 동안 기존 기능을 어떤 순서로 끊고 교체할까 | [[Legacy-Modernization-Strategies]] |
 | 서비스로 나눌 준비가 됐는가 | [[Microservice-Readiness-and-Maturity]] |
 | 옮긴 뒤 누가 무엇을 관리하나 | [[Cloud-Service-Models]] |
+| 전환할 사람의 동의와 역량을 어떻게 만들까 | [[Cloud-Migration-People-Change]] |
 
 ## 전환 유형: 같은 이름이 벤더마다 다른 범위를 가리킨다
 
