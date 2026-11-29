@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, performance]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -21,9 +21,15 @@ Filter 정렬 key는 순서가 중요하다. 앞선 열부터 일정한 조건�
 
 Join shuffle을 피하려면 정확한 key 집합과 bucket 수가 맞아야 한다. 한쪽만 bucket되어 있으면 다른 쪽 shuffle이 남을 수 있다. 양쪽 bucket이 맞아도 sort가 남을 수 있으며 BUCKET_SORTED_SCAN_ENABLED는 경우에 따라 성능을 악화시킨다.
 
+## 활성화와 생성 절차
+
+Projection은 Noho 서비스가 관리하며 dataset schema에 `noho: true`를 두어 켠다. Transform에서 쓸 때 `write_dataframe`의 `options`로 넣거나 dataset의 Details 탭에서 schema를 직접 고친다. 이 설정이 있고 dataset 편집 권한이 있으면 Projections 탭이 보인다.
+
+열 선택은 대개 전체 열이 맞고, 질의가 일부 열만 읽는다는 것을 알면 줄일 수 있다. Filter형은 filter 열 목록과 순서를, join형은 join 열과 bucket 수를 정한다(prefix, 정확한 key 집합과 bucket 수 조건은 위 절). 생성 직후 projection은 데이터가 없는 상태(빨간 경고 아이콘)이며 build가 끝나야 읽기에 쓰인다. Schedule을 기다리지 않으려면 Build 버튼으로 바로 build할 수 있고, 최신 상태가 되기까지 build가 여러 번 돌 수 있다.
+
 ## 신선도와 선택
 
-Projection은 생성만으로 채워지지 않는다. 브랜치별 enable과 별도 build schedule을 설정한다. Build 안의 compaction과 projection build 자체의 자동 실행을 구분한다.
+Projection은 생성만으로 채워지지 않는다. 자원 사용을 통제하도록 projection을 유지하는 내부 build는 자동으로 예약되지 않으므로, 브랜치마다 현재 브랜치의 projection build를 켜고 별도 build schedule을 설정한다. Build 안의 compaction과 projection build 자체의 자동 실행을 구분한다.
 
 Append 후 projection이 일부 뒤처져도 canonical의 새 tail과 결합할 수 있다. SNAPSHOT 이후에는 projection을 재빌드하기 전 이득이 없을 수 있다. Schedule 간격은 tail scan 허용량과 유입량으로 산정한다. 예를 들어 시간당 10 GB가 늘고 100 GB tail을 허용하면 10시간이 시작점이다.
 

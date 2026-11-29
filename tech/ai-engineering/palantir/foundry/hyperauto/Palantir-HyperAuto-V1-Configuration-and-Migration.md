@@ -1,7 +1,7 @@
 ---
 tags: [palantir, hyperauto]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -11,7 +11,7 @@ category: "AI엔지니어링(AIEngineering)"
 
 V1은 검증일 기준 sunset 단계지만 full support가 남아 있고 미래 deprecation 날짜는 여기서 확정하지 않는다. SAP 신규 pipeline은 V2를 우선한다. V1은 source exploration, 자동 생성 Code Repository와 선택적 Ontology를 연결하고 derived element로 join/time series/enrichment를 제공한다.
 
-Cockpit에서 sync, pipeline generation과 Ontology changes를 관리한다. SAP 구성은 source explorer에서, 비SAP는 Cockpit에서 다룬다. 탐색 graph의 table 추가와 shopping cart의 실제 sync 생성은 별개다. Salesforce/NetSuite의 기본 source exploration 전환 시 source overview의 raw folder와 SourceConfig 경로를 맞춘다.
+Cockpit에서 sync, pipeline generation과 Ontology changes를 관리한다. SAP 구성은 source explorer에서, 비SAP는 Cockpit에서 다룬다. 탐색 graph의 table 추가와 shopping cart의 실제 sync 생성은 별개다. 탐색과 sync 생성을 마치면 사용자는 그 탐색 세션에 연결된 backing pipeline generator Code Repository로 설정 변경을 push하도록 안내받는다. 탐색 화면의 backing pipeline generator 표시가 구성이 들어갈 저장소를 알려 주며, generator를 바꾸려면 Data Connection의 source 화면에서 Edit Pipeline Builder settings로 다른 generator를 고른다. Shopping cart의 Overview는 수행될 작업별로 extract를 묶어(Create extracts, Update extracts, Override datasets, Up-to-date extracts) 보여 주고, Tables 탭에서는 transaction type 같은 table별 sync 설정을 table 미리보기와 함께 고친다. 공식 문서는 Override datasets의 의미를 따로 정의하지 않는다. Salesforce/NetSuite의 기본 source exploration 전환 시 source overview의 raw folder와 SourceConfig 경로를 맞춘다.
 
 ## YAML 설정과 재계산
 
