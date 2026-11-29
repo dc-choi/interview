@@ -1,7 +1,7 @@
 ---
 tags: [infrastructure, virtualization, vm, hypervisor]
 status: done
-verified_at: 2026-11-14
+verified_at: 2026-11-30
 category: "Infrastructure - 클라우드 기초"
 aliases: ["Virtual Machines and Hypervisors", "가상 머신과 하이퍼바이저", "서버 가상화 기초", "SDDC", "소프트웨어 정의 데이터센터"]
 ---
@@ -60,14 +60,32 @@ VMware Cloud Foundation(VCF)이 한 예다. Broadcom의 VCF 5.2 소개 문서는
 - **퍼블릭 클라우드와 같다고 보지 않는다.** 클라우드도 자원을 소프트웨어로 제공하지만 사업자마다 가상화 기술과 책임 경계가 다르다. 특정 사업자가 VMware 제품 위에서 운영된다고 가정하지 않는다. 서비스 모델별 책임은 [[Cloud-Service-Models|클라우드 서비스 모델과 운영 책임]]에서 본다.
 - 배포 기간이 몇 주에서 몇 분으로 줄어든다는 식의 효과 수치는 환경과 자동화 범위에 달린 주장이므로 도입 근거로 쓰기 전에 자기 환경에서 측정한다.
 
+## 지원 종료는 게스트 OS와 하이퍼바이저를 따로 센다
+
+가상화 환경에는 게스트 OS와 하이퍼바이저라는 두 수명주기가 겹친다. 둘의 지원 종료가 같은 해에 오면 OS 이전과 하이퍼바이저의 버전 업그레이드나 교체를 함께 계획할지 검토한다. 2027년이 그런 해다(2026-11-30 공식 문서 기준). 두 종료일은 약 9개월 떨어져 있고, 하이퍼바이저 쪽 선택지에는 같은 제품군의 새 버전(VCF 9나 VVF 9)으로 올리는 길도 있다.
+
+| 대상 | 종료 시점 | 종료 뒤 |
+|---|---|---|
+| Windows Server 2016 | 연장 지원 종료 2027-01-12(Fixed Lifecycle Policy, mainstream 지원은 2022년 1월에 이미 종료) | ESU로 최대 3년(2030-01-08까지) 보안 업데이트를 받을 수 있다. Standard와 Datacenter 에디션이 대상이다. Commercial Licensing과 Azure Arc 중 구매 경로에 따라 과금 방식이 다르다 |
+| vSphere 7(ESXi, vCenter) | 일반 지원 종료 2025-10-02 | 이미 지난 날짜다 |
+| vSphere 8(ESXi, vCenter, vSAN 8.x) | 일반 지원 종료 2027-10-11 | Broadcom은 이후 기술 지원과 새 패치가 없다고 안내하고 VCF 9나 VVF 9 채택을 권한다. 2025-08 VMware 블로그는 별도 구매하는 2년 Extended Support를 언급하지만 이 KB에는 그 언급이 없으므로, 계획에 넣기 전에 제공 여부와 조건을 Broadcom에 확인한다 |
+
+- **ESU는 라이선스 조건이 붙는다.** 온프레미스 ESU는 유효한 Software Assurance, 구독 라이선스(CSP 포함) 또는 SPLA 파트너의 License-Included 서비스 중 하나가 있어야 산다. 이 자격 조건에 OEM 라이선스만 가진 경우는 들어 있지 않다. Windows Server 2016 절은 ESU 대상 서버에 접속하는 CAL과 External Connector License에도 유효한 Software Assurance나 그에 준하는 구독 라이선스를 요구한다. Windows Server 2016 ESU는 Azure에서도 무료가 아닌 유료 제공이다.
+- **지원 종료는 정지가 아니다.** 서버는 계속 동작하지만 새 취약점에 대한 공식 패치가 끊긴다. 제3자 유지보수는 공식 패치를 대신하지 않는다는 점을 위험으로 적어 둔다.
+- **이전 대상의 운영 방식도 확인한다.** Windows Server 2025는 Azure Arc에 연결하면 재시작 없이 보안 업데이트를 적용하는 Hotpatch를 쓸 수 있다. 다만 3개월마다 누적 업데이트 기준선(baseline)을 적용할 때, 제로데이 대응처럼 예고 없이 나오는 비계획 기준선, Hotpatch 대상이 아닌 업데이트(드라이버, 펌웨어, .NET 등)에는 여전히 재시작이 필요하다. 자동 롤백을 지원하지 않아 문제가 된 업데이트를 되돌릴 때도 재시작이 든다.
+- **일정은 이전 기간을 거꾸로 계산한다.** 검토, 시험 구축, 이전과 안정화에 걸리는 시간을 종료일에서 빼서 시작일을 정한다. 중요 업무는 기존 환경에 두고 옮기기 쉬운 워크로드부터 옮기는 단계적 전환도 선택지로 검토한다.
+
+새 서버 버전에 맞는 CAL 버전 규칙과 하이퍼바이저 대체 제품의 에디션, 클러스터 한도와 이전 도구는 판매 경로와 계약에 따라 다르므로 견적 시점의 공급사 문서로 다시 확인한다. 위 표의 날짜는 공급사가 바꿀 수 있으므로 계획 전에 원문을 다시 본다.
+
 ## 이해 확인과 검증 범위
 
 - VM 네 대에 각각 vCPU를 늘려도 물리 호스트의 처리 능력이 그대로인 이유는 무엇인가?
+- OEM 라이선스로만 Windows Server 2016을 쓰는 고객이 2027년 이후에도 보안 업데이트를 받으려면 무엇이 필요한가?
 - 실행 중 이동, 장애 후 재시작과 백업 복원을 어떤 실패 상황에서 각각 사용하는가?
 - VMware의 변경 스냅샷만 남겼을 때 원본 디스크 손실을 복구할 수 없는 이유는 무엇인가?
 - SDDC의 관리 계층이 자동화한 뒤에도 사람이 계속 확인해야 하는 것은 무엇인가?
 
-공식 개념 설명과 제품 운영 문서를 대조했다. 실제 VM 생성, 장애 조치와 복원 시험은 수행하지 않았다. SDDC 절은 2026-11-14 Broadcom의 VCF 5.2 소개와 설계 문서, 9.0 수명주기 문서만 대조했고 VCF를 직접 구축하지 않았다.
+공식 개념 설명과 제품 운영 문서를 대조했다. 실제 VM 생성, 장애 조치와 복원 시험은 수행하지 않았다. 지원 종료 절은 2026-11-30 Microsoft 수명주기 페이지와 ESU FAQ, Hotpatch 문서, Broadcom KB와 VMware 블로그만 대조했다. 새 서버 버전에 접속하는 CAL의 버전 규칙은 공식 문서로 확인하지 못해 단정하지 않았다. SDDC 절은 2026-11-14 Broadcom의 VCF 5.2 소개와 설계 문서, 9.0 수명주기 문서만 대조했고 VCF를 직접 구축하지 않았다.
 
 ## 출처
 
@@ -85,6 +103,13 @@ VMware Cloud Foundation(VCF)이 한 예다. Broadcom의 VCF 5.2 소개 문서는
 - [Broadcom TechDocs, About Software-Defined Data Centers (VMware Cloud on AWS)](https://techdocs.broadcom.com/us/en/vmware-cis/cloud/vmware-cloud-on-aws/SaaS/operations-guide/about-software-defined-data-centers.html) — 제품 범위의 SDDC 정의가 있음을 확인한 검증 단계의 출처.
 - [Broadcom TechDocs, SDDC Manager Design for VMware Cloud Foundation (VCF 5.2)](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-5-2-and-earlier/5-2/vcf-design-5-2/vcf-sddc-manager-design.html) — 2026-11-14 SDDC Manager의 배포와 수명주기 관리 범위 대조.
 - [Broadcom TechDocs, Lifecycle Management of VCF Core Components (VCF 9.0)](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-0/lifecycle-management/lifecycle-management-of-vcf-core-components.html) — 2026-11-14 핵심 구성 요소의 갱신 순서 대조.
+- [Microsoft Learn, Windows Server 2016 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016) — 2026-11-30 Fixed Lifecycle Policy와 ESU 1~3년 차 기간 대조. 이 페이지는 연장 지원 종료를 1/13/2027 06:59:59로 표시하며, 본문의 2027-01-12는 ESU FAQ 표의 날짜를 따랐다.
+- [Microsoft Learn, Extended Security Updates FAQ](https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates) — 2026-11-30 Windows Server 2016 ESU 대상 에디션, SA와 구독 라이선스 자격 조건, CAL의 SA 요구, Commercial Licensing과 Azure Arc 구매 경로, Azure 유료 제공 대조. FAQ 일부 문장의 2026년 종료 표기는 수명주기 페이지와 ESU 표에 맞지 않아 따르지 않았다.
+- [Microsoft Learn, Hotpatch for Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/hotpatch) — 2026-11-30 Azure Arc 연결 조건, 계획 및 비계획 기준선의 재시작, 대상이 아닌 업데이트와 롤백 미지원 대조.
+- [Broadcom, End of General Support for vSphere 8.0](https://knowledge.broadcom.com/external/article/459135/end-of-general-support-for-vsphere-80.html) — 2026-11-30 ESXi, vCenter, vSAN 8.x의 일반 지원 종료일 대조.
+- [Broadcom, Upcoming End of Service for vSphere 8, vSAN 8, Aria 8, NSX 4 and VCF 5 product suite](https://knowledge.broadcom.com/external/article/456708/upcoming-end-of-service-for-vsphere-8-vs.html) — 2026-11-30 종료 뒤 기술 지원과 패치 중단, VCF 9와 VVF 9 권고 대조.
+- [SAP Customers Running on VMware vSphere 7 — VMware Cloud Foundation Blog](https://blogs.vmware.com/cloud-foundation/2025/08/01/sap-customers-running-on-vmware-vsphere-7-call-to-action/) — 2025-08-01. vSphere 7 일반 지원 종료일과 vSphere 8의 선택적 2년 Extended Support 언급 대조.
+- [YouTube, 동국시스템즈 IT 채널, 2027년, 고객 서버실에 알람이 두 번 울린다](https://www.youtube.com/watch?v=3a81eJqk-YY) — 2026-11-17 공개 파트너 브리핑으로 지원 종료 절의 계기다. 특정 대체 제품의 구성, 세대별 전환 조건과 이전 도구 일정은 공식 문서로 대조하지 않아 채택하지 않았다.
 - [YouTube, 길리랩, #NW 0021 - 데이터센터가 소프트웨어가 된다?! SDDC 90초 완벽 정리](https://www.youtube.com/watch?v=VBC27TIshIE) — 2026-11-01 공개 입문 영상으로 SDDC 절의 계기다. 퍼블릭 클라우드가 SDDC 기술 위에서 운영된다는 설명과 배포 기간 단축 수치는 공식 출처로 대조하지 못해 채택하지 않았다.
 
 ## 관련 문서

@@ -35,7 +35,7 @@ Temporal-Difference(TD) 학습은 새 보상과 다음 상태의 가치 추정�
 
 ## MDP와 Q-learning
 
-강화학습 문제는 보통 Markov decision process(MDP)로 정식화한다. [[Markov-Chain-and-Stationary-Distribution|마르코프 체인]]은 상태가 확률에 따라 다음 상태로 넘어갈 뿐 고르는 주체가 없다. MDP는 여기에 상태마다 고를 수 있는 행동과, 행동의 결과에 붙는 보상을 더한다.
+강화학습 문제는 보통 Markov decision process(MDP)로 정식화한다. [[Markov-Chain-and-Stationary-Distribution|마르코프 체인]]은 상태가 확률에 따라 다음 상태로 넘어갈 뿐 고르는 주체가 없다. MDP는 여기에 상태마다 고를 수 있는 행동과, 행동의 결과에 붙는 보상을 더한다. 확률적 전이, 정책, 걸음 보상에 따른 정책 변화와 할인은 [[Markov-Decision-Process|마르코프 의사결정 과정과 보상 설계]]에서 본다.
 
 - 상태 집합 `S`
 - 상태 `s`에서 고를 수 있는 행동 집합 `Actions(s)`

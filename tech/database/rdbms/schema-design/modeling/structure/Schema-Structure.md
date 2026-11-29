@@ -13,6 +13,7 @@ aliases: ["Schema Structure", "구조와 관계 모델링"]
 - [[Relational-Inheritance-Mapping|관계형 상속 매핑]]: concrete, single table, joined
 - [[Hierarchical-Data-Modeling|계층형 데이터 모델링]]: adjacency list, recursive CTE, closure table
 - [[Recurring-Event-Modeling|반복 일정 모델링]]: series, exception, occurrence 투영
+- [[Dimensional-Modeling|차원 모델링]]: 팩트, 디멘션과 집계 테이블, grain 선언, 분석 SQL 전 테이블 파악 점검표
 
 ## 함께 볼 문서
 
