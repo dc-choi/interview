@@ -1,7 +1,7 @@
 ---
 tags: [palantir, ontology]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -33,7 +33,17 @@ CBAC project의 resource는 project maximum 이하의 file classification이 필
 
 ## Ontology 사이의 이동
 
-Resource 이동은 resource 권한을 바꾸지만 underlying data/input datasource 권한은 바꾸지 않는다. Object edits는 기본적으로 보존한다. 연결된 resource를 함께 선택하지 않으면 migration이 실패한다. Private에서 default Ontology로 이동하는 type은 원래 default에서 생성된 경우에만 허용된다는 제한을 확인한다.
+Resource 이동은 resource 권한을 바꿀 수 있지만 underlying data/input datasource 권한은 바꾸지 않는다. Object edits는 기본적으로 보존한다. 연결된 resource를 함께 선택하지 않으면 migration이 실패한다. Private에서 default Ontology로 이동하는 object type은 원래 default에서 생성된 경우에만 허용된다는 제한을 확인한다.
+
+이동할 수 있는 resource는 object type, link type, action type, shared property, interface와 object type group이다. Object type group을 옮길 때는 그 group에서 옮길 object type도 함께 고른다. Value type은 Ontology가 아니라 space에 속한 resource라 옮길 수 없다. Object type이나 shared property를 옮겨도 value type은 따라가지 않으므로, value type을 쓰는 resource는 먼저 value type 할당을 해제한 뒤 옮긴다.
+
+실행 전 확인할 것:
+
+- 저장하지 않은 Ontology 변경을 저장하거나 버리고, 대상 Ontology로 옮길 권한이 있는지 본다.
+- 이동 뒤 적용될 권한을 대상 project에서 상속되는 권한까지 포함해 검토한다.
+- 옮길 link type이 잇는 object type처럼 연결된 resource를 모두 찾는다. Select 단계의 `Add related entities`는 고른 object type이나 action type의 관련 resource를 선택에 더한다.
+
+Ontology Manager의 `Migrate ontology entities`는 Type(개별 resource 이동은 `Migrate entities`), Configure(대상 Ontology), Select, Save location, Confirm 순서로 진행한다. Save location은 project에 저장된 resource가 있을 때만 나오며 대상 Ontology의 space에 있는 project를 고른다. Confirm에서 `Migrate`를 누르면 별도 저장 없이 바로 실행된다.
 
 Root와 overview의 본문은 같은 SHA로 확인했다. 이 문서는 권한 계약을 학습한 것이며 실제 계정의 접근 권한을 바꾼 기록이 아니다.
 
