@@ -225,6 +225,7 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 - [x] [[Codebase-Knowledge-Map|대규모 코드베이스 지식 지도]] — 결정론적 추출과 AI 연결, 확인, 추론과 미해결의 구분, 재구축 동일성 검사, 그래프 순회 상한과 상시 벡터 DB 없는 exact 비교 사례
 - [x] [[LLM-Inference-Fleet-Efficiency|LLM 추론 플릿 효율]] — 요청 상태 기반 라우팅, KV 캐시 계층 오프로딩과 캐시 키, 다중 모델 KV 메모리 공유, 추론과 학습의 GPU 대여와 회수, 장애 격리와 재배포, 이종 가속기 풀, 동시 적용한 효과의 측정 한계
 - [x] [[LLM-Inference-Fleet-Cases|LLM 추론 플릿 운영 사례]] — 발표 수치를 읽는 기준, 이종 GPU와 NPU 풀의 게이트웨이 입장 단계와 KV 캐시 4계층, GPU 이상 유형 17종과 XID 해석 한계, llm-d 3사 혼합 풀 실험의 부하 조건과 +91%가 나온 부하 지점
+- [x] [[Vision-Model-Serving-Optimization|이미지 AI 서빙 최적화]] — 프로세스 경계의 인코딩 제거, CPU와 GPU 작업 겹치기, LitServe의 워커와 다중 API 구성, 스레드 수와 CPU 한도, 큐 길이 기준 확장, 저사용량 서비스의 GPU 합치기(bin packing)
 - [x] [[Sovereign-AI-Platform|주권형 AI 플랫폼]] — 망분리가 통제하지 못하는 네 영역, 규제 요구의 세 질문, 가속기와 모델과 운영 환경의 독립성, GPU 사용 가시성, 에이전트 계층의 구축 순서
 
 - [x] [[AI-Information-Power|AI와 정보 선택의 권력]] — 생성과 추천시스템, 제도적 권한과 정정 경로

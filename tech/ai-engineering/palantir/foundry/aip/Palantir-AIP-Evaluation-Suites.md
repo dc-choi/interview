@@ -57,7 +57,7 @@ Ontology 편집 case는 simulation으로 실행해 실제 Ontology를 변경하�
 
 Debug view에서 target input/output, 코드 또는 Logic step, evaluator input/output과 debug strings를 함께 조사한다. Final output이 틀린 경우 intermediate와 judge를 나누어 원인을 찾는다. Metrics dashboard는 aggregate 분석을 제공하지만 metric objective를 지원하지 않으므로 suite의 pass/fail 화면과 동일한 판정 표면으로 해석하지 않는다.
 
-Results analyzer는 단일 run의 실패 사례를 묶고 함수 정의, evaluator와 가벼운 prompt/response trace를 사용해 원인 후보와 prompt 수정을 제안한다. 2025년 11월 최초 범위는 Logic이었고 agent-as-function/일반 function 확대는 roadmap이었다. RCA 형태의 출력은 진단 후보이므로 사례/evaluator를 확인하고 수정 뒤 같은 suite 또는 experiment를 재실행한다.
+실패 원인 분석은 2025년 11월 Results view에 내장된 results analyzer로 시작했다. 단일 run의 실패 사례를 묶고 함수 정의, evaluator와 가벼운 prompt/response trace를 사용해 원인 후보와 prompt 수정을 제안했으며, 최초 범위는 Logic이었고 agent-as-function/일반 function 확대는 roadmap이었다. 2026-11-29 확인한 Analyze run results와 Logic overview 문서는 results analyzer를 더 언급하지 않고 이 일을 [[Palantir-AI-FDE-and-Skills|AI FDE]]로 안내한다. AIP Evals에서는 suite의 Results 탭에서 단일 run을 고른 뒤 Test cases 탭에서, AIP Logic에서는 AIP Evals sidebar의 run results dialog에서 Analyze in AI FDE를 고르면 run 결과를 context로 가진 AI FDE가 새 탭에 열린다. AI FDE 문서 기준으로 AI FDE는 사용자의 기존 권한 안에서 동작한다. 내장 analyzer의 제거 시점과 기존 기능의 존속 여부는 문서에서 확인하지 못했다. 어느 경로든 RCA 형태의 출력은 진단 후보이므로 사례/evaluator를 확인하고 수정 뒤 같은 suite 또는 experiment를 재실행한다.
 
 Builder의 Use LLM evaluation suite는 2026년 9월 GA에서 manual/imported dataset test와 expected condition/evaluator를 실행해 매 run의 상세 결과를 dataset으로 썼다. 별도 AIP Evals 앱의 user/project retention 계약과 같은 것으로 추정하지 않는다. Production graph와 분리한 test input, result dataset 권한과 suite 전후 비교를 확인한다.
 
@@ -68,6 +68,8 @@ Builder의 Use LLM evaluation suite는 2026년 9월 GA에서 manual/imported dat
 - [Palantir, Evaluation suites for Logic functions](https://www.palantir.com/docs/foundry/aip-evals/getting-started)
 - [Palantir, Run an evaluation suite](https://www.palantir.com/docs/foundry/aip-evals/run-suite)
 - [Palantir, Analyze run results](https://www.palantir.com/docs/foundry/aip-evals/analyze-run-results)
+- [Palantir, AIP Logic](https://www.palantir.com/docs/foundry/logic/overview)
+- [Palantir, AI FDE](https://www.palantir.com/docs/foundry/ai-fde/overview)
 - [Palantir, Run experiments](https://www.palantir.com/docs/foundry/aip-evals/experiments)
 - [Palantir, Use intermediate parameters](https://www.palantir.com/docs/foundry/aip-evals/intermediate-parameters)
 - [Palantir, Evaluation functions and Ontology edits](https://www.palantir.com/docs/foundry/aip-evals/ontology-edits)
