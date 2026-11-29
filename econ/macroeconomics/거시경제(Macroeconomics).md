@@ -45,6 +45,7 @@ aliases: ["거시경제(Macroeconomics)", "Macroeconomics Map"]
 - [[Dollar-International-Role-Indicators|달러의 국제적 역할을 읽는 지표]] — 외환보유액 통화 구성(COFER)과 평가효과, BIS 외환거래 비중과 200% 합계, 통화 가치 희석 서사를 점검하는 순서 ✅
 - [[China-Competition-Export-Manufacturing|고객에서 경쟁자로: 중국 경쟁과 수출 제조업]] — 수입 대체, 제3시장 경쟁과 자국 시장 수입 경쟁의 구분, 독일의 대중국 수출 감소와 점유율 손실, 태양광 생산능력 집중, 에너지 비용 충격과 EU 전기차 상계관세 ✅
 - [[Industrial-Capability-Continuity|산업 역량의 연속성과 신뢰 공급]] — 미국 원전 건설 허가 공백과 재개 사업의 지연과 비용(Vogtle, Flamanville, Olkiluoto), 실적 없는 공급자의 첫 해외 주문, 현지 생산 거점, EU SAFE 부품 원산지와 설립 조건, 2026 철강 쿼터 ✅
+- [[US-Section-301-Tariffs|미국 무역법 301조 관세의 절차와 읽는 법]] — IEEPA가 관세 권한을 주지 않는다는 판결 뒤의 법적 근거, 301조의 조사, 결정, 제안 조치와 의견 수렴 단계, 2026 구조적 과잉생산 조사의 한국 제안(15%와 25% 상한, 232조 품목 예외), 과잉생산 지표에 대한 반론 ✅
 
 ## 처음 읽는 순서 추천
 
