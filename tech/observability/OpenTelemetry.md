@@ -44,6 +44,19 @@ OpenTelemetry가 표준화하는 계측과 전송을 저장, 질의와 시각화
 
 큐 이슈에는 health endpoint가 응답하는 동안 큐와 전송 카운터가 멈춘 사례가 있다. 생존 확인과 전송 진행 확인을 나누는 근거로 사용하며, 여기서 실제 Collector를 실행하거나 재현 테스트를 수행한 것은 아니다. 기존 SDK와 AWS 설정은 이번 대조 범위에 포함하지 않아 문서 전체의 `verified_at`은 유지한다.
 
+## Collector v0.165.0의 입력 한도와 설정 제거
+
+부분 검증(2026-11-30): Collector v1.71.0/v0.165.0 공식 릴리스 노트(2026-11-06)를 대조했다. 릴리스 노트의 항목 범위이며 소스 코드 대조와 실행 재현은 하지 않았다.
+
+| 대상 | v0.165.0의 변경 | 적용 시 확인할 것 |
+|---|---|---|
+| `configgrpc`, `confighttp`의 zstd 디코더(버그 수정) | zstd decoder window를 라이브러리 기본값 대신 gRPC는 설정한 최대 수신 메시지 크기(`max_recv_msg_size_mib`), HTTP는 `max_request_body_size`로 제한한다. 조작한 zstd header가 이 설정과 관계없이 큰 할당을 강제할 수 있던 문제다. gRPC는 메시지를 다 쓰는 즉시 decoder를 pool에 돌려준다 | 압축 해제 전 할당이 수신 한도에 묶일 뿐 Collector 전체 메모리 상한이 생긴 것은 아니므로 전체 메모리 보호는 따로 둔다(운영 판단). Window의 하한과 상한, 한 프로세스의 여러 receiver 한도가 함께 적용되는 방식은 릴리스 노트에 없으므로 해당 버전의 `configgrpc`, `confighttp` 문서에서 확인한다(검증 제안) |
+| `confighttp`(breaking change) | deprecated 필드 `IdleConnTimeout`, `MaxIdleConns`, `MaxIdleConnsPerHost`, `DisableKeepAlives`를 제거했다. 릴리스 노트는 대체 필드를 적지 않는다 | 이 필드를 참조하는 custom component와 설정을 업그레이드 전에 찾고, 대체 설정은 연결된 PR과 해당 버전의 `confighttp` 문서에서 확인한다(검증 제안) |
+| `pdata`(버그 수정) | AnyValue, ArrayValue, KeyValueList, KeyValue의 proto unmarshal에 재귀 깊이 한도 100을 넣어, 악의적으로 깊게 중첩한 payload의 stack overflow를 막는다 | 정상 producer가 이보다 깊게 중첩한 속성을 보내는지 확인한다(검증 제안) |
+| `service`(개선) | 한 pipeline에서 batch processor와 exporterhelper batching을 함께 쓰면 시작 시 경고한다 | connector 너머와 exporterhelper batching을 감춘 exporter wrapper는 탐지하지 않으므로, 경고가 없다고 이중 배치가 없다고 보지 않는다 |
+
+릴리스 노트에는 메모리 절감 수치가 없다. 업그레이드 효과는 실제 수신 한도와 트래픽에서 메모리 사용량을 측정해 판단한다(검증 제안). 기존 SDK와 AWS 설정은 이번 대조 범위가 아니어서 문서 전체의 `verified_at`은 유지한다.
+
 ## 트레이싱 모델 — Trace와 Span
 
 - **Trace**: 요청 하나의 전체 여정.
@@ -142,6 +155,7 @@ AMP로 보내는 `prometheusremotewrite` exporter는 `auth.authenticator`에 `si
 ## 출처
 
 - [Collector v1.69.0/v0.163.0 릴리스 노트 — OpenTelemetry](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.163.0) — 2026-11-04, 해시 변경, 큐 취소, 배치 분할과 기본값 생성 범위 확인
+- [Collector v1.71.0/v0.165.0 릴리스 노트 — OpenTelemetry](https://github.com/open-telemetry/opentelemetry-collector/releases/tag/v0.165.0) — 릴리스 2026-11-06, zstd decoder window 상한, `confighttp` 필드 제거, `pdata` 재귀 깊이 한도와 배치 병용 경고 확인
 - [Collector v0.162.0 xhash 구현 — OpenTelemetry](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector/v0.162.0/pdata/xpdata/xhash/hash.go) — 인자 없는 Hash와 빈 MapHash의 반환값
 - [Collector v0.163.0 xhash 구현과 사용 제약 — OpenTelemetry](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector/v0.163.0/pdata/xpdata/xhash/hash.go) — 길이 접두 인코딩, 빈 입력 예외와 버전 간 해시값 안정성의 경계
 - [xhash.MapHash returns the same hash for different maps — OpenTelemetry](https://github.com/open-telemetry/opentelemetry-collector/issues/16048) — map 인코딩 경계와 충돌 재현 입력

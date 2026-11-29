@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, pipeline-builder, data-engineering]
 status: done
-verified_at: 2026-11-29
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Pipeline Builder 협업과 재사용 계약"]
 ---
@@ -46,7 +46,7 @@ Subgraph input은 필요한 column을 정의하고, 빈 input은 필요한 colum
 
 ## 화면 구조와 실행 구조
 
-Color group, folder, hidden node와 text node는 탐색을 돕는다. Hidden edge는 점선으로 남고 숨긴다고 실행이 제외되지 않는다. Folder 삭제는 안의 node도 지운다. Color assignment는 copy/paste에 보존된다. Search/replace는 column/reference/RID/constant/schema 등 범위를 선택하고 replacement preview와 제외 대상을 검토한다.
+Color group, folder, hidden node와 text node는 탐색을 돕는다. Hidden edge는 점선으로 남고 숨긴다고 실행이 제외되지 않는다. Folder 삭제는 안의 node도 지운다. Folder는 다른 folder로 끌어 넣거나 메뉴의 Create folder로 sub-folder를 만들 수 있다. Folder의 눈 아이콘은 그 folder의 node 묶음을 보이거나 숨기고, target 아이콘은 graph를 그 folder의 node 중심으로 옮긴다. 그래서 큰 pipeline은 folder 단위로 일부만 보며 편집할 수 있다. Folder는 탐색용 정리 단위이며 job group 같은 실행 경계 설정과 별개다(운영 해석). Color assignment는 copy/paste에 보존된다. Search/replace는 column/reference/RID/constant/schema 등 범위를 선택하고 replacement preview와 제외 대상을 검토한다.
 
 Color-group 안내는 Cmd/Ctrl+D를 duplicate로, tips 안내는 child selection으로 설명해 shortcut이 상충한다. 실제 Hotkeys UI를 확인하며 이 문서는 어느 쪽도 공통 보장으로 고정하지 않는다. Pseudocode는 시각적 표현이며 특정 언어 문법이나 code editing 기능이 아니다. 2026-11-29 수집한 transform 문서 기준, collapsed board와 pseudocode 중 고른 보기는 개인 보기 설정이며 바꾸면 Palantir platform 전체에서 내 보기가 함께 바뀐다. Join, union과 LLM node는 pseudocode 설정과 관계없이 기존 형태로 보이므로 graph 전체가 한 형식으로 바뀐다고 보지 않는다.
 
