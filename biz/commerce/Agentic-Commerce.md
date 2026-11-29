@@ -58,6 +58,21 @@ AP2(2025-09-17 발표)는 사용자 지시를 암호 서명한 mandate로 남긴
 
 사업 적용 제안: 고객의 탐색 동의를 포괄적인 구매 위임으로 처리하지 않는다. 품절로 대체품을 고르거나 배송비가 달라져 승인한 조건을 벗어나면 다시 확인하도록 정한다. 자동화가 줄일 마찰과 고객이 통제할 거래 조건을 함께 설계한다.
 
+### 거래 상대가 에이전트의 정체와 위임 범위를 확인한다
+
+주문이나 결제를 받는 쪽이 에이전트의 정체와 위임 범위를 확인하는 장치도 논의된다. 업계에서는 KYA(know your agent)라고 부른다. 싱가포르통화청(MAS)의 Managing Director는 2026-11-19 싱가포르 핀테크 페스티벌 기조연설에서 일부 결제 사업자와 금융기관은 에이전트용 인터페이스를 만들고 있지만 많은 금융기관은 아직 에이전트에 대한 조건이나 채널이 없다고 했다. 일부 사용자가 금융 계정의 로그인 정보를 에이전트에 넘기는 상황에서는 금융기관이 그 에이전트가 고객의 완전한 승인과 통제 아래 움직이는지 알 수 없고, 에이전트가 잘못 거래하거나 지시를 넘어 거래하면 누가 책임지는지도 불분명하다고 짚었다. 그래서 MAS는 SAFR(Safeguards for Agentic Finance at Runtime)의 새 단계에서 고객 에이전트와 금융기관 사이의 know your agent 프로토콜 개발을 지원하겠다고 밝혔다. 교환할 정보는 다음 네 가지다.
+
+- 에이전트가 누구이며 누구를 대리하는가
+- 어떤 권한을 받았는가
+- 어떤 mandate 아래에서 움직이는가
+- 출처(provenance)와 신뢰성에 어떤 보증이 있는가
+
+금융기관은 이 정보로 에이전트에 허용할 조건과 범위를 정하고, 에이전트 접근 전용 보안 채널을 열 수 있다고 설명했다. MAS와 Future of Finance Institute는 AI 에이전트와 programmable money를 결합해 시험하는 sandbox(Agentic Money Sandbox)도 만든다. 정해진 권한과 한도 안에서 에이전트가 토큰화 예금이나 스테이블코인 같은 디지털 화폐로 거래하는 방식을 시험하는 환경이다. 첫 사용 사례에 에이전트가 시작하는 결제와 자금관리가 들어가며, 연설은 결제 사례에서 참여 은행이나 결제 사업자가 거래 실행 전에 에이전트의 신원과 권한을 확인하고 위험 통제를 적용한다고 설명했다. 발표된 계획이며, 2026-11-29 대조한 연설과 보도자료에는 프로토콜 사양과 일정이 없다.
+
+카드와 결제 네트워크는 각자의 프로토콜을 이미 내놓았다. Visa Trusted Agent Protocol, Mastercard Verifiable Intent와 Ant International Agentic Mobile Protocol이다. 협력 보도자료는 세 프로토콜의 기능을 설명하지 않는다. 그중 Mastercard가 관리하는 공개 사양인 Verifiable Intent의 사이트는 이를 사용자가 승인한 범위에 AI 에이전트의 행동을 암호학적으로 묶는 권한 증명으로 정의하므로, 에이전트 신원 확인보다 승인 기록 쪽에 가깝다(해석). 세 회사는 2026-09-10 보도자료에서 네트워크, 지갑, 에이전트 플랫폼과 마켓플레이스의 에이전트 온보딩과 식별을 돕는 KYA 상호운용 프레임워크 협력을 시작해 공통 원칙을 향한 기회를 모색하겠다고 밝혔다. 협력 항목은 각 에이전트를 검증된 운영자, 카드 보유자나 기업에 연결하는 네트워크 간 운영자 추적성, 공통 인증 요건, 지속적인 거래 모니터링 세 가지다. SAFR를 바탕으로 MAS가 소집한 업계 플랫폼 BuildFin.ai를 통해 싱가포르 결제 생태계의 에이전트 검증, 책임과 위험 관리에 대한 공통 접근을 추진한다고도 했다. 협력의 시작이며 단일 표준에 합의했다는 뜻은 아니다.
+
+AP2의 mandate가 사용자 지시를 남기는 기록이라면, KYA는 거래 상대가 그 에이전트의 운영 주체와 위임 범위를 받아 보는 장치다(해석). 사업 적용 제안: 에이전트 주문을 받는 서비스는 사람 고객의 본인 확인과 별도로 에이전트의 운영 주체, 대리 대상과 권한 범위를 무엇으로 확인할지 정한다. 표준이 정해지기 전에는 특정 네트워크의 프로토콜 지원을 모든 에이전트 확인으로 보지 않는다.
+
 ## 에이전트 참여 정책과 수익구조를 구분한다
 
 외부 에이전트의 접근 허용은 기술적 식별, 고객 승인, 서비스 제공자의 참여 정책을 따로 확인해야 한다. Amazon의 2025년 Comet 관련 공식 입장은 제3자 구매 대행 서비스가 공개적으로 동작하고 제공자의 참여 결정을 존중해야 한다고 설명한다. 이는 당사자의 정책 입장이지, 특정 에이전트가 안전하지 않다는 독립 검증이나 모든 접근 제한의 경제적 원인을 입증하는 자료는 아니다.
@@ -124,6 +139,11 @@ AP2(2025-09-17 발표)는 사용자 지시를 암호 서명한 mandate로 남긴
 - [Stripe helps Muse, Meta’s new personal AI agent, shop across the internet with Link — Stripe](https://stripe.com/newsroom/news/stripe-helps-meta-muse-shop-with-link) — 2026-09-08 발표. Link 가맹점과 그 밖의 가맹점의 결제 경로, 채팅 화면의 총액 승인을 2026-10-20 대조
 - [Put Gemini to work for you — Google, Josh Woodward](https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/) — 2026-11-17 게시, 2026-11-21 제공 국가와 모델, AP2 결제, 카드 토큰, 지출 상한, 구매 전 확인, Wallet 영수증과 사이트 인계 서술 대조
 - [Powering AI commerce with the new Agent Payments Protocol (AP2) — Google Cloud, Stavan Parikh, Rao Surapaneni](https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol) — 2025-09-17 발표, 2026-11-21 Intent Mandate와 Cart Mandate, 사람이 있는 구매와 없는 위임의 흐름 대조. 사양 저장소는 열지 않음
+- [Advancing the Future of Finance: From Foundation to Scale — Monetary Authority of Singapore, Chia Der Jiun](https://www.mas.gov.sg/news/speeches/2026/keynote-address-by-md-at-the-singapore-fintech-festival-2026) — 2026-11-19 싱가포르 핀테크 페스티벌 기조연설, 2026-11-29 금융기관의 상황, know your agent 정보 항목, 전용 채널과 sandbox 결제 사례 대조
+- [MAS and Future of Finance Institute Set Out Initiatives in Support of National AI Missions for Financial Services — Monetary Authority of Singapore](https://www.mas.gov.sg/news/media-releases/2026/mas-and-future-of-finance-institute-set-out-initiatives-in-support-of-national-ai-missions) — 2026-11-18 발표, 2026-11-29 Agentic Money Sandbox의 범위와 첫 사용 사례 대조
+- [Ant International, Mastercard and Visa initiate collaboration on know-your-agent interoperability to scale agentic commerce — The Asian Banker](https://www.theasianbanker.com/press-releases/ant-international-mastercard-and-visa-initiate-collaboration-on-know-your-agent-interoperability-to-scale-agentic-commerce) — 2026-09-10 보도자료의 The Asian Banker 재배포본, 2026-11-29 세 회사의 기존 프로토콜, 협력 항목과 BuildFin.ai 연결 대조
+- [Verifiable Intent](https://verifiableintent.dev) — 2026-11-29 사용자가 승인한 범위에 에이전트 행동을 묶는 정의 확인(검증 단계에서 대조)
+- [Verifiable Intent — GitHub, agent-intent](https://github.com/agent-intent/verifiable-intent) — 2026-11-29 README의 Mastercard 관리 표기 확인(검증 단계에서 대조)
 - 사용자 제공 GeekNews 알림(2026-11-19): Google Gemini 개인 비서 Tasks 무료 제공. 학습 계기이며 게시물 번호는 확인하지 못했다
 - [Shopify Help Center, Shopify agentic storefronts](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts)
 - [Shopify, Carts and checkout for agents](https://shopify.dev/docs/agents/carts-and-checkout)

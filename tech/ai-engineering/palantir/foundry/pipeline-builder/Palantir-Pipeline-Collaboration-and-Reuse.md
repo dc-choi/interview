@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, pipeline-builder, data-engineering]
 status: done
-verified_at: 2026-11-09
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Pipeline Builder 협업과 재사용 계약"]
 ---
@@ -48,7 +48,9 @@ Subgraph input은 필요한 column을 정의하고, 빈 input은 필요한 colum
 
 Color group, folder, hidden node와 text node는 탐색을 돕는다. Hidden edge는 점선으로 남고 숨긴다고 실행이 제외되지 않는다. Folder 삭제는 안의 node도 지운다. Color assignment는 copy/paste에 보존된다. Search/replace는 column/reference/RID/constant/schema 등 범위를 선택하고 replacement preview와 제외 대상을 검토한다.
 
-Color-group 안내는 Cmd/Ctrl+D를 duplicate로, tips 안내는 child selection으로 설명해 shortcut이 상충한다. 실제 Hotkeys UI를 확인하며 이 문서는 어느 쪽도 공통 보장으로 고정하지 않는다. Pseudocode는 시각적 표현이며 특정 언어 문법이나 code editing 기능이 아니다.
+Color-group 안내는 Cmd/Ctrl+D를 duplicate로, tips 안내는 child selection으로 설명해 shortcut이 상충한다. 실제 Hotkeys UI를 확인하며 이 문서는 어느 쪽도 공통 보장으로 고정하지 않는다. Pseudocode는 시각적 표현이며 특정 언어 문법이나 code editing 기능이 아니다. 2026-11-29 수집한 transform 문서 기준, collapsed board와 pseudocode 중 고른 보기는 개인 보기 설정이며 바꾸면 Palantir platform 전체에서 내 보기가 함께 바뀐다. Join, union과 LLM node는 pseudocode 설정과 관계없이 기존 형태로 보이므로 graph 전체가 한 형식으로 바뀐다고 보지 않는다.
+
+Nested expression 안의 expression을 다른 것으로 바꾸면 기본으로 앞서 채운 field와 값이 지워진다. 옆의 Reuse values를 고르면 이전 값을 새 expression으로 복사한다. 복사된 값이 새 expression의 인자 의미와 맞는지는 교체 뒤 preview로 확인한다(운영 권고).
 
 AI generate는 선택한 node 뒤에 prompt로 새 transform node를 만들고, AI explain은 선택한 node나 transform board의 논리를 글로 요약한다. AIP regex helper는 regex 함수의 pattern을 prompt로 생성하며 Apply 뒤 graph의 preview로 결과를 확인하라고 안내한다. AI FDE는 pipeline 링크를 resource로 받아 node 추가를 지시받는 별도 application이다. 이 도구 설명은 2026-11-09 수집한 tips 개정본 기준이며 실제 생성 결과는 시험하지 않았다. 원문은 regex helper 외의 검토 절차를 적지 않으므로, 생성된 node를 일반 편집과 같이 preview, unit test와 proposal로 검토하는 것은 운영 권고다.
 
@@ -72,6 +74,7 @@ AI generate는 선택한 node 뒤에 prompt로 새 transform node를 만들고, 
 - [Palantir Pipeline Builder, navigation](https://www.palantir.com/docs/foundry/pipeline-builder/navigation)
 - [Palantir Pipeline Builder, subgraphs](https://www.palantir.com/docs/foundry/pipeline-builder/subgraphs)
 - [Palantir Pipeline Builder, tips-and-tricks](https://www.palantir.com/docs/foundry/pipeline-builder/tips-and-tricks)
+- [Palantir Pipeline Builder, transforms-transform-data](https://www.palantir.com/docs/foundry/pipeline-builder/transforms-transform-data)
 - [October 21, 2026, Abandoning an autosave conflict no longer discards edits from other tabs — Palantir release notes](https://www.palantir.com/docs/foundry/announcements/release-notes/2026/#7bf38969d1cf68c9435180d88bc895c9a5e3db35704260ec4f8607a705e62722)
 - [October 26, 2026, Package and reuse pipeline logic with subgraphs in Pipeline Builder — Palantir release notes](https://www.palantir.com/docs/foundry/announcements/release-notes/2026/#32ec54b9-ac2b-4948-91f5-070c3d3e702b)
 
