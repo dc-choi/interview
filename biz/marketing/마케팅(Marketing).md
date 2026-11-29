@@ -22,6 +22,7 @@ aliases: ["Marketing", "마케팅"]
 - [x] [[Marketing-Review-Criteria|마케팅 산출물의 검토 기준과 검토 병목]] — 리더 검토의 병목, 과거 코멘트에서 꺼낸 기준, 설문과 경영진 보고용 기획서 점검표, 검토 에이전트의 일치도 확인
 - [x] [[Affiliate-Marketing|제휴 마케팅]] — CPC와 CPA, 적격 성과와 정산 수익의 구분, 쿠팡 파트너스의 표시 기준과 제재
 - [x] [[Marketing-Fundamentals|마케팅, 브랜딩, 광고와 홍보 기초 (PR의 관계 관리, 브랜드와 제품 통합의 구분, STP, 4P, Customer Journey)]]
+- [x] [[Mere-Exposure-and-Mental-Availability|단순 노출 효과와 정신적 가용성]] — 반복 노출과 호감의 역U자 관계, 부정적 첫인상의 증폭, 인지도와 구별되는 구매 상황의 떠오름, 익숙한 제품을 산다는 주장의 범위
 - [x] [[Customer-Messaging-and-Buying-Roles|고객 상황과 구매 역할별 메시지]] — 목표 고객군 안의 공통 가치, 두 번째 미팅의 맞춤 설명, 구매 이유와 도입 우려, 구매 참여자별 확인 자료
 - [x] [[GTM-Strategy|Go-to-Market 전략과 유입, 체험 물량 역산]] *(→ product-strategy/)*
 - [x] [[Content-Marketing|콘텐츠 마케팅]] — 작은 유입의 전환 검증, 경험 콘텐츠와 무료/유료 제공 범위, 추천 채널
