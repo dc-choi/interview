@@ -81,3 +81,4 @@ const jsonLd: WithContext<Product> = {
 
 - [[NextJS-Scripts-and-Third-Party]]
 - [[NextJS-Data-Security]]
+- [[Naver-Structured-Data-Overview]]

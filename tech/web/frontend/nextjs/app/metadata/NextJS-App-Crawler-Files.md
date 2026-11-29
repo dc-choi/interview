@@ -113,3 +113,4 @@ alternates.languages:{es:URL,de:URL}는 root/about/blog 각각의 번역 URL을 
 - [[NextJS-App-Route-Handlers]]
 - [[NextJS-App-Revalidation]]
 - [[NextJS-App-Offline]]
+- [[Naver-Crawl-Requests-and-Feeds|네이버 수집 요청과 RSS, 사이트맵 제출]] — 네이버가 받는 사이트맵 크기(10MB 미만)와 URL 범위

@@ -131,3 +131,4 @@ POST 처리 후 303으로 결과 페이지를 GET하게 하는 PRG는 새로고�
 - [[Idempotency|HTTP 멱등성과 재시도]]
 - [[Rate-Limiting|Rate Limiting과 429]]
 - [[Auth-Method-Selection|인증 방식 선택]]
+- [[Naver-HTTP-Status-and-Error-Pages|네이버 검색과 HTTP 응답 코드, 오류 페이지]]

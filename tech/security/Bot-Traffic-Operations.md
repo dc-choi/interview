@@ -160,4 +160,5 @@ Google의 `siteverify` 방식에서는 클라이언트가 받은 토큰을 백�
 - [[HTTP-Caching|HTTP 캐싱과 조건부 요청]]
 - [[External-Collection-Pipeline-Reliability|외부 수집 파이프라인 (수집기 쪽 robots.txt 처리)]]
 - [[SEO-Google-Naver-Operations|Google과 네이버 SEO 운영]]
+- [[Naver-Robots-and-Crawler-Access|네이버 검색로봇 접근 (Yeti, Ads-Naver, Blueno의 robots.txt 처리와 역 DNS 확인)]]
 - [[WAF-Bot-Control|AWS WAF Bot Control]]
