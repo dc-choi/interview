@@ -145,6 +145,7 @@ aliases: ["Toxic Org Detection", "독성 조직 판별", "컬처 다크 패턴",
 
 ## 관련 문서
 - [[Team-Attrition-Resilience|팀 이탈 회복력 — 정서적 네트워크 의존의 반대 축(채용 시스템 신뢰)]]
+- [[Quiet-Firing|조용한 해고 — 남기 어렵게 만들고 떠나는 일을 본인 선택처럼 보이게 하는 반대 방향의 구조]]
 - [[Community-Dark-Patterns|커뮤니티, 프로덕트 다크 패턴 (같은 메커니즘의 프로덕트 버전)]]
 - [[Startup-Is-Not-Kindergarten|스타트업은 유치원이 아니다]]
 - [[Startup-Founder-Antipatterns|스타트업 대표의 안티패턴 16가지]]

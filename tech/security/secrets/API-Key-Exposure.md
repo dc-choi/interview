@@ -1,7 +1,7 @@
 ---
 tags: [security, secrets, api-key, least-privilege, payment, byok, llm]
 status: done
-verified_at: 2026-11-10
+verified_at: 2026-11-29
 category: "보안(Security)"
 aliases: ["API Key Exposure", "연동키 노출", "API 키 노출", "Integration Credential Exposure", "BYOK 키 노출", "Distillation Attack", "증류 공격"]
 ---
@@ -22,6 +22,7 @@ aliases: ["API Key Exposure", "연동키 노출", "API 키 노출", "Integration
 ## 노출 지점
 
 - 클라이언트 노출: 서버 전용 시크릿 키를 프런트엔드 번들, 모바일 앱, HTML에 넣으면 사용자가 곧 열람자가 된다. 결제 연동은 보통 클라이언트에 노출해도 되는 키(결제창 호출용)와 서버에만 두는 키(승인, 조회용)를 나눈다. 이 구분을 어기고 서버 키를 클라이언트에 두면 노출된다.
+- LLM 호출의 클라이언트 노출: 웹 페이지의 JavaScript가 공급자 API를 직접 부르게 만들면 키가 페이지 소스와 개발자 도구의 네트워크 요청에 그대로 보이고, 방문자는 그 키를 다른 도구에 넣어 키 주인의 계정으로 호출할 수 있다. Anthropic TypeScript SDK는 비밀 자격증명의 노출을 막으려고 브라우저 실행을 기본으로 끄고 `dangerouslyAllowBrowser`를 명시해야 켠다(2026-11-29 README 확인). 운영자 키로 서비스하려면 서버나 서버리스 함수가 키를 붙여 대신 호출하고 브라우저에는 결과만 돌려준다. 그 중계 경로에도 사용자별 호출 한도와 입력 길이 제한을 두어야 공개 페이지가 무제한 과금 창구가 되지 않는다(적용 제안, [[Rate-Limiting|Rate limit]]). 바이브 코딩으로 만든 웹앱은 배포 전에 빌드 결과와 페이지 소스에서 키 문자열을 검색해 확인한다(적용 제안).
 - 버전 관리, 로그, URL: Git 히스토리 평문, 접근 로그의 쿼리스트링, 리퍼러 헤더로 새어 나간다. 저장과 주입 계층의 방어는 [[Secret-Management|시크릿 관리]]에서 다룬다.
 - 서드파티 경계: 연동을 맡긴 외부 플랫폼이나 가맹점 쪽에서 키가 새면, 키 발급자 시스템은 멀쩡해도 그 키가 가리키는 데이터가 열린다.
 - 사용자 키를 맡는 서비스(BYOK): 사용자가 공급자에게서 발급받은 키를 저장해 대신 쓰는 서비스가 뚫리면, 공격자는 그 키의 권한과 과금 노출을 그대로 얻고 비용은 키가 연결된 사용자 계정에 청구될 수 있다. 통제와 사고 후 조치는 아래 BYOK 절에서 다룬다.
@@ -49,6 +50,17 @@ aliases: ["API Key Exposure", "연동키 노출", "API 키 노출", "Integration
 탈취한 키로 보낸 요청은 인증을 통과한 정상 트래픽이라 인증 실패 로그로는 잡히지 않는다. 조회량 급증, 평소와 다른 출처, 대량 순회 같은 행위 기반 이상 탐지와 키별 rate limit이 필요하다. → [[Rate-Limiting|Rate limit]], [[Audit-Log|감사 로그]]
 
 노출이 확인되면 침입 흔적 유무와 무관하게 키를 즉시 폐기하고 회전하며, 접속 기록 전수를 분석해 영향 범위와 정보주체를 특정한다.
+
+## 운영자 키와 사용자 키: 누가 사용료를 내는가
+
+API 키는 프로그램이 계정 주인으로 모델을 호출하고 사용료를 그 계정에 청구하게 하는 자격증명이다. 그래서 AI 기능을 남에게 제공할 때 어느 쪽의 키로 호출하는지가 곧 비용 설계가 된다(해석).
+
+| 방식 | 비용 | 운영자가 맡는 일 |
+|---|---|---|
+| 운영자 키 하나로 모든 요청 처리 | 사용자 전체의 사용량을 운영자가 부담한다. 모든 사용자에게 같은 조건으로 열 수 있다 | 사용자별 한도, 목적 밖 사용과 남용 탐지, 공급자 쪽 지출 한도 |
+| 사용자가 자기 키를 넣는 방식(BYOK) | 쓴 만큼 각 사용자가 부담하고 쓰지 않은 사용자는 내지 않는다 | 맡은 키의 저장, 폐기와 사고 대응(아래 BYOK 절) |
+
+한 강의 사례는 수업용 AI 튜터를 강사의 키로 열어 모든 학생이 같은 조건으로 쓰게 하고, 비용을 감당하기 어려워지면 학생 각자의 키를 받는 방식으로 바꾸는 선택지를 들었다. 운영자 키로 시작하면 사용량이 예상보다 커질 때 옮겨 갈 경로와 그 전환을 알릴 기준을 미리 정해 둔다(적용 제안).
 
 ## 사용자 키를 맡는 서비스(BYOK)의 통제와 사고 후 조치
 
@@ -145,6 +157,8 @@ Anthropic이 밝힌 자사 대응은 API 트래픽에서 증류 패턴을 찾는
 - [Google Cloud, Best practices for managing API keys](https://docs.cloud.google.com/docs/authentication/api-keys-best-practices) — 2026-10-13 비용 피해, 사용 제한, 모니터링과 정기 교체 절차 대조
 - [토스페이먼츠, 가맹점 결제내역 4131건 조회돼…“시스템 침입은 없어” — 바이라인네트워크](https://byline.network/2026/09/0909-6/)
 - [Anthropic, API key best practices: keep your keys safe and secure](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure) — 2026-11-02 즉시 폐기, 환경별 키 분리, 지출 한도와 auto-reload 한도, Logs와 Usage 확인, GitHub secret scanning 자동 비활성화 대조
+- [anthropic-sdk-typescript README — GitHub, Anthropic](https://github.com/anthropics/anthropic-sdk-typescript) — 2026-11-29 Requirements 절에서 브라우저 실행 기본 비활성과 `dangerouslyAllowBrowser` 대조. 이 날은 이 항목만 확인했다
+- [AI Costs: Tokens, Energy, Model Choice & API Keys (Stanford CS193T Lecture 7) — YouTube, Stanford Online](https://www.youtube.com/watch?v=l07K2cdLofM) — 2026-11-19 업로드, Cynthia Bailey 강의. 계기 자료. 브라우저 코드에 넣은 키가 페이지 소스로 보이는 시연과 과금 주체 선택 사례만 사용했고, SDK 동작은 README로 대조
 - [OpenCode, Models](https://opencode.ai/docs/zen/) — 2026-11-02 Console 정의, 팀 워크스페이스의 예산과 자체 공급자 연결 대조
 - [OpenCode Console 보안 침해 공지 — X, OpenCode](https://x.com/opencode/status/2111519637049319818) — 2026-10-17 게시, 2026-11-02 fxtwitter 미러로 본문 대조
 - [Hackers hit AI coding tool OpenCode, running up charges on users' AI accounts — TechCrunch](https://techcrunch.com/2026/10/19/hackers-hit-ai-coding-tool-opencode-running-up-charges-on-users-ai-accounts/) — 보도 기준: 사용자 청구 사례, 공급자의 키 차단과 크레딧 환불, 공동창업자의 영향 범위 설명

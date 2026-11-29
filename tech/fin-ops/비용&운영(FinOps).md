@@ -14,6 +14,7 @@ aliases: ["비용&운영(FinOps)", "Cost & Operations", "FinOps"]
 ## Checklist
 - [x] [[VPS-Hosting-Cost-and-Service-Boundaries|VPS 호스팅 비용과 운영 조건]] — 공유 자원, 트래픽 정책, 백업과 복원, 동일 조건의 비용 비교, GPU 임대 단가의 변형, 연결, SLA와 확보 가능성
 - [x] [[AWS-Sustainability-Measurement|AWS 환경 영향 측정]] — 탄소와 취수량의 단위, 갱신 주기, 계산 방법 버전과 내보내기 범위
+- [x] [[AI-Inference-Energy-and-Water|AI 추론의 전력과 물 사용 추정]] — 측정 경계와 중앙값의 정의, Gemini 자체 보고의 범위, 이미지, 영상, 추론 모드와 긴 입력의 배수, 비용 레버와 같은 방향의 절감
 - [x] [[SaaS-Usage-Metering|SaaS 사용량 미터링]] — API 로그 집계, 청구 단위와 고객 귀속, 지연과 누락, 업무 완료 기록의 대사
 - [x] [[Cloud-Unit-Cost|클라우드 단위 비용 (총비용과 처리 효율, 분모와 비용 범위, 완료 결과와 품질의 동시 측정)]]
 - [x] [[AWS-Cost-Allocation-Tags|AWS 비용 할당 태그 (활성화와 backfill, EKS 귀속, Cost Categories와 공유 비용 배분 결과의 범위)]]

@@ -150,3 +150,4 @@ STE 사전은 영어 단어 목록이라 승인 어휘 제한은 한국어 응�
 - [[Claude-Code-Customization|Claude Code 커스터마이즈 (출력 스타일)]]
 - [[Tech-Writing-Craft|개발자 글쓰기 (모호함을 수치로, 전문용어 풀이)]]
 - [[LLM-Assisted-Editing|LLM을 활용한 글 교정 워크플로우 (AI 문체 패턴)]]
+- [[Agent-Output-Comprehension|에이전트 출력을 이해하는 형식 (ELI5와 STE의 순서, 자료 유형별 칸)]]

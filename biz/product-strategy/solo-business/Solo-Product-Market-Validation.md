@@ -94,6 +94,8 @@ Buffer의 초기 실험은 소개와 이메일 신청에 요금 선택 단계를
 
 적용 제안: 공고 등록, 첫 유효 지원, 실제 채용과 다음 채용 주기의 재등록을 나누어 측정한다. 기능 사용률 상승은 해당 기능의 채택을 보여줄 뿐, 실제 채용이나 반복 가치까지 증명하지 않는다. 지역별로 결과를 나누고 기존 이용 경험을 해치는지 함께 확인한다. 단순한 변경 전후 비교만으로 기능의 인과 효과를 확정하거나 한 지역의 결과를 전체 시장에 일반화하지 않는다.
 
+사례: 한 개발자는 본업과 병행하며 농구 경기 매칭 앱을 만들어 전국 코트 1,816곳을 넣고, 즐겨찾기, 검색, 지도 선택과 직접 등록으로 코트를 고르는 흐름까지 구현했지만, 수억 원을 들이고도 수익이 거의 없다고 밝혔다(자기 보고). 써 본 사람들이 좋다는 것은 알면서도 앱에 와서 함께할 사람이 없으면 떠난다고 진단했다. 그의 진단으로는 사용자가 원한 것이 앱 기능보다 언제든 경기를 할 수 있을 만큼 사람이 모인 상태였다. 사용 데이터로 확인한 결과는 아니지만, 이 진단이 맞다면 등록한 코트 수 같은 공급 데이터는 매칭 성사를 대신하지 못한다(해석). 그가 세운 대응은 경기가 없어도 혼자 쓸 이유를 AI 기능으로 만들어 머물게 하는 것이다. Chris Dixon은 2015-01-31 글에서 처음에는 혼자 써도 쓸모 있는 도구로 사용자를 모으고 시간이 지나며 네트워크 참여로 옮기는 방식을 설명하고, 도구가 초기 임계 규모에 닿도록 돕는다고 했다. 같은 글은 Facebook과 Twitter처럼 혼자 쓰는 도구 없이 시작한 네트워크도 있다고 적는다. 적용 제안: 혼자 쓰는 기능의 재사용과 매칭 성사를 따로 측정하고, 도구 사용이 네트워크 참여로 넘어가는지 지역과 시간대별로 확인한다. 도구 사용이 늘었다고 매칭 문제가 풀렸다고 보지 않는다.
+
 ### 사용자가 공유하는 경로와 배포 비용을 함께 검증한다
 
 핵심 기능이 같아도 사용자가 결과를 전달할 수 있는 장소에 따라 가치 경험과 획득 경로가 달라진다. YouTube는 동영상과 재생목록을 다른 웹사이트나 블로그에 삽입할 수 있게 한다. 다만 업로더가 삽입을 막을 수 있고 연령 제한 영상은 대부분의 외부 사이트에서 재생되지 않으므로, 외부 배포 기능의 존재를 모든 콘텐츠의 배포 가능성으로 확대하지 않는다(2026-11-04 공식 도움말 확인).
@@ -234,6 +236,8 @@ Roast Room의 공개 README는 선택지, 사업 수치, 제약과 성공 조건
 - [How Superhuman Built an Engine to Find Product-Market Fit — First Round Review](https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/)
 - [하드코딩에서 플랫폼까지, 현장결제 실험루프 — 당근 팀](https://www.youtube.com/watch?v=qM6AC_Nyxgw)
 - [당근알바 건설업, PMF 탐색기 — 당근 팀](https://www.youtube.com/watch?v=YP0m2YfZec0) — 2026 당근 빌더 밋업, 카테고리와 지역별 매칭 조건 개선 사례
+- [알려줘도 사업에 9억 박은 이유. — YouTube, 오제이 튜브 OJ Tube](https://www.youtube.com/watch?v=h4ERFj5rWig) — 2026-11-28 업로드, 2026-11-29 음성 인식 전사 전체 확인. 농구 매칭 앱의 이탈 진단과 대응 계획, 투자 금액(본문은 몇억 원, 제목은 9억 원)과 수익은 자기 보고. 설명란은 같은 운영자의 유료 강의를 홍보한다
+- [Come for the tool, stay for the network — cdixon.org, Chris Dixon](https://cdixon.org/2015/01/31/come-for-the-tool-stay-for-the-network/) — 2015-01-31 게시, 2026-11-29 혼자 쓰는 도구에서 네트워크로 옮기는 전략, 초기 임계 규모의 역할과 도구 없이 시작한 네트워크의 예외 확인
 - [당근의 실험 문화는 어떻게 자리 잡았을까 — 당근 팀](https://careers.daangn.com/blog/post/당근-실험-문화-pm-데이터/) — 전후 비교의 인과 추론 한계, 가드레일 지표와 지역별 실험
 - [Idea to Paying Customers in 7 Weeks: How We Did It — Buffer, Joel Gascoigne](https://buffer.com/resources/idea-to-paying-customers-in-7-weeks-how-we-did-it/)
 - [Courtland of Indie Hackers on Acquired — Indie Hackers Podcast](https://www.indiehackers.com/podcast/185-courtland-of-indie-hackers-on-acquired)

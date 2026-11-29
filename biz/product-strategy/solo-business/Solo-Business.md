@@ -12,7 +12,7 @@ aliases: ["Solo Business", "1인 사업", "1인 제품"]
 ## 목차
 
 - [x] [[Solo-Product-Opportunity-Discovery|1인 제품 기회 발견]]
-- [x] [[Solo-Business-Types|1인 사업의 유형별 문서 (business-types/ 폴더 인덱스)]] — 1인 소프트웨어 사업의 유형과 순서, 도메인 전문성 자동화 사업, 유형별 첫 수익 경로와 실패 패턴, 기존 가게 인수, 대표의 시간에 묶인 서비스 사업, 1인 게임의 범위
+- [x] [[Solo-Business-Types|1인 사업의 유형별 문서 (business-types/ 폴더 인덱스)]] — 1인 소프트웨어 사업의 유형과 순서, 도메인 전문성 자동화 사업, 유형별 첫 수익 경로와 실패 패턴, 기존 가게 인수, 대표의 시간에 묶인 서비스 사업과 프리랜서, 1인 기업의 구분, 1인 게임의 범위, 미니앱 플랫폼 출시와 노출 단계
 - [x] [[Solo-Product-Market-Validation|1인 제품 시장 검증과 접수 용량]]
 - [x] [[Solo-Seller-Execution-Lessons|1인 판매자의 실행 원칙]] — 시작 구조, 하루 단위 목표, 판매 숫자로 고치기, 실패에서 배운 순서
 - [x] [[Solo-Seller-Execution-Lessons-AI-Automation|1인 판매자의 AI 활용과 자동화 경계]]

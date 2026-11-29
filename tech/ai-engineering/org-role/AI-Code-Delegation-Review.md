@@ -96,6 +96,8 @@ AI 버그 수정 지침은 사소하지 않은 결함의 재현 시도, 수정 �
 
 태그 수는 사용량의 하한으로 읽는다. LWN의 7.2 개발 통계(2026-08-17)는 `Assisted-by` 태그가 붙은 변경이 7.1의 301건에서 7.2의 1,111건(전체의 7% 미만)으로 늘었다고 집계하면서도, 태그를 생략하는 개발자와 패치를 적용할 때 태그를 지우는 유지관리자가 있어 실제 LLM 보조 패치는 훨씬 많을 것이고 정확한 추적은 불가능할 수 있다고 적는다. 태그 비율을 AI 사용률이나 품질 지표로 쓰지 않는다.
 
+Torvalds는 아래 10월 스레드보다 앞선 2026-07-15(UTC로 보이는 MARC 보관본 표기 기준, 미국 시간으로는 7월 14일) 메시지에서도 도구 사용을 막지 않는다는 입장을 밝혔다. LLM 리뷰 도구 Sashiko를 패치 관리 도구 Patchwork와 연결하는 문제를 다룬 메일링 리스트 스레드에서, 그는 논의된 입장이 LLM 사용 전반에 반대하는 것처럼 보인다는 지적에 그것은 커널의 입장이 아니라고 답했다. 리눅스는 반AI 프로젝트가 아니며 문제가 있으면 오픈소스답게 포크하거나 떠나면 된다고 썼고, AI는 다른 도구처럼 분명히 유용한 도구이며 1년 전에는 그만큼 분명하지 않았을지 몰라도 이제는 의문의 여지가 없다고 했다. 동시에 유지관리자의 일을 늘리고 창피한 버그를 계속 찾아낸다는 점에서 아픈 도구일 수 있다고 인정하며, 해법은 LLM 도구가 유지관리자를 괴롭히는 대신 돕게 만드는 것이라고 적었다. 누구에게도 사용을 강제하지 않지만 남의 사용을 막으려는 주장은 무시하겠다는 선이다. 2024년 인터뷰에서 AI 업계를 90%는 마케팅이고 10%는 현실이라며 당분간 무시하겠다고 했던 것(The Register 보도 기준)과 비교하면, 유용성은 질문에서 빠지고 남은 질문이 경제성과 유지관리자의 부담 쪽으로 옮겨 갔다(해석).
+
 2026년 10월 LKML 스레드에서 Torvalds는 특정 작업에 AI를 쓰지 말라는 규칙을 만들지 않겠다며, 기여자에게 기대하는 것은 최선을 다하고 자기가 하는 일을 이해하는 것이고 어떤 도구를 쓰는지는 그와 거의 무관하다는 취지로 답했다(GeekNews 번역 요약 기준, lore.kernel.org 원문은 접근 차단으로 대조하지 못했다). 그 자신의 페이지 캐시 패치도 같은 경계를 보여 준다. Phoronix가 인용한 첫 개발 브랜치(`noref-filemap-read-with-llm`)의 커밋 메시지는 코드, 테스트 프로그램, 검토 항목과 소개문 초안을 자신의 지휘 아래 Claude Code로 만들었고 측정은 자기 장비에서 했다고 밝힌다. GitHub 미러의 후속 브랜치(`rcu-free-v3`)에 있는 2026-10-12 커밋 `65401f4102b9`는 `Assisted-by: LLM` 태그와 함께 측정 장비, 기준 커널, 반복 조건, 읽기당 사이클과 명령어 수, 사용자 페이지가 메모리에 없을 때 `read()`마다 예외가 한 번 더 생기는 비용까지 커밋 메시지에 적는다(2026-10-27 확인, 메인라인 병합 여부는 확인하지 않음). 리뷰 요청에 옮기면 도구 표기보다 재현 조건, 측정 결과와 알려진 비용을 남기는 쪽이 검토에 쓸모 있다(운영 제안). 패치의 기술 내용은 [[Linux-Page-Cache-Contention|페이지 캐시 참조 카운팅 경합]]을 본다. 그 문서는 이 커밋을 확인하기 전인 2026-10-16 기준이라 패치와 측정을 아직 미대조로 둔다.
 
 ## AI 리뷰의 발견량과 수정 용량
@@ -149,6 +151,8 @@ Dafny 4 튜토리얼의 절댓값 예제에서 후조건이 `0 <= y`뿐이면 �
 - [Linus Torvalds Working On A Hefty Linux Kernel Improvement With Claude Code — Phoronix](https://www.phoronix.com/news/Linus-Torvalds-Claude-Code) — 2026-10-11, 첫 개발 브랜치 커밋 메시지 인용
 - [mm/filemap: read from the page cache without folio references — GitHub torvalds/linux 미러, Linus Torvalds](https://github.com/torvalds/linux/commit/65401f4102b974df3907267e9cac2e991a0a6680) — `rcu-free-v3` 브랜치 2026-10-12 커밋, 2026-10-27 커밋 메시지 확인
 - [Linus Torvalds "AI 사용을 금지하지 않겠다. 자신이 하는 일을 이해해야 한다" — GeekNews](https://news.hada.io/topic?id=35504) — LKML 메시지의 번역 요약. lore.kernel.org 원문은 2026-10-27 접근 차단으로 미대조
+- [Re: Linking Patchwork with Sashiko? — linux-media 메일링 리스트, Linus Torvalds](https://marc.info/?i=CAHk-%3Dwi4zC%2BZe8e%2Bp3tMv8TtG_80KzsZ1syL9anBtmEh5Z40vg%40mail.gmail.com) — 2026-07-15 메시지를 2026-11-29 MARC 보관본으로 전문 대조. lore.kernel.org는 봇 확인 페이지로 열지 못했다
+- [Linus Torvalds: 90% of AI marketing is hype so 'I ignore it' — The Register](https://www.theregister.com/2024/10/29/linus_torvalds_ai_hype/) — 2024-10-29, 2024-09 Open Source Summit Vienna의 TFiR 인터뷰 인용을 2026-11-29 확인. 원 인터뷰 영상은 대조하지 못했다
 - [We promoted developers into architects without informing them — Mani Doraisamy](https://manidoraisamy.com/developer-to-architect.html) — 2026-11-21 열람 시 17시간 전 게시로 표시, 설치 로그 사례, 아키텍트 역할과 권고를 원문 대조. 개인 경험이며 Google 측 사용자 정보 제한에 관한 서술은 확인하지 않음
 - 사용자 제공 GeekNews 알림(2026-11-21): 우리는 개발자들에게 알리지도 않고 아키텍트로 승진시켰다. 학습 계기이며 게시물 번호는 확인하지 못했다
 - [\[라이브\] 공부의 위기 — YouTube, 홍정모](https://www.youtube.com/watch?v=cl421zWxxx8) — 2026-11-21 업로드, 2026-11-23 음성 인식 전사 전체 확인. 게임 엔진을 AI와 만든 경험담, AI용 코드베이스와 프레임워크에 관한 화자의 전망. 화면의 코드와 엔진은 확인하지 못함
@@ -169,3 +173,4 @@ Dafny 4 튜토리얼의 절댓값 예제에서 후조건이 `0 <= y`뿐이면 �
 - [[Code-Review-AI-Agent-Operations|에이전트 시대 코드 리뷰 운영]]
 - [[AI-Slop-Quality-Gate|AI 슬롭과 판단 관문]]
 - [[AI-Work-Output-and-Employment|AI 코드 생산과 제품 성과]] — 산출 증가 뒤 병목이 옮겨 가는 단계
+- [[Vibe-Coding-and-Agentic-Engineering#숙련 개발자의 입장은 그럴듯한 오류를 어디서 잡느냐로 갈린다|숙련 개발자의 입장과 검증 위치]] — 줄 단위 읽기, 손으로 치기, 제출자 책임, 테스트 관문

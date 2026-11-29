@@ -56,3 +56,4 @@ AWS 운영 인프라의 영향과 외부 공급자의 활동도 나눈다. Marke
 
 - [[Cloud-Unit-Cost|클라우드 단위 비용]]
 - [[AWS-Cost-Optimization|AWS 비용 최적화]]
+- [[AI-Inference-Energy-and-Water|AI 추론의 전력과 물 사용 추정]] — 요청 한 건 단위 추정치의 측정 경계와 배수

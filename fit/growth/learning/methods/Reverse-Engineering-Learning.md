@@ -142,3 +142,4 @@ Allen Gannett의 The Creative Curve(2018, 한국어판 생각이 돈이 되는 �
 - [[Career-Attitude|커리어 태도]] — 과정 중심, 사전 판단보다 실행
 - [[Own-Your-Core|코어는 직접 소유하라]] — 즉시 실행과 리스크 분산
 - [[Dreyfus-Skill-Model|드레퓌스 기술 습득 모형]] — 수파리보다 세밀한 단계 모형
+- [[First-20-Hours-Skill-Acquisition|처음 20시간 기술 습득]] — 정상급 숙련이 아니라 초보 구간을 지나는 목표와 만 시간의 구분

@@ -64,7 +64,8 @@ DeepSeek 사례를 2026-10-26 공식 가격표, 변경 이력과 모델 카드�
 엔지니어링 결정에서는 작업 난이도에 따라 티어를 분기하는 데 초점을 둔다.
 
 - **난이도 기반 라우팅**: 쉬운 작업(분류, 추출, 포맷 변환)은 저비용형, 일반 작업은 균형형, 어려운 추론, 장기 계획, 도구 다수를 쓰는 에이전트만 플래그십.
-- **단계 내 혼합**: 한 파이프라인 안에서도 단계마다 티어를 다르게. 예를 들어 라우터, 의도 분류는 저비용형으로 거르고, 최종 답변 생성만 상위 티어로.
+- **단계 내 혼합**: 한 파이프라인 안에서도 단계마다 티어를 다르게. 예를 들어 라우터, 의도 분류는 저비용형으로 거르고, 최종 답변 생성만 상위 티어로. **같은 역할 이름도 판정 기준에 따라 티어가 다르다.** 같은 출력 가드레일이라도 연속된 코드 줄 수처럼 객관적이고 모호하지 않은 규칙을 보는 검사는 저비용형으로 충분할 수 있다. 반면 답에 붙은 인용이 실제 규정 문서를 가리키고 그 내용을 뒷받침하는지 판정하는 검사는 생성 단계와 같은 수준의 해석이 필요하다. 역할 이름이 아니라 판정이 해석을 얼마나 요구하는지로 티어를 정하고 단계마다 합격선을 따로 잰다(강의 사례를 옮긴 적용 제안). 인용의 지지 여부를 검사하는 방법은 [[LLM-Hallucination-Verification|LLM 환각 유형과 검증]]에 있다.
+- **재생성 반복은 생성과 출력 검사의 지연을 곱한다**: 입력 검사, 생성, 출력 검사가 이어지고 출력 검사가 반려하면 생성으로 되돌아가는 구조에서 입력 검사는 한 번만 돌고 반복되는 것은 생성과 출력 검사다. 종단 지연은 입력 검사 지연에 (생성 지연 + 출력 검사 지연) × 시도 횟수를 더한 값이 된다. 강의 사례는 출력 검사의 반려로 생성이 여러 번 반복되는 경우가 있었다고 보고한다. 단계당 조금 느린 큰 모델도 반려가 이어지면 사용자 대기에 그 배수로 쌓이므로, 반려율과 반복 횟수의 분포를 함께 재고 반복 상한과 상한 도달 시의 처리를 둔다(해석).
 - **에스컬레이션**: 저비용형으로 먼저 시도하고 신뢰도, 검증 실패 시에만 상위 티어로 재시도. 평균 비용은 싼 티어에 수렴하고 어려운 경우만 비싸게 푼다.
 - **폴백**: 상위 티어가 가용성, 레이트리밋에 걸리면 하위 티어로 강등해 가용성을 지킨다.
 - **결정 모델 라우터**: 라우터와 의도 분류 단계는 텍스트를 생성하지 않고 미리 정한 선택지마다 확률을 돌려주는 결정 모델에 맡길 수 있다. confidence가 낮은 요청만 상위 티어나 사람에게 넘기면 위의 에스컬레이션과 바로 이어진다([[LLM-Decision-Models-Use-Cases#예시: 어디에 쓰는가|결정 모델]]). 이때 하위 모델은 단독 정확도보다 오답이 낮은 확신 구간에 모이는지가 중요하다. 틀린 사례에도 높은 확신을 내면 넘김 구간이 오답을 잡지 못한다([[LLM-Decision-Models-Calibration-Cases#애매한 구간만 상위 모델로 넘기는 구성은 보정에 달려 있다|보정과 넘김 구간 사례]]).
@@ -168,6 +169,7 @@ DeepSeek 사례를 2026-10-26 공식 가격표, 변경 이력과 모델 카드�
 - [DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression — arXiv, DeepSeek-AI](https://arxiv.org/abs/2609.19969) (2026-10-27 백본과 단계별 활성 파라미터 확인)
 - [Which Claude model should you build with? Fable, Opus, Sonnet, or Haiku — Claude Blog, Addy Osmani](https://claude.dev/blog/which-claude-model-should-you-build-with) (2026-11-09 게시, 2026-11-25 작업별 모델과 effort 표, effort 단계별 비용과 점수, 에스컬레이션 순서, 분담과 advisor 실험, 서브에이전트와 캐시 안내, 단가 확인)
 - [Claude Code Docs, Subagents](https://code.claude.com/docs/en/sub-agents) (2026-11-25 내장 Explore의 모델과 같은 이름 서브에이전트의 우선 확인)
+- [AI Costs: Tokens, Energy, Model Choice & API Keys (Stanford CS193T Lecture 7) — YouTube, Stanford Online](https://www.youtube.com/watch?v=l07K2cdLofM) — 2026-11-19 업로드, Cynthia Bailey 강의의 음성 인식 전사 전체 확인. AI 튜터의 가드레일 단계와 규정 질의응답 챗봇 사례를 판정 기준별 티어와 반복 지연 항목에 반영했다. 강의가 비교한 OpenAI 모델 표는 슬라이드에만 있어 옮기지 않음
 - [클로드 비용 40% 줄이고 결과는 더 좋게, 앤트로픽이 공개한 모델 고르는 법 — YouTube, 투더제이 TTJ](https://www.youtube.com/watch?v=H1-mQl-SY40) — 2026-11-15, 모델 선택 가이드의 학습 계기이며 수치는 원문 블로그로 대조
 - [Anthropic Platform Docs, Models overview](https://platform.claude.com/docs/en/about-claude/models/overview) (Anthropic 라인업, 티어별 가격, 2026-09-30 현재 모델 확인, 2026-10-06 재확인, 2026-10-12 Haiku 5.5 반영, 2026-11-25 Fable 5.2 단가와 API 기본 effort 확인)
 - [Introducing Claude Haiku 5.5 — Anthropic](https://www.anthropic.com/claude-haiku-5-5)

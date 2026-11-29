@@ -31,6 +31,17 @@ aliases: ["Abstraction and Structural Thinking", "추상적 사고와 구조적 
 
 추상화 수준이 너무 높으면 구체적인 문제를 풀 수 없고, 너무 낮으면 전체를 이해하기 어렵다. 수준을 정하는 것이 추상화의 핵심이다. 추상화의 목적을 먼저 정하고, 이 수준에서 반드시 알아야 할 것과 몰라도 되는 것을 가른다. 한 함수 안에서는 같은 수준의 동작끼리 모아 두면 읽기 쉽다. [[Readable-Code-Cognition]]
 
+### 막힌 문제는 줄였다가 조건을 되돌린다
+
+Claude Shannon은 1952년 Bell Labs 사내 강연 Creative Thinking에서 뛰어난 연구자가 무의식적으로 쓰는 문제 풀이 방법을 의식적으로 쓰면 더 빨리 풀 수 있다며 몇 가지를 들었다. 그 효과를 입증할 수는 없다는 단서도 스스로 달았다.
+
+- **단순화**: 본질만 남기고 나머지 조건을 지워 문제를 줄인다. 원래 문제와 닮지 않을 만큼 줄어도, 그 쉬운 문제를 풀면 해법을 다듬어 가며 원래 문제의 해법으로 돌아올 수 있는 경우가 많다고 했다.
+- **비슷한 기존 문제**: 이미 풀린 비슷한 문제와 그 해법에서 출발해, 두 문제 사이의 대응을 해법에도 옮긴다. 큰 도약 한 번보다 작은 도약 두 번이 쉽다는 이유다.
+- **다시 쓰기**: 같은 문제를 단어와 관점을 바꿔 가능한 한 여러 형태로 다시 써서 굳어진 사고의 틀에서 빠져나온다.
+- **일반화, 구조 분석, 뒤집기**: 특수한 결과를 더 넓은 경우로 넓혀 보고, 큰 도약을 작은 중간 명제 여러 개로 나누고, 목표에서 전제 쪽으로 거꾸로 풀어 본다.
+
+코드에서는 실패를 재현하는 가장 작은 입력으로 줄여 원인을 찾은 뒤 조건을 되돌리는 디버깅이 단순화의 흔한 형태다([[Debugging-Principles#문제를 작게 가두기|문제를 작게 가두기]], 연결은 이 문서의 해석). 줄이다가 문제의 핵심 제약까지 지우면 쉬운 문제의 해법이 원래 문제로 돌아오지 않으므로, 조건을 하나 되돌릴 때마다 해법이 여전히 성립하는지 확인한다.
+
 ## 구조적 사고
 
 구조적 사고는 내용을 겹치지 않고 빈틈없이 정리하는 것이다(흔히 MECE라고 부른다). 적절한 수준으로 추상화한 부분을 떼어 두면 더는 신경 쓰지 않아도 되므로 복잡성이 줄어든다.
@@ -90,12 +101,15 @@ aliases: ["Abstraction and Structural Thinking", "추상적 사고와 구조적 
 - 구조화의 네 원칙과 코드에 적용하는 방법
 - 분류, 추출, 일반화의 차이
 - 리팩터링에서 추상화, 구조화, 일반화 수준을 조정하는 방법과 의도적 중복이 나은 경우
+- 막힌 문제를 단순화했다가 조건을 하나씩 되돌릴 때 무엇을 확인하는가
 
 ## 출처
 
 - [개발자의 추상적, 구조적 사고 — kciter.so, kciter](https://kciter.so/posts/developers-abstraction-structural-thinking/)
 - [Esri, ArcGIS Pro, Robinson](https://pro.arcgis.com/en/pro-app/latest/help/mapping/properties/robinson.htm)
 - [deepsleep - 쉽다의 다형성 (PHP VS JAVA) — YouTube, 생활코딩](https://www.youtube.com/watch?v=ZXrXe_PFbUM)
+- [Creative Thinking — jamesclear.com, Claude Shannon](https://jamesclear.com/great-speeches/creative-thinking-by-claude-shannon) — 1952-03-20 Bell Labs 사내 강연의 녹취 전문. 2026-11-29 단순화, 비슷한 문제, 다시 쓰기, 일반화, 구조 분석, 뒤집기와 효과를 입증할 수 없다는 단서 확인
+- [9 Proven Thinking Systems for Achieving Better Results — YouTube, Ideas To Thrive](https://www.youtube.com/watch?v=9B8ye-yQJIA) — 2026-09-04 업로드, 2026-11-29 음성 인식 전사 전체 확인. Shannon의 단순화를 소개한 계기. 영상의 다섯 단계 절차, 조건을 하나씩 되붙인다는 표현과 세 가지 어휘로 다시 쓰기는 강연에 없는 정리라 강연 녹취 기준으로 적었다(하나씩 되돌려 확인하는 것은 본문 적용 문장의 제안)
 
 ## 관련 문서
 

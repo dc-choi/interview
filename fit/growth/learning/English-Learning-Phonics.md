@@ -29,6 +29,10 @@ aliases: ["English Learning Phonics", "영어 발음 학습법", "개발자 영�
 
 Bradlow 등의 연구에서는 일본어 모어 성인이 여러 화자의 영어 /r/와 /l/을 식별하는 지각 훈련을 받은 뒤 지각과 발화가 개선됐다. 발화 연습만이 학습의 필수 출발점이라는 주장과는 다르다. 특정 언어 집단과 소리 대립의 연구이므로 모든 한국어 학습자의 영어 능력이나 회복 기간으로 일반화하지 않는다.
 
+언어 학습의 결정적 시기를 6~10세 무렵으로 못 박는 설명도 흔하다(한 자기계발 강연의 비유). Hartshorne, Tenenbaum과 Pinker(2018)는 페이스북에서 퍼진 온라인 문법 퀴즈의 응답자 669,498명 자료를 현재 나이, 처음 노출된 나이와 경험 기간으로 나눠 모형화했다. 원어민 수준의 최종 도달에는 10~12세까지 시작해야 했지만(본문 3.4절), 문법을 배우는 능력 자체는 17.4세 무렵까지 유지되다가 그 뒤 꾸준히 떨어진다고 추정했다. 그래서 어릴 때 시작해야 원어민 수준에 이른다는 뜻이라면 6~10세 설명이 이 결과와 크게 어긋나지 않고, 그 나이를 넘으면 배우는 능력이 닫힌다는 뜻으로 넓히면 맞지 않는다(해석). 퀴즈에 스스로 응한 사람들이라 무작위 표본이 아니라는 점은 이 문서의 단서이고, 논문이 스스로 검토한 한계는 인터넷 친숙도의 나이 차, 필기 시험 방식, 모국어에 따라 다를 수 있는 궤적과 모형의 단순화 등이다.
+
+자료와 분석 방식이 새로워 신중하게 보자는 논평(Frank, 2018)이 나온 뒤, 466,607명을 더한 저자 측 후속 분석(Chen과 Hartshorne, 2021)은 청소년기 끝 무렵에 시작되는 가파른 하락을 지지했다. 같은 자료를 다시 분석한 van der Slik 외(2022)는 단일어 화자, 이중언어 화자와 이른 몰입 학습자에게는 연속적으로 줄어드는 모형이 더 잘 맞았고, 불연속 모형이 나은 비몰입 학습자와 늦은 몰입 학습자의 꺾이는 나이(18.6세, 19.0세)는 학교 교육의 효과로 볼 수 있다며 하나의 뚜렷한 결정적 시기에 반대했다(모두 초록 기준). 어느 쪽이든 문법 학습 능력의 변화를 다룬 것이므로 성인이 배울 수 없다는 뜻이 아니며, 발음과 듣기의 시기로 옮기지 않는다.
+
 ## 목적에 따라 연습을 고른다
 
 다음은 적용 예시이며, 검증된 최적 시간 배분이나 의무적인 학습 순서는 아니다.
@@ -133,6 +137,11 @@ Bradlow 등의 연구에서는 일본어 모어 성인이 여러 화자의 영�
 - [Vocabulary Demands of Television Programs — Language Learning, Webb, Rodgers (2009)](https://doi.org/10.1111/j.1467-9922.2009.00509.x) — 2026-11-23 초록에서 프로그램 수, 단어족별 포함률, 장르 편차와 우연적 학습 가능성 대조
 - [Does the effect of enjoyment outweigh that of anxiety in foreign language performance? — Studies in Second Language Learning and Teaching, Dewaele, Alfawzan (2018)](https://doi.org/10.14746/ssllt.2018.8.1.2) — 2026-11-23 초록에서 대상 수와 상관 분석 결과 대조
 - [Statistical Learning by 8-Month-Old Infants — Science, Saffran, Aslin, Newport (1996)](https://doi.org/10.1126/science.274.5294.1926) — 2026-11-23 초록에서 대상, 노출 시간과 단어 분절 결과 대조
+- [A critical period for second language acquisition: Evidence from 2/3 million English speakers — Cognition, Hartshorne, Tenenbaum, Pinker (2018)](https://doi.org/10.1016/j.cognition.2018.04.007) — 177권 263~277쪽. 2026-11-29 PubMed 초록으로 표본 수, 모형과 17.4세 추정 대조. PMC 공개 본문은 WebFetch로 열어 3.4절의 10~12세 시작 나이 결과와 저자가 든 한계를 확인했다(로컬 사본은 차단되어 저장하지 못함)
+- [Cognitive scientists define critical period for learning language — MIT News](https://news.mit.edu/2018/cognitive-scientists-define-critical-period-learning-language-0501) — 2018-05-01 발표. 2026-11-29 페이스북 퀴즈로 모은 표본, 669,498명과 약 10세까지 시작해야 원어민 수준의 문법에 이른다는 저자 발언 대조
+- [Critical Period Claim Revisited: Reanalysis of Hartshorne, Tenenbaum, and Pinker (2018) Suggests Steady Decline and Learner-Type Differences — Language Learning, van der Slik, Schepens, Bongaerts, van Hout (2022)](https://doi.org/10.1111/lang.12470) — 72권 1호 87~112쪽(온라인 2021-09-07). 2026-11-29 OpenAlex에 실린 초록과 Crossref 서지 확인, 본문 미열람
+- [More evidence from over 1.1 million subjects that the critical period for syntax closes in late adolescence — Cognition, Chen, Hartshorne (2021)](https://doi.org/10.1016/j.cognition.2021.104706) — 214권 104706. 2026-11-29 PubMed 초록으로 추가 표본과 결론, Frank(2018) 논평의 인용 대조. 논평 원문은 열지 않았다
+- [성공하는 법, 이것 말고는 없습니다(추석 북토크 마인드셋 스페셜) — YouTube, 북토크](https://www.youtube.com/watch?v=RCNwWpVaay4) — 2025-10-08 업로드, 2026-11-29 음성 인식 전사 전체 확인. 6~10세 결정적 시기 설명의 출처이며 근거를 제시하지 않는다
 - [Using shadowing with mobile technology to improve L2 pronunciation — Journal of Second Language Pronunciation, Foote, McDonough (2017)](https://doi.org/10.1075/jslp.3.1.02foo) — 2026-11-23 초록에서 인원, 기간, 빈도와 평가 항목별 결과 대조
 - [단 60일, 영어로 말하게 해드립니다 (궁극의 스피킹 플랜) — YouTube, 세라 잉글리쉬 Sarah English](https://www.youtube.com/watch?v=6DgwJBzyvvk) — 2026-08-14 업로드, 2026-11-18 음성 인식 전사 전체 확인. 문장 구조 진단 문항과 구조, 예문, 쉐도잉, 숙어로 잇는 연습 순서의 출처. 60일 향상 배수와 성격 유형별 적합성 주장, 수업과 교재, 도구 홍보는 넣지 않음
 - [교포소리 듣는 영어회화 공부법 11개 개꿀팁 (과학적으로 검증됨) — YouTube, 강병준](https://www.youtube.com/watch?v=bx6nLvW0brM) — 2026-09-24 업로드, 2026-11-23 음성 인식 전사 전체 확인. 고빈도 어휘 우선, 카드 구성, 자막 순서와 쉐도잉 뒤 발음 연습 순서의 출처. 매일 10분 쉐도잉으로 모두 크게 나아졌다는 설명은 원 연구의 조건과 결과로 고쳐 적었고, 6개월 안에 유창해진다는 기간, 영어 발음 기호가 44개라는 수와 유료 단어 카드 소개는 넣지 않음

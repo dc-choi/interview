@@ -1,7 +1,7 @@
 ---
 tags: [ai, ontology, knowledge-graph, data-model, entity-resolution, palantir, graph-database]
 status: done
-verified_at: 2026-11-09
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Ontology and Knowledge Graph", "온톨로지와 지식 그래프", "Palantir Foundry Ontology", "팔란티어 온톨로지", "Actionable Ontology"]
 ---
@@ -37,6 +37,8 @@ W3C OWL 2는 대상을 개체(individual), 종류를 클래스, 관계를 속성
 ## 온톨로지와 지식 그래프의 차이
 
 친족 호칭으로 보면 구분하기 쉽다. 아버지의 형은 큰아버지라는 규칙이 온톨로지이고, 어떤 사람의 큰아버지가 누구라는 사실이 지식 그래프다. 규칙이 있으면 아버지와 그 형에 대한 사실만으로 큰아버지 관계를 추론할 수 있다. OWL 2는 부모의 부모를 조부모로 정의하는 property chain 공리를 제공하고, reasoner가 명시되지 않은 관계를 계산한다.
+
+기술 논리(description logic)에서는 규칙 쪽을 TBox(terminological box), 사실 쪽을 ABox(assertional box)라 부르고 둘을 합쳐 지식 베이스라 한다. 교재는 TBox를 데이터베이스 스키마처럼 영역의 구조를 담는 부분으로, ABox를 데이터베이스 인스턴스처럼 구체적인 상황의 사실을 담는 부분으로 설명한다. 관계형 DB에 대응하면 행 데이터가 ABox에, 테이블의 뜻과 제약, 추론 규칙까지 정한 스키마가 TBox에 가깝다(대응 해석). 다만 TBox의 공리는 DB 제약처럼 어긋난 데이터를 거부하지 않고 추론과 모순 판정의 근거로 쓰이므로, 쓰기를 막는 검사는 아래 [[#검사 수단|검사 수단]]에서 따로 다룬다.
 
 | 구분 | 온톨로지 | 지식 그래프 |
 |---|---|---|
@@ -79,6 +81,7 @@ RETURN peer.riderId
 ## 검사 수단
 
 - OWL은 열린 세계 가정(open world assumption)을 따른다. 문서에 없는 사실을 거짓으로 보지 않고 아직 모르는 것으로 본다. W3C는 OWL 2가 구문 적합성을 검사하는 스키마 언어가 아니라고 밝힌다. 필수 관계 누락 같은 검증은 별도 수단이 맡는다.
+- 정의역과 치역(`rdfs:domain`, `rdfs:range`) 선언도 OWL에서는 위반을 막는 검사가 아니다. W3C OWL 2 입문서는 domain과 range 문이 지식에 대한 제약이 아니라 reasoner가 지식을 더 추론하게 하는 문장이라고 설명한다. 발주서의 승인권자 관계에 치역을 사람으로 두고 창고를 승인권자로 연결하면 reasoner는 오류를 내지 않고 그 창고를 사람으로 추론한다. 그 창고가 건물 클래스의 개체로 단언(또는 다른 공리로 추론)돼 있고 사람과 건물을 서로소(disjoint) 클래스로 선언해 두었을 때만 모순으로 드러난다(OWL 의미론에 따른 해석). 쓰기 전에 막아야 하면 아래 SHACL의 `sh:class`처럼 값이 특정 클래스의 인스턴스인지 보는 조건이나 애플리케이션 검사를 둔다.
 - RDF 그래프는 SHACL로 검증한다. 조건을 담은 shapes graph로 data graph를 검사하고, 적합 여부와 위반 결과를 validation report로 받는다.
 - Neo4j는 식별자 속성에 property uniqueness constraint를 둘 수 있다. 관계 유형별 출발, 도착 노드의 레이블은 Cypher 25의 graph type(Enterprise Edition)으로 강제할 수 있다. 2026.02에 preview로 도입되어 2026.06에 GA가 되었다(2026-10-12 Cypher Manual 기준). 충돌하는 기존 데이터를 고쳐야 설정할 수 있고, graph type이 제약하지 않은 데이터는 계속 추가할 수 있다. 정의하지 않은 관계명이 늘어나는 것은 허용 목록에 없는 (레이블, 관계 유형, 레이블) 조합을 찾는 검사 질의로 잡는다.
 
@@ -162,8 +165,10 @@ SQL/PGQ는 ISO SQL 표준의 속성 그래프 질의 부분이며, Oracle AI Dat
 - [Palantir, Object permissioning](https://www.palantir.com/docs/foundry/object-permissioning/overview/)
 - [Palantir, Ontology permissions](https://www.palantir.com/docs/foundry/object-permissioning/ontology-permissions)
 - [Palantir, Merge scenarios](https://www.palantir.com/docs/foundry/ontology/merge-scenario)
-- [W3C, OWL 2 Web Ontology Language Primer (Second Edition)](https://www.w3.org/TR/owl2-primer/)
-- [W3C, Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/)
+- [W3C, OWL 2 Web Ontology Language Primer (Second Edition)](https://www.w3.org/TR/owl2-primer/) — 2026-11-29 4.6절과 4.8절의 domain, range 추론과 제약이 아니라는 설명 대조
+- [W3C, Shapes Constraint Language (SHACL)](https://www.w3.org/TR/shacl/) — 2026-11-29 `sh:class` 조건과 위반 결과 대조
+- [An Introduction to Description Logic — Cambridge University Press, Franz Baader, Ian Horrocks, Carsten Lutz, Uli Sattler](https://assets.cambridge.org/97805218/73611/excerpt/9780521873611_excerpt.pdf) — 출판사 공개 발췌(1장). 2026-11-29 TBox와 ABox의 정의와 데이터베이스 스키마, 인스턴스 비유 대조
+- [YouTube, 양실장의 바이브코딩대학, 입문자부터 고수까지, 모든 바이브코더를 위한 길잡이 영상](https://www.youtube.com/watch?v=DwuZ5Rrj8Xo) — 2026-11-27 업로드, 음성 인식 전사 전체 확인. TBox와 ABox 구분과 정의역, 치역 항목의 계기이며 정의는 W3C 문서와 교재로 대조했다. 영상의 정의역과 치역이 잘못된 연결을 원천 차단한다는 설명은 OWL 의미론과 달라 쓰지 않았다
 - [Neo4j, Cypher Manual: Set graph types](https://neo4j.com/docs/cypher-manual/current/schema/graph-types/set-graph-types/)
 - [Neo4j, Cypher Manual: Constraints](https://neo4j.com/docs/cypher-manual/current/schema/constraints/)
 - [Neo4j, Cypher Manual: Additions, deprecations, removals, and compatibility](https://neo4j.com/docs/cypher-manual/current/deprecations-additions-removals-compatibility/)

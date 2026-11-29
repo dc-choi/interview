@@ -212,3 +212,4 @@ Q. 콘텐츠 마케팅은 어떻게 했는가?
 - [[AI-Generated-Content-Monetization|AI 생성 콘텐츠 수익화]] — AI 음악 채널 사례, 플랫폼 수익화 정책과 생성 도구 약관
 - [[Platform-Power|플랫폼 파워 — 트래픽 입구와 거래 구조는 다르다]] — 트래픽을 가진 채널이 거래 수익으로 넓힐 때의 한계
 - [[Personalization-Recommendation|개인화와 추천]] — 추천 피드가 콘텐츠를 관심사로 분류하는 구조
+- [[Owned-Audience-Funnel-Loop|팔로워를 연락 명단으로 옮기는 퍼널 루프]] — 플랫폼 밖 명단으로 관심을 옮기는 구조와 계정 제한 대비

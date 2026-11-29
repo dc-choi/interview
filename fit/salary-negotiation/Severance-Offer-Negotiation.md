@@ -110,3 +110,4 @@ aliases: ["Severance Offer Negotiation", "권고사직 위로금", "위로금 �
 - [[Salary-Negotiation-Guide|연봉 협상 가이드]]
 - [[Salary-Negotiation-Guide-Principles|연봉 협상 원칙과 시장 조사]]
 - [[Salary-Negotiation-Guide-Process|연봉 협상 프로세스와 실전]]
+- [[Quiet-Firing|조용한 해고]]

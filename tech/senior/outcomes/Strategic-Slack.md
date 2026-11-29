@@ -21,7 +21,7 @@ aliases: ["Strategic Slack", "의도적 여유", "80% 가동률", "Doing Nothing
 
 - 고영향 기회가 나타나도 **인식하지 못한다** — 여유가 없으면 주변 상황을 살필 인지 자원이 없다
 - 매니저가 중요한 일을 맡기고 싶어도 **줄 곳이 없다** — 항상 가득 찬 사람은 기회 배분에서 제외된다
-- 깊은 사고는 겉으로 아무것도 안 하는 시간에 일어난다 (Hammock Driven Development 계열의 통찰)
+- 깊은 사고는 겉으로 아무것도 안 하는 시간에 일어난다는 Hammock-driven Development 발표의 관점이다. 발표자가 스스로 경험 보고라고 밝힌 주장이며, 문제를 먼저 붙잡아 둔 뒤 떼어 놓는 시간과 잠의 근거와 한계는 [[Fluency-Illusion-and-Effortful-Learning#적용: 네 가지 절차|떼어 놓기의 근거]]에 있다
 
 ## 의식적으로 거절할 작업 3종
 
@@ -64,6 +64,7 @@ sunshowers 블로그의 반론 글(2026-11-12)은 이 인센티브 묘사를 받
 - [Glue work considered harmful — Sean Goedecke](https://www.seangoedecke.com/glue-work-considered-harmful/) — 2024-12-16, 2026-11-16 보상하지 않는 이유, 미션 수행과 60% 효율, 전술적 수행 권고 대조
 - [Contra "Glue work considered harmful" — sunshowers](https://sunshowers.io/posts/glue-work/) — 2026-11-12, 2026-11-16 반론의 논지, 마찰 제거 사례, 조직과 개인 권고 대조
 - [글루 워크는 해롭다에 대한 반론 — GeekNews](https://news.hada.io/topic?id=37134) — 2026-11-16 접속 시 브라우저 확인 페이지로 요약 미열람, 위 원문으로 대조
+- [Step Away from the Computer or Hammock-driven Development — Rich Hickey](https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/HammockDrivenDev.md) — 2010년 10월 Clojure/conj 발표의 녹취. 2026-11-29 배경의 마음에 일감을 넘기는 절차와 경험 보고라는 성격 확인
 
 ## 관련 문서
 

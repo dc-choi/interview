@@ -22,6 +22,21 @@ NHLBI는 잠들기 전 한 시간을 조용히 보내며 격한 운동과 TV, �
 - **카페인을 끊는 시각:** NHLBI는 시각을 따로 정하지 않지만, 효과가 최대 8시간 간다는 설명에 비추면 취침 한 시간 전부터 끊는다는 자기계발 콘텐츠의 기준은 너무 늦다(이 문서의 해석).
 - **식사 시각:** 잠들기 3~5시간 전에 마지막 식사를 끝내고 기상 뒤 1~2시간 안에 첫 끼를 먹으라는 조언은 자기계발 콘텐츠의 주장이며, 구체적인 시간 범위와 폭식 감소 같은 효과는 대조하지 않았다.
 - **걱정 적어 두기:** 잠들기 전 다음 날 할 일과 걱정을 적어 두는 방법은 이완을 돕기 위한 실천 후보로 둘 수 있다. 효과를 보장하는 치료법으로 취급하지 않는다.
+- **저녁 운동:** 23개 연구를 모은 메타분석(Stutz 외, 2019)은 건강한 성인의 저녁 운동 한 번이 수면에 나쁜 영향을 준다는 가설을 지지하지 않았고, 깊은 잠의 비율은 오히려 조금 늘었다. 다만 잠자리에 들기 1시간 이내에 끝나는 격한 운동 뒤에는 잠드는 시간, 총수면 시간과 수면 효율이 나빠질 수 있다고 봤다(초록 기준). 저녁에 운동하면 잠이 안 온다는 경험이 있다면 운동을 끝내는 시각과 강도부터 확인한다(적용 제안).
+- **낮잠:** NHLBI는 성인의 낮잠을 20분 이내로 하고, 밤에 잠들기 어려우면 낮잠을 줄이거나 이른 오후로 옮기라고 안내한다. 낮잠을 아예 자지 않는다는 개인 규칙보다 좁은 조건이다.
+- **휴대폰 위치:** 충전기를 침대에서 손이 닿지 않는 곳에 두는 방법은 잠들기 전 화면을 줄이려고 접근을 번거롭게 만드는 쪽이다(효과는 대조하지 않음). 화면을 회색조로 바꾸면 사용 시간이 줄었다는 실험은 [[Habit-Formation-and-Consistency#유혹을 만나기 전에 선택 조건을 바꾼다|선택 조건 바꾸기]]에 있다.
+
+## 아침형과 저녁형, 기상 뒤의 시간
+
+기상 뒤 2~3시간을 뇌가 가장 활발한 골든타임으로 보고, 그 시간을 휴대폰과 통근에 쓰지 말고 지금보다 일찍 일어나 공부나 글쓰기에 쓰라는 주장이 자기계발 콘텐츠에 자주 나온다(정신과 전문의 가바사와 시온의 《당신의 뇌는 최적화를 원한다》 인용으로 소개됨, 책 원문은 대조하지 않음). 아래 근거는 그 주장의 일부만 받친다.
+
+- **크로노타입에는 유전 요인이 있지만 차이는 작다:** UK Biobank와 23andMe 참가자 697,828명의 유전체 분석은 아침형과 연관된 유전 위치를 24개에서 351개로 늘렸다. 활동량계로 잰 85,760명에서 아침형 대립유전자를 가장 많이 가진 5%의 평균 수면 시각은 가장 적게 가진 5%보다 25분 일렀다(Jones 외, 2019, 초록 기준).
+- **늦은 수면 시각은 앞당길 수 있었다:** 평균 오전 2시 30분에 자고 10시 15분에 일어나던 건강한 저녁형 22명을 실험군 12명과 대조군 10명으로 무작위 배정했다. 실험군은 3주 동안 평소보다 2~3시간 일찍 자고 일어나며, 아침에 바깥 빛을 최대한 받고 저녁 빛을 줄이고, 식사 시각을 고정하고 카페인(15시 이후 금지), 낮잠(16시 이후 금지)과 운동(오전) 시각까지 정한 일정을 따랐고, 대조군은 매일 같은 시각에 점심을 먹으라는 위약 지시만 받았다(대학 발표와 공개 원고). 실험군의 수면과 기상 시각은 약 2시간 앞당겨졌고 수면 시간은 줄지 않았다. 우울과 스트레스 점수(불안은 줄지 않음), 아침의 반응 시간과 악력은 실험군 안에서 나아졌고 대조군에서는 변화가 없었지만, 우울, 불안, 스트레스를 함께 잰 척도(DASS) 총점의 집단과 시점 상호작용은 유의하지 않았고 하위 척도별 집단 간 검정은 보고되지 않았다(Facer-Childs 외, 2019, 공개 원고의 표 2). 표본이 작고 기간이 3주라 오래 유지되는지는 알 수 없다. 이 연구를 소개하며 취침 전 스마트폰 사용을 줄이게 했다는 설명이 붙기도 하지만, 발표에 적힌 지시는 저녁 빛 노출을 줄이라는 것이다.
+- **잘 되는 시간대는 사람마다 다를 수 있다:** 65개 연구를 모은 체계적 문헌고찰에서 크로노타입 자체의 주효과는 80% 넘는 연구에서 없었지만, 18~45세를 다룬 64개 연구 가운데 29개(45.31%)에서 자기에게 맞는 시간대에 수행이 더 좋은 시간대 일치 효과가 나타났고 주로 주의, 억제와 기억 과제였다(Chauhan 외, 2025, 초록 기준). 모든 사람의 최적 시간이 기상 뒤 2~3시간이라는 근거는 아니다.
+- **기상 직후 코르티솔은 오르지만 그 기능은 확정되지 않았다:** 깨어난 뒤 코르티솔이 크게 오르는 현상(코르티솔 각성 반응)은 있지만 그 기능은 아직 밝혀지지 않았고, 다가올 하루에 대한 예상이 그 크기에 중요하다는 것이 검토 저자들의 가설이다(Fries 외, 2009, 초록 기준). 코르티솔이 나와 그 시간의 집중력이 오른다는 설명은 이 검토로 확인되지 않는다.
+- **정보를 볼수록 뇌 에너지가 크게 닳지는 않는다:** 뇌가 몸무게의 약 2%로 산소와 열량의 약 20%를 쓴다는 수치는 맞지만, 그 높은 대사율은 정신 활동이 달라져도 거의 일정하고 인지 과제 중 국소 혈류 변화는 대개 5% 이하다(Raichle과 Gusnard, 2002). 아침에 뉴스와 피드를 보면 뇌 자원이 크게 소모된다는 설명의 근거로 이 수치를 쓰지 않는다.
+
+일찍 일어나려면 취침도 그만큼 당겨 수면 시간을 지킨다. 저녁에 바빠 일찍 못 잔다면 스크린 타임 같은 사용 기록으로 저녁 시간이 실제로 어디에 쓰이는지부터 본다. 기상 시각을 바꿀 수 없으면 통근 중에 읽거나 들을 것을 바꾸라는 제안도 같은 강연에 있다(적용 제안). 집중 시간을 고르는 기준은 [[Personal-Task-Management#집중하기 좋은 시간과 단순한 체계를 보호한다|집중하기 좋은 시간]], 맑은 시간의 루틴은 [[Core-Self-Management-Capabilities#맑은 시간을 지키는 작은 루틴|맑은 시간을 지키는 작은 루틴]]에 있다.
 
 ## 지나친 관리가 잠을 방해할 때
 
@@ -34,7 +49,10 @@ NHLBI는 잠들기 전 한 시간을 조용히 보내며 격한 운동과 TV, �
 - 잘 시간 자체가 7시간 이상 확보돼 있는가
 - 취침과 기상 시각이 평일과 주말에 크게 어긋나지 않는가
 - 카페인을 마지막으로 마시는 시각이 취침 8시간 전보다 이른가
+- 격한 운동이 잠자리에 들기 1시간 안에 끝나지 않는가
+- 낮잠이 20분을 넘거나 늦은 오후로 밀려 있지 않은가
 - 수면 기록 수치 때문에 잠자리에서 불안해지지 않는가
+- 일찍 일어나려 할 때 취침 시각도 그만큼 당겼는가, 아침의 집중 시간대가 실제로 나에게 맞는지 확인했는가
 - 보조제나 용품을 사기 전에 진료가 필요한 수준인지 따져 봤는가
 
 ## 확인 범위
@@ -44,10 +62,19 @@ NHLBI는 잠들기 전 한 시간을 조용히 보내며 격한 운동과 TV, �
 ## 출처
 
 - [Insomnia — NIH](https://health.nih.gov/health-topics-a-z/insomnia)
-- [Sleep Deprivation and Deficiency: Healthy Sleep Habits — NHLBI](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits) — 2026-11-17 취침 전 행동과 카페인 지속 시간 대조
+- [Sleep Deprivation and Deficiency: Healthy Sleep Habits — NHLBI](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits) — 2026-11-17 취침 전 행동과 카페인 지속 시간 대조, 2026-11-29 낮잠의 길이와 시각 안내 대조
+- [Effects of Evening Exercise on Sleep in Healthy Participants: A Systematic Review and Meta-Analysis — Sports Medicine, Stutz, Eiholzer, Spengler (2019)](https://doi.org/10.1007/s40279-018-1015-0) — 49권 2호 269~287쪽. 2026-11-29 PubMed 초록으로 포함 연구 수, 결과와 1시간 이내 격한 운동의 단서 대조
+- [똑같은 24시간, 결과물이 2배 차이 나는 사람들의 비밀 — YouTube, 스완SWAN_현실남자관리](https://www.youtube.com/watch?v=2Y0-EyVZOp0) — 2026-11-15 업로드, 2026-11-29 음성 인식 전사 전체 확인. 충전기 위치, 낮잠을 자지 않는 규칙과 저녁 운동 뒤 잠이 안 온다는 경험의 출처. 아침 운동이 성장 인자와 스트레스 호르몬을 바꾼다는 설명은 근거를 제시하지 않아 옮기지 않았다. 점심을 먹은 뒤 앉아 있지 말고 설거지나 분리수거 같은 가벼운 활동을 하면 혈당이 내려가 식곤증과 낮잠의 유혹을 피할 수 있다는 설명도 대조하지 않은 진행자의 주장이다
 - [Orthosomnia: Are Some Patients Taking the Quantified Self Too Far? — Journal of Clinical Sleep Medicine, Baron 외 (2017)](https://doi.org/10.5664/jcsm.6472) — 13권 2호 351~354쪽. 2026-11-24 PubMed 초록으로 대조
 - [Clinical Practice Guideline for the Pharmacologic Treatment of Chronic Insomnia in Adults — Journal of Clinical Sleep Medicine, Sateia 외 (2017)](https://doi.org/10.5664/jcsm.6470) — 2026-11-24 PubMed 초록에서 멜라토닌 권고와 강도 대조. 이후 개정 여부는 확인하지 않음
 - [30대에 안 바꾸면 40대에 진짜 후회하는 것들 | 시사 애니메이션 — YouTube, 햄찌 교수](https://www.youtube.com/watch?v=5EQkjp9rOas) — 2025-12-24 업로드, 2026-11-17 음성 인식 전사 전체 확인. 식사 시각과 취침 전 카페인 주장의 출처이며 근거를 제시하지 않는다
+- [Genome-wide association analyses of chronotype in 697,828 individuals provides insights into circadian rhythms — Nature Communications, Jones 외 (2019)](https://doi.org/10.1038/s41467-018-08259-7) — 10권 343. 2026-11-29 PubMed 초록으로 참가자 수, 유전 위치 수와 25분 차이 대조
+- [Resetting the late timing of 'night owls' has a positive impact on mental health and performance — Sleep Medicine, Facer-Childs, Middleton, Skene, Bagshaw (2019)](https://doi.org/10.1016/j.sleep.2019.05.001) — 60권 236~247쪽. 2026-11-29 PubMed 초록으로 설계, 개입과 결과 대조. 같은 날 버밍엄 대학 저장소의 공개 수락 원고로 집단별 인원(실험군 12명, 대조군 10명), 대조군의 위약 지시와 표 2의 상호작용 검정 대조
+- [Night owls can 'retrain' their body clocks to improve mental well-being and performance — University of Birmingham](https://www.birmingham.ac.uk/news-archive/2019/night-owls-can-retrain-their-body-clocks-to-improve-mental-well-being-and-performance) — 2019-06-10 발표. 2026-11-29 참가자 수, 평소 취침과 기상 시각, 기간과 지시 내용 대조
+- [Chronotype and synchrony effects in human cognitive performance: a systematic review — Chronobiology International, Chauhan 외 (2025)](https://doi.org/10.1080/07420528.2025.2490495) — 42권 4호 463~499쪽. 2026-11-29 OpenAlex에 실린 초록 전문 확인
+- [The cortisol awakening response (CAR): facts and future directions — International Journal of Psychophysiology, Fries, Dettenborn, Kirschbaum (2009)](https://doi.org/10.1016/j.ijpsycho.2008.03.014) — 72권 1호 67~73쪽. 2026-11-29 PubMed 초록 확인
+- [Appraising the brain's energy budget — PNAS, Raichle, Gusnard (2002)](https://doi.org/10.1073/pnas.172399499) — 99권 16호 10237~10239쪽. 2026-11-29 PMC 본문에서 2%와 20%, 대사율의 일정함과 5% 이하의 혈류 변화 대조
+- [성공하는 법, 이것 말고는 없습니다(추석 북토크 마인드셋 스페셜) — YouTube, 북토크](https://www.youtube.com/watch?v=RCNwWpVaay4) — 2025-10-08 업로드, 2026-11-29 음성 인식 전사 전체 확인(저녁형 연구 설명 구간은 두 음성 인식 엔진으로 재전사해 대조). 기상 뒤 골든타임 주장, 저녁형 연구의 소개와 통근 시간 활용 제안의 출처. 인용한 《당신의 뇌는 최적화를 원한다》(가바사와 시온)의 원문은 대조하지 않았다
 - [잘 자는 게 갓생이라는 요즘 2030 근황 — YouTube, 크랩 KLAB](https://www.youtube.com/watch?v=Xnn4_wBNxbI) — 2026-11-23 업로드, 2026-11-24 음성 인식 전사 전체 확인. 수면 부족과 불면증의 구분, 확인 집착과 멜라토닌에 대한 전문의 발언의 출처. 수면 산업 규모, 멜라토닌 상품 매출 증가율과 설문 수치는 대조하지 않아 본문에 쓰지 않음
 
 ## 관련 문서
@@ -56,3 +83,5 @@ NHLBI는 잠들기 전 한 시간을 조용히 보내며 격한 운동과 TV, �
 - [[Strength-Training-Basics|짧은 근력운동의 근거]] — 수면 제한과 테스토스테론, 회복
 - [[Unstimulated-Time-and-Self-Check|자극 없는 시간과 자기 점검]] — 화면 없이 보내는 시간
 - [[Burnout-Sustainable-Pace|번아웃과 지속 가능한 개발 페이스]] — 회복과 지속 가능한 속도
+- [[Habit-Formation-and-Consistency|습관 형성과 꾸준함]] — 회색조 설정과 접근을 번거롭게 만드는 방법
+- [[Personal-Task-Management|개인 할 일 관리]] — 집중하기 좋은 시간대에 중요한 일을 먼저 배정하기

@@ -76,4 +76,5 @@ Google의 팀 연구에서 외향성이 팀 효과성과 유의하게 연결되�
 - [[Leadership-Inversion|리더십 역발상]] — 피해야 할 리더 행동
 - [[Frontline-Target-Leadership-People|현장 리더의 사람 육성과 일상 운영]] — 명선수와 명감독
 - [[Hiring-Under-Uncertainty|불확실성 속 스타트업 채용]] — 임원 영입과 직함
+- [[Machiavelli-The-Prince|마키아벨리 군주론]] — 성격 특성으로서의 마키아벨리즘과 책 본문의 주장 구분
 - [[Leadership-Practice|리더십 실천]]

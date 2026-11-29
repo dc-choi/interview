@@ -88,6 +88,7 @@ aliases: ["Solo Business First Revenue Paths", "1인 사업의 첫 수익 경로
 - 가격은 시장에서 다시 정해진다. 월 5,000달러로 시작한 앱은 거의 팔리지 않아 월 800달러로 낮췄다.
 - 새로 생긴 위험이 있다. 설치 47건에 삭제 43건이던 시기처럼 해지가 많고, 창업자 스스로 모델에 껍데기를 씌운 것에 가깝다고 말하는 제품은 모델 회사와 플랫폼의 정책 변경에 흔들린다([[AI-Commoditization-Differentiation|AI 범용화와 사업 차별화]]).
 - 두 달에 앱 72개를 만들 수 있어도 막히는 지점은 누구에게 팔 것인가였다.
+- 시장 전체에서도 같은 모습이 보인다. Sensor Tower 추정을 인용한 보도에서 App Store 신규 앱은 2026년 상반기에만 약 56만 개로 2025년 한 해(약 60만 개)에 가까웠지만 다운로드는 2% 늘었다. 만드는 사람이 늘수록 몫이 줄어드는 자리와 커지는 자리는 [[Entry-Surge-Value-Positions|참여자가 몰리는 시장의 자리 선택]]에서 본다.
 
 ## 잘 안 된 사례의 공통점
 
@@ -137,6 +138,7 @@ aliases: ["Solo Business First Revenue Paths", "1인 사업의 첫 수익 경로
 ## 출처
 
 - [내 것을 하고 싶은 사람들을 위한, 해외 1인 사업 성공 사례 모음집 — 디놈들](https://dnoms.life) — 141쪽 PDF 전체를 2026-11-25에 읽음. Starter Story의 창업자 인터뷰(2020~2026년) 25편과 짧은 추가 사례를 유형별로 엮고 한국 적용 의견을 붙인 자료. 금액은 창업자 자기 보고이며 원 인터뷰, 법령과 약관은 대조하지 않음. 창업자와 서비스의 이름은 옮기지 않음
+- [Report: App Store added nearly as many new apps in H1 2026 as in all of 2025 — 9to5Mac](https://9to5mac.com/2026/07/20/report-app-store-added-nearly-as-many-new-apps-in-h1-2026-as-in-all-of-2025) — 2026-07-20. New York Times 보도가 인용한 Sensor Tower 추정의 신규 앱 수와 다운로드를 2026-11-29 확인(배포 병목 절)
 
 ## 관련 문서
 

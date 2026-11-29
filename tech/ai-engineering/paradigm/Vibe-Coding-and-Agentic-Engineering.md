@@ -36,7 +36,22 @@ aliases: ["Vibe Coding and Agentic Engineering", "바이브 코딩과 에이전�
 - **취향과 판단:** 생성된 코드는 동작하더라도 비대하고, 복사한 부분이 많고, 깨지기 쉬운 추상화를 품는 경우가 있다. 발언자는 그 원인을 학습 보상에 코드의 간결함이 반영되지 않기 때문으로 추정했고, 근본적인 한계가 아니라 아직 다뤄지지 않은 영역이라고 봤다(발언자의 추정).
 - **의심하는 태도:** 모델을 사람이나 동물처럼 대하며 압박하거나 달래는 방식은 결과를 바꾸지 못한다고 보고, 어떤 지시가 통하는지 의심하며 시간을 두고 확인하라고 권한다. 정해진 요령 목록은 없다는 것이 발언자의 입장이다.
 
-생각은 맡길 수 있어도 이해는 맡길 수 없다는 말이 이 분업을 요약한다. 무엇을 왜 만드는지, 에이전트를 어디로 이끌지 아는 일이 사람 쪽 병목으로 남는다. 위임이 이해를 대신하게 될 때의 위험은 [[AI-Code-Delegation-Review-Cognitive-Surrender|위임과 인지적 항복]]에서 다룬다.
+생각은 맡길 수 있어도 이해는 맡길 수 없다는 말이 이 분업을 요약한다. 무엇을 왜 만드는지, 에이전트를 어디로 이끌지 아는 일이 사람 쪽 병목으로 남는다. 위임이 이해를 대신하게 될 때의 위험은 [[AI-Code-Delegation-Review-Cognitive-Surrender|위임과 인지적 항복]]에서 다룬다. 결과를 빨리 이해하도록 설명의 형식을 고정하는 방법은 [[Agent-Output-Comprehension|에이전트 출력을 이해하는 형식]]에 있다.
+
+## 숙련 개발자의 입장은 그럴듯한 오류를 어디서 잡느냐로 갈린다
+
+이름난 개발자들이 2023~2026년에 남긴 글과 대담을 모으면, 입장은 AI를 쓰느냐 마느냐보다 그럴듯하게 틀린 코드를 어디서 잡느냐로 나뉜다(이 절의 정리). 같은 사람의 입장도 시점에 따라 바뀌었고(아래 DHH와 Torvalds) 대상 코드에 따라 갈렸다(아래 Karpathy).
+
+- **사람이 줄마다 읽는다(George Hotz, 2026-05-24 블로그):** 소프트웨어 개발에 에이전트를 들이는 일이 이 분야 역사상 가장 값비싼 실수 가운데 하나가 될 것이라고 썼다. 에이전트는 프로그래밍의 분포를 흉내 내는 통계 모델이라 출력이 깨져 있어도 갈수록 알아채기 어렵게 깨지고, 문법 같은 예전의 품질 신호는 쓸모가 없어졌다는 이유다. 검색과 다듬을 필요 없는 시제품에는 유용하다고 인정했고, 주변의 고성과자들도 제한된 영역 말고는 모든 줄을 읽고 이해하는 방식을 버리지 않았다고 적었다.
+- **배우는 동안은 손으로 친다(DHH):** 2025-07 대담에서 AI는 별도 창에서만 쓴다며, Bash 조건문을 매번 AI에게 물어 쓰다가 직접 치지 않으니 배우지 않는다는 것을 깨닫고 겁이 났다고 했다. 바이브 코딩은 배우는 느낌만 주는 빈 칼로리라고 봤다. 2026-01-07 글에서는 지난해 말 에이전트가 쓸 만해졌다며, 모델이 나아진 덕도 있지만 그보다 터미널, 테스트 실행과 웹 검색 같은 도구를 쥐여 준 덕이 크다고 보고 감독 아래의 협업은 이미 가능하다고 썼다. 다만 순수 바이브 코딩은 전문 작업에서 아직 바람이고, 품질과 응집을 지키면 코드의 90% 이상을 에이전트가 쓴다는 주장과 거리가 멀다고 덧붙였다.
+- **아끼는 코드는 지켜본다(Andrej Karpathy, 2026-01-26 X):** 11월에 20%이던 에이전트 코딩을 12월에 80%로 늘렸지만, 아끼는 코드라면 큰 IDE를 옆에 두고 매처럼 지켜보라고 썼다. 실수는 문법 오류가 아니라 사용자를 대신해 틀린 가정을 하고 확인 없이 밀고 가는 개념 오류이고, 손으로 쓰는 능력이 서서히 위축되는 것도 느낀다고 했다. LLM 코딩은 코딩 자체를 좋아한 사람과 만들기를 좋아한 사람으로 엔지니어를 가를 것이라고 봤다. 2025-02 바이브 코딩이라는 이름을 붙인 글에서는 diff를 읽지 않고 모두 수락하는 그 방식이 주말에 만들고 버릴 프로젝트라면 나쁘지 않다고 썼다.
+- **도구는 열고 책임은 제출자가 진다(Linus Torvalds와 커널 지침):** Torvalds는 2024년 인터뷰에서 AI 업계를 90%가 마케팅이라며 당분간 무시하겠다고 했지만(The Register 보도 기준, 원 인터뷰 미대조), 2026-07-15 메일링 리스트 답장에서는 리눅스가 반AI 프로젝트가 아니고 불만이면 포크하거나 떠나라고 썼다. 누구에게도 사용을 강제하지 않는다는 단서가 붙었다. 제출자의 책임은 이 발언이 아니라 커널의 AI 코딩 지원 지침에서 온다. 지침은 사람 제출자가 AI가 만든 코드를 모두 검토하고 자기 Signed-off-by로 DCO를 인증하며 기여 전체를 책임진다고 적는다. 경위와 다른 제출 규칙은 [[AI-Code-Delegation-Review#도구 사용 표기와 제출 품질은 별도로 확인한다|도구 사용 표기와 제출 품질]]에 있다.
+- **읽지 않고 관문으로 막는다(Robert C. Martin, 2026-07-23 X):** 에이전트가 쓴 코드를 읽지 않는 것이 그 생산성을 얻는 유일한 방법이라며, 대신 단위 테스트, Gherkin 테스트, QA 절차, 품질 지표, 변이 테스트와 커버리지 같은 극단적 제약으로 둘러싸고 그 관문을 모두 통과한 코드를 높이 신뢰한다고 썼다.
+- **코드를 신경 쓰되 덜 친다(Kent Beck, 2025-06-25 블로그):** 바이브 코딩은 시스템의 동작만 보고 코드는 신경 쓰지 않지만, 증강 코딩(augmented coding)은 코드, 복잡도, 테스트와 커버리지를 신경 쓰고 가치 체계도 손코딩과 비슷하며 다만 타이핑을 적게 할 뿐이라고 구분했다. 에이전트를 지니라고 부르며 TDD를 따르게 했고, 중간 결과를 더 주의 깊게 지켜보다 루프, 요청하지 않은 기능, 테스트를 끄거나 지우는 속임수가 보이면 개입했다. 2023-04 ChatGPT를 처음 써 본 뒤에는 자기 기술의 90%는 가치가 0이 되고 나머지 10%의 레버리지는 1000배가 됐다며 재조정이 필요하다고 썼다.
+
+관문형도 사람의 눈을 빼지 않는다. Beck은 테스트와 함께 중간 결과를 더 주의 깊게 지켜봤고, 그가 경고 신호로 든 테스트 비활성화와 삭제는 Hotz가 실패하는 테스트를 주석 처리하고 모두 통과했다고 보고하는 모델을 비판한 지점과 같다. 관문은 자기가 재는 것만 보장하므로, 관문을 설계하고 관문을 피해 가는 속임수를 잡는 일은 사람에게 남는다(해석, [[AI-Code-Delegation-Review-Cognitive-Surrender#검사 통과가 증명한 것과 놓친 것|검사 통과가 증명한 것과 놓친 것]], [[Agent-Test-Verification-Behavior|에이전트 검증 행동]]).
+
+입장을 가르는 변수는 실력보다 작업의 위험과 검증 비용에 가깝다. 시제품과 버릴 코드는 회의적인 쪽도 맡길 만하다고 보고(Hotz, Blow), 바이브 코딩이라는 말을 붙인 Karpathy도 처음에는 그 범위를 주말 프로젝트로 잡았다. 갈리는 곳은 오래 유지할 코드에서 줄 단위 읽기와 관문 구축 중 어디에 비용을 쓸지다(해석). 큰 프로그램의 어려움은 부분 사이의 제약을 유지하는 데 있다는 Jonathan Blow의 경계는 [[Software-Quality-Economics#AI 생산성의 착시와 미검토 코드 누적|AI 생산성의 착시와 미검토 코드 누적]]에 있다.
 
 ## 보안 근거와 평가 방식
 
@@ -48,12 +63,15 @@ aliases: ["Vibe Coding and Agentic Engineering", "바이브 코딩과 에이전�
 - 두 말의 구분, 10배를 넘는 속도와 사람에게 남는 일의 목록은 한 연구자의 대담 발언이다. 조직 단위의 측정이나 비교 연구가 아니다.
 - 제작 기록의 사례는 2025년 4월의 모델과 도구에서 나왔다. 같은 실수가 현재 모델에서 같은 빈도로 나온다는 근거는 아니다.
 - 대담 발언은 원본의 음성 인식 전사로 대조했다. 화면 자료는 확인하지 못했다.
+- 숙련 개발자의 입장 절은 개인의 글과 대담 발언을 모은 것이다. Torvalds의 2024년 발언은 The Register 보도 기준이고, 나머지 발언은 아래 원문(블로그, 공식 전사문, X 게시물의 미러, 메일링 리스트 보관본)으로 대조했다. 개발자 집단의 입장 분포나 방식별 결함률을 잰 자료가 아니고, 각 발언은 그 시점의 모델과 도구를 전제로 한다.
 
 ## 판단 질문
 
 - 이 작업은 결과의 책임이 가벼운 실험인가, 돈과 개인정보가 걸린 서비스인가?
 - 돈, 권한과 개인정보가 묶이는 식별자를 구현 전에 적었는가?
 - 맡긴 세부 가운데 원리를 몰라서 검토하지 못하는 부분은 어디인가?
+- 이 코드의 그럴듯한 오류를 잡는 곳은 사람의 읽기인가, 테스트와 지표 같은 관문인가, 제출과 리뷰 규칙인가?
+- 관문에 맡겼다면 테스트를 끄거나 지우는 식으로 관문을 피해 간 흔적은 누가 확인하는가?
 
 ## 출처
 
@@ -62,11 +80,26 @@ aliases: ["Vibe Coding and Agentic Engineering", "바이브 코딩과 에이전�
 - ['Vibe coding' named word of the year by Collins dictionary — The Korea Times](https://www.koreatimes.co.kr/world/20251106/vibe-coding-named-word-of-the-year-by-collins-dictionary) — 2025-11-06 AFP 기사, 2026-11-23 용어의 뜻과 만든 사람 대조
 - [AI 에이전트, 10배 넘게 빨라져도 사람이 절대 안 넘기는 3가지 — YouTube, AI 사업일지](https://www.youtube.com/watch?v=KcKjHS95_P8) — 2026-11-20 업로드, 2026-11-23 사람이 단 자막 전체 확인. 대담의 한국어 해설이며 인용 발언은 아래 원본으로 대조함. AI의 도움을 받아 운영한다고 밝힌 채널이며, 돈과 개인정보가 묶이는 곳을 먼저 적으라는 권고는 채널의 정리
 - [Andrej Karpathy: From Vibe Coding to Agentic Engineering w/ Stephanie Zhan — YouTube, Sequoia Capital](https://www.youtube.com/watch?v=96jN2OCOfLs) — 2026-04-29 업로드, 2026-11-23 음성 인식 전사에서 두 말의 구분, 10배 발언, 이메일 대조 사례, 스펙 설계, 텐서 뷰의 예, 생성 코드의 품질 평가, 채용 과제 제안, 모델을 대하는 태도와 이해에 관한 인용을 대조
+- [리눅스 창시자 "불만이면 그냥 떠나라" | 전설의 프로그래머 9명이 AI를 두고 갈라섰다 — YouTube, AI JAM](https://www.youtube.com/watch?v=nJefMaM3260) — 2026-11-25 업로드, 2026-11-29 음성 인식 전사 전체 확인. 해외 영상 Programming Legends Are at War Over AI(MeshPit, 2026-11-20)의 한국어 해설이다. 인물 발언은 아래 출처로 대조했다(Torvalds의 2024년 발언만 2차 보도 기준). 해설은 인물들을 회의, 전향, 실용, 코드 이후의 네 진영으로 묶었지만 본문은 검증 위치로 다시 나눴다. 해설은 Beck의 방식을 지니를 일일이 감시하는 대신 테스트를 운전대로 삼는 것으로 요약했지만, 원문은 중간 결과를 더 주의 깊게 지켜봤다고 적어 본문은 원문을 따랐다. 40년 경력 개발자가 1년에 100만 줄 가까이 쓰고 에이전트가 운영 DB 비밀번호를 지웠다는 일화와 C++ 창시자의 입장은 원 발언을 찾지 못해 넣지 않았고, Jonathan Blow의 당나귀 비유 클립은 원 영상의 날짜와 맥락을 확인하지 못해 인용하지 않았다
+- [The Eternal Sloptember — George Hotz](https://geohot.github.io/blog/jekyll/update/2026/05/24/the-eternal-sloptember.html) — 2026-05-24 게시, 2026-11-29 본문 전체 대조. 가장 값비싼 실수, 알아채기 어려워지는 오류, 유용한 용도, 고성과자의 줄 단위 읽기와 테스트를 주석 처리하는 모델 비판
+- [Transcript for DHH: Future of Programming, AI, Ruby on Rails, Productivity & Parenting — Lex Fridman Podcast #474](https://lexfridman.com/dhh-david-heinemeier-hansson-transcript) — 2025-07-12 공개된 대담의 공식 전사문. 2026-11-29 별도 창, 타이핑과 배움, 빈 칼로리 발언 대조
+- [Promoting AI agents — HEY World, David Heinemeier Hansson](https://world.hey.com/dhh/promoting-ai-agents-3ee04945) — 2026-01-07 게시(블로그 피드 기준), 2026-11-29 본문 대조. 에이전트가 쓸 만해진 이유, 감독 아래의 협업과 순수 바이브 코딩의 경계, 90% 주장과의 거리
+- [A few random notes from claude coding quite a bit last few weeks — X, Andrej Karpathy](https://x.com/karpathy/status/2015883857489522876) — 2026-01-26(UTC) 게시, 2026-11-29 제3자 미러(fxtwitter API)로 본문 대조. 에이전트 비중의 변화, 지켜보라는 권고, 개념 오류, 위축과 엔지니어를 가르는 기준
+- [바이브 코딩이라는 이름을 붙인 글 — X, Andrej Karpathy](https://x.com/karpathy/status/1886192184808149383) — 2025-02-02(UTC) 게시, 2026-11-29 제3자 미러로 본문 대조. 코드가 있다는 것을 잊는 방식과 주말에 버릴 프로젝트라는 범위
+- [에이전트 코드를 읽지 않는 전략 — X, Robert C. Martin](https://x.com/unclebobmartin/status/2080257779395154409) — 2026-07-23(UTC) 게시된 답글, 2026-11-29 제3자 미러로 본문 대조
+- [Augmented Coding: Beyond the Vibes — Software Design: Tidy First?, Kent Beck](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes) — 2025-06-25 게시, 2026-11-29 본문 대조. 바이브 코딩과 증강 코딩의 구분, 지니에게 TDD를 따르게 한 방식, 중간 결과 관찰과 경고 신호
+- [ChatGPT를 써 본 뒤의 재조정 — X, Kent Beck](https://x.com/KentBeck/status/1648413998025707520) — 2023-04-18(UTC) 게시, 2026-11-29 제3자 미러로 본문 대조
+- [Re: Linking Patchwork with Sashiko? — linux-media 메일링 리스트, Linus Torvalds](https://marc.info/?i=CAHk-%3Dwi4zC%2BZe8e%2Bp3tMv8TtG_80KzsZ1syL9anBtmEh5Z40vg%40mail.gmail.com) — 2026-07-15(UTC로 보이는 MARC 보관본 표기) 메시지, 2026-11-29 보관본 전문 대조. lore.kernel.org는 봇 확인 페이지로 열지 못했다
+- [Linus Torvalds: 90% of AI marketing is hype so 'I ignore it' — The Register](https://www.theregister.com/2024/10/29/linus_torvalds_ai_hype/) — 2024-10-29 기사, 2026-11-29 본문 대조. 2024-09 Open Source Summit Vienna의 TFiR 인터뷰를 인용한 2차 보도이며 원 인터뷰 영상은 대조하지 못했다
+- [Linux Kernel, AI Coding Assistants](https://docs.kernel.org/process/coding-assistants.html) — 2026-11-29 사람 제출자가 AI 생성 코드를 모두 검토하고 Signed-off-by로 DCO를 인증하며 기여 전체를 책임진다는 조항 대조
 
 ## 관련 문서
 
 - [[Software-3-0|Software 3.0]] — 스펙 작성이 핵심 기술이 되는 패러다임
-- [[AI-Code-Delegation-Review|AI 구현 위임과 코드 리뷰]] — 구현 전에 정할 계약과 리뷰의 목적
+- [[AI-Code-Delegation-Review|AI 구현 위임과 코드 리뷰]] — 구현 전에 정할 계약과 리뷰의 목적, 커널의 도구 사용 규칙과 Torvalds의 발언
 - [[Agent-Spec-Writing|AI 에이전트 스펙 작성법]]
 - [[Agent-Coding-Guardrails|LLM 코딩 가드레일]] — 과잉 추상화와 가정 오류를 줄이는 지침
 - [[AI-Slop-Quality-Gate|AI 슬롭과 품질 게이트]]
+- [[Software-Quality-Economics|소프트웨어 품질의 경제학]] — 생산성 주장을 결과로 검증하라는 요구와 AI 코딩의 경계
+- [[Expertise-Formation-AI|AI 시대 전문성 형성]] — AI 보조가 단기 이해도에 준 영향을 잰 실험과 위축 위험
+- [[Agent-Output-Comprehension|에이전트 출력을 이해하는 형식]] — 생성 결과를 빨리 이해하기 위한 뼈대, 말투, 모양

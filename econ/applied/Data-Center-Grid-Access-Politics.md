@@ -67,7 +67,9 @@ PJM의 독립 시장감시인(IMM, Monitoring Analytics)은 데이터센터 부�
 
 지역 투표에서도 저항이 드러났다. 집계 기관 Ballotpedia는 2026-11-03 선거와 함께 치러진 데이터센터 관련 지역 주민투표 41건 가운데 40건에서 개발을 제한하는 쪽이 이겼다고 집계했다(제한안 27건 가결, 우호적 안 13건 부결). 41건은 Ballotpedia가 수록한 건수이며 전수 집계인지는 기사에 없다. 선거 3일 뒤 발행분이라 인증 전 결과일 수 있고, 각 지역 선관위 결과로는 확인하지 않았다. 지역 단위 투표이므로 주 전체나 전국의 여론으로 확대하지 않는다.
 
-이 절은 2026-11-25 대조한 내용이며 2026-12로 잡힌 2029/2030 경매 결과는 반영하지 않았다.
+전국 단위로는 CBS News 출구조사가 있다. 2026-11-06 기사는 AI 데이터센터가 투표자 절반 이상에게 주요 요인이었지만 가장 결정적인 쟁점은 아니었고, 전국과 모든 상원 경합주에서 큰 다수가 자기 지역에 데이터센터를 짓는 데 반대했으며 공화당 지지층 다수도 반대했다고 적는다. 비율은 기사 본문에 없고 차트로만 제시되며, 선거 당일과 그 전 몇 주의 투표자를 조사했으므로 투표하지 않은 주민의 의견은 담지 않는다. 결과는 개표에 따라 갱신될 수 있다고 기사가 밝혔다. 문항 문구와 표본 설계는 확인하지 않았다.
+
+이 절은 2026-11-25 대조한 내용이며(출구조사 문단은 2026-11-29 대조) 2026-12로 잡힌 2029/2030 경매 결과는 반영하지 않았다.
 
 ## 투자 판단에 적용하는 질문
 
@@ -94,9 +96,12 @@ PJM의 독립 시장감시인(IMM, Monitoring Analytics)은 데이터센터 부�
 - [PUCO orders AEP Ohio to create data center specific tariff — Public Utilities Commission of Ohio](https://content.govdelivery.com/accounts/OHPUC/bulletins/3e8bb79) — 2025-07-09 합의안 채택을 2026-11-25 대조
 - [AEP Ohio proposal on data centers to protect Ohio consumers adopted by PUCO — AEP Ohio](https://www.prnewswire.com/news-releases/aep-ohio-proposal-on-data-centers-to-protect-ohio-consumers-adopted-by-puco-302501668.html) — 85%, 12년, exit fee 조건을 2026-11-25 대조
 - [Voters favored limiting data center development in 40 of 41 local ballot measures on Nov. 3 — Ballotpedia News](https://news.ballotpedia.org/2026/11/06/voters-favored-limiting-data-center-development-in-40-of-41-local-ballot-measures-on-nov-3/) — 집계 기관 자료, 2026-11-25 확인
+- [Data centers were not winners in the 2026 elections, CBS News exit polls find — CBS News, Jennifer De Pinto](https://www.cbsnews.com/news/exit-polls-data-centers-2026-election/) — 2026-11-06 게시. 2026-11-29 본문의 서술(투표 요인, 지역 건설 반대, 조사 시기)만 대조했고 차트의 수치는 읽지 못함
+- [AI Costs: Tokens, Energy, Model Choice & API Keys (Stanford CS193T Lecture 7) — YouTube, Stanford Online](https://www.youtube.com/watch?v=l07K2cdLofM) — 2026-11-19 업로드, 계기 자료. 강의가 전한 출구조사 비율(절반, 76%)과 TV 광고비, 개별 선거 사례는 이 문서의 1차 출처로 확인하지 않아 쓰지 않음
 
 ## 관련 문서
 
 - [[AI-Infrastructure-Capital-Cycle|AI 인프라 투자와 자본 순환]]
 - [[Hidden-Infrastructure-Markets|보이지 않는 B2B 인프라 시장]]
 - [[Data-Center-Power-Distribution|데이터센터 전력 분배]]
+- [[AI-Inference-Energy-and-Water|AI 추론의 전력과 물 사용 추정]] — 요청 한 건 단위의 전력과 물 추정치를 읽는 기준

@@ -101,6 +101,8 @@ aliases: ["Evidence Based Verification", "근거 기반 검증", "반증 가능�
 
 의견이 다르면 사람의 확신도를 비교하지 말고 같은 조건에서 예측을 비교한다. 결정 뒤에는 누가 맞았는지가 아니라 결과가 가설과 맞았는지 확인한다.
 
+누구의 의견에 얼마나 무게를 둘지도 말하는 사람의 확신이나 나와 가까운 정도로 정하지 않는다. Ray Dalio는 Principles에서 믿을 만한 의견은 그 일을 적어도 세 번 성공적으로 해냈고 결론에 이르는 원인과 결과의 관계를 잘 설명하는 사람에게서 나온다고 정의하고, Bridgewater에서 이 기준으로 의견에 가중치를 두는 의사결정(believability weighting)을 썼다. 그는 40년 동안 신뢰도 가중 결정에 반하는 결정을 한 번도 내리지 않았다고 쓰면서도, 결정 유형에 따라 책임자(Responsible Party)가 가중 투표를 뒤집을 수 있게 했다. 한 회사 창업자의 운영 원칙과 자기 보고이며 효과를 비교한 자료는 대조하지 않았다. 적용하면 의견마다 같은 일을 직접 해 본 결과와 그 이유를 설명할 수 있는지를 적고 나서 비교한다. 결과에 운이 크게 끼는 영역에서는 세 번의 성공이 실력과 운을 가르기에 작은 표본이라는 점도 함께 본다(해석).
+
 무엇을 할지(전략)를 두고 맞서는 이견이 실제로는 앞으로 무엇이 얼마나 빨리 일어날지(전망)의 차이에서 오는 경우가 있다. 이때 전략만 놓고 토론하면 좁혀지지 않으므로 각자의 전망과 그 전망을 바꿀 관측을 먼저 적는다. 전망이 관측으로 정리되면 남는 이견은 가치와 위험 감수의 차이로 좁혀진다. OpenAI CEO는 2026-10-21 공개된 Stanford GSB 대담에서 사내 안전 전략 논쟁의 상당 부분이 모델이 얼마나 빨리 얼마나 좋아질지에 대한 이견이 전략 논쟁으로 바뀌어 나타난 것이었고, 능력 향상을 직접 보고 느낄수록 이견의 폭이 줄었지만 무엇을 할지에 대한 이견은 조금 남았다고 말했다(한 조직 대표의 관찰이며 측정 근거는 없다). 이 논쟁의 배경은 [[AI-Frontier-Regulation-Debate#속도 조절을 정당화하는 전제|프론티어 AI 규제 논쟁]]에 있다.
 
 ## 면접 체크포인트
@@ -133,3 +135,6 @@ aliases: ["Evidence Based Verification", "근거 기반 검증", "반증 가능�
 - [Google SRE Workbook — Canarying Releases](https://sre.google/workbook/canarying-releases/)
 - [Sam Altman, Co-Founder and CEO of OpenAI: Staying Human While Scaling Superintelligence — YouTube, Stanford Graduate School of Business](https://www.youtube.com/watch?v=anAmTGcewX8) — 2026-10-21 공개된 View From The Top 대담(48:48, 대담 날짜 미확인). 2026-11-18 사람이 단 영어 자막으로 17:05~18:10의 사내 이견에 관한 발언을 확인. 한 조직 대표의 관찰
 - [샘 올트먼 영상은 정말 꼭 보세요(오픈 AI CEO, 챗GPT) — YouTube, 인간지능](https://www.youtube.com/watch?v=rfhk-TZFoXY) — 2026-11-07 공개된 위 대담의 편집본(44:20). 음성 인식 전사 전체를 공식 자막과 대조, 정리의 계기
+- [Be clear on whether you are arguing or seeking to understand — Ray Dalio, principles.com](https://www.principles.com/principles/83b7a067-cd3b-4e57-aaf0-8379ac81b1cb/) — 2026-11-29 본문의 정의(적어도 세 번의 성공이라는 실적과 물었을 때 접근을 잘 설명하는 능력)와 같은 페이지에 실린 원칙 목록의 대목(적어도 세 번 해낸 사람, 결론에 이르는 원인과 결과의 관계를 잘 설명하는 사람) 확인
+- [Believability Weight Your Decision Making — Ray Dalio, principles.com](https://www.principles.com/principles/633d5d13-8610-425f-ad62-cd62347d9165) — 2026-11-29 반복해 성공했고 원인과 결과의 관계를 논리적으로 설명하는 사람의 의견에 무게를 둔다는 정의, 40년 동안의 결정에 관한 진술과 책임자의 번복 규칙 확인
+- [9 Proven Thinking Systems for Achieving Better Results — YouTube, Ideas To Thrive](https://www.youtube.com/watch?v=9B8ye-yQJIA) — 2026-09-04 업로드, 2026-11-29 음성 인식 전사 전체 확인. 신뢰도 가중을 소개한 계기. 두 기준을 모두 채우면 온전한 가중치, 하나면 절반이라는 점수 규칙과 사례는 원문에 없는 확장이라 옮기지 않았다

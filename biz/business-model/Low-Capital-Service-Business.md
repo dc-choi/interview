@@ -191,3 +191,4 @@ aliases: ["Low Capital Service Business", "소자본 생활 서비스 사업", "
 - [[Pricing-Strategy|가격 정책과 관련 추가 작업의 패키지]]
 - [[Business-Continuity-for-Small-Business|소규모 사업의 연속성 계획]]
 - [[B2B-Recurring-Task-Outsourcing|기업의 반복 업무를 대행하는 소규모 사업]] — 기업 고객의 문서와 대조 업무 대행
+- [[Child-Education-Service-Business|자녀 교육 서비스 사업의 성립 조건]] — 부모 대신 끝내 주는 과정 대행과 출장형 체험의 비용 구조

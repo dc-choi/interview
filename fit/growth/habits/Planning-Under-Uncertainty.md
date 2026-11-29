@@ -48,6 +48,8 @@ aliases: ["Planning Under Uncertainty", "불확실성 아래의 계획", "거칠
 
 주 1회 정해진 시간에 두 가지를 본다. 한 주의 기록(그날의 생각을 적은 일간 기록과 그때그때 남긴 짧은 메모)을 읽어 배운 것을 적고, 주간 계획에서 된 것과 안 된 것의 이유를 본다. 그리고 이번 주를 더 좋게 만들 수 있었던 것이 무엇이었는지에 답한다. 그 답이 다음 주 계획의 수정 사항이 된다. 계획은 틀릴 것을 전제로 세웠으므로 고치는 시간이 세우는 시간만큼 중요하다. 할 일 목록 전체의 주간 점검은 [[Personal-Task-Management|개인 할 일 관리]], 회고 형식은 [[Retrospective-Methods|회고 기법]]에 있다.
 
+한 주의 여유를 작업마다 나눠 붙이지 않고 주 끝에 한 덩어리로 모으는 방법이 있다. 작업마다 붙인 여유는 그 작업이 다 써 버리기 쉽다는 설명이 이유로 붙는데(대조한 실험은 없다), 흔히 일은 주어진 시간을 채울 만큼 늘어난다는 Parkinson의 문장으로 인용된다. 1955년 The Economist에 실린 관료 조직의 팽창을 다룬 풍자 에세이의 첫머리다. 프로젝트 관리의 Critical Chain(Goldratt, 1997)은 작업별 추정에서 안전 여유를 빼고 그 몫을 끝의 프로젝트 버퍼로 모은 뒤 버퍼가 줄어드는 속도로 진행을 본다. 개인 주간 계획에 옮기면 금요일 오후처럼 아무것도 잡지 않은 블록 하나를 두고 그 주에 밀린 일만 그리로 옮긴다(적용 제안). 비슷한 예로 드는 Shape Up의 6주 주기 뒤 2주 쿨다운은 일정을 잡지 않은 기간이지만 넘친 작업을 받으려고 둔 것이 아니라 숨 돌리기, 버그 수정, 탐색과 다음 주기 결정에 쓴다. 필수 작업이 조금 남은 팀이 쿨다운에 끝내는 일은 있어도 습관이 되면 설계나 수행의 문제를 가리키는 신호로 본다(Basecamp 기준). 예비 시간이 있다는 이유만으로 소진되는 문제는 [[Reference-Class-Forecasting#한계와 운영 조건|참조 집단 예측의 운영 조건]]에서도 다룬다.
+
 기간 목표의 진도를 어떻게 배분할지도 정해 둔다. 고르게 나누는 균등형, 마감 직전에 몰아치는 후반 추격형, 초반에 피크를 두는 앞서 나가기형 가운데 앞서 나가기형을 권하는 현장 경험칙이 있다. 일의 총량은 같아도 기간 말에 여유가 남아 다음 기간의 준비(잠재 고객 확보 같은 씨 뿌리기)에 쓸 수 있고, 초조한 상태로 기간을 마치지 않는다는 이유다(판매점 점장 출신 저자의 경험칙이며 비교한 근거는 없다). 같은 경험칙은 피크로 정한 주에 개인별 할당을 동그라미로 그려 달성할 때마다 칠하는 공개 표를 쓰되 매너리즘을 막으려 월 1~2회만 쓰라고 한다. 원 경험칙은 색칠하지 못한 사람이 눈에 띄게 해 말하지 않아도 움직이게 하는 압박을 이 표의 목적으로 밝힌다. 경계와 대안은 [[Frontline-Target-Leadership#기간 안의 페이스와 진척 공개|기간 안의 페이스와 진척 공개]]에 있다. 아래 진척 점검 메타분석에서 결과를 보고하거나 공개할 때 효과가 컸다는 결과를 팀원끼리 비교되는 공개 표로 옮기는 것은 외삽이며, 하위권 구성원에게 낙인이 되지 않는지 함께 본다(해석).
 
 ## 긴 목표는 하루의 행동까지 내리고 진척을 기록한다
@@ -58,6 +60,7 @@ aliases: ["Planning Under Uncertainty", "불확실성 아래의 계획", "거칠
 - **진척을 점검하고 기록하는 것에는 실험 근거가 있다**: 참가자를 무작위로 배정한 138개 연구(N = 19,951)의 메타분석에서 목표 진척 점검을 늘리는 개입은 목표 달성을 높였다(d+ = 0.40, 95% CI 0.32~0.48). 효과는 결과를 보고하거나 공개할 때, 정보를 실제로 기록할 때 더 컸다(Harkin 외, 초록 기준). 이는 점검과 기록의 근거이지 3년에서 하루까지 쪼개는 절차나 과정을 결과보다 우선하라는 주장을 검증한 것은 아니다.
 - **반복할 것으로 든 세 가지**: 같은 콘텐츠가 든 것으로, 하기로 한 자리에 기분과 상관없이 나간다. 그 시간에는 휴대폰을 멀리 두고 실제로 일한다. 끝나면 다음에 고칠 점을 한 줄 적는다. 앞의 둘은 [[Habit-Formation-and-Consistency|습관 형성과 꾸준함]]의 시작 조건과 사전 약속, 셋째는 [[Retrospective-Methods|회고 기법]]의 가장 작은 형태다.
 - **될 때까지 한다는 말에는 중단 기준이 빠져 있다**: 기한을 멀리 잡으라는 조언은 중간에 그만둔 후회를 줄이려는 것이지만, 계속할 근거가 없는 일을 붙드는 이유가 되기도 한다. 계속할지는 정해 둔 확인 시점에 판단한다([[Career-Attitude#선택의 정보와 되돌림 비용을 확인한다|다음 확인 시점과 바꿀 조건]]).
+- **마감에서 거꾸로 계획하면 예측이 덜 낙관적이었다**: 마감에서 시작해 필요한 단계를 시간의 역순으로 짚는 역방향 계획(backward planning)을 시험한 네 실험(Wiese, Buehler와 Griffin, 2016)에서 역방향으로 계획한 사람은 앞에서부터 계획하거나 방향을 정하지 않은 사람보다 완료 시점을 늦게 예측했다. 실제 완료를 추적한 실험 4(끝낸 사람 125명)에서는 예측과 실제의 차이가 역방향 조건에서 거의 없었지만(0.18일, 정방향 1.93일), 실제로 끝낸 시점은 조건 사이에 유의하게 다르지 않았다. 더 일찍 끝내게 했다기보다 예측을 현실에 가깝게 만든 결과다. 다른 연구(Park, Lu와 Hedgcock, 2017)는 역방향 계획이 동기, 목표 달성 기대와 목표 관련 수행을 높이고 시간 압박을 줄였으며 계획하기 복잡한 목표에서 특히 그랬다고 보고했다(초록 기준, 2018년 정정 공지는 내용을 확인하지 못했다). 마감이 있는 일이라면 마감 한 주 전에 무엇이 끝나 있어야 하는지를 거꾸로 물어 이번 주의 첫 단계까지 내려온다(적용 제안). 비슷한 과거 실적으로 추정을 보정하는 방법은 [[Reference-Class-Forecasting|참조 집단 예측]]에 있다.
 
 ## 목표의 크기와 판정 기준을 따로 정한다
 
@@ -75,6 +78,8 @@ aliases: ["Planning Under Uncertainty", "불확실성 아래의 계획", "거칠
 - 한 주의 기록을 모두 읽고 후보를 고르는 일은 AI에 맡길 수 있다. 남길지 정하고 문장을 쓰는 일은 본인이 한다. AI가 써 준 메모는 나중에 읽어도 자기 이해로 이어지지 않아 버렸다는 실천자의 경험이 있다.
 - 결정의 순간에는 과거에 정리한 원칙이 떠오르지 않는다. 기록을 검색할 수 있는 형태로 두면 결정 전에 스스로 물을 질문 목록 같은 메모를 그때 다시 꺼내 대조할 수 있다.
 - 원칙으로 정한 결정은 결과가 나빠도 무엇을 근거로 했는지 남아 다음에 고칠 수 있다.
+- 고객과 동료의 피드백도 반영 기준을 하나로 정해 두지 않으면 요청마다 따라가다 중구난방이 된다는 주장이 있다(경험칙). 기준이 단순하면 사업이 편해진다는 교촌치킨 창업자 권원강의 《최고의 상술》 인용, 정직이라는 기준을 지키려 품질이 나쁜 수입 닭 약 100억 원어치를 폐기했다는 일화가 그 예로 소개되고 가맹점 폐업률이 0%대라는 수치가 강연자의 말로 출처 없이 덧붙지만, 책 원문과 공시 자료로 대조하지 않았다(출처의 주장). 요청을 다 반영하지 않는 제품 판단은 [[User-Feedback#요청을 다 반영하면 안 되는 이유|사용자 피드백 관리]]에 있다.
+- 환불 요청이나 주말 업무 연락처럼 같은 질문이 자주 돌아오는 작은 결정은 차분할 때 기본 답을 정해 그 결정이 일어나는 자리에 둔다는 제안이 있다. 그날의 기분에 따라 답이 달라지는 것을 막아 받는 쪽에도 일관성을 준다는 이유다(경험칙). 이 제안에 자주 붙는 결정 피로의 대표 사례인 이스라엘 가석방 심사 연구(Danziger 외, 2011, 휴식 직후 약 65%이던 수감자에게 유리한 결정의 비율이 다음 휴식 전 거의 0으로 떨어짐)는 사건 순서가 무작위가 아니었고 변호인 없는 수감자의 사건이 회차 끝에 몰렸다는 반론(Weinshall-Margel과 Shapard, 2011)을 받았다. 원 저자들은 답신에서 변호인 유무를 넣어 모형을 다시 돌려도 사건 순서와 식사 휴식이 여전히 강한 예측 변수였다고 반박했다. 이후의 모의실험 연구(Glöckner, 2016)는 유리한 결정이 불리한 결정보다 오래 걸린다는 점에서 생기는 통계적 인공물로도 이 순서 효과를 설명할 수 있고, 휴식 직전에 오래 걸릴 사건을 시작하지 않는 가상의 합리적인 판사도 비슷한 크기의 효과를 낸다며 효과가 과대 추정됐다고 봤다. 의지가 닳는다는 자아 고갈 효과도 대규모 재현에서 확인되지 않았다([[Procrastination-as-Avoidance#한계|미루기와 회피의 한계]]). 그래서 기본 답을 적어 두는 이유는 피로 이론보다 일관성과 기록에 둔다(해석). 예외가 생기면 기본 답을 고치고 고친 이유를 함께 남긴다.
 
 ## 한계
 
@@ -91,6 +96,8 @@ aliases: ["Planning Under Uncertainty", "불확실성 아래의 계획", "거칠
 - 핵심 결과를 모두 이뤘다고 가정하면 목표가 이뤄졌다고 말할 수 있는가?
 - 이번 주에 끝낼 수 있는 행동이 한 장에 적혀 있는가?
 - 지난주 계획에서 고친 것이 하나라도 있는가?
+- 이번 주의 여유를 작업마다 흩어 두었는가, 한 덩어리로 모아 두었는가?
+- 마감이 있는 일을 마감에서 거꾸로 짚어 이번 주의 첫 단계를 정했는가?
 - 실행 목표 하나를 끝났는지 바로 판정할 수 있는 문장으로 다시 쓰면 무엇인가?
 
 ## 출처
@@ -109,6 +116,17 @@ aliases: ["Planning Under Uncertainty", "불확실성 아래의 계획", "거칠
 - [Build a tower, build a team — TED, Tom Wujec](https://www.ted.com/talks/tom_wujec_build_a_tower_build_a_team) — 2010-02 발표. 전문은 열지 못했고 재료, 시간과 집단별 높이는 2차 자료의 검색 요약으로 확인
 - [Sam Altman, Co-Founder and CEO of OpenAI: Staying Human While Scaling Superintelligence — YouTube, Stanford Graduate School of Business](https://www.youtube.com/watch?v=anAmTGcewX8) — 2026-10-21 업로드, View From The Top 대담(48:48, 대담 날짜 미확인). 2026-11-18 사람이 단 영어 자막으로 03:58~07:03의 배움의 속도, 하면서 배우기와 의도적 연습 발언을 확인. 개인 경험에 기반한 견해
 - [샘 올트먼 영상은 정말 꼭 보세요(오픈 AI CEO, 챗GPT) — YouTube, 인간지능](https://www.youtube.com/watch?v=rfhk-TZFoXY) — 2026-11-07 업로드, 위 대담의 편집본(44:20). 2026-11-18 음성 인식 전사 전체를 공식 자막과 대조, 정리의 계기
+- [Backward planning: Effects of planning direction on predictions of task completion time — Judgment and Decision Making, Wiese, Buehler, Griffin](https://doi.org/10.1017/S1930297500007269) — 11권 2호 147~167쪽(2016). 2026-11-29 본문 PDF에서 네 실험의 설계와 실험 4의 표 6(예측, 실제 완료와 편향) 확인
+- [Relative Effects of Forward and Backward Planning on Goal Pursuit — Psychological Science, Park, Lu, Hedgcock](https://doi.org/10.1177/0956797617715510) — 28권 11호 1620~1630쪽(2017). 2026-11-29 PubMed 초록만 확인했고 2018년 정정 공지(29권 2호 312~313쪽, doi:10.1177/0956797617752922)는 PubMed 기록에 본문이 없고 출판사 페이지가 접속을 막아 내용을 확인하지 못함
+- [Parkinson's law — Wikipedia](https://en.wikipedia.org/wiki/Parkinson%27s_law) — 2026-11-29 1955-11-19 The Economist 에세이라는 출처, 풍자 에세이라는 성격과 관료 조직 팽창이라는 주제 확인. 원 에세이는 열지 않음
+- [Critical chain project management — Wikipedia](https://en.wikipedia.org/wiki/Critical_chain_project_management) — 2026-11-29 Goldratt(1997)의 기원, 공격적인 작업 추정과 프로젝트 버퍼, 버퍼 소진으로 보는 진행 확인. 효과 수치와 비판 논문(Raz 외, 2003)은 대조하지 않음
+- [The Betting Table — Basecamp, Shape Up](https://basecamp.com/shapeup/2.2-chapter-08), [Decide When to Stop — Basecamp, Shape Up](https://basecamp.com/shapeup/3.5-chapter-14) — 2026-11-29 쿨다운의 용도, 기본적으로 연장하지 않는 circuit breaker와 드문 연장의 조건 확인
+- [Extraneous factors in judicial decisions — PNAS, Danziger, Levav, Avnaim-Pesso](https://doi.org/10.1073/pnas.1018033108) — 108권 17호 6889~6892쪽(2011). 2026-11-29 PubMed 초록 확인
+- [Overlooked factors in the analysis of parole decisions — PNAS, Weinshall-Margel, Shapard](https://doi.org/10.1073/pnas.1110910108) — 108권 42호 E833(2011). 2026-11-29 PMC 본문에서 사건 순서와 변호인 유무에 관한 반론 확인
+- [Reply to Weinshall-Margel and Shapard: Extraneous factors in judicial decisions persist — PNAS, Danziger, Levav, Avnaim-Pesso](https://doi.org/10.1073/pnas.1112190108) — 108권 42호 E834(2011). 2026-11-29 PMC 본문에서 변호인 유무를 넣은 재분석과 사건 순서, 식사 휴식의 예측력 유지 주장 확인
+- [The irrational hungry judge effect revisited: Simulations reveal that the magnitude of the effect is overestimated — Judgment and Decision Making, Glöckner](https://doi.org/10.1017/S1930297500004812) — 11권 6호 601~610쪽(2016). 2026-11-29 Cambridge Core의 초록으로 모의실험의 두 설명과 결론 확인, 본문 미열람
+- [성공하는 법, 이것 말고는 없습니다(추석 북토크 마인드셋 스페셜) — YouTube, 북토크](https://www.youtube.com/watch?v=RCNwWpVaay4) — 2025-10-08 업로드, 2026-11-29 음성 인식 전사 전체 확인. 피드백 반영 기준의 주장과 《최고의 상술》 인용, 수입 닭 폐기와 폐업률 수치의 출처. 책 원문과 회사 공시는 대조하지 않았다
+- [The Productivity Systems Top Performers Use to Get More Done Than Others — YouTube, Ideas To Thrive](https://www.youtube.com/watch?v=u1nJypEudFk) — 2026-07-28 업로드, 2026-11-29 음성 인식 전사 전체 확인. 역방향 계획, 주 끝 여유 블록과 반복 결정의 기본 답 제안의 출처. 영상은 역방향 계획이 마감을 덜 놓치게 한다고 말했지만 실제 완료를 추적한 실험에서 줄어든 것은 예측의 편향이었고 끝낸 시점은 달라지지 않았다. Shape Up의 쿨다운을 넘친 작업을 받는 기간으로 설명한 부분은 원 자료로 고쳐 적었다. 수술 체크리스트 연구를 결정 문서의 근거로 든 부분은 연구 대상과 설계가 달라 이 절에 옮기지 않고 [[Cognitive-Biases-Programming#편향을 조직 차원에서 줄이는 장치|체크리스트의 근거]]에서 따로 다뤘다
 
 ## 관련 문서
 
@@ -120,3 +138,4 @@ aliases: ["Planning Under Uncertainty", "불확실성 아래의 계획", "거칠
 - [[Zettelkasten|제텔카스텐]]
 - [[Maximizing-vs-Satisficing|극대화와 만족화]]
 - [[Developer-Communication|개발자 커뮤니케이션]] — MECE로 내용을 나누는 방법
+- [[Reference-Class-Forecasting|참조 집단 예측]] — 과거 실적으로 일정 추정을 보정하는 방법과 예비비 소진

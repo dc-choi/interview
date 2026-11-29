@@ -1,7 +1,7 @@
 ---
 tags: [ai, agent, governance, security, audit, approval, observability, finops]
 status: done
-verified_at: 2026-11-23
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Agent Governance Controls", "에이전트 거버넌스 통제", "신원, 승인, 복구, 감사", "에이전트 거버넌스 다섯 영역", "AI 데이터 등급 통제", "AI 자산 등록과 공유"]
 ---
@@ -65,11 +65,12 @@ aliases: ["Agent Governance Controls", "에이전트 거버넌스 통제", "신�
 |---|---|
 | 누가 시켰는가 | 요청한 사람이나 API 키 |
 | 무엇을 근거로 판단했는가 | 읽은 지식과 그 버전 |
+| 어떤 모델과 지침으로 판단했는가 | 모델 ID와 생성 파라미터, 그때 적용한 프롬프트와 스킬, 규칙의 버전(커밋) |
 | 어떤 도구를 어떤 입력으로 썼는가 | 도구와 릴리스, 입력 지문 |
 | 누가 승인했는가 | 판정 결과, 승인자와 승인 채널 |
 | 결과는 무엇이고 되돌릴 수 있는가 | 실행 결과 요약과 되돌리기 가능 시한 |
 
-기록은 도구 실행 원장, 승인 원장, 대화 기록, 지식 변경 이력, 데이터베이스 세션 정보처럼 여러 곳에 남으므로 공통 추적 식별자로 묶는다. OpenTelemetry의 스팬으로 입력, 판단과 도구 호출을 기록하면 관측 도구들이 같은 추적을 읽을 수 있다. Arize 문서는 LLM 추적 규약인 OpenInference를 OpenTelemetry를 대체하지 않는 확장으로 설명한다.
+감사에서 어떤 처리의 근거를 요구받을 때 모델과 지침의 버전이 남아 있지 않으면 확률 모델이라 알 수 없다는 답밖에 할 수 없고, 같은 판단을 재현하거나 원인을 좁힐 수도 없다. 그래서 모델과 지침의 버전을 근거 문서의 버전과 함께 남긴다(설계 해석). 감사 기록 자체는 애플리케이션 관리자도 고치거나 지울 수 없게 권한으로 막는다([[Audit-Log#어떻게 보호하나|감사 로그의 보호]]). 기록은 도구 실행 원장, 승인 원장, 대화 기록, 지식 변경 이력, 데이터베이스 세션 정보처럼 여러 곳에 남으므로 공통 추적 식별자로 묶는다. OpenTelemetry의 스팬으로 입력, 판단과 도구 호출을 기록하면 관측 도구들이 같은 추적을 읽을 수 있다. Arize 문서는 LLM 추적 규약인 OpenInference를 OpenTelemetry를 대체하지 않는 확장으로 설명한다.
 
 ## 실행 중 탐지에서 차단까지
 
@@ -121,6 +122,8 @@ aliases: ["Agent Governance Controls", "에이전트 거버넌스 통제", "신�
 | 응답 비식별 | 외부 AI의 답변에 든 민감 정보를 식별할 수 없게 처리한 뒤 전달한다 | 탐지가 확률적이라 놓친 값은 그대로 전달된다 |
 | 로그 탐지 | AI 사용 로그의 질문과 답변을 유사도로 계속 검사해 유출이 의심되면 보안 담당자에게 알린다 | 이미 나간 데이터는 회수하지 못한다. 로그가 원문을 담으므로 접근 권한과 보존 기간을 따로 정한다 |
 
+외부 모델에 보내도 되는 등급이라도 이름, 연락처 같은 식별자를 요청 직전에 임시 식별자로 바꾸고 응답을 받은 뒤 내부에서 되돌리는 가역 가명화를 둘 수 있다. 되돌리는 대응표는 원문과 분리해 보관하고 접근을 제한한다(설계 제안). 개인정보 보호법은 가명정보도 개인정보로 정의하고(제2조 제1호 다목), 가명정보를 처리할 때 복원용 추가 정보를 별도로 분리해 보관하게 한다(제28조의4 제1항, 직접 적용 대상은 제28조의2와 제28조의3에 따른 처리다). 그래서 가명화만으로 처리위탁과 국외 이전 확인을 건너뛰지 않는다([[Privacy-Operations-for-Small-Business#외주업체와 클라우드에 맡겨도 되는가|처리위탁과 국외 이전]]). 공급사 쪽 조건은 계약 문서로 확인해 보안 심의 증빙으로 남긴다. 예로 Anthropic 상업 약관(2025-06-17 시행)은 서비스의 고객 콘텐츠로 모델을 학습하지 않는다고 적고 데이터 처리 부속서(DPA)를 약관에 편입한다. 보존 기간과 무보존(ZDR)의 적용 범위는 [[Claude-Code-Cloud-Security#데이터 보존과 텔레메트리|Claude의 데이터 보존]]을 따른다.
+
 응답과 로그의 가림 방식은 [[PII-Masking|PII 마스킹]]을, 에이전트가 읽는 운영 데이터의 분류와 파생 기록의 보존 기간은 [[Agent-Operations-Foundations#운영 데이터부터 분류한다|운영 데이터 분류]]를 따른다.
 
 ### 비용은 같은 관문에서 고르고 센다
@@ -170,6 +173,9 @@ aliases: ["Agent Governance Controls", "에이전트 거버넌스 통제", "신�
 - [Civil Resolution Tribunal, 2024 BCCRT 149 결정문](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do) — 2024-02-14 결정, 2026-11-23 책임 판단과 배상액 대조
 - [Incident 622: Chevrolet Dealer Chatbot Agrees to Sell Tahoe for $1 — AI Incident Database](https://incidentdatabase.ai/cite/622/) — 2026-11-23 대조
 - [Fooling AI Agents: Web-Based Indirect Prompt Injection Observed in the Wild — Unit 42](https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/) — 2026-03-03 게재, 2026-11-23 기법 수와 송금, 삭제 지시 사례 대조
+- [입문자부터 고수까지, 모든 바이브코더를 위한 길잡이 영상 — YouTube, 양실장의 바이브코딩대학](https://www.youtube.com/watch?v=DwuZ5Rrj8Xo) — 2026-11-27 업로드, 기업 보안 심의를 다룬 20장(1:23:18~1:27:46)을 참고했다. 감사 기록에 모델과 지침의 버전을 남기는 항목, 가역 가명화와 공급사 약관을 심의 증빙으로 갖추는 항목의 계기이며 설계 제안이다. 특정 규정이 감사 기록 항목을 요구하는지는 확인하지 않았다
+- [Commercial Terms of Service — Anthropic](https://www.anthropic.com/legal/commercial-terms) — 2025-06-17 시행본. 2026-11-29 고객 콘텐츠 학습 금지(B절)와 데이터 처리 부속서 편입(C절) 대조
+- [국가법령정보센터, 개인정보 보호법 제2조(정의)](https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=000200000&mode=10&chrClsCd=010202&datClsCd=010102&gubun=admRul), [제28조의4(가명정보에 대한 안전조치의무)](https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95&joNo=002804000&mode=10&chrClsCd=010202&datClsCd=010102&gubun=admRul) — 2026-11-29 현행 조문(2026-09-11 시행)의 가명정보 정의, 가명처리 정의와 추가 정보 분리 보관 대조
 
 ## 관련 문서
 

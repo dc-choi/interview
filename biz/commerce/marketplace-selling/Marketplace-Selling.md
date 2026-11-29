@@ -17,6 +17,7 @@ aliases: ["Marketplace Selling", "오픈마켓 판매 운영"]
 - [x] [[Product-Detail-Page-Design|상세페이지와 썸네일 설계]] — 썸네일과 등록 이미지, 상세페이지 구조, 촬영과 샘플, 표시 문구와 CS 방어, AI 제작 절차, 클릭률과 전환율
 - [x] [[Consignment-Sourcing-and-Fulfillment|위탁판매 소싱과 배송, 고객 응대]] — 소싱처 찾기와 검증, 시즌과 등록 시점, 발주와 출고, 연휴와 지연 처리 기준
   - [[Consignment-Sourcing-and-Fulfillment-Claims|위탁판매 고객 응대와 클레임 처리]] — 응대 문장, 공급사 클레임 양식, 표시와 다른 상품의 법적 기준
+  - [[Consignment-Sourcing-and-Fulfillment-Brand-Products|브랜드 상품 위탁 소싱과 재판매 점검]] — 할인 채널 소싱과 모음전, 소매몰 직배송과 대량 등록 도구의 경계, 제품 사진과 모델 초상, 화장품 판매 금지와 철회 기준, 등록면허세
 - [x] [[Overseas-Purchase-Agency|해외구매대행 판매]] — 자가사용 통관과 재고 수입의 구분, 통관과 세금 책임, 안전관리 유형별 구매대행 조건, 가격과 배송 고지, 반품 불가 표시의 한계와 반품 비용
 - [x] [[China-B2B-Sourcing-Sites|중국 품목별 B2B 소싱 사이트]] — 이우, 난퉁 산지 도매 플랫폼과 산업용품몰, 구매대행 업체의 구분, 사이트별 첫 화면 확인 결과와 점검 항목
 - [x] [[Shopee-Cross-Border-Selling|쇼피 역직구 판매]] — 입점 조건과 8개 마켓, 비용 항목과 확인 경로, SLS와 현지 풀필먼트, 페이오니아 정산, 반품 기준, 한국 수출신고 방식과 부가세 영세율, 작은 검증 기준

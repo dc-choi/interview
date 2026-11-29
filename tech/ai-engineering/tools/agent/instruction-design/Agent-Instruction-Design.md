@@ -17,6 +17,7 @@ aliases: ["Agent Instruction Design", "에이전트 지시 설계"]
 - [[Agent-Overengineering-Guard|에이전트 과잉설계 방지]]: YAGNI 사다리 7칸, 게으름 vs 태만, 안전 100% 유지, 상시 룰셋 주입, 다중 에이전트 이식성
 - [[Agent-Test-Verification-Behavior|에이전트 검증 행동]]: 기법 이름 지시는 행동을 바꾸지 않음, 자기 작성 테스트의 대칭 입력과 출력 박제, 효과 있는 것과 없는 것, 스킬 비용의 곱셈, 행동 교정 스킬 5원칙, 벤치마크 방법론 주의
 - [[Simplified-Technical-English|Simplified Technical English (ASD-STE100)]]: 통제 언어 규칙으로 LLM 출력 문체 제약 — 절차문 20단어와 한 문장 한 지시, 한 단어 한 뜻, 부분 적용, 적용할 규칙의 명시, 그럴듯함과 규격 준수의 구분
+- [[Agent-Output-Comprehension|에이전트 출력을 이해하는 형식]]: 뼈대, 말투, 모양의 분리, ELI5에서 ASD-STE100으로 넘어가는 순서, HTML과 인터랙티브 화면, 자료 유형별 칸과 세 단계, 근거 표시 규칙, 안다는 느낌과 실제 이해의 확인
 
 ## 함께 볼 문서
 

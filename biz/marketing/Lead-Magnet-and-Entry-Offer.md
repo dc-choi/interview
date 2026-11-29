@@ -181,6 +181,7 @@ B2B에서는 조회 한 번이 고객 한 명으로 이어질 수 있어, 영상
 ## 관련 문서
 
 - [[Content-Marketing|콘텐츠 마케팅]] — 퍼널 단계와 무료/유료 제공 범위
+- [[Owned-Audience-Funnel-Loop|팔로워를 연락 명단으로 옮기는 퍼널 루프]] — 연락처를 받은 뒤의 메일 순서, 열람률 해석과 발송자 요건
 - [[Social-Content-Scaling|소셜 콘텐츠 성장 단계]] — 사업 결과로 고른 소재의 재생산
 - [[LinkedIn-Content-Distribution|LinkedIn 콘텐츠 도달]] — 짧은 글로 주제를 먼저 시험할 때의 공식 노출 신호
 - [[YouTube-Thumbnail-Testing|유튜브 제목과 썸네일 실험]] — 클릭과 시청 시간의 구분

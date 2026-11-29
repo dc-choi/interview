@@ -85,6 +85,8 @@ Donald Knuth의 명언: *"Premature optimization is the root of all evil."*
 
 **대응**: "이 가설을 **반증**할 증거는?"을 의식적으로 질문. PR 리뷰에서 "문제없는 것 같다"가 아닌 "무엇이 문제일 수 있을까"로 접근.
 
+반대 증거는 떠오른 그 자리에서 적는다. Darwin은 자서전에서 자기 결론과 어긋나는 출판된 사실, 새 관찰이나 생각을 만나면 빠짐없이 곧바로 메모하는 황금률을 여러 해 지켰다고 썼다. 그런 사실과 생각이 유리한 것보다 훨씬 쉽게 기억에서 빠져나간다는 것을 경험으로 알았기 때문이며, 그 덕에 자기 견해에 대한 반론 가운데 미리 알아차리고 답하려 하지 않은 것이 거의 없었다고 적었다. 한 사람의 자기 관찰이다. 장애 분석이라면 초기 가설과 맞지 않는 로그나 지표를 같은 기록에 바로 적고 결론을 내리기 전에 함께 읽는다(적용 제안).
+
 ### Dunning-Kruger Effect
 특정 과제의 수행 수준과 자기평가 사이의 오차를 다룬다. 1999년의 네 연구에서는 유머, 문법과 논리 과제의 하위 사분위 참가자가 자신의 수행을 크게 과대평가했다. 상위 사분위는 동료 대비 위치를 과소평가하는 경향이 있었지만, 이는 자신이 맞힌 문항 수에 대한 판단과 구분된다.
 
@@ -115,8 +117,10 @@ Dunning-Kruger와는 질문이 다르다. Dunning-Kruger는 특정 과제의 수
 - **의사결정 기록**(ADR, 테크스펙) — 당시의 근거를 남겨 사후 확증 편향 방지
 - **사전 부검(Pre-mortem)** — "이 프로젝트가 실패했다고 가정하고 원인을 나열" → 낙관 편향 상쇄
 - **디바이스 어드보킷(Devil's Advocate)** 지정 — 반대 입장을 의도적으로 맡기기
-- **체크리스트** — 편향이 개입할 틈을 없앰 (항공, 의료에서 검증된 기법)
+- **체크리스트** — 그 순간의 기억과 판단에 맡기던 확인을 절차로 옮기기 (근거의 범위는 아래)
 - **다양한 경력의 팀 구성** — 공통 편향을 줄이기 가장 효과적
+
+체크리스트의 근거로 가장 자주 인용되는 WHO 수술 안전 체크리스트(19개 항목, 팀 의사소통과 진료의 일관성을 높이도록 설계) 연구는 8개국 8개 병원에서 도입 전 3,733명과 도입 뒤 3,955명을 비교해 사망률이 1.5%에서 0.8%로, 입원 중 합병증이 11.0%에서 7.0%로 줄었다고 보고했지만 무작위 배정이 아닌 전후 비교였다(Haynes 외, 2009). 캐나다 온타리오주 101개 병원의 의무 도입 전후를 비교한 연구에서는 사망(0.71%와 0.65%)과 합병증에 유의한 감소가 없었다(Urbach 외, 2014). 체크리스트를 두었다는 사실보다 실제로 어떻게 쓰는지가 결과를 가른다고 보고 운영 방식을 함께 점검한다(해석). 항공 체크리스트의 효과를 잰 자료는 대조하지 않았다.
 
 ## 면접 체크포인트
 
@@ -133,6 +137,11 @@ Dunning-Kruger와는 질문이 다르다. Dunning-Kruger는 특정 과제의 수
 - [mimul — 프로그래밍에서의 인지 편향](https://www.mimul.com/blog/cognitive-biases-in-programming/)
 - [Svenson — Are we all less risky and more skillful than our fellow drivers? (Acta Psychologica, 1981)](https://doi.org/10.1016/0001-6918(81)90005-6) — 47권 2호 143~148쪽. 2026-11-24 Crossref 서지와 아래 재현 논문의 원 연구 설명으로 대조했고, 원문의 집단별 백분율은 확인하지 못해 옮기지 않았다
 - [Koppel 외 — We are all less risky and more skillful than our fellow drivers: Successful replication and extension of Svenson (1981) (Meta-Psychology, 2023)](https://doi.org/10.15626/MP.2021.2932) — 2026-11-24 초록의 표본과 결과 대조
+- [Darwin — The Autobiography of Charles Darwin 1809-1882 (Nora Barlow 편, 1958)](https://darwin-online.org.uk/converted/published/1958_Autobiography_F1497/1958_Autobiography_F1497.html) — Darwin Online 전재본. 2026-11-29 황금률 대목 대조
+- [Haynes 외 — A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population (New England Journal of Medicine, 2009)](https://doi.org/10.1056/NEJMsa0810119) — 360권 5호 491~499쪽. 2026-11-29 PubMed 초록으로 설계, 표본과 사망률, 합병증 변화 확인
+- [Urbach 외 — Introduction of Surgical Safety Checklists in Ontario, Canada (New England Journal of Medicine, 2014)](https://doi.org/10.1056/NEJMsa1308261) — 370권 11호 1029~1038쪽. 2026-11-29 PubMed 초록으로 병원과 수술 수, 보정 사망 위험과 합병증 위험 확인
+- [Ideas To Thrive — 9 Proven Thinking Systems for Achieving Better Results (YouTube, 2026)](https://www.youtube.com/watch?v=9B8ye-yQJIA) — 2026-09-04 업로드, 2026-11-29 음성 인식 전사 전체 확인. Darwin의 황금률을 소개한 계기. 같은 공책에 적기, 2주마다 읽기와 세 항목이 쌓이면 계획 바꾸기는 원문에 없는 확장이라 옮기지 않았다. 자연선택 이론을 20년 동안 다듬은 뒤 발표했다는 설명은 대조하지 않았다
+- [Ideas To Thrive — The Productivity Systems Top Performers Use to Get More Done Than Others (YouTube, 2026)](https://www.youtube.com/watch?v=u1nJypEudFk) — 2026-07-28 업로드, 2026-11-29 음성 인식 전사 전체 확인. 수술 체크리스트를 미리 정한 결정의 근거로 든 계기. 사망이 거의 절반으로 줄었다는 설명은 수치와 맞지만 전후 비교라는 설계와 이후의 반대 결과가 빠져 있어 함께 적었다. 체크리스트 항목의 원래 문장에 있던 항공 근거는 이번에 효과 자료를 찾지 않아 빼고 본문에 그 이유를 적었다
 - [Langer — The illusion of control (Journal of Personality and Social Psychology, 1975)](https://doi.org/10.1037/0022-3514.32.2.311) — 32권 2호 311~328쪽. 2026-11-24 Crossref 서지와 아래 재검증 논문의 원 연구 설명으로 대조
 - [Klusowski, Small, Simmons — Does Choice Cause an Illusion of Control? (Psychological Science, 2021)](https://doi.org/10.1177/0956797620958009) — 32권 2호 159~172쪽. 2026-11-24 저자 소속 기관(Wharton)에 게시된 논문 PDF의 초록과 서론 대조
 - [브런치 sellsecret — 17. 착각적 우월성](https://brunch.co.kr/@sellsecret/465) — 2018-07-10 게시. 평균 이상 효과 절의 계기. 글의 임원, 운전자, 노동자 조사 수치는 원 출처를 대조하지 못해 옮기지 않았다. 추가 글: #449(복권 연구를 근거로 한 상담 제안)

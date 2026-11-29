@@ -39,6 +39,13 @@ Yan, Bjork과 Bjork(2016)은 묶어 보기가 낫다는 믿음을 바꾸려고 �
 
 수학자 Poincaré의 회고가 넷째 절차의 사례로 자주 쓰인다. 그는 보름 동안 어떤 함수가 존재하지 않는다는 증명에 매달렸다가 실패했고, 쉽게 잠들지 못한 밤에 떠오른 조합으로 다음 날 그 함수의 존재를 확인했다. 그 뒤 여행으로 수학을 접어 둔 사이 승합마차에 오르는 순간, 자신이 쓴 변환이 비유클리드 기하의 변환과 같다는 생각이 떠올랐다고 한다. 보름의 막힘은 여행 전에 풀렸으므로 막힌 문제를 떼어 놓아 풀었다는 예시로는 꼭 들어맞지 않는다. 1913년의 소개 글로 확인한 내용이며 회고 원문은 열람하지 못했다. 한 사람의 회고이므로 효과의 근거가 아니라 예시로만 쓴다.
 
+머무는 시간과 떼어 놓는 시간을 일부러 설계한 사례와 그 근거의 범위는 다음과 같다.
+
+- **경계가 있는 생각 시간**: John Cleese는 1991년 창의성 강연에서 서두르고 목적에 쫓기는 닫힌 모드(closed mode)와 느긋하게 탐색하는 열린 모드(open mode)를 나누고, 열린 모드에 들어가려면 방해받지 않는 공간과 시작과 끝이 정해진 시간이 필요하다고 했다. 처음에는 마음이 가라앉기까지 시간이 걸리므로 약 한 시간 반을 권했고, 한 번에 길게 몰아 잡기보다 한 시간 반씩 날을 나눠 잡으라고 했다. 자신보다 재능 있어 보이던 동료보다 독창적인 대본을 쓴 이유를 첫 해법에서 멈추지 않고 한 시간 십오 분을 더 문제에 머문 데서 찾았고, 가장 창의적인 전문가들이 미해결의 불편을 견디며 문제를 더 오래 가지고 놀았다는 MacKinnon의 연구를 근거로 들었다(강연자의 소개이며 원 연구는 대조하지 않았다). 해법을 정한 뒤에는 닫힌 모드로 돌아가 실행하라고 덧붙였다.
+- **문제를 적재한 뒤 잔다**: Rich Hickey는 2010년 Clojure/conj 발표 Hammock-driven Development에서 깨어 있는 마음은 비판과 분석에, 배경의 마음은 연결 짓기에 강하다고 보고, 깨어 있는 동안 문제를 말이나 글로 진술하고 아는 것, 모르는 줄 아는 것, 제약과 기존 해법을 정리해 배경의 마음에 일감을 넘기라고 했다. 중요한 결정이면 적어도 하룻밤은 자고 정하고, 떠오른 아이디어는 깨어 있는 마음으로 다시 따진다. 발표자 스스로 경험 보고라고 밝혔다. 잠과 통찰의 관계를 다룬 실험도 있다. Wagner 외(2004)의 숨은 규칙 찾기 과제에서 규칙을 찾은 사람은 첫 훈련 뒤 8시간 밤잠을 잔 조건이 깨어 있던 조건보다 두 배 넘게 많았고, 첫 훈련이 없으면 잠이 통찰을 높이지 않았다(초록 기준). 먼저 붙잡아 둔 문제여야 한다는 점이 적재 절차와 같은 방향이다(해석). 반면 고전적 통찰 문제와 마술 트릭을 쓴 실험(Schönauer 외, 2018, 77명)과 수수께끼, 시각 변화 탐지, 철자 바꾸기를 쓴 실험(Brodt 외, 2018, 62명)에서는 두 번의 풀이 사이 3시간을 자도 깨어 있을 때보다 낫지 않았고, 뒤 연구에서 해결률을 높인 것은 잠이 아니라 수수께끼를 떼어 놓은 시간 자체였다(두 연구 모두 초록 기준이며 하룻밤 전체가 아닌 3시간 간격 설계, 그 3시간의 시간대는 초록에 없음). 과제에 따라 결과가 갈리므로 하룻밤 자고 정하라는 권고를 잠 자체의 효과로 단정하지 않는다(해석).
+- **단조로운 일에 문제를 맡긴다**: Agatha Christie는 줄거리를 욕조에서 사과를 먹으며, 또 산책하거나 설거지를 하며 구상했다고 여러 신문 인터뷰에서 말했다(Quote Investigator가 모은 1955년, 1966년 등의 기사 기준). 인지 부담이 낮은 일을 하며 쉰 조건이 이미 고민한 문제의 독창성 점수를 더 높였다는 실험은 [[Burnout-Sustainable-Pace#잠시 벗어나는 시간과 통찰의 한계|잠시 벗어나는 시간과 통찰의 한계]]에 있다.
+- **떼어 놓기가 숙고를 대신하지는 않는다**: 복잡한 결정을 앞두고 잠깐 다른 일을 한 뒤 고르면 숙고한 뒤보다 잘 고른다는 무의식 사고 우위는 399명의 대규모 재현에서 나타나지 않았고, 메타분석은 앞선 긍정 결과가 표본이 작은 연구에 한정됐다고 보고했다(Nieuwenstein 외, 2015). 떼어 놓는 시간은 충분히 붙잡은 뒤에 두고, 돌아와서 떠오른 답을 검증한다(해석).
+
 ## 사례: 학습 피라미드의 수치
 
 강의는 5%, 읽기는 10%, 남을 가르치면 90%가 기억에 남는다는 그림은 근거가 확인되지 않는다.
@@ -75,6 +82,7 @@ Yan, Bjork과 Bjork(2016)은 묶어 보기가 낫다는 믿음을 바꾸려고 �
 3. 인용하려는 수치의 원출처를 직접 봤는가, 요약만 봤는가?
 4. 막힌 뒤 다른 설명을 찾기까지 얼마나 머물렀는가?
 5. 설명이 매끄러웠다거나 수업이 만족스러웠다는 느낌을 배운 증거로 쓰고 있지 않은가?
+6. 문제를 떼어 놓기 전에 말이나 글로 진술하고 아는 것과 모르는 것을 적어 두었는가?
 
 ## 출처
 
@@ -94,6 +102,14 @@ Yan, Bjork과 Bjork(2016)은 묶어 보기가 낫다는 믿음을 바꾸려고 �
 - [HRDer와 교수 방식 — 브런치, sellsecret](https://brunch.co.kr/@sellsecret/255) — 2018-02-12 발행, 강의 전달과 학습의 관계를 다룬 계기 글. 추가 글: #445(2018-04-11, 학습 스타일). 연구 내용은 위 1차 자료로 다시 대조했다
 - [Henri Poincaré as an Investigator — Popular Science Monthly](https://en.wikisource.org/wiki/Popular_Science_Monthly/Volume_82/March_1913/Henri_Poincare_as_an_Investigator) — 1913년 3월호. 2026-11-17 Wikisource 전재본에서 보름의 시도와 승합마차 일화 확인
 - [위험할 정도로 강력한 학습 방법 4가지 — YouTube, 시선 SEESUN](https://www.youtube.com/watch?v=nkqvWvQ51Go) — 2026-10-17 공개, 2026-11-17 음성 인식 전사 전체 확인. 네 가지 절차와 예시의 출처이며 연구 수치는 위 자료로 따로 대조
+- [Creativity in Management — jamesclear.com, John Cleese](https://jamesclear.com/great-speeches/creativity-in-management-by-john-cleese) — 1991년 Video Arts 강연의 녹취 전문. 2026-11-29 두 모드, 공간과 시간의 경계, 한 시간 반의 권고, 문제에 더 오래 머문 일화와 MacKinnon 연구의 소개, 실행 단계의 전환 확인
+- [Step Away from the Computer or Hammock-driven Development — GitHub, matthiasn/talk-transcripts, Rich Hickey](https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/HammockDrivenDev.md) — 2010년 10월 Clojure/conj 발표의 녹취. 2026-11-29 두 마음의 구분, 문제 진술과 아는 것, 모르는 것의 정리, 하룻밤 자고 정하기와 경험 보고라는 성격 확인
+- [Sleep inspires insight — Nature, Wagner, Gais, Haider, Verleger, Born](https://doi.org/10.1038/nature02223) — 427권 6972호 352~355쪽(2004). 2026-11-29 PubMed 초록 확인
+- [Sleep Does Not Promote Solving Classical Insight Problems and Magic Tricks — Frontiers in Human Neuroscience, Schönauer 외](https://doi.org/10.3389/fnhum.2018.00072) — 12권 72(2018). 2026-11-29 PubMed 초록으로 표본, 3시간 간격 설계와 결과 확인
+- [Incubation, not sleep, aids problem-solving — Sleep, Brodt 외](https://doi.org/10.1093/sleep/zsy155) — 41권 10호(2018). 2026-11-29 PubMed 초록으로 표본, 세 과제, 3시간 간격 설계와 결과 확인
+- [On making the right choice: A meta-analysis and large-scale replication attempt of the unconscious thought advantage — Judgment and Decision Making, Nieuwenstein 외](https://doi.org/10.1017/S1930297500003144) — 10권 1호 1~17쪽(2015). 2026-11-29 Tilburg 대학 연구 포털의 초록으로 재현 표본과 결론 확인
+- [Quote Origin: I Got My Plots in the Tub, the Old-Fashioned, Rim Kind — Quote Investigator](https://quoteinvestigator.com/2017/07/31/plots/) — 2017-07-31 게시. 2026-11-29 1955년, 1966년, 1974년 기사에 실린 Christie의 발언 확인. 자서전의 같은 대목은 확인하지 못함
+- [9 Proven Thinking Systems for Achieving Better Results — YouTube, Ideas To Thrive](https://www.youtube.com/watch?v=9B8ye-yQJIA) — 2026-09-04 업로드, 2026-11-29 음성 인식 전사 전체 확인. Cleese, Hickey와 Christie의 방법을 소개한 계기. 영상이 붙인 사흘 밤, 공책 수(남은 공책 73권, 늘 대여섯 권을 흩어 두었다는 설명), 장편 66편을 구상했다는 설명과 자서전 인용은 원 자료와 다르거나 확인되지 않아 원 자료 기준으로 적었다
 
 ## 관련 문서
 

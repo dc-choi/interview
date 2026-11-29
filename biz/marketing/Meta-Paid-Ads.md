@@ -70,7 +70,19 @@ Facebook과 Instagram에 광고를 집행하는 일은 소재를 만드는 일�
 
 가상의 예로 CPL 1만원에 전환율 20%면 고객당 광고비는 5만원이다. 선별 조건을 넣어 CPL이 2만원으로 오르면 전환율이 40%가 되어야 같은 비용을 유지한다. 적격 리드의 비율이 올랐다는 사실만으로 획득 비용이 내려갔다고 판단할 수 없다. 전체 CAC에는 광고 외 영업과 제작 비용도 포함해 별도로 계산한다.
 
+필라테스 센터를 운영하며 강사 코칭도 하는 한 사업자는 센터 광고를 처음 Meta 광고를 전문으로 하는 사람에게 맡겼을 때 넓고 자극적인 메시지로 주 30건 안팎의 리드가 들어왔지만 전화해 보면 신청한 사실도 기억하지 못하는 사람이 많았고, 대상과 메시지를 좁히고 체험비를 올리거나 신청한다고 모두 받지는 않는다고 밝히자 리드는 줄었지만 전환이 올랐다고 말한다(자기 보고). 고객당 광고비가 실제로 내려갔는지는 같은 기간의 CPL과 전환율을 위 식에 넣어 확인한다.
+
 메시지가 고객의 반응에 영향을 줄 수 있어도 계측, 타겟과 노출 조건, 랜딩 페이지, 오퍼의 문제를 대신 해결하지는 않는다. 메시지 효과를 비교할 때는 바꾼 가설과 나머지 조건을 기록하고 [[Metrics-Framework|비교 실험과 증분 측정]] 원칙으로 해석한다.
+
+## 고객 명단과 반응이 나온 게시물
+
+이메일 명단 같은 1차 고객 데이터와 이미 반응을 확인한 자연 게시물이 있으면 광고의 대상과 소재를 처음부터 추측하지 않아도 된다. 아래 플랫폼 기준은 2026-11-29 Meta 개발자 문서로 확인했고, 학습 단계 기준만 2차 자료 인용이다. 명단을 모으는 구조는 [[Owned-Audience-Funnel-Loop|팔로워를 연락 명단으로 옮기는 퍼널 루프]]에서 다룬다.
+
+- **고객 명단 맞춤 타겟:** 이메일, 전화번호, 이름 같은 고객 정보를 SHA-256으로 해시해 올리면 Meta가 자기 쪽의 해시 값과 비교해 일치한 사람을 대상에 넣고, 일치하지 않은 항목은 넣지 않는다. 만들기 전에 맞춤 타겟 약관을 수락해야 하고, 사업자의 데이터를 만들고 관리하는 책임은 사업자에게 있다고 문서는 적는다. 올리기 전에 연락처를 받을 때 알린 목적에 광고 활용이 들어 있는지 보고, 올리는 일이 처리위탁인지 제3자 제공인지, 국외 이전인지는 [[Privacy-Operations-for-Small-Business#어떤 정보를 왜 수집해도 되는가|수집 근거와 목적 변경]]과 [[Privacy-Operations-for-Small-Business#외주업체와 클라우드에 맡겨도 되는가|위탁과 국외 이전]] 기준으로 따로 확인한다.
+- **명단 안의 사람과 명단을 닮은 사람:** 맞춤 타겟은 명단에서 일치한 사람에게 광고를 보이는 기능이고, 명단과 비슷한 새 사람을 찾는 것은 유사 타겟이다. 원본 맞춤 타겟에 100명 이상이 있어야 유사 타겟을 만들 수 있고, Marketing API 기준 비율은 1~20%다. 명단을 넣으면 시스템이 그 구조를 학습해 비슷한 사람에게 광고를 보낸다는 설명은 맞춤 타겟의 정의와는 다르고, 유사 타겟이나 아래 확장을 켠 동작에 가깝다.
+- **넣은 타겟 밖으로 넓어질 수 있다:** 개별 타겟 옵션의 확장(Advantage targeting)에서 Meta는 결과당 비용을 낮추며 결과를 늘릴 수 있을 때 타겟 옵션을 넓힌다. 맞춤 타겟과 유사 타겟의 확장은 광고주가 켜는 옵션이고, 일부 최적화 목표에서는 유사 타겟과 상세 타겟의 확장이 강제되며, 이 설정은 위치, 나이와 성별, 제외 대상을 바꾸지 않는다. Advantage+ 타겟(Marketing API v23.0부터 새 광고 세트의 기본값)은 넘지 않는 조건으로 위치, 최소 나이, 언어와 맞춤 타겟 제외를 들고 그 안에서 대상을 넓힌다. 이때 최소 나이는 18~25세에서만 정할 수 있고 최대 나이는 65세로 고정돼 광고주가 상한으로 쓸 수 없으며, 성별은 이 조건 목록에 없다. 명단을 넣은 캠페인의 성과를 명단의 효과로 읽기 전에 어느 설정이 켜졌는지 확인한다.
+- **반응이 나온 게시물을 광고로 쓴다:** Instagram이나 Facebook 게시물로 Instagram 광고를 만들 수 있다. 저작권이 있는 음악이나 필터 같은 상호작용 요소가 든 게시물은 광고로 올릴 수 없으므로, 나중에 광고로 키울 수 있는 게시물은 음원 선택부터 정한다(적용 제안). 앞의 필라테스 사업자는 조회수가 많은 게시물보다 문의를 만든 게시물에 소액 광고를 붙였을 때 반응이 뚜렷하게 올랐고, 이메일 명단을 맞춤 타겟으로 넣자 광고 효과가 바로 나왔다고 말한다(자기 보고). 게시물을 고르는 기준은 [[Social-Content-Scaling#성과가 나온 소재를 다시 사용한다|사업 결과로 고른 소재]]와 같다.
+- **긴 기간의 개선을 학습 단계로 단정하지 않는다:** 같은 사업자는 오프라인 매장 광고가 6개월까지 성과가 없다가 그 뒤 등록률이 올랐다고 말한다(자기 보고). 2차 자료가 인용한 Meta 도움말 문장은 학습 단계의 종료를 마지막 큰 수정 뒤 일주일 안의 결과 약 50건으로 설명한다(도움말 본문은 직접 열지 못함). 6개월의 변화를 광고 시스템의 학습만으로 설명할 근거는 없고, 그사이의 소재와 제안 변경, 계절과 입소문이 섞인다. 바꾼 조건을 기록해 원인을 좁힌다.
 
 ## 예산과 소재 수 (실무자 권장치)
 
@@ -127,6 +139,13 @@ Facebook과 Instagram에 광고를 집행하는 일은 소재를 만드는 일�
 - [Google Ads Help, Conversion value per cost](https://support.google.com/google-ads/answer/13405059)
 - [페이드 마케팅 실행 공식 — Threads, korean_money_printer](https://www.threads.com/@korean_money_printer/post/Dd3wE53FLtM)
 - [If You Don't Understand Messaging, You Don't Understand Ads — YouTube, Will Nelson](https://www.youtube.com/watch?v=YfvNB2F0pUs) — 2026-10-06, 00:00~06:50의 메시징 기획을 참고했다. 수익 실적, 단어만으로 고객의 지불 능력을 판별한다는 주장과 메시지가 타겟 설정을 대체한다는 일반화는 검증된 사실로 채택하지 않았다.
+- [Meta for Developers, Customer File Custom Audiences](https://developers.facebook.com/docs/marketing-api/audiences/guides/custom-audiences) — 2026-11-29 SHA-256 해시, 일치하지 않은 항목의 제외와 맞춤 타겟 약관 확인
+- [Meta for Developers, Lookalike Audiences](https://developers.facebook.com/docs/marketing-api/audiences/guides/lookalike-audiences) — 2026-11-29 원본 100명 이상과 비율 범위 확인
+- [Meta for Developers, Advantage Targeting](https://developers.facebook.com/docs/marketing-api/audiences/reference/advantage-targeting) — 2026-11-29 개별 타겟 옵션 확장의 범위, 강제되는 최적화 목표와 바꾸지 않는 조건 확인
+- [Meta for Developers, Advantage+ Audience](https://developers.facebook.com/docs/marketing-api/audiences/reference/targeting-expansion/advantage-audience/) — 2026-11-29 넘지 않는 조건(위치, 최소 나이, 언어, 맞춤 타겟 제외), v23.0부터의 기본값, 최소 나이 18~25와 광고주가 정할 수 없는 최대 나이 65 확인. 성별의 처리는 문서에 설명이 없다
+- [Meta for Developers, Use Posts as Instagram Ads](https://developers.facebook.com/docs/instagram/ads-api/guides/use-posts-as-ads/) — 2026-11-29 기존 게시물의 광고 사용과 저작권 음악, 필터가 든 게시물의 제외 확인
+- [How Many Conversions to Exit the Learning Phase? — Bach.ai(Wittelsbach AI)](https://www.wittelsbach.ai/blog/meta-learning-phase-50-events-what-the-documentation-says) — 2026-09-22 게시, 2026-10-01 갱신. 사이트 표기는 Bach.ai by Wittelsbach AI. [Meta 학습 단계 도움말](https://www.facebook.com/business/help/112167992830700)의 문장 인용만 확인했다. 도움말 본문은 스크립트로 불려 직접 열지 못했다
+- [마케팅 유료 강의 대신, 이 영상만 7번 돌려보세요. I 1억 가까이 쓰면서 배운, 마케팅 퍼널 마스터클래스 40분 I 박영재 대표님 퍼널 특강 — YouTube, 김서한 : 비상식적 사업 이야기](https://www.youtube.com/watch?v=w8c0EFPqiH8) — 2026-11-23 업로드, 2026-11-29 사람이 단 자막 전체 확인. 09:34~14:23의 맞춤 타겟, 소액 광고, 오프라인 광고의 장기 성과와 리드 선별 경험을 자기 보고로 참고했다. 명단 규모, 광고비와 등록률은 검증하지 않았다
 
 ## 관련 문서
 
@@ -135,3 +154,4 @@ Facebook과 Instagram에 광고를 집행하는 일은 소재를 만드는 일�
 - [[App-Analytics-Event-Tracking|앱 분석과 이벤트 설계]] — 전환 이벤트 정의
 - [[Competitive-Analysis|경쟁사 분석]] — 경쟁사 광고 소재 관찰
 - [[Content-Marketing|콘텐츠 마케팅]] — Owned, Earned, Paid 채널 구분
+- [[Owned-Audience-Funnel-Loop|팔로워를 연락 명단으로 옮기는 퍼널 루프]] — 맞춤 타겟에 쓸 명단을 모으는 구조와 계정 제한 대비
