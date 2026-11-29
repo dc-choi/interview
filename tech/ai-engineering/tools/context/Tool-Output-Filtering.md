@@ -77,6 +77,15 @@ aliases: ["Tool Output Filtering", "도구 출력 필터링", "에이전트 토�
 - **절감 수치를 읽는 법:** 업체가 공개한 긴 세션 65.5% 절감은 업체가 직접 Opus 5.5에서 4쌍을 비교한 결과이고, 절감이 없었던 작업 유형은 페이지에서 뺐다고 업체 스스로 밝힌다. 게이트웨이 실행에는 도구 출력 접기 외에도 도구 설명 축약, 메모리, 스킬과 짧은 답변 출력 스타일 블록 등이 함께 켜져 있었고, 문서도 어느 결과도 한 가지 기법만 떼어 재지 않았다고 적는다. 따라서 이 수치를 도구 출력 필터링만의 효과로 읽지 않는다. 비용은 반환된 토큰 수에 정가를 곱한 값이어서 구독 사용자에게는 정가 환산 가치이고, 게이트웨이 자체 구독료는 포함되지 않는다. 로컬 플러그인의 99% 수치는 컨텍스트에 들어간 바이트 감소이지 비용 감소가 아니다. 자기 작업에서 같은 모델과 프롬프트로 직접 실행과 경유 실행을 짝지어 비교하고 입력과 출력 토큰을 나눠 본다.
 - **명령 차단은 샌드박스가 아니다:** 게이트웨이의 Protect는 실행 전에 호출을 읽어 그 호출이 하는 일을 규칙과 대조하며, `sudo`나 `sh -c` 같은 감싸는 명령도 풀어 읽는다. 다만 읽는 대상은 호출이지 프로그램이 아니어서, 문서 스스로 스크립트 파일, 컴파일된 프로그램과 실행 중에 만든 경로는 통과한다고 밝히고 OS 샌드박스가 아니라고 적는다. 기본값은 꺼짐이며 Balanced 이상의 프리셋이 main 같은 보호 브랜치로의 `git push`와 `.env` 읽기를 막는다. 에이전트의 샌드박스와 권한 설정을 대신하지 않는다.
 
+### 셸 명령을 바꿔 쓰는 CLI 프록시
+
+RTK(Rust Token Killer)의 기본 훅 계층은 게이트웨이 없이 셸 명령 자체를 필터 명령으로 바꾸는 형태다. 별도 라이선스(BUSL-1.1)의 `rtk-proxy`를 선택하면 `rtk init`이 `ANTHROPIC_BASE_URL`을 로컬 프록시로 바꿔 모델 API 요청도 그 프록시를 지나게 하며, 두 계층은 서로 독립된 선택 사항이다. 아래는 2026-11-30 README, 공식 문서와 v1.2.1(2026-11-19 릴리스) 기준이다.
+
+- **동작:** `rtk init -g`가 Claude Code에 훅을 설치하면 에이전트가 `git status`를 실행할 때 `rtk git status`가 대신 돈다. 테스트 실행(`cargo test`, `npm test`, `pytest`, `go test`)은 실패한 테스트와 assertion만 남기고 통과한 테스트는 개수로 접으며, `git diff`는 문맥을 줄이고 `git log`는 커밋당 한 줄로, `ls`와 `grep`은 개수와 파일별 묶음으로 바꾼다. 필터 없이 원래 출력이 필요하면 `rtk bypass <명령>`을 쓴다.
+- **닿지 않는 경로:** 다시 쓰기는 Bash 도구 호출에만 걸린다. `Read`, `Grep`, `Glob` 같은 에이전트 내장 도구는 Bash 훅을 지나지 않으므로 그대로다. 공식 문서는 내장 도구의 읽기와 MCP 출력 압축을 별도 라이선스(BUSL-1.1) 엔진이 든 전체 배포판의 PostToolUse 압축 기능으로 따로 두며, 이 훅도 `rtk:posthook`을 켠 경우에만 등록된다. 다른 에이전트 일부는 훅 없이 `rtk` 명령을 쓰라는 규칙 파일만 받아 실제로는 아무것도 바꾸지 않는다.
+- **수치 읽기:** 저장소는 흔한 개발 명령에서 60~90% 감소를 내세우지만 README 스스로 명령 출력 90% 감소가 비용 90% 감소는 아니라고 적고, 토큰 수는 바이트를 4로 나눈 추정이다. 위 게이트웨이 수치처럼 자기 작업의 입력 토큰으로 다시 잰다.
+- **설치 확인:** crates.io에 같은 이름의 다른 프로젝트가 있으므로 설치 뒤 `rtk gain`이 동작하는지 본다. 사용 통계 전송은 기본으로 꺼져 있고 `rtk init`의 질문(기본값 No)이나 `rtk telemetry enable`로만 켜진다.
+
 ## 트레이드오프
 
 - 필터링 로직 유지비: 도구 응답 스키마가 바뀌면 필드 추출 코드도 따라가야 한다. 대신 매 호출의 토큰을 항구적으로 아낀다.
@@ -110,6 +119,14 @@ Q. 무엇을 버릴지 어떻게 정하나?
 - [Context Mode, Protect](https://contextmode.ai/docs/protect)
 - [Context Mode, Privacy](https://contextmode.ai/privacy)
 - [Claude Code Docs, MCP (Tool search through a gateway)](https://code.claude.com/docs/en/mcp)
+- [rtk — GitHub, rtk-ai](https://github.com/rtk-ai/rtk)
+- [rtk v1.2.1 — GitHub Releases, rtk-ai](https://github.com/rtk-ai/rtk/releases/tag/v1.2.1)
+- [RTK, Quick start](https://www.rtk-ai.app/docs/getting-started/quick-start/)
+- [RTK, Agent coverage](https://www.rtk-ai.app/docs/resources/agent-coverage/)
+- [RTK, Telemetry](https://www.rtk-ai.app/docs/resources/telemetry/)
+- [RTK, Editions and Licensing](https://www.rtk-ai.app/docs/resources/editions/)
+- [RTK, Pipelines](https://www.rtk-ai.app/docs/pipelines/overview/)
+- [RTK, Proxy](https://www.rtk-ai.app/docs/proxy/overview/)
 
 ## 관련 문서
 

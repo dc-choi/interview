@@ -1,7 +1,7 @@
 ---
 tags: [cs, data-structure, hash, hash-table]
 status: done
-verified_at: 2026-10-05
+verified_at: 2026-11-30
 category: "CS - 자료구조"
 aliases: ["Hash Collision", "해시 충돌"]
 ---
@@ -16,6 +16,17 @@ hash table에서는 두 단계의 collision을 같은 이름으로 부르므로 
 - **index 단계**: hash 값은 다르지만 capacity로 나눈 나머지가 같다. table은 key 공간이 아니라 저장할 항목 수에 맞춰 작게 잡으므로 key마다 다른 hash 값을 내는 함수라도 capacity로 줄이는 이 단계에서 다시 겹칠 수 있다. 미리 아는 key 집합에 맞춰 table index를 바로 내도록 설계한 perfect hashing만 두 단계를 함께 없앤다.
 
 좋은 hash function은 출력을 고르게 퍼뜨려 두 단계의 빈도를 낮출 뿐 collision을 없애지 못한다. 그래서 key 집합이 바뀌는 일반 hash table에는 collision resolution이 필수다.
+
+## 첫 collision은 table이 차기 훨씬 전에 온다 (생일 문제)
+
+hash 값이 N개 값에 고르고 독립적으로 퍼진다고 가정하면 k개 key 사이에 collision이 하나도 없을 확률은 `(N-1)/N × (N-2)/N × … × (N-k+1)/N`이다. key 쌍이 `k(k-1)/2`개라 근사식 `1 - (1 - 1/N)^(k(k-1)/2) ≈ 1 - e^(-k(k-1)/(2N))`가 collision 확률이 된다. 365일에서 23명이 약 50%를 넘는 생일 문제와 같은 계산이다.
+
+이 근사식을 1/2로 두고 풀면 50% 지점은 `k ≈ √(2 ln 2 × N) ≈ 1.18√N`이다(근사식에서 계산한 값). `k = √(2N)`이면 collision 확률은 약 63%다. 16bit hash(N = 65,536, √N = 256)라면 약 302개 key에서 collision 확률이 50%를 넘는다. 이때 점유 slot은 전체의 0.5%도 안 된다. 그래서 다음 두 판단을 구분한다.
+
+- **hash table**: load factor가 낮아도 collision은 생긴다. collision resolution은 table이 거의 찼을 때만 필요한 예외 처리가 아니다.
+- **hash 값을 식별자로 쓰는 설계**: 짧은 hash를 key 대신 쓰면 저장할 항목 수가 출력 공간의 제곱근 수준에서 이미 충돌을 각오해야 한다. 같은 이유로 암호 hash의 충돌 저항 강도는 출력 길이의 절반이다([[Checksum-and-Hash|체크섬과 해시]]).
+
+균일성과 독립성 가정이 깨지면(비슷한 key가 몰리는 약한 hash) 실제 collision은 더 일찍 온다.
 
 ## Separate chaining
 
@@ -121,3 +132,4 @@ resize는 더 큰 table을 만들고 새 bucket 수에 맞춰 항목을 다시 �
 - [NIST DADS, double hashing](https://xlinux.nist.gov/dads/HTML/doublehashng.html)
 - [Princeton Algorithms, LinearProbingHashST.java](https://algs4.cs.princeton.edu/34hash/LinearProbingHashST.java.html)
 - [HashMap.java — OpenJDK jdk-21+35](https://github.com/openjdk/jdk/blob/jdk-21%2B35/src/java.base/share/classes/java/util/HashMap.java)
+- [Data Mining: Algorithms, Geometry, and Probability, 2 Statistical Principles — University of Utah, Jeff M. Phillips](https://users.cs.utah.edu/~jeffp/DMBook/L2-StatisticalPrinciples.pdf)

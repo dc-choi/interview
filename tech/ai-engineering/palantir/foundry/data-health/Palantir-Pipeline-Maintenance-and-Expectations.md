@@ -1,7 +1,7 @@
 ---
 tags: [palantir, pipelines, data-expectations, operations]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Pipeline 운영과 data expectation"]
 ---
@@ -39,6 +39,8 @@ Incremental transform이라도 check는 전체 dataset을 평가하므로 이전
 Versioned logic/review를 유지하고 manual/Fusion input 뒤에 validation dataset을 두어 불안정 schema/content를 격리한다. Validation을 event schedule로 운영하고 다른 pipeline은 검증된 output을 입력으로 읽도록 한다. Assert column 수/type 예제만으로 모든 내용 검증을 끝내지 않는다.
 
 Shared dataset을 별도 pipeline으로 분리하면 lock 충돌을 줄일 수 있지만 scheduling/ownership 복잡도가 늘어난다. 필요하면 한 schedule만 producer가 되고 다른 schedule은 input으로 다루는 단순한 경계를 먼저 비교한다. 운영 수동 실행은 schedule의 retry/failure/ignore 설정을 보존하도록 Run Schedule Now를 사용한다.
+
+Pipeline 일부만 돌리는 실행도 피한다. Export 단계만 다시 돌리는 식의 부분 실행은 pipeline을 일관되지 않은 상태로 남겨 건강 여부 판단을 어렵게 하고, schedule을 거치지 않고 말단 dataset에 full build를 걸면 schedule에 설정한 retry, failure strategy와 ignore 같은 옵션 없이 build된다. 검증 dataset은 다른 pipeline의 build에서 제외해 입력으로만 읽게 하고 그 dataset에 health check를 붙인다. 검증이 실패하면 원본(Fusion sheet나 수동 업로드)을 갱신하는 담당자에게 알려야 할 수 있으므로 그 build status를 따로 본다.
 
 Stability 문서의 Contour/Workbook 비권장과 squash merge는 해당 권고의 맥락이며 모든 최신 authoring 기능의 지원 종료나 저장소 전체 Git 규칙으로 취급하지 않는다. 핵심은 production logic의 변경 이력/review와 반복 가능한 build다.
 

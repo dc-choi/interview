@@ -1,9 +1,9 @@
 ---
 tags: [ai, coding-agent, session, transcript, privacy, git]
 status: done
-verified_at: 2026-11-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
-aliases: ["Agent Session History", "에이전트 세션 기록", "Atuin Threads", "DeltaDB", "Entire 체크포인트"]
+aliases: ["Agent Session History", "에이전트 세션 기록", "Atuin Threads", "DeltaDB", "Entire 체크포인트", "claude-mem"]
 ---
 
 # 에이전트 세션 기록의 보존, 검색과 이어받기
@@ -49,6 +49,18 @@ thread는 암호화된 레코드 저장소에 들어가 셸 기록처럼 동기�
 
 하위 에이전트 세션은 목록에 없고 부모 세션으로 재개한다. 다른 에이전트로 넘긴 세션은 원래 모델의 추론 과정 없이 결과만 이어받으므로, 넘긴 뒤 첫 작업에서 목표와 남은 결정을 다시 확인한다(이 문서의 제안). 제품이 transcript를 지우기 전에 수집해 두면 위 재개 경로로 되살릴 수 있지만, 그 사본도 같은 민감도로 관리해야 한다.
 
+## 원본 대신 요약을 다음 세션에 넣는 도구
+
+원본 기록을 모아 검색하는 도구와 달리, 도구 사용을 따로 요약해 다음 세션에 넣는 도구도 있다. claude-mem은 그런 도구로, Claude Code 플러그인으로 설치하며 README 기준 Codex, Cursor, OpenCode 같은 다른 에이전트도 지원한다(Copilot CLI, Goose, Roo Code, Warp와 Zed는 기억 검색만 하고 세션은 기록하지 않는다). 아래는 2026-11-30 README와 공식 문서, README 배지 17.0.2 기준이다.
+
+- **수집:** SessionStart, UserPromptSubmit, PostToolUse, Stop과 SessionEnd 같은 훅이 도구 사용을 로컬 작업자 서비스로 보내고, 별도 관찰 모델 호출이 이를 짧은 관찰 기록으로 바꾸며 세션이 끝나면 요약을 쓴다. 결과는 `~/.claude-mem`의 SQLite(FTS5 전문 검색)에 두고 의미 검색은 Chroma를 선택해 더한다.
+- **주입:** 새 세션은 과거 관찰의 짧은 색인으로 시작하고, 에이전트가 MCP 도구로 검색, 시간순 맥락, 전체 내용 조회를 차례로 불러 필요한 것만 펼친다. 전부를 처음부터 넣지 않는 점진 공개 방식이다.
+- **로컬이라는 말의 범위:** 저장소는 로컬이지만 관찰을 요약하려고 도구 입력과 출력이 설정한 모델 제공자로 간다. 기본 제공자는 사용자의 Claude 구독으로 도는 Haiku이고, 도구 호출마다 관찰 호출이 생기므로 하위 에이전트를 많이 띄우는 작업은 공식 문서도 경고하듯 제공자 사용량 한도를 소진할 수 있다. 익명 사용 통계는 기본으로 켜져 있다.
+- **가리는 장치:** `<private>` 태그로 감싼 내용은 저장하지 않고, 비밀 값 가림(`CLAUDE_MEM_REDACT_ENABLED`)은 기본으로 꺼져 있다. 작업자 HTTP API는 기본으로 127.0.0.1에 묶이지만 로컬 API 토큰을 켜지 않으면 loopback에 닿는 모든 프로세스를 믿는다.
+- **설치:** `npm install -g claude-mem`은 SDK만 설치하고 훅과 작업자를 등록하지 않는다. 플러그인으로 쓰려면 `npx claude-mem install`이나 Claude Code 플러그인 마켓플레이스로 설치한다.
+
+요약 기억은 원본 기록이 아니라 관찰 모델이 고른 결과이므로, 위의 수집 범위 판단(비밀 값, 코드 노출)을 요약 호출이 나가는 제공자까지 넓혀 적용한다(운영 제안). 다시 꺼낸 관찰도 당시 판단이므로 현재 코드로 확인한다.
+
 ## Git 밖에 남는 작업 기록
 
 커밋은 결과의 체크포인트이고 그 사이의 대화와 편집 과정은 다른 저장소에 남을 수 있다. 저장소를 옮기거나 미러링할 때 이 기록이 함께 가는지 따로 확인한다.
@@ -78,6 +90,9 @@ Atuin은 Git 브랜치처럼 thread를 넘겨받는 옵트인 공유를 개발 �
 - [Replacing Pull Requests with Delta — Zed Blog, Nathan Sobo](https://zed.dev/blog/delta-public-beta) — 2026-09-16 발표. 스레드 리뷰, DeltaDB의 기록 범위와 커밋의 역할을 2026-11-16 대조
 - [Entire Docs, Checkpoint storage](https://docs.entire.com/guides/checkpoints/checkpoint-storage) — 2026-11-16 저장 백엔드, ref 경로, 기본값이 바뀐 버전과 푸시 대상 원격 대조
 - [Entire Docs, Checkpoints overview](https://docs.entire.com/guides/checkpoints/overview) — 2026-11-16 체크포인트의 내용과 작업 브랜치 비변경 대조
+- [claude-mem — GitHub, thedotmack](https://github.com/thedotmack/claude-mem) — 2026-11-30 README의 동작, 저장 위치, `<private>` 태그, 지원 에이전트와 설치 경로 대조
+- [claude-mem Docs, Architecture overview](https://docs.claude-mem.ai/architecture/overview) — 2026-11-30 훅, 작업자와 관찰 모델 호출 대조
+- [claude-mem Docs, Configuration](https://docs.claude-mem.ai/configuration) — 2026-11-30 기본 제공자, 가림과 로컬 API 토큰 기본값, 작업자 주소 대조
 - [Atuin Threads: 모든 머신의 에이전트 세션을 한곳에 — GeekNews](https://news.hada.io/topic?id=37009) — 학습 계기, Claude Code 기본 보존 기간에 관한 댓글
 - [AI 시대, git push 앞뒤에서 바뀌는 것들 — GeekNews](https://news.hada.io/article/git-push-in-the-agent-era) — Delta와 Entire 사례를 함께 다룬 계기
 
