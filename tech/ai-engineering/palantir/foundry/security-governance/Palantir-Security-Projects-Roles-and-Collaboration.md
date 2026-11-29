@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, security, governance]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Foundry Project, role과 조직 경계"]
 ---
@@ -42,6 +42,16 @@ Cross-Org share에서는 private input을 reference한 뒤에도 upstream Org �
 
 Project constraints의 allowed/prohibited marking은 사용자가 각각 읽을 수 있는 데이터를 부적절하게 조합하는 것을 막는 용도다. 위반 resource의 저장/build를 제한하며, upstream marking 변경 후 violation은 별도로 해결해야 한다. Tag/cover/Portfolio 같은 탐색 metadata를 보안 제어로 대신하지 않는다. 실제 환경의 sharing과 build를 실행해 검증한 문서는 아니다.
 
+### Project constraint 관리와 위반 해소
+
+2026-11-29 확인 기준으로 constraint는 Project 오른쪽 Access panel의 Markings 절에서 관리한다. 추가하려면 그 Project의 `Owner` role과 constraint로 넣는 모든 marking의 Apply marking 권한이 함께 필요하다. Project 안의 기존 file이 위반하게 되는 추가나 수정은 거부된다. 따라서 위반할 기존 file을 먼저 정리해야 constraint를 걸 수 있다(이 순서는 거부 조건에서 나온 해석이다).
+
+적용 뒤에도 constraint가 허용하지 않는 marking(허용 목록 밖이거나 금지 목록에 있는 marking)이 upstream에 붙고 Project의 dataset이 그것을 상속하면 위반이 생긴다. 위반 dataset에는 경고가 표시되고 해소될 때까지 build할 수 없다. 관리 문서가 드는 해소 방법은 세 가지다.
+
+- 상속된 marking을 허용 constraint에 추가한다. 문서는 허용 목록 방식만 적으며, 금지 목록 방식에서 대응하는 조치는 다루지 않는다. 조합을 허용하는 정책 변경이므로 constraint를 둔 이유와 먼저 대조한다(운영 제안).
+- 필요한 transform에서 새 marking을 들여오는 input을 뺀다.
+- 상속된 upstream marking을 제거한다. 제거 권한과 승인 절차는 [[Palantir-Pipeline-Markings-and-Declassification|Pipeline Marking 제거와 승인 경계]]를 따른다.
+
 ## 출처
 
 - [Palantir Security, cover-pages](https://www.palantir.com/docs/foundry/security/cover-pages)
@@ -54,6 +64,7 @@ Project constraints의 allowed/prohibited marking은 사용자가 각각 읽을 
 - [Palantir Security, securing-a-data-foundation](https://www.palantir.com/docs/foundry/security/securing-a-data-foundation)
 - [Palantir Security, security-glossary](https://www.palantir.com/docs/foundry/security/security-glossary)
 - [Palantir Security, users-and-groups](https://www.palantir.com/docs/foundry/security/users-and-groups)
+- [Palantir Security Management, manage-project-constraints](https://www.palantir.com/docs/foundry/platform-security-management/manage-project-constraints)
 
 ## 관련 문서
 

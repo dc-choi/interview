@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, oauth, security, identity]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Foundry OAuth와 외부 애플리케이션 접근 계약"]
 ---
@@ -12,7 +12,7 @@ aliases: ["Foundry OAuth와 외부 애플리케이션 접근 계약"]
 
 ## 등록과 접근의 교집합
 
-등록은 managing Org와 client identity를 만든다. 등록한 Org도 자동 enable되지 않는다. Enablement에는 Manage OAuth2 clients 권한과 Org discovery가 필요하며 다른 Org에서 사용할 때에도 해당 Org의 설정이 필요하다.
+등록은 managing Org와 client identity를 만든다. Managing Org는 사용자가 앱을 만든 organization이며, Developer Console이 켜지지 않은 사용자의 Control Panel 경로에서는 그 Org에서 Manage OAuth 2.0 clients 권한을 가진 member가 Manage application 화면(앱 목록의 Actions 메뉴)에서 이름, 설명, 로고, 허용 grant type과 application discovery 설정을 바꿀 수 있다. Discovery 설정은 다른 organization 중 어디가 앱을 보고 쓸 수 있는지 정한다(2026-11-29 확인 기준). 등록한 Org도 자동 enable되지 않는다. Enablement에는 Manage OAuth 2.0 clients 권한과, application discovery 설정에서 해당 Org에 앱이 discoverable한 상태가 필요하며 다른 Org에서 사용할 때에도 해당 Org의 설정이 필요하다.
 
 Authorization-code 흐름은 사용자에게 허용된 Project와 app에 enable된 Project의 교집합, 사용자 marking eligibility와 app 제한, 요청 scope의 경계에서 동작한다. Unmarked resource가 marking 제한만으로 차단된다고 가정하지 않는다. Client-credentials 흐름은 client ID 이름의 service user를 만들며 처음에는 접근 권한이 없다. 별도로 부여한 service-user 권한으로 실행하고 일반 사용자를 대리하지 않는다.
 
