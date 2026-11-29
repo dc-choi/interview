@@ -1,7 +1,7 @@
 ---
 tags: [palantir, ontology, retrieval, semantic-search, rag]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Palantir 온톨로지 검색", "Ontology Augmented Generation"]
 ---
@@ -10,11 +10,13 @@ aliases: ["Palantir 온톨로지 검색", "Ontology Augmented Generation"]
 
 Ontology 검색은 관련 텍스트를 찾는 일과 업무 객체의 관계, 권한과 계산을 함께 다루는 일로 나뉜다. 문서 청크를 객체로 만들고 원문과 연결하면 검색 결과를 실제 자료와 대조할 수 있다. 검색 결과가 질문에 답할 충분한 근거인지, 그 결과로 행동할 권한이 있는지는 별도로 판단한다.
 
-2026-10-16 공개 문서를 대조했다. 아래 예시는 설계 설명이며 Foundry의 검색 정확도, 지연과 권한을 직접 시험한 결과는 아니다.
+2026-10-16 공개 문서를 대조했다. 2026-11-29에는 Document processing의 청크 예제만 다시 대조했고, 나머지 절과 아래 표의 한도는 2026-10-16 기준이다. 아래 예시는 설계 설명이며 Foundry의 검색 정확도, 지연과 권한을 직접 시험한 결과는 아니다.
 
 ## 원문과 청크의 연결부터 설계한다
 
-PDF는 media set으로 가져와 텍스트를 추출하고 청크별 행으로 나눈다. 각 청크에 원본 객체의 식별자, 청크 식별자와 media reference를 남겨 원문으로 돌아갈 수 있게 한다. `Chunk string`의 크기와 겹침은 **문자 단위**이며 구분자 우선순위로 분할한다. 모델의 토큰 한도와 같은 단위로 계산하지 않는다. [Document processing](https://www.palantir.com/docs/foundry/ontology/document-processing)
+PDF는 media set으로 가져와 텍스트를 추출하고 청크별 행으로 나눈다. 각 청크에 원본 객체의 식별자와 청크 식별자를 남겨 원문으로 돌아갈 수 있게 한다. 청크마다 media reference까지 남기는 방법은 아래 멀티모달 문서의 권장이다. `Chunk string`의 크기와 겹침은 **문자 단위**이며 구분자 우선순위로 분할한다. 모델의 토큰 한도와 같은 단위로 계산하지 않는다. [Document processing](https://www.palantir.com/docs/foundry/ontology/document-processing)
+
+Pipeline Builder의 노코드 경로는 `Get Media References`와 `Text Extraction` 보드로 텍스트를 뽑고, `Chunk string`으로 청크 배열을 만든 뒤 `Explode Array with Position`으로 청크마다 한 행을 만든다. 배열 위치를 문자열로 바꿔 원본 객체 ID에 이어 붙인 값(`abc_0`, `abc_1`)을 청크 객체의 기본 키로 쓰고, 원본 ID 열은 원본 객체와의 link type을 만들 키로 남긴다. 공식 문서는 더 복잡한 분할 전략이면 파이프라인에 code repository를 쓰라고 권한다. [Document processing](https://www.palantir.com/docs/foundry/ontology/document-processing)
 
 공식 예제의 `원본 ID + 청크 위치`는 한 번의 분할 결과를 식별하는 방법이다. 원문이나 분할 규칙이 바뀌어도 같은 위치가 같은 의미를 가리킨다는 보장은 아니다. 변경 전후 근거 재현이 필요하면 원문 버전, 추출 방식과 청크 생성 버전을 함께 추적한다. 이 버전 설계는 예제에 대한 적용 해석이다.
 
