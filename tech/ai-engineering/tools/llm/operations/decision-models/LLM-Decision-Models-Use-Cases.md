@@ -1,7 +1,7 @@
 ---
 tags: [ai, llm, decision-model, routing]
 status: done
-verified_at: 2026-10-06
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["LLM Decision Models Use Cases", "결정 모델 활용", "OpenAI Decisions API", "Gemini Decisions API", "Strands Decider"]
 ---
@@ -37,6 +37,8 @@ Noul의 문턱도 오판 비용으로 정한다. 예와 아니오의 처리 비�
 
 2026-10-28 Strands Decider 공식 README 기준으로, 로컬 CLI와 HTTP 서버에서 `state`와 질문을 받아 선택, 예/아니오와 척도 점수를 반환할 수 있다. 공개한 Qwen3.5 기반 구조는 언어 생성 head를 pointer head로 바꾸어 한 번의 forward pass에서 선택지를 채점한다. 자유로운 설명문 생성과 구분하며, 이 구조만으로 모든 과업의 정확도나 지연 우위를 보장하지 않는다.
 
+2026-11-30 README 기준 현재 세대인 v2는 Gemma 4 기반 다섯 크기(E2B, E4B, 12B, 26B-A4B, 31B)이며 모델 이름의 끝 네 자리는 출시 연월(`2611`)이다. v1의 pointer head(약 100만 파라미터, 몸통은 rank 16 LoRA로 조정) 대신, 마지막 프롬프트 토큰의 hidden state에 선형 사상 하나를 붙여 단일 토큰 선택지 코드 255개(`A`부터 `IV`까지)를 읽는 token readout을 쓴다. 입력은 32,768 토큰 문맥과 이미지를 받는다. 같은 제품 이름이라도 세대에 따라 구조와 입력 한도가 다르므로 운영 문서에는 정확한 모델 이름을 적는다. README는 처음 보는 짧은 분류 과업에서 confidence 0.9 이상의 답이 약 95% 맞았으므로 그 아래는 확인하거나 사람에게 넘기라고 권한다. 이 수치는 공식 평가 기준이라 아래의 업무 데이터 보정을 대신하지 않는다. 활용 예에는 라우팅, 도구 선택, 가드레일 외에 도구 호출 전에 인자를 검사하는 argument checking이 있고, 예제는 `before_tool_call` 개입에서 예/아니오 결정 두 개로 날씨 도구 호출을 통과시킬지 정한다.
+
 - **선택 확률과 confidence를 구분한다.** README의 choice 예시에서 선택한 항목의 확률은 0.773이고 confidence는 0.659다. 최고 확률을 confidence 필드와 같은 값으로 저장하지 않는다. `noul` 예시는 참일 확률만 반환하므로 모든 질문 타입에 confidence가 있다고 가정하지 않는다.
 - **보정은 업무 데이터에서 확인한다.** 공식 평가의 보정 결과를 다른 언어, 입력 길이와 업무의 정답률로 그대로 옮기지 않는다. 실제 라벨 표본에서 점수 구간별 오답과 미처리 비율을 보고 라우팅 문턱을 정하는 것은 적용 제안이다.
 - **분류 결과와 실행 권한을 분리한다.** 모델이 승인된 요청이라고 높은 점수로 판단해도 실제 사용자 승인이나 접근 권한이 생기는 것은 아니다. 위 송금 분기 예시도 권한과 거래 승인을 별도로 확인한 실행 경로 안에서만 적용한다.
@@ -47,7 +49,7 @@ Noul의 문턱도 오판 비용으로 정한다. 예와 아니오의 처리 비�
 
 2026-11-09 Strands Agents 블로그 기준, Amazon과 AWS 팀은 내부 티켓 시스템에서 Claude Sonnet 4.6이 JSON으로 내던 20개 범주 라벨을 Strands Decider로 옮겼다. 처음 쓴 2B 대신 시험 티켓에서 더 나았던 Gemma 4 기반 E4B를 골랐고, 라벨 적용 문턱을 조정한 뒤 별도 티켓 집합에서 운영 중인 Sonnet보다 좋은 결과를 냈다고 밝힌다. 평가 집합의 크기, 지표와 점수는 공개하지 않았다.
 
-- **입력을 모델 한도에 맞춘다:** 기존 라벨 설명만으로 4,096토큰 문맥을 넘어 20개 라벨을 한두 문장의 판정 기준으로 다시 쓰고, 단일 choice 질문에 `none` 선택지를 더했다. 긴 티켓은 가장 오래된 댓글부터 잘라 넣으므로 잘린 부분에 근거가 있으면 정보가 빠진다.
+- **입력을 모델 한도에 맞춘다:** 기존 라벨 설명만으로 사례에서 쓴 모델의 4,096토큰 문맥을 넘어(위의 v2는 32,768토큰) 20개 라벨을 한두 문장의 판정 기준으로 다시 쓰고, 단일 choice 질문에 `none` 선택지를 더했다. 긴 티켓은 가장 오래된 댓글부터 잘라 넣으므로 잘린 부분에 근거가 있으면 정보가 빠진다.
 - **세 단계로 전환한다:** 분류 Lambda가 메시지마다 AppConfig에서 `BEDROCK`(Sonnet만), `DUAL`(두 모델을 병렬 호출하고 Sonnet 결과만 적용하며 비교), `DECIDER`(Decider만)를 읽는다. 실제 트래픽의 불일치를 검토해 오프라인 평가보다 많은 정보를 얻었고, 되돌리는 데는 설정 변경 45초가 걸렸다고 밝힌다. 모델 종류와 무관하게 재사용할 수 있는 섀도 실행 방식이다.
 - **직렬화 순서도 확률을 바꾼다:** 내용이 같아도 JSON 키 순서가 다르면 출력 확률이 최대 0.19 달라져 모든 요청의 키를 정렬해 보낸다. 선택지 순서처럼 입력 순서를 회귀 시험 항목에 넣는다.
 
@@ -59,7 +61,7 @@ Noul의 문턱도 오판 비용으로 정한다. 예와 아니오의 처리 비�
 
 비용은 us-east-1 공개 정가 기준이다. Sonnet은 Bedrock 글로벌 엔드포인트의 토큰 단가(입력 100만 토큰당 $3, 출력 $15)로, Decider는 SageMaker `ml.g5.xlarge`(A10G 1장, 시간당 $1.408)의 가동 시간으로 계산했다. 요청당 약 640ms라 완전 가동하면 100만 건당 약 $250이지만 급증에 대비한 여유를 두어 약 $500로 잡았고 Lambda 비용은 뺐다. 토큰 과금이 인스턴스 시간 과금으로 바뀌므로 절감액은 가동률에 달려 있다([[LLM-Cost-Optimization#오픈 웨이트 소형 모델을 직접 서빙할 때|직접 서빙 비용]]). 연간 수백만 달러를 아낀다는 전망은 티켓 물량을 공개하지 않아 검증할 수 없다. 100만 건당 차이가 약 $21,700이므로 연 100만 달러를 아끼려면 연간 약 4,600만 건이 필요하다(계산).
 
-작성 팀이 든 적용 조건은 닫힌 목록에서 고르고, 처리량이 높고, 기존 경로의 지연이 중요한 작업이다. 라벨에 설명문이 필요하거나 목록이 매주 바뀌거나 유용한 문맥을 수천 토큰 안에 담을 수 없으면 대체하기 어렵다고 본다. 사례 수치는 작성 팀의 보고이며 재현하지 않았다.
+작성 팀이 든 적용 조건은 닫힌 목록에서 고르고, 처리량이 높고, 기존 경로의 지연이 중요한 작업이다. 라벨에 설명문이 필요하거나 목록이 매주 바뀌거나 유용한 문맥을 수천 토큰 안에 담을 수 없으면 대체하기 어렵다고 본다(사례에서 쓴 모델의 문맥 한도 기준). 사례 수치는 작성 팀의 보고이며 재현하지 않았다.
 
 ### 도구 기록을 선별하는 압축
 
@@ -103,7 +105,7 @@ Noul의 문턱도 오판 비용으로 정한다. 예와 아니오의 처리 비�
 
 ## 출처
 
-- [Strands Decider README — Strands Labs](https://github.com/strands-labs/strands-decider) — 2026-10-28 CLI와 HTTP 입력, 질문별 출력 예시와 pointer head 구조 확인. 공개 벤치마크 수치를 실제 업무 성능으로 옮기지 않았다.
+- [Strands Decider README — Strands Labs](https://github.com/strands-labs/strands-decider) — 2026-10-28 CLI와 HTTP 입력, 질문별 출력 예시와 pointer head 구조 확인. 2026-11-30 v2 모델 구성, token readout, 입력 한도, confidence 0.9 안내와 argument checking 예제 확인. 공개 벤치마크 수치를 실제 업무 성능으로 옮기지 않았다.
 - [OpenAI API, Decisions](https://developers.openai.com/api/docs/guides/decisions) — 2026-10-26 GA 가이드의 추가 기능, 입력 범위, 가격과 지연 표현 대조
 - [OpenAI API Reference, Create a decision](https://developers.openai.com/api/reference/resources/decisions/methods/create)
 - [Changelog — OpenAI API](https://developers.openai.com/api/docs/changelog) — 2026-10-06 beta 출시, 2026-10-15 GPT-Live 연동, 2026-10-22 GA 항목

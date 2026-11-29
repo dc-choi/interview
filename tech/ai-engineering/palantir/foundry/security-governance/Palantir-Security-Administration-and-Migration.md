@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, security, policy, migration]
 status: done
-verified_at: 2026-11-29
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Foundry 보안 관리와 이전 계약"]
 ---
@@ -58,7 +58,7 @@ Role은 operation의 묶음이다. Operation은 Foundry 애플리케이션이 �
 
 Viewer 같은 기본 role은 custom role set 안에서만 편집할 수 있다. 새 role set은 기존 role set의 role을 복사해 만들어야 하고, Organization의 `Manage roles and role sets` 권한(Control Panel의 Organization Administrator role이 부여)이 필요하다. Role set은 Space 수준에서만 적용되어 그 Space의 Project, folder와 file은 적용된 set의 role만 쓴다. Role set이 보이는 범위는 Organization discoverability가 정하며, 서로 discoverable한 Organization끼리만 상대가 소유한 role set을 본다. 모든 enrollment에는 최소 세 개의 기본 role set(Project defaults, Ontology defaults, Marketplace Installation defaults)이 있고 모든 Organization이 쓸 수 있다.
 
-Space는 예전 이름이 namespace다. 생성할 때 정하는 access requirement는 사용자가 목록의 Organization 중 최소 하나의 권한을 가져야 Space에 접근한다는 조건이며, Space 안 Project는 이 목록의 Organization에만 보일 수 있다. Deletion policy의 Space는 정책에 든 모든 Organization이 삭제된 뒤에야 삭제된다. 생성 뒤에는 Space가 게시하는 resource를 식별하는 Maven identifier와, Space의 모든 Project가 물려받는 Project inherited roles를 설정할 수 있다. 상속 role 부여는 일반 Project와 잠긴 Marketplace Project에 따로 지정한다. Legacy Space의 folder와 file role grant 설정은 새 Project를 만들 때의 초기값만 정하고 기존 Project에는 강제하지 않는다. Foundry home folder가 켜져 있으면 home folder에 사용자의 Organization이 자동으로 적용되며, home folder를 끄는 설정은 Beta라 enrollment에서 제공되지 않을 수 있다. Resource를 다른 Organization으로 옮기거나 Organization requirement를 제거할 때 Expand access 부족 오류가 나면 관리자가 원래 Organization의 Marking permissions에서 그 권한을 준다.
+Space는 예전 이름이 namespace다. 생성할 때 정하는 access requirement는 사용자가 목록의 Organization 중 최소 하나의 권한을 가져야 Space에 접근한다는 조건이며, Space 안 Project는 이 목록의 Organization에만 보일 수 있다. Deletion policy의 Space는 정책에 든 모든 Organization이 삭제된 뒤에야 삭제된다. 생성 뒤에는 Space가 게시하는 resource를 식별하는 Maven identifier와, Space의 모든 Project가 물려받는 Project inherited roles를 설정할 수 있다. 상속 role 부여는 일반 Project와 잠긴 Marketplace Project에 따로 지정한다. Space 안 사용자 role은 Control Panel의 Space permissions 페이지에서 부여하며, 기본 role 외에 포함할 workflow를 골라 custom role을 만들 수 있다. Legacy Space에는 추가 설정이 남아 있을 수 있다. 그 Space에서 Project를 만들거나 Space 설정을 관리하려면 Space role을 가지면서 Space의 access requirement도 충족해야 하므로, role 부여만으로 생성 권한을 확인하지 않는다. Legacy Space의 folder와 file role grant 설정은 새 Project를 만들 때의 초기값만 정하고 기존 Project에는 강제하지 않는다. Foundry home folder가 켜져 있으면 home folder에 사용자의 Organization이 자동으로 적용되며, home folder를 끄는 설정은 Beta라 enrollment에서 제공되지 않을 수 있다. Resource를 다른 Organization으로 옮기거나 Organization requirement를 제거할 때 Expand access 부족 오류가 나면 관리자가 원래 Organization의 Marking permissions에서 그 권한을 준다.
 
 Space filesystem은 생성 뒤 바꿀 수 없다. Usage account 기본값은 Project에서 override할 수 있고 resource queue는 Space Project에 공통 적용된다. Project template는 role/group/marking/constraint 초기값을 만들며 새 marking의 membership이 Project role grant 대상에게 자동 부여되는 점을 검토한다. Folder 구조까지 template가 구성한다고 가정하지 않는다.
 
