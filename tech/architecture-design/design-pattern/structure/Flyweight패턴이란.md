@@ -114,7 +114,7 @@ NestJS에서는 팩토리를 기본 스코프 provider로 등록하고, 요청�
 
 공유 객체를 언제 회수할지도 정한다. ASCII 문자 집합처럼 키 공간이 작고 고정되면 한 번 만든 인스턴스를 계속 보관해도 된다. 키가 사용자 입력이나 요청 값에서 오면 `Map`은 항목을 지우기 전까지 참조를 유지하므로 메모리를 줄이려던 팩토리가 계속 커진다. 문자열 키는 `WeakMap`에 쓸 수 없고, `WeakMap`은 키가 도달 불가능해질 때 항목을 놓을 뿐 값을 쓰는 곳이 남았는지는 보지 않는다. 값을 `WeakRef`로 감싸 `Map`에 두고 빈 항목을 `FinalizationRegistry`로 지우는 조합([[JavaScript-Keyed-Collections-and-Weak-References#WeakRef와 FinalizationRegistry|WeakRef와 FinalizationRegistry]])도 있지만 회수 여부와 시점을 엔진이 정하므로, 보통은 허용 키를 제한하거나 항목 수 상한과 제거 정책을 둔다.
 
-Object Pool과도 구분한다. 커넥션 풀은 객체를 한 사용자에게 빌려주고 반납받아 한 시점에 한 곳에서만 쓰게 하므로 빌린 동안에는 풀 객체가 세션 같은 가변 상태를 가져도 된다. 다만 반납 뒤에도 남는 세션 설정은 같은 연결을 받는 다음 사용자에게 이어지므로 반납 전에 되돌리거나 연결을 폐기한다(node-postgres는 `client.release(true)`). Flyweight는 여러 사용처가 같은 인스턴스를 동시에 참조하므로 공유 부분이 불변이어야 하고 반납 절차가 없다. Singleton이 정해진 범위에서 인스턴스를 하나로 제한한다면 Flyweight 팩토리는 내재 상태의 키마다 인스턴스를 하나씩 둔다.
+[[ObjectPool패턴이란|Object Pool]]과도 구분한다. 커넥션 풀은 객체를 한 사용자에게 빌려주고 반납받아 한 시점에 한 곳에서만 쓰게 하므로 빌린 동안에는 풀 객체가 세션 같은 가변 상태를 가져도 된다. 다만 반납 뒤에도 남는 세션 설정은 같은 연결을 받는 다음 사용자에게 이어지므로 반납 전에 되돌리거나 연결을 폐기한다(node-postgres는 `client.release(true)`). Flyweight는 여러 사용처가 같은 인스턴스를 동시에 참조하므로 공유 부분이 불변이어야 하고 반납 절차가 없다. Singleton이 정해진 범위에서 인스턴스를 하나로 제한한다면 Flyweight 팩토리는 내재 상태의 키마다 인스턴스를 하나씩 둔다.
 
 ## 출처
 
@@ -144,4 +144,5 @@ Object Pool과도 구분한다. 커넥션 풀은 객체를 한 사용자에게 �
 - [[Prototype패턴이란|Prototype 패턴]]
 - [[State패턴이란#구조와 협력|State 패턴의 공유 상태 객체]]
 - [[Connection-Pool|DB 커넥션 풀]]
+- [[ObjectPool패턴이란|Object Pool 패턴]]
 - [[Injection-Scopes|NestJS 주입 스코프]]

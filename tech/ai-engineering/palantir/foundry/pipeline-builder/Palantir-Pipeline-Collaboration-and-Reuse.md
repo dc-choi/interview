@@ -10,6 +10,8 @@ aliases: ["Pipeline Builder 협업과 재사용 계약"]
 
 Pipeline branch는 pipeline에, global branch는 여러 application에 걸친 변경을 묶는다. 같은 이름의 Code Repositories branch와 input/fallback을 맞출 수 있지만 실제 dataset이 현재 branch에서 build되지 않았다면 fallback 목록 순서로 읽는다. Branch라는 이름만으로 모든 input이 격리되었다고 보지 않는다.
 
+별도로 설정하지 않으면 default branch가 자동으로 fallback이 되며, branch마다 다른 fallback을 두거나 여러 개를 순서대로 둘 수 있다. 설정은 Settings > Manage branches의 Fallback branches 탭에서 branch를 펼쳐 확인할 branch를 입력해 추가하거나 끌어서 순서를 바꾼 뒤 Save한다. 목록에 없는 branch는 Add a new configuration으로 추가하고, 휴지통 아이콘은 그 branch의 fallback 설정을 지운다. Fallback이 default branch로 남아 있으면 새 branch에서 아직 build하지 않은 input은 default branch에 build된 버전을 읽을 수 있으므로, branch 격리를 기대하는 검증 전에 이 탭의 순서를 확인한다(운영 권고).
+
 ## 저장과 변경 검토
 
 일반 pipeline 편집은 명시 Save가 필요하다. Text node는 입력 중 autosave라고 별도로 설명하므로 전체 graph의 저장 계약과 구분한다. 같은 pipeline이나 library를 두 탭에서 열었다면 2026-10-21 수정 뒤에는 오래된 탭에서 autosave 충돌 뒤 변경을 버려도 다른 탭의 autosave 편집을 지우지 않고 마지막 저장 작업을 다시 불러온다. Version mismatch 뒤 변경을 버리면 이전처럼 오래된 작업이 지워진다. 이 autosave가 편집 상태를 어디에 보존하는지는 확인하지 못했으므로 autosave된 편집을 branch에 Save한 변경으로 보지 않는다. History의 read-only detail/diff는 과거 상태 검토이며 되돌리기와 다르다. Archive한 branch는 복구 전 편집/사용할 수 없다.

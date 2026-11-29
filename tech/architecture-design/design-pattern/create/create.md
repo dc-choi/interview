@@ -16,3 +16,4 @@ aliases: ["생성 패턴", "Creational Patterns"]
 - [x] [[Singleton패턴이란|Singleton (싱글턴)]] — 예제 코드 `singleton.mts`
 - [x] [[RevealingConstructor패턴이란|Revealing Constructor (공개 생성자)]]
 - [x] [[Prototype패턴이란|Prototype (프로토타입)]] — 객체 복제 패턴, JS prototype chain과 구분
+- [x] [[ObjectPool패턴이란|Object Pool (오브젝트 풀)]] — 빌려주고 반납받는 재사용, 반납 시 상태 정리와 Unity `ObjectPool<T>`
