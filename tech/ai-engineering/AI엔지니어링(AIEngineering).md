@@ -66,7 +66,7 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 - [x] [[AI-Code-Delegation-Review-Cognitive-Surrender|위임과 인지적 항복]] — 위임, 판단 위탁과 항복의 구분, 검증 병목에서 검사를 조이거나 속도를 늦추는 선택, 검사 통과가 증명한 범위와 실행 증거, 요청 전 가설, 모델이 좋아져도 남는 책임, 정규 감사와 나란히 돌린 에이전트 감사 시험
 - [x] [[Agent-Repository-Instructions#사용자 판단 기준의 보존과 재정렬|에이전트와 사용자 기준 맞추기]] — ALIGN.md, 선호와 절차의 분리, 재정렬과 벤치마크 해석
 - [x] [[Tacit-Knowledge-Judgment-Agent|암묵지와 판단 에이전트]] — 암묵지와 형식지, Nonaka의 네 변환 방식, 사례와 피드백 흡수, 반복 판단의 원칙 승격, 판단 에이전트의 배치와 홀드아웃 일치도
-- [x] [[Ontology-Knowledge-Graph|온톨로지와 지식 그래프]] — 의미 규칙과 실제 사실의 구분, 허용 관계와 식별자, 반영 전 검사, Palantir Foundry Ontology의 object, link, action과 권한, 정의를 한곳에 두고 행동까지 잇기, RDF 그래프와 속성 그래프
+- [x] [[Ontology-Knowledge-Graph|온톨로지와 지식 그래프]] — 의미 규칙과 실제 사실의 구분(TBox와 ABox), 허용 관계와 식별자, 반영 전 검사(정의역과 치역은 제약이 아니라 추론 규칙), Palantir Foundry Ontology의 object, link, action과 권한, 정의를 한곳에 두고 행동까지 잇기, RDF 그래프와 속성 그래프
 - [x] [[Ontology-Question-Driven-Design|질문에서 시작하는 온톨로지 설계]] — 질문 선별 기준, 질문에서 대상, 정보, 관계와 액션 뽑기, 관계형 DB, RDF와 OWL, 객체 모델의 선택, 승인을 거치는 쓰기, LLM, RAG와 온톨로지의 분담, FDE의 요구 분해
 - [x] [[Agent-Graph-Engineering|그래프 엔지니어링]] — 실행 그래프의 노드와 엣지, 코드와 모델과 사람의 판정 분담, 실패 노드 복귀와 재시도 한도, 그래프를 쓰지 않을 작업
 - [x] [[Autonomous-Graph-Driven-Development|자율 그래프 주도 개발]] — 예약 실행 노드와 스펙 원장, 질문 이슈와 승인으로만 참여하는 사람, 강등과 재확정, 턴 한도와 draft PR 이어받기, 형식적 승인과 같은 오해를 통과시킨 검사, 결정 대기로 수렴하는 리드타임
@@ -165,7 +165,7 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 - [x] [[Context-Development-Lifecycle|컨텍스트 개발 수명주기]] — 생성, 평가, 배포와 관찰, 조직 맥락 문서(회사 두뇌)와 아는 답 시험, 정정 기록
 - [x] [[MCP-Gateway-Architecture|MCP 게이트웨이]] — Uber의 발견, 활성화와 실행 권한 분리
 - [x] [[LLM-Decision-Models-Calibration-Cases|결정 모델 보정과 버전 변경]] — Qwen, Microsoft-Decision-1과 1.1의 지수 위치, Jev 1.14와 표현 안정성, 애매한 구간만 상위 모델로 넘기는 구성과 오답 분포
-- [x] [[Local-Inference-Deployment-Cases|로컬 추론 배포]] — Janas, Minions, MLX 분산 추론(JACCL, Muse Spark Open 2대와 4대 측정), Uzu, PS5LM, Saluki의 양자화와 도구 호출 평가, LFM2.5와 Muse Spark Open, Harbor 보도의 확인 수준
+- [x] [[Local-Inference-Deployment-Cases|로컬 추론 배포]] — Janas, Minions, MLX 분산 추론(JACCL, Muse Spark Open 2대와 4대 측정), Uzu, PS5LM, Saluki의 양자화와 도구 호출 평가, LFM2.5와 Muse Spark Open, Harbor 보도의 확인 수준, OS 없이 부팅하는 베어메탈 Qwen
 - [x] [[Local-AI-Hardware-Lifecycle|로컬 AI 장비의 수명]] — 소프트웨어 지원, 모델 크기와 비용의 세 기한, 구형 GPU의 런타임 지원 종료, 사용 연수로 나눈 가격, 구매와 임대와 API 비교, 호출당 요금과 교체 시점과 지연 같은 비용 밖의 이유
 - [x] [[LLM-Weight-Quantization|LLM 가중치 양자화]] — 파일 기준 bpw와 삼진 가중치, 문맥 길이가 정하는 메모리와 VRAM 구간별 입문 설정, 에이전트 기록으로 보정한 NariQ, 형식과 학습 결과를 나눠 읽는 Ternary Bonsai 2.5, 같은 하네스의 원본 비교와 표준 오차, 포크와 런타임 빌드, 집 안 공유 서버의 노출 범위
 - [x] [[LLM-Inference-Serving-Engines|추론 서빙 엔진의 기능 경계]] — 엔진과 서비스 책임, DeepInfer 공개 범위, 배치 불변성과 결정적 샘플링, DSpark 가변 길이 검증, 프롬프트 n-gram 초안, 구조화 출력 강제 경계, ggml 1.0의 판 정책, DGX Station 두 대의 텐서 병렬
@@ -189,7 +189,7 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 - [x] [[LLM-Prompt-Engineering|프롬프트 엔지니어링]] — 개발자 지시와 사용자 입력의 역할 분리, 프리필 대체와 구조화 출력, 내장 사고와 수동 CoT, 예시 수와 형식, 체이닝의 쓰임, Bedrock 평가 기반 최적화와 홀드아웃, 자체 서빙의 채팅 템플릿
 - [x] [[AI-Code-Delegation-Review-Fix-Capacity#AI 리뷰가 결함을 더 빨리 찾으면 수정 용량이 병목이 된다|AI 리뷰와 수정 용량]] — PostgreSQL 19 되돌림, Linux Fixes 태그 증가, 발견과 수정의 용량 계획
 - [x] [[AI-Work-Output-and-Employment#산출이 늘면 병목은 다음 단계로 옮겨 간다|산출 증가 뒤의 병목 이동]] — 사람의 주의, 개발 인프라, 리뷰와 수정 용량의 사례(655개 기업 연구의 2026-11 판 포함)와 읽을 때의 경계
-- [x] [[Agent-Reverse-Engineering#하드웨어 프로토콜은 기준 드라이버의 버스 기록과 비교한다|하드웨어 역공학]] — Windows VM 패스스루와 usbmon 기록 비교, 실제 장치 판정과 upstream 관계
+- [x] [[Agent-Reverse-Engineering#하드웨어 프로토콜은 기준 드라이버의 버스 기록과 비교한다|하드웨어 역공학]] — Windows VM 패스스루와 usbmon 기록 비교, 실제 장치 판정과 upstream 관계, 기준 드라이버 없는 기기의 외부 관찰 채널과 양방향 개발 셸(Rockbox 이식)
 - [x] [[Agent-Runtime-Deployment#일회용 샌드박스의 파일 상태를 트랜잭션으로 남기는 Tines 3B|샌드박스 파일 상태의 트랜잭션]] — 불변 스냅샷과 포인터, 포크, 같은 파일 충돌과 복구 시점의 한계
 - [x] [[Diffusion-Language-Models|확산 언어 모델]] — 마스크 확산 학습과 perplexity 상한, 단계별 확정과 remasking, 블록 확산의 가변 길이와 KV 캐시, 샘플러별 단계 수와 품질, Mercury 계열의 공개 범위, 수준별 생성(NCM)의 구조와 비교 조건
 - [x] [[Latent-Reasoning|잠재 추론]] — 은닉 상태를 다음 입력으로 되먹이는 연속 사고, 도구 호출과 가독성의 한계, HybridLink와 모드 전환, 잠재 벡터 교체 실험, 비용 추정의 조건과 공개 코드의 차이, 층을 반복하는 트랜스포머(Inkling 2 Mini)의 직렬 깊이와 CoT 감시, 이미 학습한 모델을 반복형으로 바꾼 GLM-5.4의 게이트와 KV 캐시 공유
@@ -212,7 +212,7 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 - [x] [[AI-Slop-Quality-Gate#공유 자원의 관리자에게 넘어가는 검증 비용|공유 자원의 검증 비용]] — 외부 기여를 닫는 오픈소스 정책, 증거 우선과 Sybil 한계
 - [x] [[Benchmark-Coverage-and-Workplace-Performance#익숙한 과제를 바꿔 점수의 일반화를 확인한다|변형 과제로 본 벤치마크 일반화]] — 점수 폭 확대, 숨은 테스트 추정과 자기 보고 수치 맞추기
 - [x] [[Benchmark-Coverage-and-Workplace-Performance#느린 실행은 단계당 시간과 단계 수로 나눈다|느린 에이전트 실행의 분해]] — 단계당 시간과 궤적 길이, 하네스와 추론 강도 대조, 요청 범위 밖 작업의 라벨, 확인 문구 개입(Gemini 4 Carbon)
-- [x] [[Benchmark-Coverage-and-Workplace-Performance#새 버전이 낮게 나온 제3자 점수는 설정과 표본부터 본다|새 버전의 제3자 점수 하락]] — SimpleBench의 GPT-6.2 하락, 9명 사람 기준선, 이름에 없는 추론 강도와 출력 토큰, 문항 수의 표준 오차
+- [x] [[Benchmark-Coverage-and-Workplace-Performance#새 버전이 낮게 나온 제3자 점수는 설정과 표본부터 본다|새 버전의 제3자 점수 하락]] — SimpleBench의 GPT-6.2 하락, 9명 사람 기준선, 이름에 없는 추론 강도와 출력 토큰, 문항 수의 표준 오차, Agent Duel 자료의 추론 토큰 감소와 비용 조정 추론의 한계
 - [x] [[LLM-Default-Answer-Convergence|LLM 기본 답 쏠림과 응답 다양성]] — 새 대화 사이의 다양성, 최빈 답 비율과 분모, 사후학습 첫 단계의 분포 축소, 지어낸 값의 확산, 모델이 쓴 난수와 비밀번호의 편향, 조건 민감도 평가
 - [x] [[Citizen-Development-AI#제품이 사용자의 확장을 받을 때의 실행 계약|사용자 확장의 실행 계약]] — 비용, 시작 지연, 한도, 격리와 capability
 - [x] [[AI-Leverage-Small-Teams#이전의 비용 모델로 후보를 거르지 않는다|이전 비용 모델의 갱신]] — 싸진 과제의 재평가, Amdahl의 법칙, 검증 수단과 반론
@@ -227,6 +227,8 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 - [x] [[LLM-Inference-Fleet-Cases|LLM 추론 플릿 운영 사례]] — 발표 수치를 읽는 기준, 이종 GPU와 NPU 풀의 게이트웨이 입장 단계와 KV 캐시 4계층, GPU 이상 유형 17종과 XID 해석 한계, llm-d 3사 혼합 풀 실험의 부하 조건과 +91%가 나온 부하 지점
 - [x] [[Vision-Model-Serving-Optimization|이미지 AI 서빙 최적화]] — 프로세스 경계의 인코딩 제거, CPU와 GPU 작업 겹치기, LitServe의 워커와 다중 API 구성, 스레드 수와 CPU 한도, 큐 길이 기준 확장, 저사용량 서비스의 GPU 합치기(bin packing)
 - [x] [[Sovereign-AI-Platform|주권형 AI 플랫폼]] — 망분리가 통제하지 못하는 네 영역, 규제 요구의 세 질문, 가속기와 모델과 운영 환경의 독립성, GPU 사용 가시성, 에이전트 계층의 구축 순서
+- [x] [[SaaS-Agent-Access-Policy|SaaS 플랫폼의 에이전트 접근 정책]] — Google Workspace의 MCP 의무화(2027-02-01)와 에이전트 OAuth 표시, 파생 데이터 30일 보관과 학습 금지, Standard 하루 5,000 요청과 2027-04-01 과금, Gmail 발송 도구의 엇갈린 공개 범위와 form elicitation 승인, Slack과 다른 분류 기준
+- [x] [[Transformer-Residual-Connections|트랜스포머 잔차 연결]] — 고정 덧셈의 희석과 항등 사상, Hyper-Connections와 mHC, Attention Residuals, DeepCrossAttention의 층 라우팅과 깊이 방향 어텐션, 학습 스텝과 시간, 대역폭 비용과 사전학습 모델 적용
 
 - [x] [[AI-Information-Power|AI와 정보 선택의 권력]] — 생성과 추천시스템, 제도적 권한과 정정 경로
 - [x] [[AI-Assisted-Mathematical-Research|AI 보조 수학 연구]] — 증명의 검증, 선행 연구와 신규성, 이해를 보존하는 학습

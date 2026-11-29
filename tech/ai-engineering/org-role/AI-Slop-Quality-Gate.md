@@ -115,6 +115,7 @@ XP(Extreme Programming)의 spike solution에도 같은 구분이 있다. spike�
 
 - **실제 정책 변화:** tldraw는 2026-01-15 AI 도구로 통째로 만든 기여의 급증을 이유로 외부 PR을 자동으로 닫는 임시 정책을 냈고 이슈와 버그 신고는 계속 받는다. curl은 AI가 만든 신고가 몰리고 확인된 취약점 비율이 예전의 15% 이상에서 2025년 5% 미만으로 떨어지자 2026-01-31 금전 보상 버그 바운티를 끝냈다. Ghostty의 AI 정책은 모든 AI 사용의 공개와 제출자의 코드 이해를 요구한다(각 원문 2026-11-09 확인).
 - **공개 목록:** 한 사용자는 바이브 코딩으로 만든 사이트 최소 6개를 올리려고 여러 Awesome 목록에 PR을 100건 넘게 냈다. 일부는 병합됐고, 한 온라인 학습 목록은 자격 있는 교육자의 검토, 교육 내용의 독립 검증과 입증된 학습 성과의 근거가 부족하다며 닫았다(2026-11-05 목록 관리자의 글).
+- **책의 오류 제보:** Donald Knuth는 50년 넘게 독자의 오류 제보를 받아 다음 인쇄 전에 고쳐 왔다. 그런데 LLM으로 독자의 생산성이 크게 늘어 제보가 읽는 속도보다 빨리 쌓였고, 최근 몇 주의 제보를 무작위로 살펴보니 대다수가 이미 다른 사람이 낸 내용의 반복이었다고 밝혔다. 모든 제보를 직접 검증한다는 원칙은 지키는 대신 2026-11-25 이후 제출분은 해당 책의 알려진 오류 목록을 갱신해 올릴 때까지 보지 않기로 했고, 2026-11-29 확인 때 제보를 받는 책 목록은 비어 있었다. 중복을 걸러 내는 일도 검증 비용이므로, 먼저 공개된 알려진 오류 목록과 대조하게 하는 것이 받는 쪽의 첫 관문이 된다(이 문서의 해석).
 
 받는 쪽의 대응은 그럴듯한 설명 대신 증거를 요구하는 방향이다. 실패하는 테스트는 재현되거나 재현되지 않으므로 강한 증거가 되고, 운영 환경의 원격 측정도 산문보다 위조하기 어렵다. 다만 한 행위자가 독립 신고자처럼 보이는 계정을 여럿 만드는 Sybil 공격과 포크에서 올라오는 현장 신고의 검증은 같은 에세이도 풀지 못한 문제로 남기고, 외부 기여가 닫히면 다음 유지관리자가 어디서 자라는지도 묻는다([[Developer-Role-AI-Era-Employment#견습 사다리에 생기는 압박|견습 사다리]]). 기여하는 쪽의 제출 기준은 [[AI-Code-Delegation-Review#도구 사용 표기와 제출 품질은 별도로 확인한다|도구 사용 표기와 제출 품질]]을 따른다.
 
@@ -172,6 +173,8 @@ XP(Extreme Programming)의 spike solution에도 같은 구분이 있다. spike�
 - [The end of the curl bug-bounty — Daniel Stenberg](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/) — 2026-01-26, 2026-11-09 종료일, 확인 비율 변화와 남은 신고 경로 대조. 이후 변경은 확인하지 않음
 - [AI_POLICY.md — Ghostty, GitHub](https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md) — 2026-11-09 공개와 이해 요구 확인. 에세이가 든 수락된 이슈 한정 조건은 현재 문서에서 찾지 못함
 - [Awesome repositories are no longer awesome — Erik Gahner Larsen](https://erikgahner.github.io/posts/2026/awesome-repositories-are-no-longer-awesome/) — 2026-11-05, 2026-11-09 대량 PR 사례와 거절 사유 대조
+- [Moratorium — Don Knuth](https://www-cs-faculty.stanford.edu/~knuth/moratorium.html) — 2026-11-29 전문 확인. 중단 기준일, 무작위 표본으로 본 중복 판단, 제보를 받는 책 목록이 비어 있음 확인
+- [도널드 커누스, 책 오류 제보 검토 일시 중단 — GeekNews](https://news.hada.io/topic?id=37999) — 학습 계기
 - [No AI Slop: A Manifesto — GitHub Gist, dexhorthy 게시](https://gist.github.com/dexhorthy/4cc96f01be5b1208519e75dad250a948) — AIE Code Summit 2026 연사와 참석자 공동 작성, 2026-11-15 정의, 가치와 실천 원칙 대조
 - [No AI Slop 선언문 — GeekNews](https://news.hada.io/topic?id=37128) — 원문 링크는 공식 사이트 slopmanifesto.com, 2026-11-16 사이트 본문이 위 gist와 같은 가치와 원칙임을 확인
 - [How I use AI (Oct 2026) — Ben Stolovitz](https://ben.stolovitz.com/posts/how-use-ai-oct-2026/) — 2026-10-31, 2026-11-09 4,000줄 교체와 에이전트 코드 품질 서술 대조. 자기 보고

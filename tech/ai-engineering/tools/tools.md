@@ -25,13 +25,13 @@ aliases: ["AI 엔지니어링 실천 도구", "AI Engineering Tools"]
 - [x] [[Generative-Video-Editing|생성형 영상 편집과 결과 검증]] — 변경 범위, 원본 보존, 장면 연장과 생성 기능의 한계, 세로 숏폼 자동 리프레이밍의 검출과 평활화, Gemini Omni 1.2 Flash의 다중 턴 편집과 해상도별 요금
 - [x] [[Talking-Head-Video-Auto-Editing|녹화 영상의 자동 컷 편집과 자막]] — 무음 탐지와 다시 말한 구간 판별, 단어 단위 전사, 한국어 자막 규칙, 렌더러와 소재 라이선스
 - [x] [[Agent-Client-Protocol|ACP]] — 에디터와 코딩 에이전트의 메시지, capability와 승인 경계
-- [x] [[LLM-Wiki-Knowledge-Compilation|LLM 위키와 지식 합성의 영속화]] — 원문, 위키와 규칙 분리, 자동 갱신의 검증과 보류, 위키와 검색을 함께 쓴 효과의 질문 유형별 차이
+- [x] [[LLM-Wiki-Knowledge-Compilation|LLM 위키와 지식 합성의 영속화]] — 원문, 위키와 규칙 분리, 판단을 규칙으로 옮겨 생산을 맡기는 1인 기관과 거짓 완료 보고, 자동 갱신의 검증과 보류, 위키와 검색을 함께 쓴 효과의 질문 유형별 차이
 - [x] [[Agent-Memory-Retain-Recall-Reflect|에이전트 기억의 저장, 검색과 추론]] — 사실과 믿음의 분리, 검색과 종합 비용, 기억의 층과 세션 밖 정리(dreaming)
 - [x] [[Harness-Systems|하네스 시스템 (harness/ 서브폴더) — 하네스 5원칙, 구성요소 비교 실험, 런타임 구성도, 게이트 배치, 도입 계단, AI 네이티브 시스템과 조직(ai-native/), 프로덕션 에이전트 아키텍처와 AgentCore 운영, 군집 격리(production/)]]
 - [x] [[claude-code|Claude Code 가이드 (claude-code/ 서브폴더) — 학습 트랙(기초, 개발, 비즈니스/도메인, 커스터마이즈) + 레퍼런스(설정/권한, CLAUDE.md와 AGENTS.md 지침 호환, 확장, 운영, 클라우드/보안, 내부 구조)]]
 - [x] [[agent|에이전트 심화 (agent/ 서브폴더) — 실행 구조(execution/: 도구 호출 루프, 컨텍스트 예산, 루프 엔지니어링, 그래프 엔지니어링, 선언형 런타임), 업무 시스템 연결(integration/: 친화 API 설계, 데이터 준비, 이메일 인터페이스, 데이터 분석), 코딩 에이전트 도구(coding-tools/: 코드 검색, 스킬, 터미널 작업 공간), 지시 설계(instruction-design/: 스펙 작성, 과잉설계 방지, 코딩 가드레일, 검증 행동, 출력 문체 제약)]]
 - [x] [[Context-Hub|컨텍스트 (context/ 서브폴더) — 수요 측 컨텍스트 엔지니어링, 도구 출력 필터링, 공급 측 Context Provider 플랫폼]]
-- [x] [[AI-Coding-Agent-Usage-Telemetry|AI 코딩 에이전트 사용량 텔레메트리 (공급자별 transcript 정규화, replay-safe 집계, 활동량과 비용/품질 분리, 개인정보와 보존 경계)]] — 공급자별 기록 정규화, 보조 호출 누락과 agent_summary 추정 비용의 분모
+- [x] [[AI-Coding-Agent-Usage-Telemetry|AI 코딩 에이전트 사용량 텔레메트리 (공급자별 transcript 정규화, replay-safe 집계, 활동량과 비용/품질 분리, 개인정보와 보존 경계)]] — 공급자별 기록 정규화, 보조 호출 누락과 agent_summary 추정 비용의 분모, 공급자가 바꾸는 구독 한도 차감률(GPT-6.2 과금 정정과 적립형 초기화)
 - [x] [[RAG-Retrieval-Engineering|RAG 검색 엔지니어링 (전체 투입과 검색 선택, 청킹과 청크별 맥락 보강, 하이브리드 검색, 계층적 RAG, 검색 권한, 데이터 수명과 교차 유출 검증)]]
 - [x] [[Codex-CLI|Codex CLI (슬래시 명령 카탈로그 — 작업평가 /plan, /review, /diff, 스킬 시스템/시스템 스킬/추천 스킬, AGENTS.md 계층, codex exec 비대화형, 구독 요금과 속도 모드별 사용량, App vs CLI와 휴대폰 원격 연결)]] — 클라우드 비동기 작업의 마찰, Rust 엔진 분리와 데스크톱 제품 형태의 변화
 - [x] [[Codex-Agent-Execution-Model|Codex 동작 원리 (Context → Tokenizer → Model → Tool → Verification, ChatGPT 채팅과 문서 수정 비교)]]

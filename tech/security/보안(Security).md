@@ -10,6 +10,7 @@ aliases: ["보안(Security)", "Security Index"]
 ## 목차
 
 - [[Targeted-Social-Engineering|표적형 사회공학: 채용 위장과 AI로 개인화한 사기]] — 공개 정보로 만든 신뢰, 사전 채용 과제와 개발 도구 교체를 통한 단말 침해, 내부 도구를 거친 확산과 서명 서비스 접근, 위장 지원자의 원격 채용 침투, 공개 문장을 되비춘 사기 메일, 조직과 구직자의 점검
+- [[Filename-Like-TLD-Confusion|파일 이름과 겹치는 최상위 도메인의 혼동]] — 파일 이름이 도메인으로 해석될 때의 위협 범주, .zip 수동 DNS와 허니팟 측정, 메신저 자동 링크와 미리보기, userinfo 표기의 미리보기 불일치, 2026 .php 신청의 반대 의견과 ICANN 의견, 이의 제기 절차, 링크 규칙 점검
 - [[Personal-Knowledge-Graph-Privacy|기기 안 개인 지식 그래프와 추론 데이터의 프라이버시]] — 메타데이터로 추정한 관계, macOS 지식 그래프의 저장과 보호 범위, 근거보다 오래 남는 결론, 추론 기능의 삭제와 정정 점검
 - [[Smart-Device-Data-Collection|스마트 기기의 데이터 수집과 거부의 범위]] — TV의 자동 콘텐츠 인식(ACR)과 수집 주체, 기본값과 동의 단위, 끈 뒤에도 남는 전송과 오프라인 버퍼, 같은 네트워크의 기기 탐색, 음성 저장, 설정을 바꿀 수 없는 주변인
 - [[Smart-Contract-Price-Feed-Validation|스마트 컨트랙트 가격 피드 검증]] — 부호, 자릿수와 최신성, 누적값과 TWAP, 장애 시 기능 경계
@@ -31,7 +32,7 @@ aliases: ["보안(Security)", "Security Index"]
 - [[Coding-Agent-Package-Hallucination|코딩 에이전트의 패키지 환각 공격]] — 규칙 파일 인젝션과 의존성 대체, 알아채고도 따른 사례, 탐지기의 미탐과 오탐, 리뷰 시점별 점검
 - [[Malicious-Agent-Skills|악성 에이전트 스킬]] — 자연어 페이로드의 비중, scanner 비교의 기준, 빈 줄과 HTML 주석과 보이지 않는 Unicode로 숨긴 지시, 메모리 파일 지속성, 설치 전후 점검
 - [[Smart-Contract-Reentrancy|스마트 컨트랙트 재진입과 상태 일관성]] — 외부 호출, 상태 변경 순서, 가드의 범위와 산술 버전 경계
-- [[AI-Content-Provenance|AI 콘텐츠의 워터마크와 출처 증명]] — 통계적 텍스트 신호, C2PA, 숨은 문자와 탐지 결과의 한계, 응답을 만든 모델의 검증 가능한 추론 증명, 이미지 탐지기의 영역 표시와 자체 평가 읽기
+- [[AI-Content-Provenance|AI 콘텐츠의 워터마크와 출처 증명]] — 통계적 텍스트 신호, C2PA, 편집 도구의 생성 기능이 붙이는 AI 표시와 도구 버전 관리, 숨은 문자와 탐지 결과의 한계, 응답을 만든 모델의 검증 가능한 추론 증명, 이미지 탐지기의 영역 표시와 자체 평가 읽기
 - [[Web-Content-Manipulation-for-AI|AI가 읽는 웹 콘텐츠의 조작]] — 숨은 지시와 분석 방해, 조작 시도와 실제 영향의 구분, 수집기별 본문 차이, 인용 세탁과 출처 확인 순서
 - [[AI-Refusal-Triggers-and-Context-Bombs|AI 분석 회피와 안전 거부 유도]] — 안전 판정 유도와 안전 거부 유도의 구분, 악성 코드의 프롬프트 인젝션, 방어용 context bomb의 실험과 한계, 분석 파이프라인의 거부 처리
 - [[Coordinated-Vulnerability-Disclosure|조율된 취약점 공개 (CVD)]] — 단계와 역할, 수정 지연의 구조, 사전 통지와 정보 공유 범위, AI로 찾은 버그의 공개 보고와 보고량 증가, 충돌로 분류된 결함, 대량 발견의 재현과 경로 검증과 패치 동봉, 엠바고 유출과 조기 공개 대응, 공개 뒤 정정된 CVE 레코드와 Store 앱 수정 경로
@@ -55,6 +56,7 @@ aliases: ["보안(Security)", "Security Index"]
 - [[CIA-Triad|CIA Triad (기밀성, 무결성, 가용성)]] — 세 보안 목표, 위협과 통제, 트레이드오프와 가장 약한 고리
 - [[Security-Policy-and-Assessment|보안 정책과 점검]] — 자산과 위험, 역할별 교육, 점검 범위와 증거, Prowler와 Service Screener, 예외 처리와 재점검
 - [[Security-Incident-Response|보안 사고 대응]] — NIST CSF 2.0 수명주기, 로그 상관분석, IOC 검사의 미탐/검사 범위, 자동 차단과 AI 리포트의 실행 경계, 증거 보존과 복구 조건
+- [[Ransomware-Recovery-Vendor-Vetting|랜섬웨어 복구 업체 검증과 몸값 지급 판단]] — 몸값 없이 복구하는 네 경로와 요구할 근거, 샘플 복호화의 한계, 숨긴 대리 지급의 제재(OFAC 엄격책임)와 신고 위험, 2026 복구 업체 기소 사례(혐의 단계), 계약과 청구서 점검
 - [[Linux-Host-Security-Checks|Linux 호스트 보안 점검]] — 해시 기준선과 보관 위치, 수정 시각의 한계, utmp/wtmp와 process accounting, UID 0과 RID 500, umask 비트 계산과 default ACL, pam_pwquality 음수 credit
 - [[Access-Control-Models|접근 제어 모델 (RBAC, ABAC, PBAC)]] — 역할, 속성, 정책의 관계, PAP/PDP/PIP/PEP, 하이브리드 설계와 운영
 - [[tech/security/auth/인증(Auth)|인증 (Auth)]] — Session과 비밀번호 변경 재인증, JWT, OAuth2, Token Exchange, FIDO, Refresh Token, Spring Security의 자동 로그인 저장소와 검증
@@ -63,7 +65,7 @@ aliases: ["보안(Security)", "Security Index"]
 - [[tech/security/web-attacks/웹공격(WebAttacks)|웹 공격 (Web Attacks)]] — 아카이브 파서 차이, 정규식 엔진의 공격면, CORS, CSRF, XSS와 프레임 메시지, SQL/Command Injection, 파일 업로드, IDOR, SSRF, 공유 링크
 - [[Actuator-Exposure|Actuator 노출 (Security Misconfiguration)]] — 운영 엔드포인트 노출, 필요한 것만 열기
 - [[tech/security/secrets/Secret-Management|시크릿 관리 (Secret Management)]] — Vault, K8s Secret 제거, CSI/Injector/AVP/ESO 주입, Auto Unseal, 동적 시크릿
-- [[tech/security/secrets/API-Key-Exposure|API 연동 키 노출과 최소 권한 스코프]] — 자격증명 노출, 권한 범위가 곧 공격 표면, 클라이언트/서버 키 구분, 정상 요청 위장 탐지, 사용자 키를 맡는 서비스(BYOK)의 통제와 사고 후 조치
+- [[tech/security/secrets/API-Key-Exposure|API 연동 키 노출과 최소 권한 스코프]] — 자격증명 노출, 권한 범위가 곧 공격 표면, 클라이언트/서버 키 구분, 브라우저에서 부르는 LLM 키와 서버 중계, 운영자 키와 사용자 키의 과금 주체, 정상 요청 위장 탐지, 사용자 키를 맡는 서비스(BYOK)의 통제와 사고 후 조치
 - [[tech/security/secrets/Hardcoded-Credentials|하드코딩된 자격증명]] — 소스 접근이 운영 접근이 되는 경로, 증폭 요인(장기 키, 전체 접근, 메신저 공유, 짧은 로그), 시크릿 스캐닝 한계와 임시 자격증명
 - [[Supply-Chain-Security|공급망 보안 (Supply Chain)]] — PyPI/npm과 IDE 확장 배포, 아카이브 검사/설치 차이, postinstall/.pth, 전이 의존성, lockfile 핀과 별도 영속성 대응, Homebrew 탭 신뢰와 cask quarantine
 - [[IDE-Extension-Trust-Model|IDE 확장 신뢰 모델과 AI 코딩 도구의 공격 표면]] — 확장의 편집기 동일 권한, 시작 시 활성화와 Workspace Trust 선언, 자동 업데이트 지연, 게시자 신뢰와 허용 목록, MCP 서버와 패키지 경로, 의도된 전송과 침해의 구분, 방어 계층 순서

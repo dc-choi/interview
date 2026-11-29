@@ -89,6 +89,8 @@ SigNoz의 SRE 탈숙련 에세이는 2026-02-28 게시물이다. 10월에 다시
 
 복잡하고 취약한 시스템은 그 시스템을 깊이 알고 끝까지 책임지려는 사람들이 떠받친다는 관찰도 같은 축이다(2026-11-17 개인 에세이). 미국의 계좌 간 자동이체망 ACH처럼 오래되고 결함과 유산이 많은 시스템이 대체로 안전하고 싸게 작동하는 것은 결함을 고치고 우회하며 예외를 수작업으로 처리하는 사람들이 그 간극을 메우기 때문이라는 것이다. 이 시각에서 위험은 두 가지다. 실제 일을 하지 않는 경영진에게는 사람이 버티게 하는 시스템과 생성형 AI의 결과물이 똑같은 산출로 보여 사람을 기계로 바꾸기 쉽고, 직접 하던 일 대신 LLM을 감독하게 된 사람은 프롬프트를 쓸 때마다 시스템에서 멀어져 이해와 주인의식을 함께 잃는다. 같은 글은 한 주 사이의 Microsoft 365, 미국 항공 관제, 은행과 Apple 등의 장애를 이런 인력의 감소와 연결하지만 내부 정보 없이 경험에서 세운 추론이고 원인으로 확인되지 않았다. 장애 원인의 증거로 쓰지 않고, 시스템을 아는 사람의 예외 처리와 연습을 산출량 비교에서 빠뜨리지 말라는 경고로 읽는다(해석).
 
+이 에세이에 답한 다른 개인 에세이(2026-11-19)는 경영진 비판에는 동의하면서 도구 탓에는 반대한다. LLM은 쓰는 사람의 태도를 증폭하고, 책임감 있는 엔지니어에게 모자랐던 것은 의지보다 시간이었다는 것이다. 경합 조건의 TLA+ 모델, 불안정한 외부 API의 시뮬레이터, 레거시 함수를 바꾸기 전 모든 호출부 추적, 경계 조건 테스트와 변이 테스트처럼 마감에 밀려 미뤄 둔 엄밀함을 이제 평범한 날에도 할 수 있다고 본다. 설명하지 못하는 대형 PR, 버그와 직접 씨름하지 않은 주니어의 판단력, 모델의 그럴듯한 오류는 실제 위험으로 인정하되, 원인을 책임지지 않는 엔지니어, 수십 년 동안의 엄밀성 투자 부족과 쌓인 시스템 결합도, 신뢰성보다 배포량을 보상하는 경영에 둔다. 책임의 시험은 LLM을 썼는지가 아니라 코드의 동작을 이해하는지, 새벽 2시에 깨진 자기 코드를 맡는지, 리뷰에서 모델이 썼다는 말을 받아들이지 않는지, 무리한 마감에 반대할 시간과 지위가 있는지다. 이 시험은 [[AI-Slop-Quality-Gate#결과 책임과 소유의 세 조건|소유의 세 조건]](지식, 결정 권한, 결과 책임)과 겹치고, 아낀 시간을 검증으로 돌리라는 [[AI-Slop-Quality-Gate#멘탈 모델 — 절약분을 어디로 보내는가|절약분의 재투자]]와 같은 방향이다. 최근 장애의 원인을 오래된 엄밀성 부족으로 보는 부분도 원 에세이처럼 내부 정보 없는 해석이다. 에이전트로 검증 비용이 내려간 실무 사례는 [[Pstack#검증 수단이 병렬화의 전제다|검증 층과 토큰의 검증 비중]]에 있다.
+
 ## 전문성 공급망 문제
 
 개인의 습관을 넘어 세대 차원의 위험으로 볼 수도 있다 — [[Developer-Role-AI-Era-Employment|AI 시대 개발자 고용]]의 견습 사다리 붕괴 우려와 같은 축이고, 그 순환 구조(검토가 주니어의 일이 되는데 검토 능력을 기를 직접 경험은 줄어드는 위험)는 그 문서가 다룬다. 이는 이미 공급망이 무너졌다는 실증 결론이 아니다. AI 사용에서 산출과 함께 학습 기회를 설계하느냐가 향후 경로를 바꿀 조건 중 하나다.
@@ -134,6 +136,8 @@ AI가 증명을 생성하는 능력과 수학을 이해하고 설명하는 사�
 - [AI Isn’t Replacing SREs. It’s Deskilling Them. — SigNoz, Elizabeth](https://newsletter.signoz.io/p/ai-isnt-replacing-sres-its-deskilling) — 2026-02-28 게시, 2026-11-02 자동화의 역설에 대한 유추와 제안 확인
 - [We Need Smart People Who Give a Shit — VioletPixel, Justin Michael](https://violetpixel.com/blog/2026-11-17-we-need-smart-people-who-give-a-shit/) — 2026-11-17 개인 에세이, 2026-11-21 원문 확인. ACH 사례, 경영진의 산출 비교와 감독 역할의 위험은 저자의 경험과 해석이고 장애와 인력 감소의 연결은 내부 정보 없는 추론. 인용된 장애 보도는 열지 않음
 - 사용자 제공 GeekNews 알림(2026-11-20): 우리에겐 진심으로 신경 쓰는 똑똑한 사람들이 필요하다. 학습 계기이며 게시물 번호는 확인하지 못했다
+- [Smart People Who Give a Shit Use Tools — Ian K. Duncan](https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools) — 2026-11-19 개인 에세이, 2026-11-29 원문 확인. 위 VioletPixel 글에 대한 반론이며 미뤄 둔 엄밀함, 책임의 시험과 장애 원인은 저자의 견해와 해석
+- [똑똑하고 진심으로 책임지는 사람들은 도구를 쓴다 — GeekNews](https://news.hada.io/topic?id=37851) — 2026-11-26 게시, 학습 계기
 
 - [The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers — Microsoft Research, Lee et al.](https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/) — CHI 2025, 2026-10-22 초록의 표본, 연관성과 질적 분석 대조. 장기 능력 변화나 인과 효과의 근거로 사용하지 않음.
 - [What should we tell our students? — Álvaro Lozano-Robledo, Terence Tao 블로그 기고](https://terrytao.wordpress.com/2026/10/08/what-should-we-tell-our-students/) — 2026-10-08, 진로 의견과 볼록껍질 가설, 고용 예측 미검증
