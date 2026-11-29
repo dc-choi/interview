@@ -1,7 +1,7 @@
 ---
 tags: [palantir, aip, logic]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -33,6 +33,14 @@ Debugger의 prompt/tool/execution log는 재현과 실패 조사 자료다. 화�
 
 Debugger에서는 5분 제한이 적용되지 않지만 Workshop과 function execution API에서는 적용된다. 디버거 성공 뒤 실제 소비 경로의 지연도 검증한다. Command-line 호출 예제는 Ontology edits 반환 함수에는 제공되지 않는다. Temperature 0은 문서 기본값이며 결과의 완전한 결정성을 보장하지 않는다.
 
+## 보안 경계와 운영 신호
+
+Logic 함수는 사용자 권한과 function permission을 포함한 플랫폼 보안 모델 위에서 실행된다. Restricted view, object security policy, property security policy 같은 row/column 제어는 모델이 사용자 대신 읽는 데이터를 걸러 사용자가 읽을 수 없는 데이터를 모델이 보지 못하게 한다. 이 제어는 읽기 시점에만 적용되며 모델의 출력과 모델이 구성한 Ontology edit에는 미치지 않는다. 출력이 downstream으로 흐를 때도 보호해야 하면 marking이나 CBAC를 함께 건다. 전파 모델은 [[Palantir-Security-Control-Propagation]]을 따른다.
+
+Logic 함수는 Automate로 자동 실행할 수 있고, 이때 Ontology edit을 바로 적용하거나 사람 검토를 위해 staging할 수 있다(overview 표현). 개발은 Foundry Branching으로 격리한다.
+
+Metrics는 함수의 성공과 실패 횟수, 최근 30일의 P95 실행 시간을 보여 주며 Workflow Lineage의 Logic node나 Ontology Manager에서 본다. Foundry Telemetry Service 데이터로 거의 실시간 갱신되고, 보려면 Logic 자원의 viewer 권한이 필요하다. 개별 실행 조사는 최근 7일을 보여 주는 run history로 따로 한다. 성공 횟수는 실행이 오류 없이 끝났다는 신호이지 출력이 맞았다는 판정이 아니므로 품질은 AIP Evals로 잰다(적용 제안). Evals에서 실패한 사례는 AI FDE로 원인별로 분석하고 prompt 개선 제안을 받을 수 있다. 제안을 반영할 때 평가 suite가 함께 약해지지 않았는지 검토하는 원칙은 [[Palantir-AI-FDE-and-Skills]]와 같다.
+
 ## 출처
 
 - [Palantir Foundry, logic](https://www.palantir.com/docs/foundry/logic/)
@@ -42,6 +50,7 @@ Debugger에서는 5분 제한이 적용되지 않지만 Workshop과 function exe
 - [Palantir Foundry, faq](https://www.palantir.com/docs/foundry/logic/faq/)
 - [Palantir Foundry, getting-started](https://www.palantir.com/docs/foundry/logic/getting-started/)
 - [Palantir Foundry, overview](https://www.palantir.com/docs/foundry/logic/overview/)
+- [Palantir Foundry, logic-metrics](https://www.palantir.com/docs/foundry/logic/logic-metrics/)
 
 ## 관련 문서
 
