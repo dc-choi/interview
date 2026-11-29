@@ -102,10 +102,18 @@ PostHog처럼 퍼널과 세션 리플레이를 제공하는 도구를 검토할 
 - 테스트 트래픽 구분값과 필터 상태를 확인했고, 미분류 심사 트래픽의 한계를 알고 있는가.
 - 수집 전 제어와 PII 전송 금지를 확인했는가.
 
+### 공식 학습 과정
+
+GA4 사용법을 처음 익힐 때는 Google이 Skillshop에서 운영하는 Analytics Academy를 쓸 수 있다. 2026-11-29 Analytics 고객센터 기준 무료 e-learning 과정 4개와 별도의 Google Analytics Certification으로 구성된다. 과정은 101 시작(Get started using Google Analytics), 102 데이터 관리와 보고서 읽기, 201 데이터와 보고서 심화, 301 다른 도구와 데이터 소스 연동이며, 101과 102는 입문, 201은 중급, 301은 고급으로 표시된다. 고객센터는 수강 순서나 선수 조건을 따로 적지 않는다. 고객센터가 밝힌 학습 목표는 웹사이트나 앱용 속성 설정, 필요한 데이터 수집과 보고 도구 사용, 온라인 마케팅 효과를 보여 주는 측정 기능 이해, 다른 제품과의 연결이다.
+
+과정별 세부 목차, 소요 시간과 인증 시험의 형식, 유효 기간은 Skillshop 화면이 스크립트로만 열려 이번에 확인하지 못했다. 수강 전에 Skillshop에서 직접 확인한다. 과정 수료는 도구 사용법을 익혔다는 뜻이며, 위의 도입 전 확인처럼 제품의 핵심 행동과 측정 단위를 정하는 일을 대신하지 않는다. 기존 GA4와 Firebase 절의 검증일은 유지한다.
+
 ## 출처
 
 - [PostHog, Funnels](https://posthog.com/docs/product-analytics/funnels)
 - [PostHog, How to control which sessions you record](https://github.com/PostHog/posthog.com/blob/master/contents/docs/session-replay/how-to-control-which-sessions-you-record.mdx)
+- [Google Analytics Help, Analytics Academy](https://support.google.com/analytics/answer/15440208)
+- [Google Analytics Help, Enroll in Analytics Academy courses on Skillshop](https://support.google.com/analytics/answer/15068052)
 - [Google Analytics Help, Automatically collected events](https://support.google.com/analytics/answer/9234069)
 - [Google Analytics Help, Predefined user dimensions](https://support.google.com/analytics/answer/9268042)
 - [Google Analytics Help, Create user-scoped custom dimensions](https://support.google.com/analytics/answer/14239618)

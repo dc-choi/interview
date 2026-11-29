@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, pipeline-builder, data-engineering]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Pipeline Builder 실행 모드와 replay"]
 ---
@@ -16,6 +16,8 @@ Save는 branch의 편집 내용을 보존하고 deploy는 output의 실행 논�
 
 Schedule은 시간, data/logic update와 조합 trigger를 쓰며 단일 dataset/dependency/downstream/두 지점 사이 범위 등을 지정한다. 같은 schedule의 이전 run이 끝나기 전 새 run은 기본적으로 시작하지 않고 overlapping은 별도 설정이다. Source sync를 한 번 만든 것은 반복 ingest schedule을 만든 것과 다르다.
 
+Pipeline Builder 안에서는 dataset node를 우클릭해 **Open**으로 preview를 열고 **Schedules** 탭의 **Add build schedule**로 만들 수 있다. 이 화면의 trigger는 선택한 parent dataset이 갱신될 때와 정한 시각의 두 가지이고, 시각 trigger는 cadence(예: 매 5시간의 15분, 6개월마다 둘째 월요일 1:30 AM)와 timezone을 지정한다. Build scope, 실패 시 동작과 알림은 **Advanced**로 넘어간 Data Lineage에서 추가로 설정한다. 이 화면의 기본 범위와 실패 처리 값은 원문에 없으므로, 따로 지정하려면 Advanced에서 확인한다. 2026-11-29 schedules-create-schedule 현재 본문과 대조했으며 실제 schedule 생성은 하지 않았다.
+
 ## Batch의 증분 조건
 
 Snapshot은 전체 입력으로 output을 새로 만든다. Incremental은 마지막 build 이후 APPEND 또는 기존 file을 바꾸지 않는 additive UPDATE를 읽는다. Snapshot input을 incremental로 표시해도 증분 읽기가 되지 않는다. Previous output read mode는 지원하지 않고 별도 output write mode를 사용한다.
@@ -25,6 +27,8 @@ Incremental과 snapshot join은 incremental을 left, snapshot을 right에 놓는
 ## State break와 replay
 
 Row-level 변경과 stateful aggregate/outer caching join/heartbeat/time-bounded dedup/sort 변경은 구분한다. 이미 누적한 state에 새 규칙을 섞으면 output 의미가 달라지므로 state break는 deploy 전에 해결해야 한다. Stateful transform 수정/제거, output column 제거, output 추가, job-group 이동과 upstream replay가 replay를 요구할 수 있다. Input/output 제거는 state를 버리고 acknowledge로 진행할 수 있지만 job group 내부 제거는 replay가 필요하며 후속 stateful logic의 일관성은 별도 판단한다.
+
+Replay는 선택 사항일 수도 필수일 수도 있다. Pipeline Builder가 breaking change를 감지하면 deploy에 replay를 요구하고, state break가 생기면 replay 항목을 **Errors** 탭으로 옮겨 해결 전까지 deploy를 막는다. 실수로 replay하지 않도록 Deploy pipeline 패널의 Advanced settings는 기본으로 접혀 있고 replay 전략은 선택되지 않은 상태다. 같은 원문은 Reset Outputs on replay를 기본 활성화된 별도 설정으로 설명한다. 전략을 고르면 **Confirm replay strategy** 창이 그 전략과 downstream 영향을 실행 전에 보여 준다. Breaking state change가 포함된 deployment에서는 deployment timeline의 event 상세에 감지 여부와 선택한 replay 전략을 task 행으로 표시한다고 설명하며, 이 표시의 보존 기간은 원문에 없다. 2026-11-29 breaking-changes 현재 본문과 대조했으며 실제 deploy는 하지 않았다.
 
 Input schema는 deploy 시 pin되므로 upstream schema 변경만으로 running pipeline이 새 schema를 읽지 않는다. Output column 추가는 replay가 필요하지 않다고 설명한다. Input 추가는 새 input을 처음부터 읽고 기존 input은 bookmark부터 이어 간다.
 
