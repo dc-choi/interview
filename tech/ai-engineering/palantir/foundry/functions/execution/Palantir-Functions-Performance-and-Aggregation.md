@@ -1,7 +1,7 @@
 ---
 tags: [palantir, functions, ontology]
 status: done
-verified_at: 2026-11-08
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -53,6 +53,17 @@ TSv1의 `.take(n)` 조회는 페이지 사이 일관성이 필요 없지만 n은
 - 입력을 작게 유지해 순회를 빨리 끝낸다.
 - 함수를 다시 실행해도 안전하면 처음부터 다시 시도해 새 순회를 시작한다.
 - 오래 실행되는 함수가 snapshot 만료로 실패했고 여러 읽기에 걸친 일관된 view가 필요 없으면 함수 설정에서 snapshot을 끌 수 있다. Snapshot isolation을 쓰는 function-backed Action은 snapshot을 켜 둬야 한다. 끄더라도 `.all()`/`.allAsync()`는 함수 설정과 관계없이 페이지 일관성을 강제하므로 페이지 불일치 오류가 완전히 사라지지는 않는다.
+
+## TSv1 Objects API의 조합 규칙과 한도
+
+2026-11-29 api-object-sets 문서를 다시 대조한 절이다. 모두 TSv1 기준이며 TSv2 대응은 [[Palantir-Functions-Migration-and-Queries|TypeScript v2 검색 계약]]을 따른다.
+
+- 시작점: `Objects.search().<type>()`은 project에 import한 object type에서 출발한다. 객체 목록, 객체 RID 목록이나 object set RID를 인자로 넘겨 `Objects.search().flights([flight])`처럼 정해진 집합에서 시작할 수도 있다. 필터, 정렬과 집계는 `Searchable` render hint가 켜진 속성에만 동작한다.
+- 필터 조합: `.filter()` 안에서 `&&`와 `||`를 쓰지 않는다. `Filters.and()`, `Filters.or()`, `Filters.not()`으로 묶고, AND는 `.filter()`를 여러 번 호출해도 된다.
+- Search Around: link type마다 그 이름의 method가 생성되며 project에 import한 link type만 생성된다. 한 검색의 Search Around는 현재 3단계까지이고 넘으면 실행 시 실패한다. OSv2에서 A에서 B로 넘어간 결과 B는 1,000만 객체, OSv1은 100,000 객체를 넘으면 오류다. OSv1 한도는 이 문서의 표기 기준이며 OSv1 자체의 종료 일정은 [[Palantir-Ontology-Query-and-Cost|Ontology query의 규모와 비용]]을 따른다.
+- 정렬과 제한: `.take()`와 `.takeAsync()`는 정렬을 지정한 뒤에만 쓸 수 있다. 한 검색에는 `.orderBy()`와 `.orderByRelevance()` 중 하나만 쓴다. 관련도 정렬은 `.exactMatch()`만 쓰거나 string이 아닌 속성만 필터링할 때는 의미가 약하다.
+- 집계: 반환 bucket은 모두 합쳐 10,000개까지이고 넘으면 오류다. String의 `.topValues()`는 상위 1,000개 값으로 묶어 distinct 값이 그보다 많으면 근사치가 되고, `.exactValues({ maxBuckets })`는 0~10,000 사이 bucket 수를 지정해 더 정확하지만 응답이 더 느릴 수 있다. 숫자의 `.byRanges()`는 min 포함, max 제외다. `.groupBy()` 뒤의 집계는 `.segmentBy()`를 붙이면 `ThreeDimensionalAggregation`, 아니면 `TwoDimensionalAggregation`을 돌려주며 결과는 `Promise`다. `.groupBy()` 없는 `.count()` 같은 집계는 값 하나를 돌려주고 undefined일 수 있어 공식 예제는 `?? 0`으로 막는다.
+- 배열 속성: 필터는 원소 하나만 맞아도 객체를 돌려주고(`.contains()`는 주어진 값 중 하나라도 포함), 집계는 원소마다 bucket에 센다. `["US", "UK"]`와 `["US"]`를 가진 두 객체를 `exactValues()`로 세면 US 2, UK 1이므로 bucket 합계가 객체 수보다 클 수 있다(공식 예제에서 도출한 해석).
 
 ## Workshop column에 쓸 때
 
