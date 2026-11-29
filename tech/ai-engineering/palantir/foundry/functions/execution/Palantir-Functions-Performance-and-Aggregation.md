@@ -91,6 +91,6 @@ Custom aggregation 예제의 향후 6개월 추정은 마지막 bucket 값을 �
 - [[Palantir-Functions-Migration-and-Queries|TypeScript v2로 옮길 때 달라지는 검색 계약]]
 - [[Palantir-Ontology-Query-and-Cost|Ontology query의 규모, 검색 문법과 비용]]
 - [[Palantir-Workshop-Object-Display-and-Ordering|Workshop 객체 표시와 정렬]]
-- [[Palantir-Functions-Limits-and-Deployment|실행 한도와 function-backed Action의 snapshot 기본값]]
+- [[Palantir-Functions-Limits-and-Deployment|실행 한도와 함수 snapshot 설정]]
 
 공식 문서를 대조한 내용이며 실제 Foundry 환경에서 실행 검증하지 않았다.

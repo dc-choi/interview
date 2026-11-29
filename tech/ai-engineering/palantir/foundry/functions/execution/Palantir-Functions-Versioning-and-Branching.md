@@ -1,7 +1,7 @@
 ---
 tags: [palantir, functions, ontology]
 status: done
-verified_at: 2026-11-08
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -13,7 +13,9 @@ category: "AI엔지니어링(AIEngineering)"
 
 Pinned 버전은 명시한 버전을 사용한다. 허용된 compatible range는 일반 실행에서 최대 만족 버전으로 eventual하게 바뀌며 수분의 전파 시간이 있을 수 있다. deployed 함수는 현재 배포 버전이 range를 만족해야 하고 아니면 오류다. range 설정 자체가 새 서비스를 배포하지 않는다.
 
-API-named query는 최신 tagged 버전으로 연결되며 일반 함수의 pinning과 다르다. API 이름을 제거하거나 변경해 새 태그를 내면 기존 호출자를 깨뜨린다. 호환되지 않는 변경은 별도 API name으로 병행 제공한다. API name은 lowerCamelCase, 100자 미만, 숫자로 시작하지 않으며 Ontology 범위에서 고유해야 한다.
+API-named query는 최신 tagged 버전으로 연결되며 일반 함수의 pinning과 다르다. API 이름을 제거하거나 변경해 새 태그를 내면 기존 호출자를 깨뜨린다. 호환되지 않는 변경은 별도 API name으로 병행 제공한다. API name은 lowerCamelCase, 100자 미만, 숫자로 시작하지 않으며 repository에 import한 모든 Ontology 사이에서 고유해야 한다. 고유하지 않으면 tag 과정이 실패해 이름을 바꿔야 한다. API-named query를 담은 repository는 최소 한 Ontology의 entity를 import해야 한다.
+
+API name은 TypeScript v1과 Python에서 decorator 인자(`@Query({ apiName })`, `@function(api_name=...)`)로, TypeScript v2에서 함수 파일이 export하는 `config` 객체의 `apiName`으로 준다. TypeScript v1에서 `apiName` 없이 `@Query`를 쓰면 일반 `@Function`처럼 동작한다. TypeScript v1 repository는 query를 켜려면 `functions.json`에 `"enableQueries": true`를 넣어야 할 수 있다.
 
 Query는 read-only 계약이다. 외부 시스템 변경도 금지되며 편집은 Action으로 노출한다. v1 query/LLM 호출의 정적 분석이 빠뜨리는 의존성은 `@Uses({ queries: [...] })`로 보완한다. 생성 parameter 이름과 예제 호출의 이름이 다르면 실제 SDK 계약을 따른다.
 
