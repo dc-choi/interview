@@ -1,7 +1,7 @@
 ---
 tags: [palantir, pipeline-builder, map, struct]
 status: done
-verified_at: 2026-11-18
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -19,7 +19,7 @@ Map은 키와 값의 대응, Struct는 이름이 있는 필드 구조다. 같은
 
 `extractMapKeysV1`과 `extractMapValuesV1`은 배열 순서를 보장하지 않는다. 두 함수를 따로 호출한 뒤 배열 위치로 키와 값을 다시 결합하는 방식은 문서가 보장하는 대응 관계가 아니다. 값 배열에는 null 값이 남고, null map은 null을 반환한다. [Keys](https://www.palantir.com/docs/foundry/pb-functions-expression/extractMapKeysV1), [Values](https://www.palantir.com/docs/foundry/pb-functions-expression/extractMapValuesV1)
 
-`explodeMapV1`은 키와 값의 쌍마다 행을 만든다. 빈 map과 null map에서는 행이 사라진다. 원본 행을 보존해야 한다면 explode 이후 행 수가 같은지 확인하는 것만으로는 부족하며, 빈 값 보존 정책을 먼저 설계해야 한다. [Explode map](https://www.palantir.com/docs/foundry/pb-functions-expression/explodeMapV1)
+`explodeMapV1`은 키와 값의 쌍마다 행을 만든다. 출력은 key와 value 두 필드를 가진 struct이며 두 필드 모두 Optional로 선언되어 있다(`Struct<Optional[key]:TKey, Optional[value]:TValue>`). 키와 값을 별도 열로 쓰려면 explode 뒤 struct 필드를 꺼내야 하고, 값이 null일 수 있는 열로 다룬다(적용 제안). 빈 map과 null map에서는 행이 사라진다. 원본 행을 보존해야 한다면 explode 이후 행 수가 같은지 확인하는 것만으로는 부족하며, 빈 값 보존 정책을 먼저 설계해야 한다. [Explode map](https://www.palantir.com/docs/foundry/pb-functions-expression/explodeMapV1)
 
 ## 키와 값 변환의 지원 차이
 

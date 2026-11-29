@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, quiver, dashboard, embedding, security]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Quiver 대시보드, 임베딩과 권한 전파"]
 ---
@@ -13,6 +13,8 @@ Quiver dashboard는 분석 결과를 read-only interactive view로 제공한다.
 ## 구성, 버전과 권한
 
 Dashboard는 분석에 여러 개 만들 수 있고 여러 canvas의 카드를 모을 수 있다. Dashboard에서 카드를 제거해도 분석에서 삭제되지는 않는다. 일반 row에는 최대 세 카드를 나란히 두고 parameter/metric cell은 여러 항목을 함께 담을 수 있다. Top-level tab은 페이지를 나누며 card tab은 chart 전환용이다.
+
+Card tab 안에는 section이나 text를 넣을 수 없다. Section은 header부터 다음 header까지이며 접을 수 있다. Parameter/metric cell을 대시보드 옆에 attach하면 스크롤해도 보이는 KPI 영역이나 parameter sidebar가 되며, 다른 카드도 attach할 수 있다. 분석 모드에서 카드의 dashboard 아이콘으로 추가하면 대상 dashboard의 맨 아래 새 row에 붙으므로 배치를 다시 확인한다. 한 cell에 여러 카드를 특정 구성(tab, list)으로 담는 container는 복잡한 layout용이며 표준 설계에는 권장되지 않는다. Cell마다 viewer에게 보이는 tooltip을 달 수 있다.
 
 Default는 report식 여백, compact는 가로 폭, stretch는 가로/세로 크기를 container에 맞춘다. Inactive tab은 렌더링/query를 줄이므로 큰 dashboard를 분리할 수 있다. 숨김이나 탭 분리를 보안 제어로 사용하지 않는다.
 
@@ -28,7 +30,7 @@ Dashboard Viewer 권한과 원천 데이터 제어를 같은 권한으로 합쳐
 
 ## 임베딩은 typed I/O 계약이다
 
-Dashboard editor에서 입력/출력으로 노출할 card, 이름과 default를 정한다. 이름을 바꾸거나 타입을 바꾸면 consumer mapping을 확인한다. Host마다 지원 타입이 다르다.
+Dashboard editor에서 입력/출력으로 노출할 데이터(object set, object, time series, variable 등)와 이름을 정한다. 입력은 선택적으로 현재 데이터 값을 default로 지정할 수 있으며, default는 host가 입력을 넘기지 않을 때 parameter가 갖는 값이다. 입력/출력 title은 host에서 mapping할 때 보이는 이름이다. 이름을 바꾸거나 타입을 바꾸면 consumer mapping을 확인한다. Host마다 지원 타입이 다르다.
 
 | Host | 주요 mapping/제약 |
 |---|---|

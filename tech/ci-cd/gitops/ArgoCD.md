@@ -84,6 +84,17 @@ push 기반 CI 대비 이점은 여기서 나온다. CI 러너가 클러스터 c
 
 Argo CD Image Updater를 붙이면 registry의 새 이미지를 자동 반영할 수 있으나 트레이드오프가 있다. 기본 `argocd` write-back 방식은 Application 리소스를 직접 고치는 pseudo-persistent 변경이라 Application을 지우고 다시 만들거나 Git 버전을 sync하면 변경이 사라진다. `git` 방식은 repo에 커밋해 영속화하지만 이번엔 **자동 커밋이 리뷰 게이트를 우회한다.** 프로덕션은 PR 리뷰를 남기고, dev 환경에만 자동 write-back을 쓰는 식으로 환경별로 다르게 정하는 편이 안전하다.
 
+## 처음 구축할 때 막히는 지점
+
+설치 직후 UI 접속과 첫 Application 생성에서 자주 막히는 지점이다. 2026-11-30 Argo CD stable 문서와 대조한 범위다. 홈랩 실습 기준의 우회는 운영 구성과 다르므로 노출 범위와 TLS 종단을 따로 설계한다.
+
+- **포트 포워딩 범위:** 시작 문서의 `kubectl port-forward svc/argocd-server -n argocd 8080:443`은 `--address` 기본값 `localhost`에만 바인딩된다. 다른 장비에서 접속하려고 `--address 0.0.0.0`을 주면 명령을 실행한 장비의 모든 네트워크 인터페이스에 UI가 열린다. 필요한 인터페이스의 IP만 지정해 범위를 좁힌다.
+- **자체 서명 인증서와 `server.insecure`:** 기본 설치는 자체 서명 인증서를 쓰므로 브라우저 경고가 난다. `argocd-cmd-params-cm`의 `server.insecure: "true"`나 `argocd-server`의 `--insecure` 플래그는 API 서버의 TLS를 끈다. 이름이 같은 `argocd` CLI의 `--insecure`는 클라이언트의 인증서 검사를 건너뛰는 별개 옵션이다. Ingress 문서는 이를 앞단 ingress나 프록시가 TLS를 종단하는 구성에서 쓰는 설정으로 다룬다. 외부에 노출한다면 TLS를 처리할 앞단을 반드시 함께 둔다.
+- **HTTP 전환 뒤 로그인 반복:** 로그인 요청은 성공했는데 직후 요청이 unauthenticated로 실패하며 로그인 화면으로 돌아오면, HTTPS 접속 때 받은 쿠키가 남아 있는지 의심한다. Argo CD는 insecure 모드가 아닐 때만 토큰 쿠키에 `Secure`를 붙인다. `Secure` 쿠키는 `https:` 요청에만 실리고(localhost는 예외), 브라우저는 비보안 요청의 응답이 같은 이름, 도메인과 경로의 기존 `Secure` 쿠키를 덮어쓰지 못하게 한다. 그래서 HTTP로 바꾼 뒤 새로 받은 토큰 쿠키는 무시되고 옛 쿠키는 실리지 않는다. 해당 사이트의 쿠키를 지우고 다시 로그인한다.
+- **저장소를 먼저 등록:** private repo의 manifest를 쓰려면 Application이 아니라 저장소 단위로 자격 증명을 등록한다(`argocd repo add`나 Settings의 Repositories, URL 접두어로 맞추는 credential template). 등록 없이 Application부터 만들면 인증 오류로 막힌다. GitLab 토큰은 clone, fetch, pull에 필요한 `read_repository` 범위면 충분하다.
+- **UI의 DIRECTORY 값이 도구 감지를 막는다:** Argo CD는 `Chart.yaml`이 있으면 Helm, `kustomization.yaml`, `kustomization.yml`이나 `Kustomization`이 있으면 Kustomize, 둘 다 없으면 plain directory로 감지한다. 도구를 명시하면 감지보다 우선하고 UI 생성 마법사의 기본값은 Directory다. 생성할 때 Directory 절에 값을 넣어 `spec.source.directory`가 저장되면 나중에 `kustomization.yaml`을 추가해도 Kustomize로 바뀌지 않는다. `directory` 키를 지운 뒤 hard refresh로 캐시된 manifest를 버리고 다시 생성한다.
+- **동작 확인:** `replicas`를 1에서 2로 바꿔 커밋하면 polling 주기(최대 약 3분, 아래 튜닝 참조) 뒤 `OutOfSync`가 되고 sync하면 Pod가 늘어 `Synced`로 돌아온다. 클러스터에 직접 명령하지 않고 Git 변경만으로 반영되는지가 첫 검증이다. Kustomize는 내장이라 따로 설치하지 않으며, 환경별 차이가 생기면 base와 overlays로 나눈다.
+
 ## 운영 부담과 튜닝
 
 [[CICD-Tool-Selection|CI/CD 툴 선택]]이 메모리 사용량이 크다고만 적은 항목의 실체는 대부분 두 컴포넌트다. 아래 기본값은 Argo CD stable 문서 기준이다.
@@ -129,6 +140,16 @@ Argo CD Image Updater를 붙이면 registry의 새 이미지를 자동 반영할
 - [Argo CD, RBAC Configuration](https://argo-cd.readthedocs.io/en/stable/operator-manual/rbac/)
 - [Argo CD, High Availability](https://argo-cd.readthedocs.io/en/stable/operator-manual/high_availability/)
 - [Argo CD, Best Practices](https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/)
+- [Argo CD, Getting Started](https://argo-cd.readthedocs.io/en/stable/getting_started/)
+- [Argo CD, Ingress Configuration](https://argo-cd.readthedocs.io/en/stable/operator-manual/ingress/)
+- [Argo CD, Private Repositories](https://argo-cd.readthedocs.io/en/stable/user-guide/private-repositories/)
+- [Argo CD, Tool Detection](https://argo-cd.readthedocs.io/en/stable/user-guide/tool_detection/)
+- [Kubernetes Documentation, kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/)
+- [GitLab Docs, Personal access tokens](https://docs.gitlab.com/user/profile/personal_access_tokens/)
+- [MDN, Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie)
+- [IETF, Cookies: HTTP State Management Mechanism (RFC 6265bis draft)](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis)
+- [Argo CD, argocd app get](https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_app_get/)
+- [util/http/http.go — Argo Project](https://github.com/argoproj/argo-cd/blob/master/util/http/http.go)
 - [Argo CD Image Updater, Update methods](https://argocd-image-updater.readthedocs.io/en/stable/basics/update-methods/)
 - [CNCF, Argo project page](https://www.cncf.io/projects/argo/)
 - [TOC welcomes Argo into the CNCF incubator — CNCF](https://www.cncf.io/blog/2020/04/07/toc-welcomes-argo-into-the-cncf-incubator/)
