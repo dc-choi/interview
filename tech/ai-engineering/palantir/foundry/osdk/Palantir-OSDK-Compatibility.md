@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, ontology, osdk]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-29
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -11,7 +11,7 @@ unsupported-types 문서는 지원하지 않는 Object property를 건너뛰고 
 
 ## 목록과 버전별 참조의 충돌
 
-확인일 일반 미지원표는 TypeScript property의 Cipher/Marking/Vectors, Python의 Cipher/Marking/Media/Struct(일부Beta예외)/Vector, Java의 TimeSeries/Cipher/Vector를 열거한다.
+2026-11-29 확인한 일반 미지원표는 TypeScript property의 Marking/Vectors, Python의 Marking/Media/Struct(일부 Beta 예외)/Vector, Java의 CipherText/TimeSeries/Vector를 열거한다. 2026-10-16 확인 때 TypeScript와 Python에도 있던 Cipher 항목은 빠졌다. Java의 CipherText는 Java OSDK 1.x의 제한으로 한정됐고, `2.0.0-rc3`부터의 Java OSDK 2.0.0 release candidate는 CipherText decryption을 지원한다고 적는다. [CipherText 문서](https://www.palantir.com/docs/foundry/cipher/ciphertext-in-functions-and-actions/)는 TypeScript와 Python OSDK에서 복호화와 암호화(새 값 쓰기)를, Java에서는 복호화만 지원한다고 적는다. 상세는 [[Palantir-Cipher-Channels-and-Licenses]]를 따르고 실제 생성 결과도 확인한다.
 
 그러나 Python2 참조는 Media를 직접 읽고 Marking/Vector를 AllowBetaFeatures 안에서 읽는 예제를 제공하며, TypeScript2 참조도 vector 기반 nearestNeighbors를 안내한다. 일반 목록과 언어별 현재 참조가 일치하지 않는다. 일반 표를 그대로 언어 전체의 확정 미지원으로 기록하지 않고 실제 생성기/runtime version, in-platform generated 문서와 생성 log를 확인한다.
 
@@ -19,7 +19,7 @@ unsupported-types 문서는 지원하지 않는 Object property를 건너뛰고 
 
 일반표는 TypeScript Action parameter의 InterfaceObjectSet/MarkingList, Python의 ObjectSet을 미지원으로 설명한다. OAuth2 outbound webhook을 가진 Action도 사전 사용자 authorization이 필요한 이유로 제한한다고 안내한다. 현재 사용 환경의 생성/실행 지원을 확인하기 전 export나 Action의 성공을 추정하지 않는다.
 
-Function의 일반 TypeScript 미지원 output은 Principal/User/Notification/OntologyEdit/ClassificationMarking이다. Python input/output 일반표에는 ObjectSet, AnonymousCustomType/CustomType, GeoShape, Group, MandatoryMarking, ModelGraph, Notification/OntologyEdit/Principal/User, Range, TimeSeries,2D/3D aggregation 계열이 나열된다. Java 일반표는 유사 목록에 ClassificationMarking을 더한다.
+Function의 일반 TypeScript 미지원 output은 Principal/User/Notification/OntologyEdit/ClassificationMarking이다. Python input/output 일반표에는 ObjectSet, AnonymousCustomType/CustomType, GeoShape, Group, MandatoryMarking, ModelGraph, Notification/OntologyEdit/Principal/User, Range, TimeSeries,2D/3D aggregation 계열이 나열된다. Java 일반표는 Python 목록에서 ObjectSet이 빠지고 ClassificationMarking이 더해진 형태다.
 
 Python2 참조는 ObjectSet,2D/3D aggregation과 map query output을 실제 instance로 지원한다고 별도로 설명한다. 따라서 이 일반표와도 충돌하며 version별 query schema가 판단 근거다. 객체 property, Action parameter와 Function input/output의 지원을 하나로 합치지 않는다.
 
@@ -46,9 +46,11 @@ Struct/Vector는 first-class 대신 any로 표현될 수 있다. 스펙을 expor
 
 - [Palantir, Functions media 상세](https://www.palantir.com/docs/foundry/functions/media/)
 - [Palantir, Functions language feature support](https://www.palantir.com/docs/foundry/functions/language-feature-support/)
+- [Palantir, CipherText in Functions and Actions](https://www.palantir.com/docs/foundry/cipher/ciphertext-in-functions-and-actions)
 
 ## 관련 문서
 
+- [[Palantir-Cipher-Channels-and-Licenses]]
 - [[Palantir-OSDK]]
 - [[Palantir-OSDK-Python-Migration]]
 - [[Palantir-OSDK-TypeScript-Migration]]
