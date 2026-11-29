@@ -61,3 +61,4 @@ aliases: ["Storytelling Desire and Conflict", "이야기의 욕망과 방해"]
 
 - [[Storytelling-Rescue-and-Stakes|구원 장면과 서사적 대가]] — 실패의 비용과 선택의 결과
 - [[Character-Identity-and-Role|캐릭터의 정체성과 서사 배역]] — 인물의 변화와 기능
+- [[Brand-Storytelling|브랜드 스토리텔링]] — 욕망과 두려움을 브랜드 이야기에 적용하는 구성
