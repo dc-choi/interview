@@ -1,7 +1,7 @@
 ---
 tags: [ai, deep-learning, neural-network, gradient-descent, backpropagation, dropout, rnn, keras, learning]
 status: done
-verified_at: 2026-11-24
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["신경망 기초", "Neural Network Fundamentals", "인공 신경망", "Artificial Neural Network", "활성 함수", "Activation Function", "경사 하강법", "Gradient Descent", "역전파", "Backpropagation", "드롭아웃", "Dropout", "순환 신경망", "Recurrent Neural Network"]
 ---
@@ -58,6 +58,17 @@ Keras 문서 기준으로 sigmoid는 둘째 원소를 0으로 둔 2원소 softma
 출력 유닛을 늘리면 비, 맑음, 흐림, 눈처럼 여러 범주를 다룬다. 입력이 출력에 바로 연결된 구조에서는 출력 유닛끼리 연결되지 않으므로, 출력마다 자기 가중치를 가진 단일 유닛 여럿을 함께 학습하는 것과 같다. 마지막에 softmax로 출력을 합이 1인 확률 분포로 바꾸고 가장 큰 값의 범주를 고른다.
 
 같은 구조는 강화학습에도 쓴다. 입력에 상태의 특징을 넣고 출력 유닛마다 한 행동의 가치를 내게 하면 출력이 가장 큰 행동을 고를 수 있다([[Reinforcement-Learning-from-Experience#MDP와 Q-learning|MDP와 Q-learning]]).
+
+### softmax와 cross-entropy의 수치 오차
+
+softmax 구현은 `exp`의 overflow를 막으려고 가장 큰 logit을 빼고 계산한다. 2026-10 공개된 논문(A Fix for Softmax and Cross-Entropy)은 이 방식의 softmax, log-softmax와 cross-entropy에 부동소수점 오차 두 가지가 남는다고 보고한다.
+
+- **Softmax Collapse:** 정답 클래스 t의 logit이 가장 크고 margin `m = z_t − log Σ_{j≠t} exp(z_j)`가 크면, 분모 `1 + exp(−m)`에서 `exp(−m)`이 1에 더해지며 사라진다. 그러면 정답 확률이 정확히 1로 반올림되고 정답 logit의 기울기 `q_t − 1`이 0이 된다. 논문이 계산한 경계는 bf16 약 5.5, fp32 약 16.6, fp64 약 36.7이다. 다른 클래스의 기울기 `exp(z_j − z_t) / (1 + exp(−m))`도 분모는 1로 반올림되지만 분자는 이 반올림의 영향을 받지 않아 지수가 underflow할 때까지 양수로 남는다. 그래서 원래 0이어야 할 기울기의 합이 0이 아니게 된다. Softmax Collapse라는 이름은 논문이 인용한 앞선 연구(Prieto 등, 2025)의 것이다.
+- **Softmax Cancellation:** 지식 증류처럼 교사 분포 p를 정답으로 쓰는 soft-target cross-entropy의 기울기는 `q − p`다. 학생 logit이 교사 logit에 가까우면 거의 같은 두 확률을 빼면서 정밀도를 잃고, p와 q를 서로 다른 연산 순서로 계산하므로 두 logit이 같아도 기울기가 0이 되지 않는다.
+
+논문의 수정은 softmax를 다른 함수로 바꾸지 않고 계산 순서를 바꾼다. 정답 클래스 기준으로 margin을 구해 손실을 `softplus(−m)`으로 `log1p`를 써서 계산하고, 정답 logit의 기울기를 다른 클래스 기울기 합의 음수로 정해 합이 0이 되게 한다. soft-target 손실은 두 확률을 따로 구해 빼지 않고 logit 차이 `z_S − z_T`에서 `log1p`와 `expm1`로 기울기를 만든다. 저자들은 작은 모듈러 산술 과제 실험에서 이 수정이 학습 손실의 slingshot 급등을 없애고, weight decay를 쓴 grokking을 앞당기며, 증류에서 학생이 교사에서 멀어지는 현상을 막았다고 보고한다. 논문의 비교 구현은 JAX(`jax.nn.log_softmax`, `optax.softmax_cross_entropy_with_integer_labels`)이고, 서론은 주요 프레임워크가 같은 최대값 빼기 방식을 쓴다고 적는다.
+
+경계는 softmax와 cross-entropy를 실제로 계산하는 자료형을 따른다. 정밀도가 낮을수록 경계가 낮으므로 이 계산 자체를 bf16으로 할 때 먼저 드러나고, AMP가 이 연산을 float32로 올려 실행하면 fp32 경계(약 16.6)가 적용된다. PyTorch AMP가 `softmax`, `log_softmax`를 float32로 실행하는 정책은 [[LLM-Training-Throughput#혼합 정밀도 학습|혼합 정밀도 학습]]에 있다. 학습 후반에 손실이 주기적으로 튀거나 증류 손실이 0 근처에서 줄지 않으면 이 오차를 후보로 확인할 수 있다(적용 제안).
 
 ## 단층의 한계와 은닉층
 
@@ -146,6 +157,7 @@ LSTM(long short-term memory)은 널리 쓰인 RNN 변형이다. RNN은 앞 단�
 4. dropout이 추론에서도 켜져 있으면 같은 입력의 예측이 어떻게 되는지 설명한다.
 5. 영상 분류, 이미지 설명 생성, 번역을 일대다, 다대일, 다대다로 나누고 각각 출력이 언제 나오는지 설명한다.
 6. 손으로 따라가는 역전파의 망에서 w9와 H4의 기울기를 구하고, H2의 문이 닫혀 이 표본에서 기울기가 0이 되는 값 다섯 개를 고른다.
+7. fp32 cross-entropy에서 정답 logit의 margin이 20일 때 정답 logit과 다른 logit의 기울기가 각각 어떻게 계산되는지, 기울기 합이 왜 0이 아닌지 설명한다.
 
 ## 출처
 
@@ -156,6 +168,7 @@ LSTM(long short-term memory)은 널리 쓰인 RNN 변형이다. RNN은 앞 단�
 - [YouTube, Zachary Huang, Give me 31 minutes, I will make PyTorch click forever](https://www.youtube.com/watch?v=K1ksiPHfgVs) — 2026-10-13 공개. 2026-11-18 로컬 음성 인식 전사로 tanh와 GELU를 포함한 활성 함수 목록을 확인했다. 두 함수의 정의는 아래 PyTorch 문서로 대조했다.
 - [PyTorch, torch.nn.Tanh](https://docs.pytorch.org/docs/2.15/generated/torch.nn.Tanh.html), [torch.nn.GELU](https://docs.pytorch.org/docs/2.15/generated/torch.nn.GELU.html) — 2.15 문서. 2026-11-18 tanh와 GELU의 정의 대조.
 - [YouTube, Zachary Huang, Give me 24 minutes, I will make Neural Networks click forever](https://www.youtube.com/watch?v=wq3gFCU8bfE) — 2026-10-10 공개. 2026-11-24 로컬 음성 인식 전사 전체 확인. 손으로 따라가는 역전파의 망 구조, 초기 가중치와 계산 순서의 출처이며 수치는 같은 계산을 다시 실행해 대조했다. 화면에만 나온 w6, w8 초깃값이 필요한 9개 표본의 미니배치 기울기와 2,000스텝 학습 결과는 대조할 수 없어 옮기지 않았다.
+- [A Fix for Softmax and Cross-Entropy — arXiv, Jonathan T. Barron, Dan Gnanapragasam, Michael Tschannen](https://arxiv.org/abs/2610.31642) — 2026-10-22 제출(v3 2026-10-29). 2026-11-30 초록과 HTML v3의 Softmax Collapse 정의와 정밀도별 경계, Softmax Cancellation의 원인, 수정 구현의 계산 방식, 실험 효과를 대조했다. 저자 실험 기준이며 PyTorch 구현에서의 재현은 확인하지 않았다.
 - [Learning representations by back-propagating errors — Nature, David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams](https://doi.org/10.1038/323533a0) — 1986년 10월, 323권 6088호 533~536쪽. 2026-11-24 DOI 서지 정보(Crossref)로 제목, 저자와 게재 정보 확인.
 
 ## 관련 문서

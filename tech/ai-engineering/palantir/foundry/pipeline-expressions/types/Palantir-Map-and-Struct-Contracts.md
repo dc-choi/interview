@@ -25,6 +25,8 @@ Map은 키와 값의 대응, Struct는 이름이 있는 필드 구조다. 같은
 
 `transformMapKeysV1`과 `transformMapValuesV1`의 표현식은 각 키와 값의 쌍에 접근한다. 키 변환에서도 원래 값을 사용할 수 있고 값 변환에서도 키를 사용할 수 있다. 키 변환 후 서로 다른 키가 같아지는 경우의 충돌 정책은 읽은 예제에 명시되어 있지 않다. 변경 전에 충돌 여부를 검사한다.
 
+`transformMapValuesV1`은 입력 `Map<K, AnyType>`의 키 타입 K를 그대로 두고 출력을 `Map<K, V>`로 선언한다. V는 적용한 표현식의 결과 타입이므로 값 타입이 바뀔 수 있다. 예제는 값을 Integer로 cast하거나, `stringBeforeDelimiter`로 값의 앞부분만 남기거나, 값 자리에 String으로 cast한 키를 넣거나, 키의 앞부분과 원래 값을 이어 붙인다. 각 출력에서 키는 입력과 같다. 키 자체를 바꾸려면 `transformMapKeysV1`을 쓴다.
+
 Map 함수 전체가 같은 엔진에서 실행되는 것은 아니다. 키/값 추출과 조회는 Batch/Faster/Streaming, 추가/삭제/explode/키 변환은 Batch/Streaming, 값 변환은 Batch 지원으로 표시되어 있다. [Transform keys](https://www.palantir.com/docs/foundry/pb-functions-expression/transformMapKeysV1), [Transform values](https://www.palantir.com/docs/foundry/pb-functions-expression/transformMapValuesV1)
 
 ## Struct의 null과 경로

@@ -1,7 +1,7 @@
 ---
 tags: [database, search, opensearch, ingestion, bulk, ndjson]
 status: done
-verified_at: 2026-08-08
+verified_at: 2026-11-30
 category: "Data & Storage - NoSQL"
 aliases: ["OpenSearch Data Ingestion", "OpenSearch Bulk Ingestion", "OpenSearch 데이터 수집"]
 ---
@@ -165,6 +165,8 @@ Ingest pipeline은 `set`, `rename`, `remove`, `convert`, `date`, `grok`, `dissec
 
 Ingest pipeline은 OpenSearch node CPU를 사용한다. Source 연결, buffer, 여러 sink와 무거운 변환이 필요하면 별도 component인 Data Prepper 또는 검증된 외부 도구로 격리한다. Data Prepper는 `source -> buffer -> processor -> sink` pipeline을 구성하고 한 instance에서 여러 pipeline을 실행할 수 있다. 기본 `bounded_blocking` buffer는 memory 기반이므로 장애 시 내구성은 source replay, end-to-end acknowledgment와 durable buffer로 설계한다. OpenSearch sink의 `max_retries`를 명시하고 DLQ와 실패 경보를 함께 구성한다.
 
+OpenTelemetry 데이터는 Data Prepper 2.12에 추가된 `otlp` source 하나로 log, metric, trace를 같은 endpoint(기본 port 21893)에서 받을 수 있다. 신호별 `otel_logs_source`, `otel_metrics_source`, `otel_trace_source`의 기능을 하나로 합쳐 세 source를 대신할 수 있으며(문서는 기존 source의 지원 중단을 말하지 않는다) OTLP/gRPC와 OTLP/HTTP(Protobuf 인코딩만)를 지원한다. 신호마다 sink를 나누려면 pipeline의 `route`에 `getEventType() == "LOG"`, `"METRIC"`, `"TRACE"` 조건을 두고 sink의 `routes`로 연결한다. 저장 형식은 `output_format`(기본 `otel`, 또는 `opensearch`)과 신호별 `logs_output_format` 같은 옵션으로 정한다. 이 source의 문서에는 end-to-end acknowledgment 지원 여부가 적혀 있지 않으므로 전달 보장은 따로 확인한다.
+
 외부 agent나 plugin은 이름만 보고 호환된다고 가정하지 않는다. OpenSearch engine, collector와 output plugin version을 고정하고 공식 compatibility matrix를 배포 전에 확인한다.
 
 ## 통과 기준
@@ -191,6 +193,8 @@ Ingest pipeline은 OpenSearch node CPU를 사용한다. Source 연결, buffer, �
 - [OpenSearch Documentation, OpenSearch Data Prepper](https://docs.opensearch.org/latest/data-prepper/)
 - [OpenSearch Documentation, Data Prepper buffers](https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/buffers/buffers/)
 - [OpenSearch Documentation, OpenSearch sink](https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/sinks/opensearch/)
+- [OpenSearch Documentation, OTLP source](https://docs.opensearch.org/latest/data-prepper/pipelines/configuration/sources/otlp-source/)
+- [Announcing OpenSearch Data Prepper 2.12: Additional source and sinks for your data ingestion needs — OpenSearch Blog](https://opensearch.org/blog/announcing-opensearch-data-prepper-2-12-additional-source-and-sinks-for-your-data-ingestion-needs/)
 - [OpenSearch Documentation, Ingest pipelines](https://docs.opensearch.org/latest/ingest-pipelines/)
 - [OpenSearch Documentation, OpenSearch tools](https://docs.opensearch.org/latest/tools/)
 - [OpenSearch Documentation, Tuning for indexing speed](https://docs.opensearch.org/latest/tuning-your-cluster/performance/)
