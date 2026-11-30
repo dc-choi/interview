@@ -46,6 +46,28 @@ Yan, Bjork과 Bjork(2016)은 묶어 보기가 낫다는 믿음을 바꾸려고 �
 - **단조로운 일에 문제를 맡긴다**: Agatha Christie는 줄거리를 욕조에서 사과를 먹으며, 또 산책하거나 설거지를 하며 구상했다고 여러 신문 인터뷰에서 말했다(Quote Investigator가 모은 1955년, 1966년 등의 기사 기준). 인지 부담이 낮은 일을 하며 쉰 조건이 이미 고민한 문제의 독창성 점수를 더 높였다는 실험은 [[Burnout-Sustainable-Pace#잠시 벗어나는 시간과 통찰의 한계|잠시 벗어나는 시간과 통찰의 한계]]에 있다.
 - **떼어 놓기가 숙고를 대신하지는 않는다**: 복잡한 결정을 앞두고 잠깐 다른 일을 한 뒤 고르면 숙고한 뒤보다 잘 고른다는 무의식 사고 우위는 399명의 대규모 재현에서 나타나지 않았고, 메타분석은 앞선 긍정 결과가 표본이 작은 연구에 한정됐다고 보고했다(Nieuwenstein 외, 2015). 떼어 놓는 시간은 충분히 붙잡은 뒤에 두고, 돌아와서 떠오른 답을 검증한다(해석).
 
+## 막히는 불쾌함이 회상을 그만두게 만든다
+
+회상 연습과 나눠 하기를 알아도 꾸준히 하기 어려운 이유는 두 가지 느낌에서 온다. 다시 읽을 때의 매끄러움은 아는 느낌을 주고(위 표), 자료를 덮고 떠올릴 때의 막힘은 불쾌함을 준다.
+
+- **머리를 쓰는 일은 대체로 불쾌하게 느껴진다:** David, Vassena와 Bijleveld(2024)는 NASA-TLX로 노력과 부정 정서를 함께 잰 170개 연구(125편, 4,670명, 29개국)를 메타분석해 정신적 노력과 부정 정서 사이에 강한 양의 관계를 찾았다. 15개 조절 변인 가운데 유의한 것은 하나(아시아 연구에서 유럽과 북미보다 덜 불쾌함)뿐이었고, 피드백 유무와 대학 교육 여부가 다른 집단에서도 같은 방향이었다(초록 기준). 학습 과제만 모은 분석은 아니다.
+- **힘든 방법을 효과 없는 방법으로 읽는다:** Kirk-Johnson, Galla와 Fraundorf(2019)의 세 연구에서 학습자는 섞어 보기와 묶어 보기, 회상과 다시 읽기를 모두 경험한 뒤 평가했다. 더 힘들다고 느낀 전략일수록 학습 효과가 낮다고 평가했고 다음 공부에 덜 골랐지만, 셋째 연구에서 더 힘든 전략을 고른 쪽의 장기 기억이 더 좋았다. 저자들은 이를 노력 오해 가설(misinterpreted-effort hypothesis)이라 불렀다(초록 기준).
+- **순환:** 떠올리려다 막히면 불편해서 책을 다시 펴거나 공부법을 찾는다. 다시 펴면 아는 느낌이 들고 공부법을 읽으면 원인을 찾은 듯해 마음이 놓이지만, 회상은 점점 줄어든다. 공부법을 계속 찾아보는 일도 방법이 궁금해서라기보다 막힘을 겪지 않아도 되는 활동이라서일 수 있다는 해석이다(정신과 의사의 임상 관찰). 불편한 감정을 피하는 행동으로 미루기를 보는 관점은 [[Procrastination-as-Avoidance|미루기와 회피]]에 있다.
+
+### 막혔을 때의 규칙
+
+- 조금만 더 생각하면 나올 것 같으면 책을 펴기 전에 몇 초 더 떠올린다. 처음 보는 내용이라 아예 모르면 붙잡지 말고 바로 펴서 본 뒤, 다시 덮고 한 번 더 꺼낸다.
+- 떠올린 뒤에는 반드시 정답을 확인한다. 막힌 채 넘어가면 불쾌함만 남는다. 영상은 확인을 붙이면 효과가 두 배 가까이 된다고 했지만 근거 연구는 대조하지 못했다.
+- 아는지는 느낌이 아니라 덮고 확인한 결과로 판단한다. 몇 회독했는지 대신 덮고 몇 번 떠올렸는지를 센다. 개념과 수학 풀이는 머릿속으로만 하면 아는 것 같으므로 한 줄이라도 쓰고, 인강은 끈 뒤 강사가 푼 문제를 처음부터 손으로 다시 푼다.
+- 오늘, 내일, 며칠 뒤처럼 날을 나눠 세 번 맞힐 때까지 떠올린다. 간격을 정확히 맞출 필요는 없다는 실천 지침이다. 맞힌 항목도 다시 회상하는 근거는 [[CS-Learning-Method-Retrieval-Practice#한 번 맞힌 내용도 다시 회상한다|한 번 맞힌 내용도 다시 회상한다]]에 있다.
+
+### 사람에 따라 달라지는 출발점
+
+- **시험 불안:** 떠올리기는 처음에 시험처럼 느껴져 다시 읽기보다 긴장된다. 방금 읽은 한 문단의 핵심 하나처럼 맞힐 수 있는 크기부터 시작해 넓혀 가라는 권고다. 회상을 자주 해 본 사람이 실제 시험에서 덜 긴장한다는 설명은 영상의 주장이며 연구는 대조하지 못했다.
+- **ADHD:** Minear 외(2023)의 단어쌍 실험(ADHD 36명, 대조군 36명)에서 회상 연습의 이점은 모든 참가자에게 나타났고 ADHD 여부가 효과를 조절하지 않았다. 다만 약을 먹지 않은 ADHD 참가자는 처음 익히는 단계와 최종 시험에서 모두 낮았고, 깊은 처리 전략을 덜 썼다고 보고했다(초록 기준). 같은 초록은 앞선 세 연구의 결과가 엇갈렸다고 적는다. 떠올리기 전에 처음 읽을 때 집중할 환경(휴대폰을 다른 방에 두기 등)부터 만드는 것이 우선이라는 적용과 같은 방향이다.
+- **나이:** Meyer와 Logan(2013)은 18~25세 대학생 60명, 같은 나이의 지역 성인 60명, 55~65세 지역 성인 60명을 비교해 직후와 이틀 뒤 모두 세 집단이 비슷하게 시험 효과를 얻었다고 보고했다(초록 기준). 나이가 들며 떠오르지 않는 경험이 잦아져도 애써 떠올린 이득은 비슷할 수 있다는 근거다.
+- **공부법으로 풀 문제가 아닐 때:** 막힘이 공부할 때만이 아니라 일상에서도 이어지고 기분까지 가라앉아 있다면 학습 방법보다 진료가 필요한 신호일 수 있다는 전문의의 조언이다.
+
 ## 사례: 학습 피라미드의 수치
 
 강의는 5%, 읽기는 10%, 남을 가르치면 90%가 기억에 남는다는 그림은 근거가 확인되지 않는다.
@@ -110,6 +132,11 @@ Yan, Bjork과 Bjork(2016)은 묶어 보기가 낫다는 믿음을 바꾸려고 �
 - [On making the right choice: A meta-analysis and large-scale replication attempt of the unconscious thought advantage — Judgment and Decision Making, Nieuwenstein 외](https://doi.org/10.1017/S1930297500003144) — 10권 1호 1~17쪽(2015). 2026-11-29 Tilburg 대학 연구 포털의 초록으로 재현 표본과 결론 확인
 - [Quote Origin: I Got My Plots in the Tub, the Old-Fashioned, Rim Kind — Quote Investigator](https://quoteinvestigator.com/2017/07/31/plots/) — 2017-07-31 게시. 2026-11-29 1955년, 1966년, 1974년 기사에 실린 Christie의 발언 확인. 자서전의 같은 대목은 확인하지 못함
 - [9 Proven Thinking Systems for Achieving Better Results — YouTube, Ideas To Thrive](https://www.youtube.com/watch?v=9B8ye-yQJIA) — 2026-09-04 업로드, 2026-11-29 음성 인식 전사 전체 확인. Cleese, Hickey와 Christie의 방법을 소개한 계기. 영상이 붙인 사흘 밤, 공책 수(남은 공책 73권, 늘 대여섯 권을 흩어 두었다는 설명), 장편 66편을 구상했다는 설명과 자서전 인용은 원 자료와 다르거나 확인되지 않아 원 자료 기준으로 적었다
+- [The unpleasantness of thinking: A meta-analytic review of the association between mental effort and negative affect — Psychological Bulletin, David, Vassena, Bijleveld](https://doi.org/10.1037/bul0000443) — 150권 9호 1070~1093쪽(2024). 2026-11-30 Europe PMC 초록으로 연구 수, 표본, 관계의 방향과 조절 변인 확인
+- [Perceiving effort as poor learning: The misinterpreted-effort hypothesis of how experienced effort and perceived learning relate to study strategy choice — Cognitive Psychology, Kirk-Johnson, Galla, Fraundorf](https://doi.org/10.1016/j.cogpsych.2019.101237) — 115권 101237(2019). 2026-11-30 Europe PMC 초록 확인
+- [Is practice good enough? Retrieval benefits students with ADHD but does not compensate for poor encoding in unmedicated students — Frontiers in Psychology, Minear 외](https://doi.org/10.3389/fpsyg.2023.1186566) — 14권 1186566(2023). 2026-11-30 Europe PMC 초록 확인
+- [Taking the testing effect beyond the college freshman: benefits for lifelong learning — Psychology and Aging, Meyer, Logan](https://doi.org/10.1037/a0030890) — 28권 1호 142~147쪽(2013). 2026-11-30 Europe PMC 초록 확인
+- [미국 심리학자들이 확인한 최고의 공부법, 그런데 왜 안 하게 될까 — YouTube, 인생승진 Life Up!!](https://www.youtube.com/watch?v=IXoXGwNxzkY) — 2026-11-26 업로드, 2026-11-30 음성 인식 전사 전체 확인. 막힘의 불쾌함과 회피 순환, 막혔을 때의 규칙, 불안, ADHD와 나이에 따른 출발점의 출처. 열 가지 기법 검토, 반복 읽기와 회상, 화가 그림 실험의 수치는 위 원 논문과 일치하는 범위에서 기존 서술을 따랐고, 확인의 두 배 효과와 시험 불안 감소 주장은 원 연구를 대조하지 못했다
 
 ## 관련 문서
 
@@ -121,3 +148,4 @@ Yan, Bjork과 Bjork(2016)은 묶어 보기가 낫다는 믿음을 바꾸려고 �
 - [[Reverse-Engineering-Learning|역설계 학습]]
 - [[Flow-Theory-and-Learning|몰입 이론과 학습]]
 - [[Unstimulated-Time-and-Self-Check|자극 없는 시간과 자기 점검]] — 떼어 놓는 시간
+- [[Procrastination-as-Avoidance|미루기와 회피]] — 불편한 감정을 피하는 행동
