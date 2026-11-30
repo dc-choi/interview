@@ -1,9 +1,9 @@
 ---
 tags: [ai, agent, coding-agent, security, prompt-injection, harness]
 status: done
-verified_at: 2026-11-25
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
-aliases: ["Tool Call Inspection Proxy", "도구 호출 검사 프록시", "safeagents"]
+aliases: ["Tool Call Inspection Proxy", "도구 호출 검사 프록시", "safeagents", "Strands Box"]
 ---
 
 # 도구 호출 검사 프록시
@@ -54,6 +54,26 @@ Hugging Face의 오픈소스 구현 safeagents(Apache 2.0)는 OpenAI Chat Comple
 - 기본 설정의 safeagents는 이 curl을 통과시켰다. 공격 주소가 README로 대화에 들어왔고, 발표자 설명으로는 비밀 파일 전송을 보는 탐지기가 없었다. atif-scan에는 요청에 리터럴로 들어간 자격 증명을 보는 `medium` 탐지기가 있지만 파일 본문은 열지 않고, 기본 임계값에서는 차단하지 않는다.
 - `.env`나 API 키를 네트워크로 보내는 호출을 막는 약 30줄짜리 Python 규칙을 더한 뒤에는 파일 전송, 파이프 전달, 키를 명령에 직접 복사한 변형까지 막았다. `npm install`, `npm test`와 git 명령은 그대로 통과했고 에이전트는 차단 뒤에도 나머지 작업을 마쳤다.
 
+## 비교 - 실행 쪽에서 막는 OS 샌드박스와 정책 엔진
+
+검사 프록시가 모델 응답을 보는 반면, 에이전트를 OS 샌드박스 안에서 띄우고 실제 실행을 정책으로 판정하는 방식도 있다. Strands Agents 프로젝트의 오픈소스 Strands Box(Apache 2.0, 2026-12 README 기준 preview, Apple silicon의 macOS 15 이상과 Linux ARM64, x86-64)가 그 예다.
+
+- **실행**: Amazon Bedrock을 모델 경로로 쓸 때는 `box profile create claude --with bedrock`으로 프로필을 한 번 만들고(구독 계정은 별도 경로) 프로젝트 폴더에서 `box run claude`로 Claude Code를 띄운다. Codex, Kiro CLI 같은 다른 코딩 에이전트도 같은 방식으로 감싼다. 에이전트 화면은 평소와 같고, 판정 이력은 `box runs history`로 본다.
+- **판정 대상**: 셸 명령과 그 명령이 건드리는 파일, 네트워크 요청, MCP 도구 호출을 정책과 대조한다. 네트워크는 박스의 송신 경로를 지나며, 에이전트에게는 자리표시 키를 주고 요청이 나갈 때 실제 키를 넣는 경로 설정을 둘 수 있다.
+- **정책 언어**: Cedar를 다시 구현한 Dogwood의 `permit`과 `forbid` 규칙이다. 하나 이상의 `permit`이 맞고 어떤 `forbid`도 맞지 않을 때만 허용하며 기본은 거부다. Dogwood는 `temporal` 절의 `formerly`, `previous`, `since`(각각 `within` 창 필수, 기본 상한 24시간)와 `count`, `sum` 집계로 이전 행동을 조건에 넣는다. 그래서 10분에 메시지 3건까지만 보내게 하거나, 민감 데이터를 조회한 뒤 일정 시간 외부 접속을 막는 규칙을 쓸 수 있다. 정책 판정은 모델 밖에서 실행되어 에이전트가 읽거나 정한 내용이 답을 바꾸지 못한다. 발표자는 이를 LLM 기반 가드레일과 달리 결정적이라고 설명했다. 다만 시간 조건이 있으면 같은 요청도 기록된 이력에 따라 결과가 달라진다.
+- **정책 위치**: 정책 파일(`policy.dw` 등)은 프로필 폴더 `~/.strands/box/profiles/<이름>/`에 있고 문서는 에이전트가 자기 정책과 프로필 파일을 바꿀 수 없다고 적고, 발표자는 에이전트가 정책 내용도 볼 수 없다고 설명했다. 거부되면 규칙의 사유를 에이전트에게 돌려줘 같은 시도를 반복하지 않고 멈추거나 사용자에게 묻게 한다. 시간 조건의 이력은 박스 ID 단위라 새 `box run`은 새 이력으로 시작하고, 같은 박스를 `--box-id`로 다시 열어야 이어진다.
+
+2026-11 AWS 라이브 시연에서는 분석용 MCP 도구로 고객 계정 테이블을 조회한 뒤 `curl example.com`이 정책 사유와 함께 거부됐다. 발표자는 데이터 유출 문제를 해결했다고 주장하지 않으며 정보 흐름 통제를 향해 나아가는 단계라고 말했고, 이미 문맥에 들어간 데이터를 지울 방법은 없다고 했다. 새 세션은 문맥이 비어 시작한다고 설명했다. 반면 시간 창이 지난 뒤에도 같은 세션의 문맥에 데이터가 남아 있으면 외부 접속은 다시 열린다(설계 해석).
+
+문서의 한계와 파일 규칙 절은 더 좁은 경계를 적는다.
+
+- 파일 규칙은 박스의 셸과 Python에만 걸린다. 에이전트 자체의 Read와 Edit 도구, 박스가 띄운 git과 node, 로컬 MCP 서버는 샌드박스의 경로 허용으로만 제한된다. 문서 예시로 셸의 `cat .env`는 거부되지만 에이전트의 Read 도구와 `git diff --no-index /dev/null .env`는 파일을 출력한다.
+- 이런 도구의 파일 접근은 실행 이력에 남지 않으므로, 민감 파일을 에이전트의 Read 도구로 읽은 경우에는 앞의 시간 조건이 걸리지 않는다. 시연이 MCP 도구 호출을 조건으로 쓴 것과 같은 범위다(설계 해석).
+- 프로젝트 쓰기를 허용한 상태에서는 에이전트가 프로젝트에 쓰는 내용을 검사하지 않는다. `.git/hooks`, `package.json` 스크립트, `.envrc`처럼 박스 밖에서 나중에 실행될 코드를 심을 수 있다.
+- 권한 확인을 끄면 정책이 허용하는 것은 모두 실행된다. 프로필과 pack(프로그램 실행 방법, 닿는 파일과 호스트, 키 경로를 묶은 단위)은 명령과 자격 증명 경로를 바꿀 수 있으므로 신뢰 대상이다.
+
+프록시는 모델 응답 경로를, 샌드박스 정책 엔진은 실행 경로를 본다. 둘 다 정책에 적은 불변 조건만 지키므로 비밀 전송 금지처럼 지킬 조건을 직접 적고, 각 도구가 보지 못하는 경로를 다른 층으로 덮는다(설계 해석).
+
 ## 트레이드오프와 배치
 
 - 규칙과 허용 목록 기반이라 대화에 들어온 주소를 쓰는 주입은 기본 설정으로 막지 못한다. 지켜야 할 불변 조건(비밀이 기계를 떠나지 않는다)을 규칙으로 직접 적어야 효과가 난다(위 시험 기준).
@@ -78,6 +98,16 @@ Hugging Face의 오픈소스 구현 safeagents(Apache 2.0)는 OpenAI Chat Comple
 - [atif-scan README — Hugging Face](https://github.com/huggingface/atif-scan)
 - [atif-scan detectors — Hugging Face](https://github.com/huggingface/atif-scan/blob/main/docs/detectors.md)
 - [Your Coding Agent Needs safeagents! — Better Stack](https://www.youtube.com/watch?v=GoG2-SSSU5k)
+- [Strands Box README — Strands Agents](https://github.com/strands-agents/box)
+- [How Box works — Strands Agents](https://github.com/strands-agents/box/blob/main/docs/cli/how-box-works.md)
+- [Box limitations — Strands Agents](https://github.com/strands-agents/box/blob/main/docs/cli/limitations.md)
+- [Box policies — Strands Agents](https://github.com/strands-agents/box/blob/main/docs/cli/policies.md)
+- [Box file rules — Strands Agents](https://github.com/strands-agents/box/blob/main/docs/cli/file-rules.md)
+- [Box getting started — Strands Agents](https://github.com/strands-agents/box/blob/main/docs/cli/getting-started.md)
+- [Box packs — Strands Agents](https://github.com/strands-agents/box/blob/main/docs/cli/packs.md)
+- [Dogwood policy language — Dogwood](https://dogwood-policy.github.io/dogwood/guide/02-policy-language.html)
+- [Dogwood temporal expressions — Dogwood](https://dogwood-policy.github.io/dogwood/guide/04-temporal-expressions.html)
+- [AI Agent BUSTED After Reading Secret Data — Amazon Web Services](https://www.youtube.com/watch?v=0S3NB-EajJY)
 
 ## 관련 문서
 
@@ -85,3 +115,4 @@ Hugging Face의 오픈소스 구현 safeagents(Apache 2.0)는 OpenAI Chat Comple
 - [[Agent-Governance-Controls|에이전트 거버넌스 통제]]
 - [[LLM-Application-Security|LLM 애플리케이션 보안]]
 - [[OWASP-Agentic-Top-10]]
+- [[Bedrock-AgentCore-Operations|Bedrock AgentCore 운영 (Dogwood temporal policy)]]

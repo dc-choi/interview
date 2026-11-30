@@ -57,6 +57,20 @@ aliases: ["Learning Credentials and Work Samples", "교육 수료증과 실무 �
 
 KOCW와 소상공인 지식배움터 등 다른 탐색 경로는 [[Self-Development-While-Working#8. 저비용 자원 활용|저비용 자원 활용]]에 남겨 둔다. 과정 선택은 사이트 수를 늘리는 대신 현재 풀 질문, 필요한 선수 지식과 연습 과제로 좁힌다.
 
+### 경제와 금융 기초를 찾을 때
+
+경제와 재무의 학습 출발점이 불분명할 때 쓸 수 있는 공공기관 교육 경로와 금융 콘텐츠 매체다. 토스피드만 민간 기업의 매체다. 2026-12-01 각 사이트의 첫 화면과 교육 메뉴까지만 확인했고, 개별 과정의 신청 조건, 비용과 수료증은 확인하지 않았다.
+
+| 학습 경로 | 운영 | 확인한 내용 |
+|---|---|---|
+| [한국은행](https://www.bok.or.kr/) 경제교육 메뉴 | 한국은행 | 첫 화면의 경제교육 메뉴에 프로그램 안내, 교육 신청, 수료증 발급, 온라인 학습과 경제용어사전이 있다 |
+| [KDI 경제교육정보센터](https://eiec.kdi.re.kr/) | KDI | 학습 영상, 카드뉴스와 웹툰, 시사용어사전, 교육과정별, 생애주기별 수업자료가 있다 |
+| [예금보험공사 생활금융아카데미](https://www.kdic.or.kr/edu/) | 예금보험공사 | 금융 e러닝, e-Book, 금융카툰과 대상별 동영상 교재가 있다. 교육 신청은 학생, 군인, 어르신, 일반인 등 대상별로 나뉜다 |
+| [신용회복위원회](https://www.ccrs.or.kr/) 신용교육 메뉴 | 신용회복위원회 | 온라인 신용교육과 찾아가는 신용교육이 있다 |
+| [토스피드](https://toss.im/tossfeed) | 토스 | 강좌가 아니라 금융 기사 매체다. 대출 이자 같은 금융 계산기를 함께 둔다 |
+
+금융감독원 금융교육센터, 한국거래소, 서민금융진흥원의 교육 페이지와 매경TEST의 응시 조건은 본문을 불러오지 못해 확인하지 않았다. 외부 추천 목록에 있던 경제배움e는 KDI 페이지의 연관 사이트로만 보았고, 청소년금융교육협의회와 서울배움e는 공식 사이트를 확인하지 못했다. 그 목록이 경제 입문은 한국은행과 경제배움e, 재테크 초보는 금융감독원과 GSEEK, 주식 입문은 한국거래소와 토스피드, 경제 심화는 K-MOOC와 KDI로 나눈 배정은 제안일 뿐 검증한 순서가 아니다. 지식 원문은 `econ/`의 [[거시경제(Macroeconomics)|거시경제]] 같은 카테고리 인덱스에서 이어 찾는다. 이 절은 탐색 경로 기록이며 현재 추천시스템 구현 기반 학습의 우선순위나 새 학습 트랙을 바꾸지 않는다.
+
 ## 자격 유지와 재취득을 구분하기
 
 시험형 자격은 학습 이력뿐 아니라 유효기간과 유지 조건도 확인한다. 2026-10-07 확인한 AWS 정책은 3년 갱신(renewal)과 1년 유지(maintenance)를 구분한다. 경로는 자격별로 다르며 모든 자격에 같은 방법이 적용되지는 않는다.
@@ -185,6 +199,7 @@ PMI의 PMI-CPMAI(PMI Certified Professional in Managing AI)는 위 시험형과 
 - [수강신청이 마감된 강좌를 수강하고 싶은데 방법이 없나요? — K-MOOC](https://www.kmooc.kr/board_detail/board/notice/597)
 
 - [서울시 평생학습포털](https://sll.seoul.go.kr/), [경기도 평생학습포털 GSEEK](https://www.gseek.kr/), [K-MOOC](https://www.kmooc.kr/) — 2026-10-10 학습 분야와 과정별 운영 구분 확인.
+- [한국은행](https://www.bok.or.kr/), [KDI 경제교육정보센터](https://eiec.kdi.re.kr/), [예금보험공사 생활금융아카데미](https://www.kdic.or.kr/edu/), [신용회복위원회](https://www.ccrs.or.kr/), [토스피드](https://toss.im/tossfeed) — 2026-12-01 첫 화면과 교육 메뉴 구성만 확인.
 - [지식나눔 — 서울대학교](https://snu.ac.kr/about/sharing-snu/knowledge-sharing), [서울대학교 New eTL](https://etl.snu.ac.kr/) — 일반인 공개 범위와 접근 경로 확인.
 - [네이버 비즈니스 스쿨 운영정책](https://bizschool.naver.com/terms), [무료 교육 안내 — 네이버 스마트플레이스 고객센터](https://help.naver.com/service/30026/contents/21050?lang=ko&osType=COMMONOS) — 교육 범위와 무료 교육 안내 확인.
 - [EBS 이용안내](https://m.ebs.co.kr/cs/guide/show), [EBS 비즈니스 리뷰 프로그램 안내](https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=12&option=&pageNo=94&postId=30003247620&searchCondition=title&searchKeyword=), [EBS 평생학교 프로그램 안내](https://about.ebs.co.kr/board/bbs?boardId=31&boardTypeId=1&cmd=view&no=6&option=respond&pageNo=7&postId=30002518201&searchCondition=title&searchKeyword=) — 프로그램 분야와 일부 콘텐츠 유료 조건을 확인했다. 현재 모든 회차의 제공과 비용은 미확인.
