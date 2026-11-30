@@ -1,7 +1,7 @@
 ---
-tags: [gpu, cloud, neocloud, ai-infrastructure, training, inference, export-control]
+tags: [gpu, cloud, neocloud, ai-infrastructure, training, inference, export-control, heterogeneous-computing, npu]
 status: done
-verified_at: 2026-11-19
+verified_at: 2026-11-30
 category: "인프라&클라우드(Infrastructure&Cloud)"
 aliases: ["GPU Cloud Compute Sourcing", "GPU 클라우드와 AI 연산 조달", "Neocloud", "네오클라우드", "NVIDIA Cloud Partner"]
 ---
@@ -43,6 +43,20 @@ AI 연산은 GPU를 사서 직접 운영하거나, 범용 클라우드나 GPU �
 - **OpenAI와 CoreWeave:** 2025-03-10 CoreWeave는 OpenAI의 모델 학습과 서비스에 전용 연산 용량을 공급하는 최초 계약을 발표했다. 당시 계약 가치는 최대 119억 달러이고, OpenAI는 3억 5천만 달러 규모의 CoreWeave 주식을 받아 투자자가 된다. 발표문에는 계약 기간이 없다. 이후 2025-05(최대 40억 달러)와 2025-09-25(최대 65억 달러) 확대로, 회사 발표 기준 누적 계약 가치는 최대 약 224억 달러가 됐다.
 - 이 사례들은 AI 연구소가 범용 클라우드, 여러 회사의 가속기와 GPU 전문 클라우드를 함께 쓰는 형태가 있음을 보여 줄 뿐, 실제 작업 배분이나 계약 이행 상황을 보여 주지 않는다. 발표 수치는 구매 약정액, 상한(최대) 또는 기대치이며 집행액이 아니다. 항목별 성격은 위 문장의 표현(약정, 최대, 넘는)을 따른다. 계약 구조가 기업 재무에 주는 영향은 [[AI-Infrastructure-Capital-Cycle|AI 인프라 투자와 자본 순환]]에서 다룬다.
 
+## 가속기 종류도 고르는 대상이다
+
+추론 수요가 커지면서 클라우드의 선택지는 GPU 수량에서 가속기 종류로 넓어지고 있다. 한 시스템 안에서 서로 다른 칩을 섞어 쓰는 구성을 이기종 컴퓨팅이라 부르고, 한 클라우드가 여러 가속기를 함께 제공하는 것은 고를 수 있는 가속기의 폭이 넓어진 것으로 구분한다. 추론은 입력 전체를 한꺼번에 계산하는 프리필과 토큰을 하나씩 만드는 디코드로 나뉘고, 앞은 연산량이, 뒤는 메모리 대역폭이 병목이 되기 쉽다. 분리형 추론은 두 단계를 별도 자원에 두므로, 단계마다 다른 칩을 고를 여지도 생긴다. 단계 분리의 원리와 KV 캐시 전달 비용은 [[LLM-Inference-Bottlenecks|LLM 추론 병목]]에서 다룬다.
+
+공개 발표로 확인한 흐름은 다음과 같다(2026-11-30 대조, 모두 회사 발표이며 실제 성능이나 공급 이행을 보여 주지 않는다).
+
+- **범용 클라우드의 비 GPU 선택지:** Oracle은 2026-10-27 Google TPU를 OCI에서 2027년부터 여러 해에 걸쳐 제공한다고 발표했다. 발표는 Google의 8세대 TPU(학습용 8t, 추론용 8i)를 소개하지만 OCI에 어느 세대가 들어가는지는 적지 않고, 한 클라우드에서 여러 AI 연산 아키텍처를 고를 수 있다는 점을 이유로 든다. 같은 날 Cerebras도 OCI에서 Cerebras Inference를 2027년에 제공할 계획이라고 발표했다.
+- **용도별로 나뉘는 같은 세대의 칩:** Google은 2026년 한 해에 8세대 TPU 네 가지 시스템(8t, 8i, 기밀 추론용 8tx, 메모리 병목을 겨냥한 8i Max)을 발표했다(뒤의 두 시스템은 출시일이 발표에 없다). 세부와 단서는 [[GPU-Inference-Hardware#TPU 8세대는 용도별 시스템으로 나뉜다|TPU 8세대의 용도별 시스템]]에 있다. 칩 하나의 성능표보다 작업 유형에 맞는 변형이 있는지를 본다.
+- **소프트웨어 이전 비용:** 칩은 모델을 돌릴 소프트웨어가 있어야 쓸 수 있다. Google과 Meta가 공개한 오픈소스 TorchTPU는 PyTorch 모델을 TPU에서 그대로 실행하고 옮기는 것을 목표로 한다. 블로그는 일부 대형 Google Cloud 고객이 운영에 쓴다고 밝히지만, 최고 성능에는 조정이 필요하고 FlexAttention 같은 일부 연산은 아직 지원하지 않는다([[PyTorch-on-TPU|PyTorch on TPU]]). 새 가속기를 검토할 때는 단가보다 먼저 쓰는 프레임워크와 모델이 그대로 도는지 확인한다(해석).
+- **GPU 시스템 안의 디코드 가속:** Groq는 2025-12-24 NVIDIA와 비독점 추론 기술 라이선스 계약을 맺고 창업자와 일부 인력이 NVIDIA로 옮긴다고 발표했다(금액은 공개하지 않았다). NVIDIA는 2026-08-24 블로그에서 Vera Rubin 플랫폼의 Rubin GPU가 대규모 문맥 처리를 맡고 Groq 3 LPX가 지연에 민감한 디코드를 가속하는 구성을 설명했다.
+- **다른 회사 칩을 GPU 시스템에 붙이는 길:** NVIDIA, Rebellions, SK Telecom은 2026-11-09 Rebellions의 NPU를 NVLink Fusion으로 NVIDIA 플랫폼에 연결하는 협력을 발표하고, 프리필은 NVIDIA GPU, 디코드는 Rebellions NPU가 맡는 분리형 추론을 개발할 계획이라고 밝혔다. 차세대 R200은 개발 중이며 2028년 배치 준비가 예상된다고 밝혔다. GPU와 NPU가 서로 다른 소프트웨어 스택을 쓰므로 두 쪽의 모델 지원과 운영 도구를 따로 확인한다(해석).
+
+위 사례에는 OCI의 TPU처럼 학습과 추론을 함께 맡을 수 있는 대안, Groq LPX처럼 GPU와 함께 디코드를 가속하는 구성, Rebellions 계획처럼 디코드를 NPU에 맡기려는 구성이 섞여 있다. 영상 자료는 전용 칩 회사의 해법을 GPU 대체가 아닌 한 단계 분담으로 설명했지만, 이 문서의 사례만으로 어느 쪽이 주류인지 판단하지 않는다. GPU 밖 AI 칩 공급자의 규모로는 Cerebras가 증권신고서(S-1, 2026-04)에 적은 2025년 매출 5억 1,000만 달러(전년 대비 76% 증가)를 참고한다. 조달 판단에서는 칩 종류마다 모델 지원, 운영 도구, 공급 시점과 공급자 종속을 따로 확인한다.
+
 ## 학습과 추론은 배치 기준이 다르다
 
 | 구분 | 무엇을 하나 | 배치에서 중요한 것 |
@@ -77,12 +91,22 @@ AI 연산은 GPU를 사서 직접 운영하거나, 범용 클라우드나 GPU �
 - [CoreWeave Announces Multi-Year Agreement With Anthropic — CoreWeave](https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-Multi-Year-Agreement-With-Anthropic/default.aspx) — 2026-04-10 발표, 계약 목적과 금액 및 기간 비공개, 2026-11-19 대조
 - [Expanding our use of Google Cloud TPUs and Services — Anthropic](https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services) — 2025-10-23 발표, 세 칩 플랫폼과 TPU 확대, 2026-11-19 대조
 - [Microsoft, NVIDIA, and Anthropic announce strategic partnerships — Anthropic](https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships) — 2025-11-18 발표, Azure 연산 구매 약정과 NVIDIA 용량, 2026-11-19 대조
+- [Oracle Brings Google TPUs to Oracle Cloud Infrastructure — Google Cloud Press Corner](https://www.googlecloudpresscorner.com/2026-10-27-Oracle-Brings-Google-TPUs-to-Oracle-Cloud-Infrastructure) — 2026-10-27 발표, OCI의 TPU 제공 시점, 2026-11-30 대조
+- [Cerebras and Oracle Team Up to Bring Cerebras AI Inference to Oracle Cloud Infrastructure — Cerebras](https://www.cerebras.ai/press-release/cerebras-and-oracle-team-up-to-bring-cerebras-ai-inference-to-oracle-cloud-inf-3389429) — 2026-10-27 발표, 2027년 제공 계획, 2026-11-30 대조
+- [Our newest TPUs: 8tx and 8i Max, built for the agentic era — Google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/tpu-8i-max-and-8tx/) — 2026-11-09, 8세대 TPU 네 가지 시스템, 2026-11-30 대조
+- [Introducing TorchTPU — PyTorch](https://pytorch.org/blog/introducing-torchtpu/) — 2026-10-21 갱신, Google과 Meta의 오픈소스 협력과 개발 상태, 2026-11-30 대조
+- [Groq and Nvidia Enter Non-Exclusive Inference Technology Licensing Agreement to Accelerate AI Inference at Global Scale — Groq](https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale) — 2025-12-24 발표, 비독점 라이선스와 인력 이동, 2026-11-30 대조
+- [With Groq 3 LPX in Full Production, NVIDIA Extends Vera Rubin Inference for Agents — NVIDIA Blog](https://blogs.nvidia.com/blog/vera-rubin-lpx-spectrum-x-nvlink-fusion/) — 2026-08-24, Rubin GPU와 Groq 3 LPX의 역할 분담, 2026-11-30 대조
+- [NVIDIA, Rebellions and SK Telecom Announce Collaboration to Advance Sovereign AI Infrastructure With NVIDIA NVLink Fusion — NVIDIA](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Rebellions-and-SK-Telecom-Announce-Collaboration-to-Advance-Sovereign-AI-Infrastructure-With-NVIDIA-NVLink-Fusion/default.aspx) — 2026-11-09 투자자 페이지 게재본(뉴스룸 게재본은 11-08), 프리필과 디코드 분담 계획, R200 개발과 2028년 목표, 2026-11-30 대조
+- [Cerebras Systems Form S-1 — SEC](https://www.sec.gov/Archives/edgar/data/2021728/000162828026025762/cerebras-sx1april2026.htm) — 2026-04-17 제출, 2025년 매출과 증가율, 2026-11-30 대조
+- [이기종 컴퓨팅의 시대, NPU 기업은 기회일까 위기일까 — 티타임즈TV (YouTube)](https://www.youtube.com/watch?v=Ovfuubnl0zM) — 2026-11-18 업로드, 음성 인식 전사문 기준. 이기종 컴퓨팅과 NPU 기업의 진입 방식이라는 설명 구조
 - [BIS Issues Rule Addressing Remote Access to American Super Intelligence Technology — Bureau of Industry and Security](https://www.bis.gov/press-release/bis-issues-rule-addressing-remote-access-american-super-intelligence-technology) — 2026-11-16 보도자료의 날짜, 대상 표현과 목적 대조. 규칙 본문은 확인하지 않음
 
 ## 관련 문서
 
 - [[GPU-Server-Infrastructure|GPU 서버 인프라]]
 - [[GPU-Inference-Hardware|추론용 GPU 선택]]
+- [[LLM-Inference-Bottlenecks|LLM 추론 병목]]
 - [[Data-Center-Power-Distribution|데이터센터 전력 공급과 이중화]]
 - [[Data-Center-Cooling|데이터센터 냉각과 PUE]]
 - [[AI-Infrastructure-Capital-Cycle|AI 인프라 투자와 자본 순환]]
