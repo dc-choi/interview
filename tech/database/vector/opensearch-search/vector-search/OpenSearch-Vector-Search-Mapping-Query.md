@@ -1,7 +1,7 @@
 ---
 tags: [database, opensearch, vector, embedding, knn, hnsw, onnx]
 status: done
-verified_at: 2026-07-15
+verified_at: 2026-11-30
 category: "데이터&저장소(Data&Storage)"
 ---
 
@@ -52,6 +52,19 @@ PUT posts-vector-v1
 
 엔진 비교 시 같은 dataset, query set과 목표 `Recall@k`를 고정하고 QPS, p99, index memory와 build 비용을 함께 측정한다. 발표의 배수 개선을 다른 CPU나 데이터의 기대 성능으로 옮기지 않는다. 여기서는 빌드와 기능 경계를 문서로 대조했으며 실제 성능을 재현한 것은 아니다.
 
+## GPU 원격 index build
+
+OpenSearch는 segment flush와 merge 때의 vector index 생성을 GPU에서 도는 별도 remote index build service로 보낼 수 있다. 새 데이터가 많아 재색인이 잦으면 index 생성이 query를 처리하는 CPU와 겹친다는 점이 계기로 거론되며(소개 대담의 설명), 공식 문서는 GPU로 build 시간과 비용을 줄이는 기능으로 설명한다.
+
+- **버전:** 3.0에서 experimental 기능(운영 환경 비권장)으로 들어왔고 FP32만 지원했다. 3.1 문서부터 experimental 경고가 없다. 3.2부터 FP16, byte와 binary vector와 모든 압축 수준이 더해졌다. 아래 설정 이름도 3.0과 다르다(3.0은 `knn.feature.remote_index_build.enabled`, `knn.remote_index_build.vector_repo`, `knn.remote_index_build.client.endpoint`, `index.knn.remote_index_build.size_threshold`를 썼고 index 설정 기본값도 `false`였다). 이하는 2026-11-30에 확인한 최신 문서 기준이다.
+- **대상:** Faiss engine의 `hnsw` method만 지원한다. 기본 FP32 vector, 모든 압축 수준(`2x`, `8x`, `16x`, `32x`)의 FP16, byte와 binary vector, `1x`와 `16x`의 `half_float` vector를 지원한다. `bf16` encoder로 양자화한 index는 항상 local에서 만든다. Vector field는 64차원 이상이어야 한다.
+- **구성 요소:** 원격 build service(`remote-vector-index-builder`)와 vector를 주고받을 등록된 repository가 필요하다. Repository는 Amazon S3만 지원한다. 사용자 안내는 CUDA Toolkit과 Docker가 설치된 NVIDIA GPU 장비에서 service container를 띄우고, 그 장비에 S3 읽기와 쓰기 권한을 주는 구성을 예로 든다.
+- **설정:** cluster 설정 `knn.remote_index_build.enabled`(기본 `false`)와 index 설정 `index.knn.remote_index_build.enabled`(기본 `true`)가 모두 `true`여야 한다. `knn.remote_index_build.repository`에 repository 이름을, `knn.remote_index_build.service.endpoint`에 service 주소를 넣는다.
+- **크기 조건:** Segment가 `index.knn.remote_index_build.size.min`(기본 `50mb`) 이상이어야 하며 더 작은 segment는 local에서 만든다. `knn.remote_index_build.size.max`(기본 `0`, 상한 없음)가 0이 아니면 그 이하여야 한다. 기능을 켰다고 모든 build가 GPU로 간다고 가정하지 않는다.
+- **시간 제한:** Client는 `knn.remote_index_build.poll.interval`(기본 `5s`)마다 작업 상태를 묻고, `knn.remote_index_build.client.timeout`(기본 `60m`) 안에 끝나지 않으면 local CPU에서 index를 만든다.
+
+시간 초과가 아닌 service 오류나 S3 권한 오류에서도 local로 대체하는지는 확인한 문서에 없다. 도입 전에는 service 장애와 S3 권한 오류를 일부러 일으켜 index build 결과와 query 영향을 확인하고, GPU 장비와 S3 전송 비용을 CPU node 증설과 같은 recall과 build 시간 기준으로 비교한다(적용 판단). 여기서는 설정과 지원 범위를 문서로 대조했고 실제 build를 실행하지 않았다.
+
 ## Query와 filter
 
 ```json
@@ -96,6 +109,10 @@ GET posts-vector-v1/_search
 - [OpenSearch Documentation, Disk-based vector search](https://docs.opensearch.org/latest/vector-search/optimizing-storage/disk-based-vector-search/)
 - [The k-NN Sandbox — OpenSearch Project](https://github.com/opensearch-project/k-NN/blob/main/sandbox/README.md)
 - [SVS sandbox tenant — OpenSearch Project](https://github.com/opensearch-project/k-NN/blob/main/sandbox/svs/README.md)
+- [OpenSearch Documentation, Building vector indexes remotely using GPUs](https://docs.opensearch.org/latest/vector-search/remote-index-build/)
+- [OpenSearch 3.0 Documentation, Remote index build](https://docs.opensearch.org/3.0/vector-search/remote-index-build/), [OpenSearch 3.1 Documentation, Remote index build](https://docs.opensearch.org/3.1/vector-search/remote-index-build/), [OpenSearch 3.2 Documentation, Remote index build](https://docs.opensearch.org/3.2/vector-search/remote-index-build/)
+- [Remote Vector Index Builder User Guide — OpenSearch Project](https://github.com/opensearch-project/remote-vector-index-builder/blob/main/USER_GUIDE.md)
+- [Choosing a vector database for AI search — OpenSearch YouTube](https://www.youtube.com/watch?v=UZLqdg-LT-A) — 2026-11-17 업로드, 2026-11-30 음성 인식 전사 확인. GPU 원격 build 절의 계기이며 설정과 지원 범위는 공식 문서와 대조했다. 대담의 시장 평가와 다운로드, 기여자 수치는 대조하지 않아 쓰지 않았다.
 
 ## 관련 문서
 

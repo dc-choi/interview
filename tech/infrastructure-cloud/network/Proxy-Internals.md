@@ -3,7 +3,7 @@ tags: [infrastructure, network, proxy, socket, stream, l4, l7, tunnel]
 status: done
 category: "Infrastructure - 네트워크"
 aliases: ["Proxy Internals", "프락시 동작 구조", "프록시 동작 원리", "애플리케이션 프록시", "소켓 스트림 중계", "L4 프록시와 L7 프록시", "프록시 두 연결"]
-verified_at: 2026-11-17
+verified_at: 2026-11-30
 ---
 
 # 프락시 동작 구조: 소켓 스트림 중계와 두 개의 연결
@@ -109,6 +109,23 @@ Traefik은 NTLM이나 Kerberos(`Negotiate`) 자격증명을 담은 요청을 공
 - **수정 범위:** 수정(PR #14144, v3 FastProxy는 #14158)은 클라이언트 연결이 닫히거나 hijack될 때 전용 transport를 해제하고 유휴 백엔드 연결을 닫는 처리를 더했다. #14144의 변경은 헤더를 보고 전용 transport를 할당하는 조건 자체를 바꾸지 않는다. #14158은 클라이언트 연결이 닫힐 때 아직 사용 중이던 백엔드 연결은 해제 뒤 풀로 돌아가 유휴 타임아웃에 닫힌다고 적는다.
 - **판단:** 인증 설정이 아니라 실행 중인 버전으로 대상 여부를 정한다. 권고에는 재현 명령이나 합격 기준 수치가 없다. 패치 뒤 점검은 `NTLM` 방식과 토큰을 담은 `Authorization` 헤더로 짧은 연결을 반복하되 응답을 끝까지 받은 뒤 연결을 닫고, 연결이 닫힌 직후 유휴 연결 타임아웃보다 충분히 이른 시점에 프로세스의 디스크립터와 백엔드 연결 수가 돌아오는지 보는 운영 점검으로 둔다. 타임아웃 뒤에 보면 영향 버전도 자원이 돌아와 구분되지 않는다. 이 점검은 문서 기반 제안이며 실제로 실행한 기록은 아니다.
 
+같은 고정은 백엔드뿐 아니라 프락시가 인증을 맡기는 외부 인증 서버로 가는 연결에도 필요하다. Traefik의 ForwardAuth는 `Proxy-Authorization` 헤더도 인증 서버로 넘기는데, 클라이언트 연결별 전용 연결은 `Authorization` 헤더만 보고 정했다. 이 틈은 보안 권고 GHSA-p956-6gvv-mxqp(High, CVSS 4.0 7.0, CVE 미할당)로 공개됐다. 앞선 권고 GHSA-hrpp-p4fc-wwf8의 수정이 불완전했다는 내용으로, 인증하지 않은 클라이언트가 다른 사용자가 이미 인증한 인증 서버 연결을 재사용할 수 있었다. 수정(PR #14203)은 `Proxy-Authorization`에 NTLM이나 `Negotiate` 자격증명을 보낸 클라이언트 연결에도 인증 서버로 가는 전용 연결을 쓰게 했다. 영향 범위는 v2 `<= v2.11.61`, v3 `>= v3.0.0, <= v3.7.17`과 v3.8.0-rc.1이고 수정 버전은 v2.11.62, v3.7.18, v3.8.0-rc.2다. 권고의 우회책은 ForwardAuth의 `authRequestHeaders`를 `Proxy-Authorization`이 빠진 목록으로 두는 것이다. 연결 고정 조건을 점검할 때는 자격증명이 실릴 수 있는 헤더와 프락시가 여는 모든 업스트림(백엔드와 인증 서버)을 함께 본다.
+
+## 경로 해석의 불일치
+
+L7 프락시는 경로로 라우팅과 접근 제어를 정하고, 백엔드는 같은 경로를 다시 해석한다. 두 해석이 다르면 프락시가 허용한 경로와 백엔드가 실제로 처리하는 자원이 달라진다. RFC 3986은 `.`과 `..`만으로 된 완전한 경로 세그먼트를 dot-segment로 정의하고(3.3절), 해석 절차(5.2.4절)는 완전한 dot-segment만 특별히 해석한다. 3.3절은 dot-segment를 빼면 일반 문법에서 경로 세그먼트를 불투명한 값으로 본다고 적는다. `;`와 `=`가 세그먼트 안의 매개변수 구분에 흔히 쓰인다는 언급은 있지만 문법을 정하지 않는다. 따라서 일반 문법에서 `..;bar`는 dot-segment가 아닌 이름이고, 매개변수를 떼어 낸 뒤 `..`로 해석하는 것은 그 백엔드의 해석이다. 불일치는 여기서 생긴다.
+
+경로 매개변수를 떼고 나서 dot-segment를 해석하는 백엔드는 `/foo/..;bar/baz`를 `/baz`로 처리할 수 있다. Traefik PR #14188은 그런 백엔드의 예로 Servlet 컨테이너와 Spring을 든다. 다만 세미콜론이 든 URL을 기본으로 거절하는 Spring Security의 `StrictHttpFirewall`(`allowSemicolon` 기본 `false`)처럼 이런 경로를 처리하지 않고 막는 계층도 있으므로 실제 동작은 백엔드 스택별로 확인한다. 프락시가 이 세그먼트를 일반 이름으로 보면 `/foo/` 아래 규칙으로 라우팅하고 미들웨어를 적용하지만, 백엔드는 `/foo` 밖의 `/baz`를 처리한다.
+
+### 사례: Traefik의 dot-segment 우회 (2026-11 권고 기준)
+
+보안 권고 GHSA-cp28-5662-543f(High, CVSS 4.0 7.8, CVE 미할당)는 Traefik의 `sanitizePath`가 매개변수가 붙은 dot-segment(`/..;x/`)를 지우지 않아 경로 기반 인가를 우회할 수 있었다고 공개했다. Traefik은 해석하지 않은 경로로 라우터를 고르고 미들웨어를 적용한 뒤 경로를 그대로 전달했다. 수정(PR #14188)은 경로 정리 전에 `..`, `.`과 빈 세그먼트의 매개변수를 먼저 지워 `/foo/..;bar/baz`를 `/baz`로, `/foo/.;bar/baz`와 `/foo/;bar/baz`를 `/foo/baz`로 전달한다. 영향 범위와 수정 버전은 위 GHSA-p956-6gvv-mxqp와 같다(v2.11.62, v3.7.18, v3.8.0-rc.2). 권고는 이 수정이 `sanitizePath`가 켜져 있을 때(기본값) 적용된다고 적으므로, 이 옵션을 끈 구성은 버전을 올려도 이 정리를 받지 못한다. 권고는 우회책을 제시하지 않으며 수명이 끝난 v3.0~v3.6은 패치 버전으로 올려야 한다고 적는다.
+
+- 프락시의 경로 정규화 규칙(dot-segment, 빈 세그먼트, 매개변수, 퍼센트 인코딩)과 백엔드 프레임워크의 규칙을 같은 입력으로 비교한다. 경로 prefix로 인증이나 차단을 거는 구간은 특히 확인한다.
+- 프락시 버전을 올려 정규화가 바뀌면 같은 요청이 다른 라우터로 갈 수 있다. 요청마다 입력 경로, 기대한 라우터와 백엔드가 받은 경로를 기록해 비교한다(적용 판단).
+
+프락시가 직접 검증하는 자격증명도 길이 상한이 필요하다. 같은 수정 버전에서 공개된 GHSA-rr42-h8r2-f28g(Moderate, CVSS 4.0 6.3)는 Traefik BasicAuth middleware가 비밀번호를 해시하기 전에 길이를 제한하지 않았다고 적는다. 권고 제목은 인증 전 요청의 MD5-crypt CPU 증폭을 약 1,857배로 적지만 비교 기준은 밝히지 않는다. 그전에는 entry point의 `maxHeaderBytes`(기본 1 MiB)만 길이를 묶었고, 수정(PR #14168)은 1,024바이트보다 긴 비밀번호를 거절한다. 해시 비용이 입력 길이에 비례하는 검증은 상한을 넘는 입력을 해시 전에 거절한다. 잘라서 해시하면 앞부분이 같은 비밀번호가 일치하게 된다.
+
 ## 설계 체크포인트
 
 - 이 구간에서 필요한 것이 패킷 수준 전달인지 스트림 수준 해석인지 먼저 정한다. 내용을 보지 않아도 되면 L4로 두는 편이 단순하고 빠르다.
@@ -149,6 +166,17 @@ Traefik은 NTLM이나 Kerberos(`Negotiate`) 자격증명을 담은 요청을 공
 - [Traefik v3.7.14 — GitHub Releases](https://github.com/traefik/traefik/releases/tag/v3.7.14)
 - [Traefik v3.7.17 — GitHub Releases](https://github.com/traefik/traefik/releases/tag/v3.7.17)
 - [Traefik v2.11.61 — GitHub Releases](https://github.com/traefik/traefik/releases/tag/v2.11.61)
+- [Traefik v3.7.18 — GitHub Releases](https://github.com/traefik/traefik/releases/tag/v3.7.18)
+- [Traefik v2.11.62 — GitHub Releases](https://github.com/traefik/traefik/releases/tag/v2.11.62)
+- [sanitizePath does not remove path-parameter dot-segments (/..;x/), enabling path-based authorization bypass (GHSA-cp28-5662-543f) — Traefik GitHub Security Advisory](https://github.com/traefik/traefik/security/advisories/GHSA-cp28-5662-543f)
+- [Incomplete fix for GHSA-hrpp-p4fc-wwf8 allows ForwardAuth NTLM authentication bypass via Proxy-Authorization (GHSA-p956-6gvv-mxqp) — Traefik GitHub Security Advisory](https://github.com/traefik/traefik/security/advisories/GHSA-p956-6gvv-mxqp)
+- [Unbounded BasicAuth password length gives ~1857x CPU amplification through MD5-crypt, pre-authentication (GHSA-rr42-h8r2-f28g) — Traefik GitHub Security Advisory](https://github.com/traefik/traefik/security/advisories/GHSA-rr42-h8r2-f28g)
+- [Spring Security Reference, HttpFirewall](https://docs.spring.io/spring-security/reference/servlet/exploits/firewall.html), [Spring Security API, StrictHttpFirewall](https://docs.spring.io/spring-security/reference/api/java/org/springframework/security/web/firewall/StrictHttpFirewall.html)
+- [Resolve dot-segments and empty segments with path parameters (#14188) — Traefik GitHub](https://github.com/traefik/traefik/pull/14188)
+- [Support connection-bound authentication schemes in Proxy-Authorization (#14203) — Traefik GitHub](https://github.com/traefik/traefik/pull/14203)
+- [Limit BasicAuth password length (#14168) — Traefik GitHub](https://github.com/traefik/traefik/pull/14168)
+- [IETF, RFC 3986: Uniform Resource Identifier (URI): Generic Syntax](https://www.rfc-editor.org/rfc/rfc3986.html)
+- [Traefik v3.7.18: 프로세스가 떴다면 검증 끝? — 길리랩 YouTube](https://www.youtube.com/watch?v=JoF6MdlgTb0) — 2026-11-18 업로드, 2026-11-30 음성 인식 전사 확인. v3.7.18 내용의 계기이며 변경 내용은 릴리스 노트와 PR 본문으로 대조했다.
 
 ## 관련 문서
 
