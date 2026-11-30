@@ -98,3 +98,4 @@ Linus의 법칙은 충분한 베타 테스터와 공동 개발자가 참여하�
 - [[Test-Pyramid-Blind-Spots|자동 테스트가 놓치는 경계]]
 - [[Response-Correlation|채널 응답 매칭과 종료 조건]]
 - [[Expertise-Formation-AI|AI 시대 전문성 형성]] — 감독의 역설과 유지할 능력의 연습
+- [[Linux-Kernel-Development-Model|리눅스 커널 개발 모델]] — 리뷰를 영역 유지관리자에게 나누는 신뢰의 사슬
