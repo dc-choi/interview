@@ -1,7 +1,7 @@
 ---
 tags: [palantir, security, collaboration]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -48,8 +48,22 @@ Self-service 설치에는 store project의 marketplace:install-from-local-market
 
 통제된 설치는 내부 관리자만 store에 접근시키고 고객 대신 설치한다. 이를 위해 공통 입력이 있는 shared space를 쓰거나 고객 Organization에 guest로 참여한 개발자에게 target 설치와 입력 접근 권한을 준다. Packaging 때의 조직 확장 검사를 정상 통과했다는 사실이 모든 input/installation 권한을 보장하는 것은 아니다.
 
+## 협력사를 같은 enrollment에 들이는 순서
+
+Enrollment는 Foundry 플랫폼의 한 인스턴스이며 하나 이상의 Organization으로 이뤄진다. 보통 회사 하나가 Organization 하나를 쓰고, 사용자 집단을 엄격히 분리해야 하면 Organization을 여럿 둔다(예: 여러 회사가 같은 플랫폼에서 협업할 때). 아래는 2026-11-30 Cross-Organization collaboration 튜토리얼과 대조한 흐름이며 실제 enrollment에서 실행하지는 않았다.
+
+1. **Organization 생성:** Enrollment 관리자가 Control Panel에서 협력사 Organization을 만든다. 생성 과정에서 협업 조직 설정과 private space/Ontology 생성을 선택할 수 있다. 협업 조직을 더하면 두 조직 구성원이 상대 조직의 이름을 발견할 수 있고, 사용자와 그룹의 발견 여부는 조직마다 따로 설정한다.
+2. **신원 연결:** Control Panel에서 추가 설정이 필요할 수 있다. 튜토리얼이 예로 드는 단계는 협력사 IdP 추가, 그 사용자의 새 Organization 배정, 협력사 네트워크에서 접근하도록 하는 ingress 규칙이며, 이를 마치면 협력사 직원이 자기 IdP로 로그인할 수 있다고 안내한다. 이미 구성된 환경에서는 필요한 단계만 한다.
+3. **관리 역할 부여:** 협력사 관리자가 Foundry에 로그인한 뒤, 그에게 줄 Organization 관리 역할은 그 IdP와 동기화되는 provider group에 부여한다. 그룹 구성원이 로그인할 때 역할을 자동으로 받으므로 개인별 부여를 반복하지 않는다.
+4. **Shared space:** 두 Organization을 함께 표시한 shared space를 만들면 shared Ontology가 자동으로 생긴다. 보통 Enrollment Administrator가 직접 만들 수 있고, 만들 수 없으면 Palantir Support에 요청한다. 양쪽 관리자에게 space 역할을 줘 Project 생성과 space 설정 변경을 맡긴다.
+5. **Shared Project:** 각 조직은 private space에서 공유할 데이터를 먼저 만든다. 그 뒤 shared space에 Project를 만들고 두 Organization을 적용하는데, 적용하는 사람은 두 조직 모두의 `Apply organization` 권한이 필요하다(Foundry Settings에서 관리). 권한 관리용 그룹 3개도 기존 Project와 같은 틀로 만들고 두 조직 모두에게 보이게 한다.
+6. **상속 조직 제거:** Private 데이터를 shared Project로 reference해도 원래 Organization 요구는 명시적으로 지울 때까지 남아 상대 조직이 볼 수 없다. 공유하는 쪽 개발자가 shared Project의 코드 저장소에서 브랜치를 만들고, 민감 열을 빼고(튜토리얼 예시는 상대 회사 기체 행만 남긴다), `stop_requiring`으로 상속 Organization을 지운 뒤, PR 승인을 받아 병합한다. 출력이 빌드되면 두 조직이 함께 보며, 그 위에 쌓는 작업도 양쪽에 보인다.
+
+6단계의 승인 대상은 열과 행을 줄인 결과와 상속 제거를 한 묶음으로 본다. 상속 제거로 풀리는 것은 Organization 요구뿐이고 Project role(위의 그룹)과 남은 marking은 계속 적용되지만([[Palantir-Security-Projects-Roles-and-Collaboration|Foundry Project, role과 조직 경계]]), 그 출력 위의 파생물은 Organization 경계로는 더 막히지 않는다. 그래서 리뷰에서는 남은 열과 행이 공유 합의 범위 안인지를 먼저 확인한다(적용 해석). Marking 제거 권한과 승인 경계는 [[Palantir-Pipeline-Markings-and-Declassification|Pipeline Marking 제거와 승인 경계]]를 따른다.
+
 ## 출처
 
+- [Palantir Foundry, Cross-Organization collaboration](https://www.palantir.com/docs/foundry/security/cross-organization-collaboration)
 - [Palantir Foundry, Manage B2B and B2C collaboration](https://www.palantir.com/docs/foundry/guides-and-workflows/b2b-b2c-collaboration/)
 - [Palantir Foundry, End-to-end guides and workflows](https://www.palantir.com/docs/foundry/guides-and-workflows/overview/)
 

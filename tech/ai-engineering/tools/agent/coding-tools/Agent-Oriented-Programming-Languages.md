@@ -1,9 +1,9 @@
 ---
 tags: [ai, coding-agent, programming-language, compiler, capabilities]
 status: done
-verified_at: 2026-11-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
-aliases: ["Agent-Oriented Programming Languages", "에이전트용 프로그래밍 언어", "Zerolang과 Mog", "Expo Exact", "Contract 언어", "Text.js MCP"]
+aliases: ["Agent-Oriented Programming Languages", "에이전트용 프로그래밍 언어", "Zerolang과 Mog", "Expo Exact", "Contract 언어", "Text.js MCP", "Bend 2"]
 ---
 
 # 에이전트용 프로그래밍 언어의 편집과 실행 경계
@@ -48,6 +48,22 @@ Exact의 UI 언어 Contract는 뷰 안의 JavaScript와 I/O, 액션 안의 반�
 
 다음은 두 설계에서 도출한 적용 제안이다. 런타임이 시간과 화면 안정화를 통제하면 대기 시간에 기대는 불안정한 테스트를 줄일 수 있지만, 그 통제는 런타임 안의 동작에 한정된다. 외부 API 지연, OS 권한 창과 실제 기기 차이는 실제 환경 시험으로 따로 확인한다([[Deterministic-Test|Deterministic test]]).
 
+## 증명으로 생성 코드의 성질을 고정한다
+
+Bend 2(bendlang)는 AI의 실수를 증명으로 막는 언어를 표방한다. 2026-11-30 공식 README와 사이트(v2.0.40 표기)를 대조했으며 실행하지 않았다. 문법은 Python에 의존 타입(dependent type)을 더한 형태이고, C와 CUDA 수준의 속도를 목표로 둔다. 성능 수치는 README와 사이트의 표현이 달라 여기 옮기지 않는다.
+
+지킬 성질은 `LAWS.bend`에 `law`로 쓴다. `for`로 묶은 변수 전체에 대해 `{Nat.add(x, 0n) == x : Nat}` 같은 등식이 성립한다고 선언하는 형태다. 증명은 `PROOF.bend`의 `def`이고 README 예시는 이를 AI가 작성한 것으로 표시한다. Tactic과 증명 탐색이 없어 증명은 별도 노력이 들며, AI가 쓴 증명을 `bend PROOF.bend`로 검사하는 흐름이다. 단위 테스트가 고른 입력의 결과만 확인하는 것과 달리 law는 선언한 범위의 모든 입력을 다룬다. 퍼징과 PBT의 반례 탐색과의 차이는 [[Property-Based-Testing#탐색을 증명으로 바꾸는 퍼즈 하네스 형식 검증|퍼즈 하네스의 형식 검증]]에서 다룬다.
+
+README의 한계 목록 가운데 검증 범위와 관련된 항목은 다음과 같다.
+
+- 컴파일러(커널 제외)의 99%를 AI가 작성했고 아직 완전히 감사하지 않았다.
+- 기본 검사기 자체는 증명되지 않았다. `--verdict`는 Lean으로 형식화한 커널을 쓰지만, 파서와 커널로의 번역은 증명 범위 밖이다.
+- Law는 Bend 의미론에 대한 증명이라 백엔드(C, Metal, CUDA, JavaScript)의 실제 실행이 증명한 의미론과 다를 수 있다(F32 NaN 예시). F32는 공리로만 다뤄 부동소수점 성질은 증명할 수 없다.
+- 테스트 프레임워크가 없다.
+- 모든 것을 명시하고 추론하지 않아 코드가 장황하다. 재귀는 `@unsafe` 등으로 끄지 않는 한 종료해야 한다. Bend 1과 HVM 프로그램은 옮겨 오지 못하며 Windows는 WSL로만 쓴다.
+
+다음은 적용 해석이다. 학습 계기 영상의 진행자는 작업 티켓의 상태 전이를 law로 정하는 예와, 에이전트가 코드를 고칠 때마다 단위 테스트 수십 개가 함께 바뀌는 경험을 든다. 이처럼 어긋나면 업무 결과가 바뀌는 규칙을 law로 두면 사람이 검토할 중심을 짧은 law 진술로 옮길 수 있다. 다만 증명이 보장하는 것은 law가 말한 내용뿐이다. Law가 요구사항을 제대로 옮겼는지는 [[AI-Code-Delegation-Review#형식 검증도 명세의 적합성까지 대신하지 않는다|형식 검증과 명세]]처럼 따로 검토하고, 위의 미검증 구간(컴파일러, 파서, 백엔드)을 거치는 실제 실행은 테스트로 계속 확인한다. 테스트 프레임워크가 없으므로 그 테스트는 별도 실행 환경에서 돌린다. 언어가 실험 단계(README의 버그 경고)이므로 운영 코드 이전보다 핵심 규칙의 명세 연습에 먼저 쓴다.
+
 ## 기존 언어의 접근: 타입과 eDSL로 검토 경계를 만든다
 
 새 언어를 만드는 대신 기존 언어의 타입 시스템을 생성 코드의 검토 경계로 쓰자는 주장도 있다. Haskell Foundation 기술 리더십 위원회는 2026-11-13 공개한 기술 비전에서 AI 작업 흐름의 큰 병목이 리뷰이고, 타입 안전성, 추상화와 참조 투명성이 리뷰하는 쪽에 유리하다고 주장한다. 도메인 전용 내장 언어(eDSL)를 빠르게 설계하고 필요한 곳에 제약을 표현하면 유연성을 잃지 않고 코드 생성에 강한 가드레일을 둘 수 있다고 본다. 형식 검증이나 바이브코딩에는 더 나은 언어가 있을 수 있지만 사람이 통제를 유지하는(human in the loop) 작업에는 Haskell보다 나은 언어가 없다는 것이 위원회의 입장이다.
@@ -73,6 +89,9 @@ Exact의 UI 언어 Contract는 뷰 안의 JavaScript와 I/O, 액션 안의 반�
 - [Text.js Docs, MCP](https://github.com/anomalyco/textjs/blob/main/apps/web/src/docs/content/mcp.md) — 2026-11-16 `text mcp` 도구 목록, 입력 도구의 화면 반환과 idle 대기 조건 대조.
 - [Expo의 Exact - React 없이 웹, iOS, macOS, Linux 앱을 만드는 AI 에이전트 중심 런타임 — GeekNews](https://news.hada.io/topic?id=36991) — 학습 계기. 댓글의 DSL 설계 우려와 Slint 비교는 의견으로만 참고.
 - [Text.js - 브라우저 콘솔에서 동작하는 앱을 만드는 React 프레임워크 — GeekNews](https://news.hada.io/topic?id=37181) — 학습 계기.
+- [Bend — bendlang](https://github.com/bendlang/bend) — 2026-11-30 README의 law와 증명 구조, tactic 부재, `--verdict` 커널 범위와 한계 목록 대조.
+- [Bend 2 — bend-lang.com](https://bend-lang.com) — 2026-11-30 소개 문구와 버전 표기 대조.
+- [finally a language for vibecoders — The PrimeTime](https://www.youtube.com/watch?v=c7k3ehM3oWI) — 학습 계기. 진행자의 상태 기계 적용 예와 테스트 변경 경험만 적용 해석에 썼고, 시연 게임과 전망은 쓰지 않았다.
 - [A technical vision for the Haskell ecosystem — Haskell Discourse, Haskell Foundation 기술 리더십 위원회](https://discourse.haskell.org/t/a-technical-vision-for-the-haskell-ecosystem/15078) — 2026-11-13 게시. 리뷰 병목과 eDSL 가드레일 주장, 디버깅과 CI 목표를 2026-11-16 원문으로 대조.
 - [Haskell 생태계를 위한 기술 비전 — GeekNews](https://news.hada.io/topic?id=37132) — 학습 계기. 요약의 자금 요청 접수 방식과 의견 수렴 기간은 원문 게시글에서 확인하지 못해 쓰지 않았다.
 

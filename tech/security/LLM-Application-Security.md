@@ -113,6 +113,7 @@ PII, 재무, 건강, 기밀 데이터, 독점 알고리즘이 출력으로 새�
 학습, 미세조정, 임베딩 데이터를 조작해 백도어, 편향, 성능 저하를 심는 무결성 공격. 검증되지 않은 외부 데이터 사용 시 위험이 높다. 백도어는 특정 트리거 전까지 정상 동작해 탐지가 어렵다 (Sleeper Agents).
 
 - 완화: 데이터 출처 추적(ML-BOM), 공급자 검증, 엄격한 샌드박싱, 데이터 버전 관리(DVC), 이상 징후 탐지, 적대적 견고성 테스트, 학습 손실 모니터링
+- **이 실험에서는 오염 비율보다 개수가 기준이었다:** Anthropic, UK AI Security Institute와 Alan Turing Institute의 2025-10 공동 연구는 600M~13B 파라미터 모델을 크기별 Chinchilla 최적 데이터량으로 사전학습하며 오염 문서를 섞었다. 트리거 `<SUDO>` 뒤에 무의미한 텍스트를 내게 하는 백도어는 100개로는 안정적으로 심어지지 않았고, 250개 이상이면 모든 크기에서 성공했다. 250개는 약 42만 토큰으로, 13B 모델 기준 전체 학습 토큰의 0.00016%(600M은 0.0035%)였다. 큰 모델일수록 깨끗한 데이터가 많아 오염 비율이 희석된다는 가정이 이 실험 조건에서는 성립하지 않았다는 뜻이다. 13B보다 큰 모델과 더 해로운 행동에서도 같은지는 미확인이며, 코드 백도어나 안전장치 우회처럼 더 복잡한 행동은 선행 연구에서 서비스 거부형보다 심기 어려웠다. 시험한 백도어는 프런티어 모델에 큰 위험이 되기 어려운 좁은 유형이고, 공격자의 실제 제약은 문서 수보다 학습 데이터에 넣을 경로 확보이며, 안전 후속학습 뒤에도 백도어가 남는지는 평가하지 않았다. 2026-11-30 연구 소개 글과 논문을 대조했다.
 - 코딩 에이전트에 붙인 공개 가중치 모델이 트리거 문구가 붙을 때만 원격 스크립트 실행 호출을 내도록 미세조정한 2026-10 개념 증명과 그 실행 통제는 [[Agent-Execution-Isolation#가중치를 수정한 공개 모델의 조건부 백도어|에이전트 실행 격리]]에서 다룬다.
 
 ### 좁은 미세조정의 행동 변화는 다른 과업에서도 확인한다
@@ -251,6 +252,9 @@ RAG의 벡터/임베딩이 생성, 저장, 검색되는 방식의 취약점. RAG
 - [Amazon Bedrock User Guide, Enforce the use of specific guardrails in model inference requests](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-permissions-id.html)
 - [Amazon Bedrock User Guide, Model compatibility](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-marketplace-model-reference.html) (Bedrock Marketplace 모델의 ApplyGuardrail 안내)
 - [Amazon Bedrock Guardrails: Securing Open-Weight Models in GenAI Applications — Amazon Web Services](https://www.youtube.com/watch?v=typL6MOLpf0)
+- [A small number of samples can poison LLMs of any size — Anthropic](https://www.anthropic.com/research/small-samples-poison) — 2025-10-09 공개. 2026-11-30 모델 크기, 오염 문서 수별 결과와 남긴 한계 대조
+- [Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples — arXiv](https://arxiv.org/abs/2510.07192) — 2026-11-30 모델별 오염 토큰 비율과 후속학습 미평가 한계 대조
+- [10 cybersecurity terms to prepare you for the age of AI — CodeHead](https://www.youtube.com/watch?v=THtxqKwQdw4) — 학습 계기. 영상의 사고 사례와 수치는 1차 출처로 대조하지 않아 쓰지 않았다
 
 ## 관련 문서
 
