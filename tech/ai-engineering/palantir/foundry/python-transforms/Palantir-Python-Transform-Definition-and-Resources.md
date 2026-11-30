@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, python, transforms]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Python transform 정의, 등록과 compute 경계"]
 ---
@@ -44,7 +44,15 @@ setup.py는 root라는 transforms.pipelines entry point로 Pipeline을 export하
 
 TLLV는 module-level import와 다른 module object를 patch하지 않는 조건에서 logic staleness를 추적한다. 조건에 맞지 않으면 비활성화하며 외부 config 파일은 tllvFiles/package_data도 검토한다. **Logic version 변경으로 stale가 되는 것과 incremental semantic_version으로 과거 결과를 재계산하는 것은 별개다.**
 
-Output transaction은 job 성공 때 commit한다. Write error를 삼키거나 output을 쓰지 않으면 성공한 empty snapshot이 생길 수 있다. 예제의 잘못된 engine decorator나 미정의 변수까지 실행 보장으로 받아들이지 않는다. 실제 build는 수행하지 않았다.
+Output transaction은 job 성공 때 commit한다. Write error를 삼키거나 output을 쓰지 않으면 성공한 empty snapshot이 생길 수 있다. 예제의 import 누락이나 engine에 맞지 않는 API 호출까지 실행 보장으로 받아들이지 않는다(아래 getting-started 사례). 실제 build는 수행하지 않았다.
+
+## Getting started 예제를 옮길 때
+
+2026-12-01 수집본 기준으로 getting-started 튜토리얼은 compute engine 선택지에 pandas, Polars, Spark와 함께 DuckDB를 든다. DuckDB 예제는 첫 정제와 filter 단계까지만 있고, 평균 집계, join과 generator 단계는 Polars, pandas, PySpark 예제만 보인다. DuckDB 경로는 함수가 `ctx`를 받아 `ctx.duckdb().conn`으로 input dataset을 SQL에서 조회하고 결과 relation을 `write_table`로 쓴다. DuckDB 문서는 input을 input 이름의 unmaterialized table로 등록한다고 설명한다.
+
+pandas join 예제의 decorator는 2026-10-26 수집본에서 `@transform.spark.using`이었고 2026-12-01 수집본에서 `@transform.using`으로 바로잡혔다. 남은 결함도 있다. PySpark 평균 집계 예제는 `F.mean`을 쓰지만 `pyspark.sql.functions`를 import하지 않는다. PySpark generator 예제는 다른 PySpark 예제의 `write_dataframe` 대신 `write_table`을 호출하고, filter 조건에 DataFrame column 대신 `my_input["class"]`처럼 TransformInput을 index한다. TransformInput API reference는 `dataframe()`, `pandas()`, `filesystem()` 같은 method를 문서화하며 index 접근은 보이지 않는다. 이 예제들을 그대로 복사하지 말고 engine별 Input/Output API와 import를 대조한다.
+
+기존 로컬 Python 저장소를 Code Repositories로 옮기는 절차는 새 Python 저장소를 만든 뒤 로컬의 기존 origin을 지우고, Code Repositories 화면의 Clone 버튼에서 복사한 Git remote URL을 origin으로 등록한 다음 Code Repositories의 `master`(또는 다른 branch)를 로컬 branch에 merge하는 순서다. 이 merge가 Code Repositories에 commit하고 변경하는 데 필요한 필수 파일을 가져온다. 문서의 명령은 `git merge master`이지만 Git에서 `master`는 로컬 branch로 해석되므로, origin을 바꾼 뒤에는 `git fetch origin`으로 원격 branch를 받고 `origin/master`를 merge해야 의도한 원격 내용이 들어온다. `refusing to merge unrelated histories`가 나면 `--allow-unrelated-histories`로 merge하며, 문서는 이때 이전 GitHub remote와 연결된 Git history가 없어진다고 안내한다. Git 문서상 이 option은 공통 조상이 없는 두 history의 merge를 허용할 뿐 기존 commit을 지우는 동작이 아니다. merge commit은 두 history를 모두 부모로 가지므로 이전 GitHub commit도 push와 함께 Code Repositories로 올라간다. 올리면 안 되는 commit이 있으면 push 전에 `git log`로 확인한다. 그 뒤 새 branch에 commit하고 push해 Code Repositories에 branch가 보이고 Checks가 통과하는지 확인한다.
 
 ## 출처
 
@@ -52,6 +60,7 @@ Output transaction은 job 성공 때 commit한다. Write error를 삼키거나 o
 - [Palantir Python transforms, bring-container](https://www.palantir.com/docs/foundry/transforms-python/bring-container)
 - [Palantir Python transforms, compute-engines](https://www.palantir.com/docs/foundry/transforms-python/compute-engines)
 - [Palantir Python transforms, configure-resources](https://www.palantir.com/docs/foundry/transforms-python/configure-resources)
+- [Palantir Python transforms, duckdb](https://www.palantir.com/docs/foundry/transforms-python/duckdb)
 - [Palantir Python transforms, getting-started](https://www.palantir.com/docs/foundry/transforms-python/getting-started)
 - [Palantir Python transforms, lightweight-api](https://www.palantir.com/docs/foundry/transforms-python/lightweight-api)
 - [Palantir Python transforms, lightweight-api-evolution](https://www.palantir.com/docs/foundry/transforms-python/lightweight-api-evolution)
@@ -63,6 +72,9 @@ Output transaction은 job 성공 때 commit한다. Write error를 삼키거나 o
 - [Palantir Python transforms, transforms-pipelines](https://www.palantir.com/docs/foundry/transforms-python/transforms-pipelines)
 - [Palantir Python transforms, transforms-python-api](https://www.palantir.com/docs/foundry/transforms-python/transforms-python-api)
 - [Palantir Python transforms, transforms-python-api-classes](https://www.palantir.com/docs/foundry/transforms-python/transforms-python-api-classes)
+- [Palantir transforms Python library, TransformInput](https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-transforminput)
+- [Git, git-merge](https://git-scm.com/docs/git-merge)
+- [Git, gitrevisions](https://git-scm.com/docs/gitrevisions)
 
 ## 관련 문서
 
@@ -70,3 +82,4 @@ Output transaction은 job 성공 때 commit한다. Write error를 삼키거나 o
 - [[Palantir-Code-Transforms]]
 - [[Palantir-Python-Spark-Incremental-Batches]]
 - [[Palantir-Python-Incremental-Media-Contracts]]
+- [[GitHub-Repository-Operations]]
