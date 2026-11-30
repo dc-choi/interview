@@ -48,9 +48,19 @@ Build 단계의 `CondaEnvironmentSetupError`는 driver log를 먼저 보고, 코
 
 ## Lockfile, pin과 갱신
 
-Package UI는 backing artifact repository와 권한을 함께 연결하므로 권장 경로다. Task Runner는 현재 run environment를 변경하며 test-only dependency는 지원하지 않는다. 특정 version pin 뒤에는 Checks와 Code Assist 재시작이 필요할 수 있다. Uninstall은 의존하는 package도 제거할 수 있다.
+Package UI는 backing artifact repository와 권한을 함께 연결하므로 권장 경로다. Task Runner는 현재 run environment를 변경하며 test-only dependency는 지원하지 않는다. 특정 version pin 뒤에는 Checks와 Code Assist 재시작이 필요할 수 있다. Uninstall은 의존하는 package도 함께 제거한다.
 
-Lockfile은 Checks의 resolved environment다. meta.yaml 변경, template upgrade, recalled package, lockfile 삭제/수정 때 재해석한다. Unit-test 문서의7일 cache 설명과 lockfile 재해석 조건을 구분한다. 변경 전후 lockfile로 실제 version 변화와 upstream 변화를 비교한다. 충돌 시 양쪽 lockfile을 무조건 합치는 안내를 모든 lock 형식의 일반 해법으로 취급하지 않는다.
+2026-12-01 use-python-libraries 문서 기준으로 Task Runner는 template version이 일정 이상인 repository에서만 쓸 수 있다. 숨김 파일 `templateConfig.json`의 `parentTemplateId`가 `transforms`이면 `parentTemplateVersion` 8.220.0 이상과 Python child template 1.484.0 이상, `python-library`이면 `parentTemplateVersion` 1.497.0 이상이어야 하며, 낮으면 repository upgrade로 켠다. 켜져 있으면 Libraries 탭에서 package를 더할 때 새 Code Assist workspace를 띄우지 않고 현재 환경 위에 설치하며 성공하면 lockfile을 갱신한다. 하단 Task Runner 탭에서 명령을 직접 줄 수도 있다.
+
+- `install --packageSpecs=pandas`: package 설치.
+- `uninstall --packageSpecs=<package>`: Conda package를 run 환경에서 제거하며 그 package에 의존하는 package도 함께 지운다. `transforms`는 Python child template, `python-library`는 `parentTemplateVersion`이 1.525.0 이상이어야 한다.
+- `whoneeds --packageSpec=<package>`: 현재 run 환경에서 그 package를 필요로 하는 package 트리를 보여 준다. 같은 기준으로 1.522.0 이상이 필요하다. 문서의 Usage 표기상 install과 uninstall의 `--packageSpecs`와 달리 `--packageSpec`(단수)이며 실행해 확인하지는 않았다.
+- `formatCode`: Black으로 repository 파일을 formatting하고 설정은 `pyproject.toml`에서 읽는다.
+- `tasks`: 실행할 수 있는 task 목록.
+
+Library 추가와 제거도 일반 코드 변경처럼 commit하고 보호 branch로 merge하며, PR에는 `meta.yaml` 변경으로 보인다. 작업 중 다른 갱신이 들어와 `.lock` 파일에 merge conflict가 나면 문서는 양쪽 변경을 모두 받아들이고 PR을 진행하라고 안내한다. 공유 channel(root가 아닌 Python transforms 하위 프로젝트의 숨김 파일 `build.gradle` 끝에 `transformsPython { sharedChannels "libs" }`를 더한다)로 library를 쓰는 방식은 deprecated라 환경에 따라 없을 수 있다.
+
+Lockfile은 Checks의 resolved environment다. meta.yaml 변경, template upgrade, recalled package, lockfile 삭제/수정 때 재해석한다. 재해석해 lockfile을 새로 쓰면 첫 commit hash가 `SUPERSEDED`로 표시되고 lockfile을 다시 쓰는 다른 commit hash가 뒤따르며, 이때 Checks가 더 오래 걸릴 수 있다. Unit-test 문서의 7일 cache 설명과 lockfile 재해석 조건을 구분한다. 변경 전후 lockfile로 실제 version 변화와 upstream 변화를 비교한다. 충돌 시 양쪽 lockfile을 무조건 합치는 안내를 모든 lock 형식의 일반 해법으로 취급하지 않는다.
 
 문서는 resolution을 줄이기 위한 주요 package pin과 dependency conflict를 줄이기 위한 unpin을 모두 권한다. 필요한 호환 범위만 제한하고 security/compatibility update가 막히는지 검토한다. Python build/run version은 같게 맞춘다. 일반 Conda/pip 범위 문법과 Foundry Python version pin 제약은 다르므로 원문 일부의 >= 미지원 표현을 모든 package에 일반화하지 않는다.
 
@@ -62,7 +72,17 @@ Lockfile은 Checks의 resolved environment다. meta.yaml 변경, template upgrad
 
 공유 library는 Conda package로 publish한다. Repository 이름에서 유도한 package 이름은 lowercase ASCII/숫자/hyphen이고 import package name과 다를 수 있다. 기본은 SLS-compatible tag의 Checks 성공 후 publish하며 consumer는 새 version으로 자동 upgrade하지 않는다. Consumer에게 Viewer와 artifact reference가 필요하다.
 
-pip dependency는 Conda 환경 위에 설치하며 Python transform repo에서 지원하지만 library repo의 pip section에는 미지원이다. Secret/user token은 package artifact나 문서에 저장하지 않는다. Local clone token의7일 갱신과 package cache7일은 별도 수명주기다. 실제 dependency install은 실행하지 않았다.
+2026-12-01 share-python-libraries 문서 기준 세부는 다음과 같다.
+
+- Library publish는 Python transforms repository version 1.23.1 이상에서 지원한다.
+- 이름은 숨김 파일 `gradle.properties`의 `condaPackageName`으로 바꾼다. 영문 소문자, 숫자와 hyphen만 쓸 수 있고, 영숫자도 hyphen도 아닌 문자가 이어진 구간은 hyphen 하나로 바뀐다. 문서 예시상 대문자는 소문자가 되며, `my_library repo`는 `my-library-repo`, `Foobar _baz$$$`는 `foobar-baz-`로 publish된다.
+- `__init__.py`가 있는 폴더마다 package로 publish된다.
+- Tag를 단 commit만 publish하는 기본 동작은 `build.gradle`에서 바꾼다.
+- 어느 repository가 library를 쓰는지는 Artifact Repositories의 Search 탭에서 library를 찾고, version의 Downloads 열을 펼친 Consumers 절에서 본다.
+
+Foundry에서 publish한 library를 Foundry 밖에서 받을 때는 user token을 Bearer header로 붙여 `https://<stack>/artifacts/api/repositories/<repository rid>/contents/release/conda/<platform>/repodata.json`으로 package 목록을 받고, 같은 경로의 `<name>-<version>-<build-string>.tar.bz2`를 받는다. Platform은 `noarch`나 `linux-64` 같은 값이고 repository rid는 Code Repository URL의 `ri.stemma.main.repository.` 식별자다. 이 token은 사용자를 사칭하는 데 쓰일 수 있어 공유하지 않는다.
+
+pip dependency는 Conda 환경 위에 설치하며 Python transform repo에서 지원하지만 library repo의 pip section에는 미지원이다. Secret/user token은 package artifact나 문서에 저장하지 않는다. Local clone token의 7일 갱신과 package cache 7일은 별도 수명주기다. 실제 dependency install은 실행하지 않았다.
 
 ## 출처
 
