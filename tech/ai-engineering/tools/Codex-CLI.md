@@ -1,7 +1,7 @@
 ---
 tags: [ai, codex, cli, skills, agents-md, mcp, product-form]
 status: done
-verified_at: 2026-10-28
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Codex CLI", "코덱스 CLI", "Codex 슬래시 명령", "AGENTS.md", "Codex 제품 형태의 변화"]
 ---
@@ -56,7 +56,7 @@ Claude Code의 CLAUDE.md에 대응하며, 성격은 강제가 아닌 **권장(ad
 ## 고급 기능
 
 - **셸, 에디터**: `!명령`(셸 직접 실행), Ctrl+G(외부 에디터로 프롬프트 작성), Ctrl+L(화면 클리어, 대화 보존), Ctrl+C(현재 작업 중단)
-- **비대화형 모드**: `codex exec`로 스크립트 자동화 — CI, 파이프라인에서 무인 실행
+- **비대화형 모드**: `codex exec`로 스크립트 자동화 — CI, 파이프라인에서 무인 실행. rust-v0.169.0(2026-11-13 릴리스 노트, 버그 수정 분류)부터 `codex exec`는 신뢰하지 않은 디렉터리에서 `--sandbox workspace-write`를 줘도 프로젝트 설정과 MCP 서버를 끈 채 돈다. 프로젝트 신뢰는 `codex exec`나 `codex review`에 `--trust`를 줘 명시적으로 저장한다. 샌드박스 쓰기 권한과 프로젝트 신뢰는 별개 설정이므로, CI에서 프로젝트 설정이나 MCP가 빠지면 신뢰 상태를 먼저 보고, `--trust`는 신뢰할 저장소인지 판단한 뒤에만 붙인다(운영 제안). 같은 릴리스는 공유 app server가 보고하지 않은 MCP 서버를 터미널이 계속 기다리던 문제도 고쳤다. 신뢰를 저장하는 위치와 이전 버전의 동작은 릴리스 노트에 없다
 - **MCP**: 외부 도구와 컨텍스트를 연결하는 계층. 외부 리소스를 소비하는 것과 Codex 자신을 다른 MCP 클라이언트의 도구로 노출하는 것 양방향. 상세는 [[MCP]]
 - **클라우드 환경의 사설망 연결**: Codex cloud task를 Tailscale로 사설 서비스에 연결할 때의 키 설정과 노출 범위는 [[VPN-and-Private-Network#클라우드 코딩 에이전트를 tailnet에 붙일 때|VPN과 사설 네트워크]]에서 다룬다.
 
@@ -169,6 +169,7 @@ Claude Code의 CLAUDE.md에 대응하며, 성격은 강제가 아닌 **권장(ad
 - [Codex Speed — OpenAI](https://learn.chatgpt.com/docs/agent-configuration/speed) — 2026-11-21 GPT-6.2와 GPT-6 Astra의 속도 배수, Pricing의 차감 배수와 [GPT-6.2 출시 안내](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol)의 플랜별 Ultrafast 대상 대조
 - [Remote connections — OpenAI](https://learn.chatgpt.com/docs/remote-connections) — 2026-10-12 휴대폰 연결 설정, 호스트가 제공하는 실행 환경과 연결이 끊기는 조건을 대조했다. 2026-11-21 CLI와 IDE 확장에서 설정할 수 없다는 문구를 다시 확인
 - [Developer commands — OpenAI](https://learn.chatgpt.com/docs/developer-commands) — 2026-11-21 `codex remote-control`의 start, stop, pair 설명 대조. 도입 버전은 [openai/codex 릴리스](https://github.com/openai/codex/releases)의 rust-v0.130.0, 0.143.0, 0.171.0 항목으로 확인
+- [rust-v0.169.0 — GitHub Releases, openai/codex](https://github.com/openai/codex/releases/tag/rust-v0.169.0) — 2026-11-13, 비신뢰 디렉터리의 `codex exec`, `--trust`와 MCP 대기 수정을 2026-12-01 대조
 - [Codex 환경 변수와 스탠드얼론 설치 스크립트 — OpenAI](https://learn.chatgpt.com/docs/config-file/environment-variables.md)
 - [스킬 빌드하기 — OpenAI](https://learn.chatgpt.com/ko-KR/docs/build-skills)
 - [OpenAI Skills — 추천 스킬 목록 변경](https://github.com/openai/skills/commit/fdf90d652aea00d3fa57803a348744b1d7670fcb)

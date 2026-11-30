@@ -12,11 +12,11 @@ aliases: ["팔란티어 Python 증분 처리 계약"]
 
 ## 처음 실행과 이력 무효화
 
-`require_incremental=True`이면 비증분 실행을 거부한다. 다만 모든 출력에 committed transaction이 없는 최초 실행은 예외다. `semantic_version` 기본값은 1이며 기존 결과를 무효화하는 로직 변경 때 값을 바꾸면 다음 실행이 비증분으로 재계산된다.
+`require_incremental=True`이면 비증분 실행을 거부한다. 다만 모든 출력에 committed transaction이 없는 최초 실행은 예외다. incremental-reference 문서는 예외를 출력 하나가 한 번도 build되지 않은 경우와 semantic version이 바뀐 경우로 적어, 두 공식 문서의 표현이 다르다(2026-12-01 확인). `semantic_version` 기본값은 1이며 기존 결과를 무효화하는 로직 변경 때 값을 바꾸면 다음 실행이 비증분으로 재계산된다.
 
 `snapshot_inputs`는 참조 테이블처럼 새 snapshot이 기존 출력의 의미를 무효화하지 않는 입력을 지정한다. 나머지 입력이 추가 데이터만 가지면 증분을 유지할 수 있다. 지정 입력은 현재 전체 view로 읽힌다. 기존 출력과 새 참조 데이터의 결합이 어떤 업무 의미인지 확인한 뒤 선택한다. 과거 결과도 새 참조값으로 고쳐야 한다면 이 설정으로 재계산을 피해서는 안 된다.
 
-`allow_retention`은 Foundry retention 삭제로 증분이 깨지는 것을 허용 범위에서 제외한다. 일반 사용자 삭제에 대한 `allow_user_deletes`는 `v2_semantics=True`를 요구하고 lightweight에서는 지원하지 않는다. 삭제를 허용하는 설정과 그 삭제를 업무 결과에 실제 반영하는 알고리즘은 구별한다.
+`allow_retention`은 Foundry retention 삭제로 증분이 깨지는 것을 허용 범위에서 제외한다. 일반 사용자 삭제에 대한 `allow_user_deletes`는 Spark transform에서 `v2_semantics=True`를 요구한다. Lightweight transform은 `v2_semantics` 없이 쓸 수 있으며, incremental-reference(Incremental usage guide) 문서는 Python transforms `3.355.0` 이상을 요구한다(2026-12-01 확인, 이전 개정은 lightweight 미지원으로 적었다). 삭제를 허용하는 설정과 그 삭제를 업무 결과에 실제 반영하는 알고리즘은 구별한다.
 
 ## 읽기 모드와 출력 모드는 독립이다
 
@@ -39,7 +39,7 @@ aliases: ["팔란티어 Python 증분 처리 계약"]
 
 ## v2 semantics와 batch 경계
 
-v2 semantics의 기본값은 False이나 공식 reference는 True 설정을 권장한다. non-Catalog 증분 입출력과 media sets는 v2 semantics에서만 지원한다. `Input(transaction_limit=...)`으로 한 job이 읽을 입력 transaction 수를 제한하는 기능도 v2 semantics를 요구한다.
+v2 semantics의 기본값은 False이나 공식 reference는 True 설정을 권장한다. non-Catalog 증분 입출력과 media sets는 v2 semantics에서만 지원한다. `Input(transaction_limit=...)`으로 한 job이 읽을 입력 transaction 수를 제한하는 기능은 Spark transform에서 v2 semantics를 요구하고, lightweight transform에서는 요구하지 않는다(2026-12-01 incremental API reference 기준).
 
 입력 객체의 start/end transaction RID와 batch incremental configuration은 이번 실행의 처리 범위를 표현한다. 이를 현재 dataset 전체와 같은 것으로 취급하면 밀린 transaction을 아직 처리하지 않았는데 최신 상태를 따라잡았다고 오인할 수 있다. 마지막 문장은 범위 제한에서 도출한 운영 점검이다.
 
@@ -67,6 +67,7 @@ v2 semantics의 기본값은 False이나 공식 reference는 True 설정을 권�
 ## 출처
 
 - [Palantir, incremental](https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incremental)
+- [Palantir, incremental-reference](https://www.palantir.com/docs/foundry/transforms-python/incremental-reference)
 - [Palantir, incrementallightweightinput](https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incrementallightweightinput)
 - [Palantir, incrementallightweightoutput](https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incrementallightweightoutput)
 - [Palantir, incrementaltabletransforminput](https://www.palantir.com/docs/foundry/api-reference/transforms-python-library/api-incrementaltabletransforminput)

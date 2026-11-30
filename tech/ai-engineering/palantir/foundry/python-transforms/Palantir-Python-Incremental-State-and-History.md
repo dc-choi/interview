@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, python, transforms]
 status: done
-verified_at: 2026-11-30
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Python 증분 상태, 삭제와 역사 보존"]
 ---
@@ -31,11 +31,11 @@ Append-only는 transaction 이름보다 file 변화가 중요하다. UPDATE라�
 
 require_incremental=True도 첫 output build와 semantic_version 변경에는 snapshot을 허용한다. Semantic version은 달라지면 다음 실행을 snapshot으로 만들며 단순 code 변경이나 output column 추가가 과거 row를 자동 보강하지 않는다. 새 input 추가/제거 자체는 증분성을 유지할 수 있어 semantics가 바뀌면 명시적으로 version을 바꾼다. 최소 한 input이 필요하다.
 
-Multi-output의 기존 output 마지막 transaction은 같은 transform에서 생성되어야 한다. 새 output의 미구축 history는 이 검사에서 제외한다. Dataset 새 branch는 원 branch previous를 이어갈 수 있지만 media set fallback 조건은 다르다. HEAD가 이전 처리 range를 벗어나거나 뒤로 이동하면 Catalog transaction consistency error가 생기며 새 snapshot으로 provenance를 재정렬할 수 있다.
+Multi-output의 기존 output 마지막 transaction은 같은 transform에서 생성되어야 한다. 새 output의 미구축 history는 이 검사에서 제외한다. Dataset 새 branch는 원 branch previous를 이어갈 수 있지만 media set fallback 조건은 다르다. HEAD가 이전 처리 range를 벗어나거나 뒤로 이동하면 Catalog transaction consistency error가 생기며 새 snapshot으로 provenance를 재정렬할 수 있다. 예를 들어 처리한 범위가 (1)부터 (3)인데 HEAD가 (7)로 옮겨져 현재 view가 (1), (2), (6), (7)이면 마지막 처리 transaction (3)이 HEAD의 upstream에 없어 `Catalog:TransactionsNotInView`가 난다.
 
 ## 삭제 허용은 삭제 전파가 아니다
 
-allow_retention은 retention-origin removed files만 증분 검사에서 무시한다. allow_user_deletes는 그 외 user delete를 무시하고 v2_semantics=True가 필요하며 lightweight에는 미지원이다. 양쪽 삭제를 허용하려면 둘 다 켠다. 어느 옵션도 과거 output 삭제나 invalidated aggregate의 자동 복구를 보장하지 않는다.
+allow_retention은 retention-origin removed files만 증분 검사에서 무시한다. allow_user_deletes는 그 외 user delete를 무시한다. Spark transform은 v2_semantics=True가 필요하다. Lightweight는 v2_semantics 없이 쓸 수 있지만 Python transforms `3.355.0` 이상이 필요하다(2026-12-01 incremental-reference 기준, 이전 개정은 lightweight 미지원으로 적었다). 양쪽 삭제를 허용하려면 둘 다 켠다. 어느 옵션도 과거 output 삭제나 invalidated aggregate의 자동 복구를 보장하지 않는다.
 
 strict_append는 실제 증분 때 APPEND transaction으로 기존 file overwrite를 fail시킨다. Parquet metadata/SUCCESS 같은 보조 file도 충돌하면 안 된다. Snapshot fallback에서는 overwrite가 가능하므로 require_incremental 예외까지 고려한다. V2는 non-Catalog resource 증분에 필요하며 이전/신규 semantics 전환의 snapshot 여부를 별도 점검한다.
 
