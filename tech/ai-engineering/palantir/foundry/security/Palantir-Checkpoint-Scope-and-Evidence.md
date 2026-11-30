@@ -1,7 +1,7 @@
 ---
 tags: [palantir, checkpoints, governance, audit]
 status: done
-verified_at: 2026-11-24
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Checkpoint scope와 justification 기록"]
 ---
@@ -38,6 +38,17 @@ Acknowledgment checkbox, free text(regex validation), dropdown(단일/복수, �
 
 Response/Dropdown은 사용자 본인이 지난 한 달 같은 configuration에 제출한 최근 5개 free-text 이유를 자동 채울 수 있다. 과거 이유를 골랐다는 사실은 현재 목적도 같다는 보장이 아니다. Frequency 설정은 Login 유형에만 제공되며 나머지는 조건을 만족하는 매 interaction이 기본이다.
 
+## 도입 전 미리 보기와 직접 trigger
+
+민감 동작에 정당화를 요구하는 Getting started 절차는 네 단계다.
+
+1. 정당화를 받을 동작을 정하고 그 동작에 대응하는 checkpoint type이 있는지 확인한다.
+2. Configuration 가이드에 따라 prompt의 parameter와 condition을 정한다.
+3. Checkpoints 애플리케이션의 Configuration 탭에서 만든 configuration을 찾아 Preview로 사용자가 볼 prompt 화면을 확인하고 고친다.
+4. Configuration에 맞는 민감 동작을 직접 시도해 checkpoint를 띄우고 정당화를 제출한 뒤, record review에서 자기 응답의 사본을 찾는다.
+
+Preview는 prompt 화면만 보여 준다. 의도한 동작에서 matcher가 실제로 걸리는지와 record가 남는지는 4단계의 직접 trigger로 확인한다. 이 구분은 절차의 3, 4단계를 나눈 데서 따른 해석이다.
+
 ## Record는 당시 화면과 접근 범위를 보존한다
 
 Record의 checkpoint language는 configuration 수정/삭제 뒤에도 당시 문구를 유지한다. Action type, 당시 Ontology version과 checkpoint/configuration RID로 활동을 연결한다. Space filter는 record 생성 당시 resource 위치를 따른다.
@@ -58,9 +69,11 @@ Packaged configuration은 설치 위치의 Space scope와 installation input/포
 - [Palantir, Configure checkpoints](https://www.palantir.com/docs/foundry/checkpoints/configure-checkpoints)
 - [Palantir, Review checkpoint records](https://www.palantir.com/docs/foundry/checkpoints/review-checkpoint-records)
 - [Palantir, Checkpoints in Marketplace](https://www.palantir.com/docs/foundry/checkpoints/checkpoints-marketplace)
+- [Palantir, Requesting justification for sensitive actions](https://www.palantir.com/docs/foundry/security/requesting-justification-for-sensitive-actions)
 
 ## 관련 문서
 
 - [[Palantir-Approval-Request-Lifecycle|승인과 justification]]
 - [[Palantir-Cipher-Channels-and-Licenses|Cipher와 checkpoint bypass]]
 - [[Palantir-Automate-Identity-and-History|무인 실행 identity]]
+- [[Palantir-Security-Privacy-Downloads-and-Justification|Foundry 데이터 최소화, 다운로드와 정당화]]

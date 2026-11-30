@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, security, governance]
 status: done
-verified_at: 2026-11-29
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Foundry Project, role과 조직 경계"]
 ---
@@ -35,6 +35,20 @@ Derived output을 읽는 사용자는 source Project role 없이도 destination 
 Object type/link/action 정의의 metadata edit permission과 object data 접근은 별도다. Object type에 role을 주는 것만으로 backing datasource의 데이터까지 읽게 되지는 않는다. 앱을 볼 수 있어도 object/link/action 또는 backing data가 없어 기능이 비어 보일 수 있다.
 
 Datasource/transform/Ontology/app Project를 분리하면 개발자, data maintainer와 consumer의 역할을 구분할 수 있다. 이 구조 자체를 read-time policy의 downstream 전파나 완전한 data-loss prevention으로 취급하지 않는다.
+
+### 업무 앱 예시의 group 배치
+
+Getting started의 업무 앱 예시는 앱 편집자와 Ontology data 편집자를 나누려고 앱 전용 Project를 따로 만들고, 역할마다 두 Project의 group을 조합한다.
+
+| 역할 | Ontology Project | 앱 Project |
+| --- | --- | --- |
+| 운영 사용자 | Viewer(객체 data 조회) | Viewer(앱 사용) |
+| 앱 개발자 | Viewer | Editor(앱 편집) |
+| Pipeline 개발자 | Editor(backing dataset 편집) | Viewer(변경의 downstream 확인) |
+
+편집 결과를 담는 writeback dataset을 만든다면 backing dataset과 같은 Ontology Project에 두기를 권장한다. 객체의 권한을 한 Project에서 일정하게 유지하기 위해서다. 이 dataset이 편집에 필수인 것은 OSv1이고 OSv2에서는 materialization이 선택이다([[Palantir-Object-Schema-Changes|객체 schema 변경]]). 객체 편집의 권장 경로는 Action이며 API로도 호출할 수 있다.
+
+Backing dataset의 권한은 dataset 전체에 걸린다. 사용자 속성(예: 위치 국가)과 행의 값이 맞는 행만 보여 주고 전역 접근 group에는 전체를 보여 주는 식의 행 단위 제한이 필요하면, object type을 Restricted View로 뒷받침하거나 Ontology Manager의 object type Security 탭에서 object security policy를 설정한다. Restricted View를 backing으로 연결하면 object type이 그 정책을 상속한다. 연결 뒤 정책을 바꿨을 때의 반영은 OSv2가 자동이고 OSv1은 datasource 등록을 Update해야 한다. 세부 제약은 [[Palantir-Object-Restricted-View-and-MDO|Restricted View와 MDO]]를, membership 조건에 `NOT`을 쓰지 않는 이유는 [[Palantir-Security-Control-Propagation|Foundry 접근 제어의 전파와 읽기 경계]]를 따른다.
 
 ## 협업과 조합 제한
 
