@@ -12,6 +12,7 @@ aliases: ["컨텍스트", "Context Engineering Hub", "컨텍스트 허브"]
 ## 목차
 - [[Palantir-Foundry|Palantir 운영 온톨로지]] — 데이터, 로직, 행동과 보안의 결합, 개인 지식 온톨로지와 적용 경계
 - [x] [[LLMs-Txt|llms.txt 웹 문서 안내]] — v2 형식, 경로와 발견, 생성 도구, 검색 노출과 운영 검증
+- [x] [[GitHub-Repository-Context-Tools|GitHub 저장소를 LLM 컨텍스트로 여는 도구]] — Gitingest 전체 텍스트화, GitMCP 문서 조회 MCP, GitDiagram 구조도, github.dev, 비공개 코드의 토큰 경계
 - [x] [[Strands-Conversation-State|Strands 대화와 세션 상태]] — 메시지 축약, 영속 저장과 동시 쓰기 제어의 구분
 - [x] [[Long-Context-Evaluation|긴 문맥 평가]] — 길이와 위치 민감도, RULER의 한계, RAG와 전체 투입 비교
 - [x] [[Agent-Memory-Retain-Recall-Reflect|에이전트 기억의 저장, 검색과 추론]] — 사실과 믿음의 분리, 검색과 종합 평가, 기억 공유와 실행 권한, 기억의 층과 세션 밖 정리

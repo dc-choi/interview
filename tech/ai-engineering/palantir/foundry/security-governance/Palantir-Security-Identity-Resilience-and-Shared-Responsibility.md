@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, security, governance]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Foundry identity, 복구와 공동 책임"]
 ---
@@ -14,7 +14,13 @@ Fully managed Foundry와 self-hosted 설치는 보안 책임이 다르다. 관�
 
 고객은 IdP/SSO 계정 lifecycle과 강한 MFA를 관리한다. Named account, 적절한 session lifetime, device posture와 조건부 재인증을 결합하고 IP 위치 하나만으로 신뢰하지 않는다. Service account에는 책임자, 최소 권한, credential 저장/회전과 사용 감시가 필요하다.
 
-Central Auth는 Palantir가 관리하는 Entra ID 기반 대안이다. Provision/deprovision을 맡더라도 group/marking 등 플랫폼 권한은 고객이 관리한다. 장기 미사용 계정은 30일 이후 비활성화될 수 있다고 설명한다.
+공식 가이드는 MFA를 Palantir 제품의 필수 조건으로 두고, IdP에서 자체 MFA를 쓸 때 강한 방식을 요구하라고 권한다. 대략의 선호 순서는 FIDO2 호환 USB 보안 키나 CAC 스마트카드 같은 연결형 하드웨어 토큰, OTP 생성기 같은 비연결형 하드웨어 토큰, 모바일 인증 앱 같은 소프트웨어 토큰(push 알림보다 OTP 생성 방식이 낫다), 지문과 얼굴 인식 같은 생체 인증이다. SMS OTP, 이메일 OTP, 링크 클릭식 2단계 인증과 보안 질문은 강한 방식으로 보지 않는다. IdP에 필수 MFA가 없으면 제품 자체의 MFA 기능을 쓸 수 있다.
+
+Foundry는 IdP 재인증을 강제하려고 최대 session 수명을 비교적 짧게 둔다. 탈취한 session token은 수명 동안 악용될 수 있으므로 IdP가 발급하는 token 수명도 지나치게 길게 두지 않는다. Zero Trust 원칙으로는 software 기반 machine certificate, 단일 요소 인증과 네트워크 위치 같은 약한 신호로 기기와 사용자를 믿지 않고, 필수 통제에서 예외를 두지 않으며, 민감한 resource 접근에는 최근의 강한 MFA를 요구하고, 접근 조건으로 기기 보안 또는 상태 증명을 요구하며, 비정상 로그인과 활동에는 재인증을 요구한다. 구체적인 조건부 접근 기능은 사용하는 IdP 문서에서 확인한다.
+
+Service account는 넓은 권한을 갖는 경우가 많고 일반 계정보다 허술하게 관리되기 쉬워 공격 대상이 된다. 여러 사람이 공유하거나, MFA가 없거나, 퇴사자가 생겨도 credential을 바꾸지 않거나, script와 앱에 credential을 하드코딩하는 경우가 흔한 함정이다. 계정마다 문서와 이름 있는 책임자를 두고 주기적으로 적정성을 검토하며, IdP에서 지정 IP에서만 인증하게 하고, 가능하면 MFA를 요구한다. Credential은 PAM(privileged access management) 솔루션에 두고 꺼낼 때 여러 사람의 승인을 요구하며, 팀 변경과 퇴사에 맞춰 회전하고 로그인과 행동을 감시한다. Audit log는 고객이 직접 수집하고 감시하라고 권한다.
+
+Central Auth는 Palantir 정보보안팀이 관리하는 Microsoft Entra ID 기반 IdP로, 자체 IdP가 없거나 아직 Foundry와 연동하지 못한 고객을 위한 대안이다. 설치에는 SAML Multipass realm으로 붙을 수 있다. Provision/deprovision을 Palantir가 맡더라도 group/marking 등 플랫폼 권한은 고객이 관리한다. 계정에는 강한 비밀번호와 강한 MFA가 필요하고, 의심스러운 로그인이나 행동에는 재인증을 요구할 수 있으며, 30일 넘게 쓰지 않은 계정은 통지 없이 비활성화될 수 있다고 설명한다. 이용 가능 여부는 Palantir 담당자를 통해 확인한다.
 
 Emulation mode(Beta)는 기존 group/marking의 subset으로 session을 제한해 시험한다. Organization과 user attribute는 바꾸지 않으므로 임의의 다른 사용자를 완전히 impersonate하는 기능이 아니다. 빈 group 선택도 가능하며 inherited group/marking이 남을 수 있다.
 
