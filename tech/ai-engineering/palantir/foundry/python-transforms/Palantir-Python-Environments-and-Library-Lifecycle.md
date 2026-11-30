@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, python, transforms]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Python 환경 해석과 라이브러리 수명주기"]
 ---
@@ -25,6 +25,27 @@ Missing package/channel/virtual package, direct version conflict, transitive con
 
 GraphFrames/Spark NLP처럼 Python wrapper와 JVM JAR가 모두 필요한 library는 호환 Scala/Spark/library version 및 test-time sparkJars도 필요할 수 있다. 원문의 Scala2.12 예제를 Spark4/Scala2.13 환경에 그대로 적용하지 않는다.
 
+### 실패 메시지로 충돌 위치 좁히기
+
+2026-11-30 environment-troubleshooting 문서 기준이다. Checks 탭 log의 Mamba 메시지는 의존성 트리 형태로 충돌 경로를 보여 준다.
+
+- 첫 문장은 보통 `The following packages are incompatible`(version 충돌 쪽)이나 `The following package could not be installed`(설치 자체의 문제 쪽)다. 큰 갈래일 뿐이며 문서의 오타 예시도 `incompatible` 아래에 `does not exist`가 나오므로, 실제 원인은 그 아래 줄의 문구로 정한다.
+- `can be installed`는 그 version을 설치한다고 가정했다는 뜻이고, 그 아래 충돌은 모두 이 가정 위에서 나온다. `conflicts with any installable versions previously reported`는 앞에서 이미 다른 version을 가정해 이 version을 만족할 수 없다는 뜻이라 같은 package를 직접 또는 transitive로 두 version 요청하지 않았는지 본다.
+- `no viable options`는 설치 가능한 version이 있지만 다른 제약 때문에 하나도 고를 수 없다는 뜻이다. 문서 예시로 `numpy 1.22.0`은 Python 3.8 이상만 받으므로 `python 3.7.*`와 함께 요청하면 실패하고, 둘 중 한쪽 제약을 풀면 풀린다. `python_abi`는 직접 지정하지 않고 `python` version으로 맞춘다.
+- `does not exist (perhaps a typo or a missing channel)`은 오타나 설정한 channel에 package가 없는 경우다. `is missing on the system`은 `__cuda` 같은 virtual package, 즉 실행 환경의 시스템 기능이 없다는 뜻이다.
+- 직접 요청하지 않은 package가 충돌의 원인일 수 있다. 문서 예시에서 `huggingface-adapter`는 `palantir_models`를 거쳐 `pyspark-src` 범위를 요구하고, `transforms`는 다른 `pyspark-src` version을 직접 요구해 충돌한다.
+
+원인을 좁히는 절차는 다음과 같다.
+
+1. 실패하는 최소 예를 만든다. Package를 빼서 해석이 성공할 때까지 줄인 뒤 다시 더해 막는 package를 찾는다. 여러 branch나 repository에서 제약을 절반씩 지우는 이분 탐색이 빠르다.
+2. Pin을 다 풀어도 실패하면 package가 enrollment에 없거나, 정의상 서로 맞지 않거나, meta.yaml의 Python version과 맞지 않는 경우일 수 있다. 성공한 Checks와 실패한 Checks의 lockfile(`transforms-python/conda-versions.run.linux-64.lock`, 숨김 파일 표시 필요)을 비교해 바뀐 library를 다른 version(예: 성공한 실행의 version)으로 pin한다.
+3. 요청 package를 바꾸지 않았는데 실패하면 외부 channel의 상류 변화나 upgrade PR의 재해석을 의심한다. Upgrade PR을 적용한 commit을 되돌려 Checks가 통과하는지 확인한다.
+4. 더 깊은 transitive 경로가 필요하면 실패한 task(예: `condaPackRun`)에 `additionalArguments "-vvv"`를 `transforms-python/build.gradle`에서 준다. Checks가 느려진다.
+
+Build 단계의 `CondaEnvironmentSetupError`는 driver log를 먼저 보고, 코드나 meta.yaml을 바꿨다면 되돌려 보고, 바꾸지 않았다면 성공 build와 실패 build의 Infra details에 있는 `SparkModuleVersion`을 비교하고, 다르면 Palantir 담당자에게 그 version으로 되돌리는 일을 문의한다. `RuntimeError: Multi-download failed`는 artifacts channel 접근 권한이 없거나 artifact가 enrollment에 없는 경우이며, repository를 template으로 만들려는 경우에는 Conda channel 목록에서 경고가 붙은 channel을 지운 뒤 Checks와 build를 다시 돌린다. `EntryPointError`는 meta.yaml이나 setup.py에 build에 필요한 항목이 빠진 경우라 Dataset Preview가 돼도 build는 실패하며, 새 Python repository의 두 파일과 비교한다.
+
+같은 문서의 Python version 안내(3.9에서 3.11 사용 가능, 3.8은 2025년 1월 뒤 미지원)는 아래 version 문서보다 오래된 내용이므로 지원 범위 판단에 쓰지 않는다.
+
 ## Lockfile, pin과 갱신
 
 Package UI는 backing artifact repository와 권한을 함께 연결하므로 권장 경로다. Task Runner는 현재 run environment를 변경하며 test-only dependency는 지원하지 않는다. 특정 version pin 뒤에는 Checks와 Code Assist 재시작이 필요할 수 있다. Uninstall은 의존하는 package도 제거할 수 있다.
@@ -33,9 +54,9 @@ Lockfile은 Checks의 resolved environment다. meta.yaml 변경, template upgrad
 
 문서는 resolution을 줄이기 위한 주요 package pin과 dependency conflict를 줄이기 위한 unpin을 모두 권한다. 필요한 호환 범위만 제한하고 security/compatibility update가 막히는지 검토한다. Python build/run version은 같게 맞춘다. 일반 Conda/pip 범위 문법과 Foundry Python version pin 제약은 다르므로 원문 일부의 >= 미지원 표현을 모든 package에 일반화하지 않는다.
 
-## 2026-10-16 기준 version 문서
+## 2026-11-30 기준 version 문서
 
-전용 Python-version 표는3.9를2026-01-31부터 미지원,3.10을2026-10-31부터 미지원,3.11/3.12 지원,3.13 coming soon,3.14 planning으로 표기한다. 과거 troubleshooting/template의3.9 예시는 현재 지원 version 추천이 아니다. 지원 종료 전 campaign과 실제 repository runtime을 확인하며 이 날짜표를 영구 현재 사실로 사용하지 않는다.
+전용 Python-version 표는 3.9를 2026-01-31부터 미지원, 3.10을 2026-10-31부터 미지원, 3.11/3.12 지원, 3.13 coming soon, 3.14 planning으로 표기한다(2026-10-16 확인 뒤 2026-11-30 재확인에서도 같다). 과거 troubleshooting/template의 3.9 예시는 현재 지원 version 추천이 아니다. 지원 종료 전 campaign과 실제 repository runtime을 확인하며 이 날짜표를 영구 현재 사실로 사용하지 않는다.
 
 ## Library publish와 consumer
 

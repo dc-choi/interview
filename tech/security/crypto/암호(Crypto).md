@@ -14,6 +14,7 @@ aliases: ["Crypto", "Cryptography"]
 - [x] [[Cryptographic-Randomness|암호학적 난수와 실제 키의 불확실성]] — PDF 파일 키, 작은 상태 공간과 기존 산출물 재암호화
 - [x] [[Encrypted-Storage-Authentication|암호화 저장장치의 인증 경계]] — 원시 매체, 지문/비밀번호 검증과 고정 콘텐츠 키, 휴대폰의 첫 잠금 해제 전후(BFU/AFU)와 사용자 방어
 - [x] [[Email-Encryption-Boundaries|이메일 암호화의 보호 범위]] — TLS, MTA-STS/DANE, 제로 액세스와 종단 간 암호화
+- [x] [[Message-Authentication-Code|메시지 인증 코드 MAC (태그 생성과 검증, HMAC, CMAC, GMAC, 전자서명과의 차이)]]
 - [x] [[Password-Hashing|패스워드 해싱 (저장/검증 흐름, argon2, Salt, TLS)]]
 - [x] [[Public-Key|공개키 암호 (하위 인덱스)]] — 비대칭키 기초와 키 분배, RSA, 타원곡선 파라미터의 출처, 양자내성암호(PQC) 전환
 - [x] [[Quantum-Key-Distribution|양자키분배 QKD (BB84 동작, 인증 의존, 신뢰 노드와 거리, 구현 공격, 기관 입장과 PQC 비교)]]

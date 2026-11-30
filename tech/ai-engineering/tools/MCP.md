@@ -109,6 +109,22 @@ MCP 서버가 다루는 자격 증명이 남에게 쓰이거나 밖으로 새는
 
 MCP는 하네스의 Inform(맥락 주입)과 도구 실행 축을 표준화한 수단이다. 다만 서버가 너무 많은 도구와 리소스를 노출하면 선택 비용과 [[Context-Engineering|Context Rot]]가 늘어난다. 필요한 서버만 켜고, 도구 스키마를 필요할 때만 로드하는 JIT 원칙이 그대로 적용된다.
 
+2026-11-30 공식 클라이언트 모범 사례 문서 기준으로, 도구가 수백 개 이상인 Host가 모든 도구 정의를 처음부터 컨텍스트에 넣으면 토큰을 낭비하고 지연을 늘리며 모델 성능을 떨어뜨린다. 서버가 수십 개면 정의만으로 사용자 메시지를 읽기 전에 컨텍스트 대부분을 쓸 수 있다. 도구가 몇 개뿐이면 전부 싣는 방식도 괜찮다. 대안인 점진적 발견(progressive discovery)은 Host가 `tools/list`로 정의를 받되 컨텍스트 주입을 미루고 필요한 정의만 싣는다. 문서가 드는 흔한 구현 하나는 검색 기반 3단 구성으로, 자연어 질의에 도구 이름과 짧은 설명을 돌려주는 `search_tools`, 한 도구의 전체 스키마를 주는 `get_tool_details`, 실행으로 나뉜다. 이 메타 도구 이름은 Host가 정하는 예시이며 MCP 메서드가 아니다. 키워드나 임베딩 검색, 하위 에이전트, 모델 제공자의 내장 도구 검색도 같은 문제의 다른 해법이다. 문서는 도구 정의가 컨텍스트 창의 일정 비율(예: 1~5%)을 넘을 때 전환하라고 한다. 문서 그림의 약 15만 토큰 대 약 2천 토큰은 그림의 비교 예시이며 측정 조건이 없으므로 효과 크기로 인용하지 않는다. 프롬프트 앞부분을 캐시하는 제공자에서는 대화 중간에 도구 정의를 넣거나 빼면 캐시가 무효가 되어 뺀 정의보다 큰 비용이 생길 수 있으므로, 새 정의를 캐시 경계 뒤에 덧붙이거나 고정된 `call_tool` 메타 도구 하나로 호출을 보낸다. 같은 문서는 코드 실행 방식으로 도구를 중개할 때도 한 서버의 도구 결과를 다른 서버에 대한 신뢰할 수 없는 입력으로 보고, 직접 호출과 같은 입력 검토와 사람 확인 정책을 적용하라고 한다.
+
+### MCP와 직접 API 호출의 선택
+
+외부 서비스를 연결하는 MCP 서버는 흔히 그 서비스의 API를 안에서 호출한다. 공식 서버 작성 튜토리얼의 날씨 서버도 미국 National Weather Service API(`api.weather.gov`)를 감싸 `get_alerts`, `get_forecast` 두 도구로 노출한다. 파일 읽기처럼 외부 API 없이 동작하는 서버도 있다. 따라서 MCP는 API를 없애지 않는다. 서버 뒤의 API는 누군가 계속 운영해야 한다.
+
+이 비교에는 두 질문이 섞여 있다. 호출을 코드에 고정할지 모델이 고르게 할지는 고정 워크플로와 모델의 도구 사용(Function Calling, 에이전트) 사이의 선택이고([[LLM-Workflow-Patterns]]), 앱이 MCP 없이 Function Calling으로 API를 바로 노출해도 모델이 고를 수 있다. MCP가 더하는 것은 `tools/list`를 통한 표준 발견과 여러 Host에서의 재사용이다. 명세는 도구를 모델이 제어하는 기본 요소로 설계하지만, 위 Bedrock 루프처럼 실제 `tools/call` 실행은 애플리케이션이 맡는다.
+
+| 구분 | 코드에 고정한 API 호출 | MCP로 연결한 모델의 도구 호출 |
+|---|---|---|
+| 호출을 정하는 쪽과 시점 | 개발자가 코드에 미리 고정 | 모델이 요청을 보고 실행 시점에 고름 |
+| 호출자가 알아야 하는 것 | 엔드포인트, 파라미터 이름과 형식 | 서버가 `tools/list`로 이름, 설명, 입력 스키마를 알려 줌 |
+| 치르는 값 | 요청이 바뀔 때마다 코드 수정 | 도구 정의가 컨텍스트를 차지하고, 도구를 잘못 고를 수 있어 확인 절차가 필요 |
+
+정해진 순서로 반복하는 작업(정시 보고서 생성 등)은 코드에 고정한 호출이 단순하고 비용이 적다. 요청이 그때그때 다르고 여러 서비스를 섞어야 하면 모델의 도구 호출이 맞고, 그 도구를 여러 Host에서 쓰려면 MCP로 노출한다. 반복 작업에까지 모델이 매번 도구 목록을 읽고 고르게 하면 토큰과 지연만 늘어난다(설명용 판단 기준이며 측정값이 아니다).
+
 ## 거버넌스와 표준화 — 벤더 중립 재단으로
 
 2025-12-09 Anthropic은 MCP를 Linux Foundation 산하 directed fund인 Agentic AI Foundation(AAIF)에 기부했다. AAIF는 Anthropic, Block, OpenAI가 공동 설립했고 창립 프로젝트는 MCP, Block의 goose(MCP 기반 로컬 우선 에이전트 프레임워크), OpenAI의 AGENTS.md(코딩 에이전트용 저장소별 지침 파일) 세 가지다. 발표 당시 Platinum 회원은 AWS, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft, OpenAI였다. Anthropic은 같은 발표에서 공개 MCP 서버 1만 개 이상, Python과 TypeScript SDK 합산 월 9,700만 회 이상 다운로드, Claude 디렉터리의 MCP 기반 커넥터 75개 이상을 제시했다(2025-12 발표 기준 수치).
@@ -193,6 +209,9 @@ A2A(Agent2Agent)는 서로 다른 조직과 프레임워크의 에이전트가 �
 - [Announcing the Agent2Agent Protocol (A2A) — Google Developers Blog](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)
 - [Linux Foundation Launches the Agent2Agent Protocol Project — Linux Foundation](https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents)
 - [Claude Code documentation index — Anthropic](https://code.claude.com/docs/llms.txt)
+- [Client best practices — Model Context Protocol](https://modelcontextprotocol.io/docs/develop/clients/client-best-practices) — 점진적 발견과 캐시 주의(2026-11-30 확인)
+- [Build an MCP server — Model Context Protocol](https://modelcontextprotocol.io/docs/develop/build-server) — 날씨 서버 예제(2026-11-30 확인)
+- [MCP 내부를 열어보니 API가 대체될 거라는 말은 틀렸네요 — 기술노트with 알렉](https://www.youtube.com/watch?v=PrKBMj2GjAQ)
 - [인프런, 널널한 개발자, MCP와 A2A](https://www.inflearn.com/courses/lecture?courseId=344484&unitId=498590)
 
 ## 관련 문서
