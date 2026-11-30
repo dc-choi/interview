@@ -9,6 +9,16 @@ category: "AI엔지니어링(AIEngineering)"
 
 아래는 2026년 하반기 릴리스 당시 변경을 합성한 기록이다. 실제 enrollment 적용과 현재 지원 범위는 해당 기능 문서로 확인한다.
 
+## 11월 기본 키로 데이터 변경 비교
+
+2026-11-17 Dataset Preview의 Compare 탭이 다시 설계되어 기본 키 기반 비교를 Foundry dataset과 Iceberg table에 함께 제공한다. 같은 dataset이나 table의 과거 버전과 branch를 비교할 수도 있고, 서로 다른 dataset과 table을 비교할 수도 있다. Iceberg table과 dataset 사이의 비교도 된다. 공지는 용도로 build 사이의 예상하지 못한 변경 조사, merge 전 transform 변경 검증, pipeline 이전 결과 확인을 든다.
+
+- **행 대응:** 기본 키 열을 하나 이상 고르면 양쪽 레코드를 그 키로 짝짓고 추가, 삭제, 수정된 레코드 수와 수정 전후 값을 보여 준다. 열별 값 일치율로 차이가 큰 열을 찾고, 그 열에서 영향받은 레코드와 자주 나온 값 변경으로 좁혀 들어간다.
+- **키를 고르는 이유:** 키가 없으면 값이 바뀐 행을 같은 행의 수정으로 알아볼 수 없다. 7월 Time Travel beta가 unique key 없이는 행 변경을 remove와 add로 보여 준 것과 같은 문제다(아래 7월 절). 공지와 Dataset Preview 개요는 키 중복이나 null 키의 처리, 행 수 제한을 밝히지 않으므로 업무상 유일한 열을 고르고 결과를 그 전제로 읽는다.
+- **사용 조건:** 공지는 몇 주에 걸쳐 사용자에게 순차 배포한다고 적었다. 따라서 2026-11-17 이후에도 사용자마다 재설계된 탭(기본 키 비교, Iceberg 지원)이 아직 적용되지 않았을 수 있다. 그동안 dataset에는 기존 Compare 탭이 보이고 Iceberg table에는 탭이 없을 수 있다. Dataset Preview 개요 문서는 streaming dataset이 보기를 Archive로 둘 때만 Compare 탭이 나타난다고 적지만, 2026-11-30 기준 이 개요는 재설계 내용(기본 키, Iceberg)을 반영하지 않았으므로 재설계된 탭에서도 같은 조건인지는 미확인이다.
+
+데이터 비교는 schema, lineage, code와 보안 비교와 나란히 보도록 배치되어 무엇이 왜 바뀌었는지를 함께 읽게 한다. 값 비교로 차이를 찾는 것과 그 차이가 업무상 맞는지 판정하는 것은 다르다.
+
 ## 상태 변경을 검토하는 근거
 
 2026-10-15 Pipeline Builder는 streaming/incremental deployment를 막는 state break의 이유와 영향을 받는 entity를 그룹으로 표시하도록 바뀌었다. 삭제된 entity는 변경 내역을 볼 수 있지만 graph에서 찾거나 편집할 수 없다. Custom transform/subgraph 안의 break도 가장 깊은 변경 그룹 아래 한 번 표시하도록 수정됐다.
@@ -79,6 +89,8 @@ Pipeline timestamp preview의 timezone은 같은 session의 dataset/SQL/output p
 
 - [Palantir Foundry, Release notes 2026](https://www.palantir.com/docs/foundry/announcements/release-notes/2026/)
 - [Palantir Foundry, Breaking changes](https://www.palantir.com/docs/foundry/pipeline-builder/breaking-changes)
+- [Palantir Foundry, November 2026 announcements](https://www.palantir.com/docs/foundry/announcements/2026-11) — 2026-11-30 Compare 탭 공지(2026-11-17 게시)의 기본 키 비교, Iceberg 지원과 순차 배포 대조
+- [Palantir Foundry, Dataset Preview overview](https://www.palantir.com/docs/foundry/dataset-preview/overview) — 2026-11-30 Compare의 비교 대상과 streaming dataset의 Archive 보기 조건 확인
 
 ## 관련 문서
 
