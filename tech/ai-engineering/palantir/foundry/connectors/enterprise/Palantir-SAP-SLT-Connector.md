@@ -1,13 +1,17 @@
 ---
 tags: [palantir, foundry, data-connection, connectors]
 status: done
-verified_at: 2026-11-14
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 ---
 
 # SAP SLT streaming과 OData 전환 조건
 
-SAP SLT는 SAP ERP의 일반 batch sync와 달리 변경 queue를 stream으로 가져온다. ODQ polling 약 1초와 50,000 이하 단일 poll/그 이상 paging 조건, dialog process 수와 stream 수를 맞춘다. primary key partition을 통한 ordering 범위를 확인한다. 이 polling, paging과 ordering 수치는 이전 streaming 설정 페이지 기준이다. 2026-11-14에는 같은 주소가 SAP SLT 커넥터 페이지로 연결되며 현재 문서에서 이 수치를 다시 확인하지 못했다.
+SAP SLT 커넥터는 batch와 incremental sync(일반 제공)에 더해 변경 queue를 stream으로 가져오는 streaming sync(2026-11-30 기준 beta)를 제공한다. ODQ polling 약 1초와 50,000 이하 단일 poll/그 이상 paging 조건, dialog process 수와 stream 수를 맞춘다. primary key partition을 통한 ordering 범위를 확인한다. 이 polling, paging과 ordering 수치는 이전 streaming 설정 페이지 기준이다. 같은 주소는 SAP SLT 커넥터 페이지를 보여 주며, 2026-11-30 본문에서도 이 수치를 다시 확인하지 못했다.
+
+## 기능 상태
+
+2026-11-30 확인한 커넥터 문서의 지원 기능 표는 Exploration, batch sync, incremental과 코드 저장소 사용을 일반 제공으로, streaming sync를 beta로 표시한다. 2026-11-13 수집본은 같은 표에서 streaming sync를 일반 제공으로 표시했고, 두 수집본의 본문 차이는 이 한 칸뿐이다. `available-connectors/sap-slt` 주소도 2026-11-24 수집본까지 일반 제공이었으므로 표시는 그 뒤에 바뀌었다. 문서는 상태를 바꾼 이유를 적지 않는다. SAP add-on 개요 문서도 streaming import를 beta로 적으므로([[Palantir-SAP-Architecture-and-Addon-Lifecycle#개요 문서의 지원 범위|SAP add-on 개요 문서의 기능 상태]], 2026-11-30 확인) 실시간 복제를 운영 경로로 잡을 때는 beta 제약과 지원 범위를 먼저 확인하고, 지연을 견딜 수 있는 테이블은 증분 배치 sync를 대안으로 둔다(해석).
 
 ## Remote context 값
 
@@ -36,6 +40,7 @@ Reset queue registration은 현재 sync 자신의 구독만 초기화하며 다�
 ## 출처
 
 - [Palantir, sap-slt](https://www.palantir.com/docs/foundry/available-connectors/sap-slt)
+- [Palantir, sap-streaming-sync-setup](https://www.palantir.com/docs/foundry/sap/sap-streaming-sync-setup) — 2026-11-30 지원 기능 표의 streaming sync beta 표시 대조
 - [Palantir, configure-sap-slt](https://www.palantir.com/docs/foundry/sap/configure-sap-slt) — 2026-11-04 LTRC 구성의 Queue Alias와 context 사용, Source System의 RFC 연결, Post-Installation Wizard 권장과 입력 항목 대조
 - [Palantir, migrate-slt-to-odata](https://www.palantir.com/docs/foundry/sap/migrate-slt-to-odata) — 2026-11-14 테이블과 SAP 사용자별 구독, 충돌 해소와 stream 전환 절차 대조
 

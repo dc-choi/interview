@@ -79,6 +79,7 @@ BEx member limit은 SP22 조건과 기본 200/최소 2를 확인한다. 과부�
 - [Palantir, sap-erp](https://www.palantir.com/docs/foundry/available-connectors/sap-erp)
 - [Palantir, sap-custom-source](https://www.palantir.com/docs/foundry/available-connectors/sap-custom-source)
 - [Palantir, sap-source-setup](https://www.palantir.com/docs/foundry/sap/sap-source-setup)
+- [Palantir, sap-sync-setup](https://www.palantir.com/docs/foundry/sap/sap-sync-setup)
 
 ## 관련 문서
 
