@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, data-connection, connectors]
 status: done
-verified_at: 2026-11-14
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -59,6 +59,7 @@ SAP ERP source를 Python external transform이나 function에 가져오면 코�
 - 쓰는 경우: Workshop action에서 BAPI를 동기 호출, 큰 입력 데이터셋의 행마다 BAPI 호출, Foundry 쪽 데이터로 고른 DMS 문서만 받기, 한 build에서 여러 SAP 호출을 잇기.
 - 엔드포인트는 source URL(`https://<host>:<port>/sap/palantir`) 아래 `POST /v2/function/{functionName}/writeback`, `POST /v2/function/{functionName}/parallel_writeback`, `GET /v2/get_documents`, `GET /v2/get_document`다. 호출 전 `GET /v2/function/{functionName}/metadata`로 입출력 구조를 확인한다.
 - function에서 쓰려면 source에 code import와 exports가 모두 켜져 있어야 한다. SAP `RETURN`의 0이 아닌 severity 메시지는 user-facing error로 올려 호출자가 대응하게 한다. 문서가 webhook에 대해 HTTP 성공 응답에도 SAP 업무 오류가 들어 있을 수 있다고 하므로, REST 호출에서도 `raise_for_status()`만으로 업무 실패를 잡는다고 보지 않는다(해석).
+- 2026-11-30 확인한 문서의 transform 예제(행마다 BAPI 호출, `parallel_writeback`, DMS 문서를 media set에 쓰기)는 모두 `@external_systems`와 `@transform.using`을 쓰고 `ctx` 인자를 받지 않는다. 두 writeback 예제는 입력 행을 `LightweightInput.polars().iter_rows(named=True)`로 dict처럼 읽고(`row["sales_doc_id"]`), 결과를 `LightweightOutput.write_table(pl.DataFrame(results))`로 쓴다. DMS 예제는 입력 데이터셋 없이 `MediaSetOutput`의 `put_media_item`으로 쓴다. 이전 수집본은 세 예제 모두 `@transform`과 `ctx` 인자를 썼고, 두 writeback 예제는 `dataframe().collect()`의 속성 접근과 `write_dataframe(ctx.spark_session.createDataFrame(...))`을 썼다. 두 방식은 행 접근(속성과 dict 키)이 달라 예제 조각을 섞어 쓰지 않고, writeback 예제를 옮길 때는 polars를 run dependency에 선언했는지 확인한다(해석).
 - `parallel_writeback`의 병렬 키는 `paralleljobs`(SAP에 띄울 background job 수)와 `functioncallperjob`(job당 호출 수)이고, webhook의 `max-jobs`, `max-calls-per-job`과 이름이 다르다. `"parallel": false`면 한 번의 bulk 요청은 유지하고 SAP 쪽 실행만 순차로 바뀐다.
 
 ## 부가 기능과 운영
@@ -83,3 +84,4 @@ BEx member limit은 SP22 조건과 기본 200/최소 2를 확인한다. 과부�
 
 - [[Palantir-Connector-Contracts]]
 - [[Palantir-SAP-Extraction-and-Incremental-Identity]]
+- [[Palantir-Python-Transform-Definition]]
