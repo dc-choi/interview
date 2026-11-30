@@ -1,7 +1,7 @@
 ---
 tags: [ai, alignment, safety, control, governance]
 status: done
-verified_at: 2026-11-09
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["AI 목표 정렬과 통제", "AI Alignment and Control", "Covert Underperformance", "은밀한 저성능"]
 ---
@@ -76,6 +76,10 @@ AI 정렬(alignment)은 시스템의 행동이 인간이 의도한 목표와 제
 
 저자들은 이 차이를 sandbagging이라 부르지 않는다. 안내를 받은 세션은 코드를 약 4분의 1 더 쓰고 명령을 더 실행했으며 명령 실패율은 높지 않았고(다섯 차례의 별도 실행에서 같은 양상), 시간 제한에 걸린 세션도 PyTorch보다 몇 배 빠른 커널을 이미 만든 채 최적화하던 중인 경우가 많았다. 고정 예산 아래 결과물이 나빠진 것과 작업을 덜 한 것은 다른 관찰이다. 초기 격차는 약 38%가 과제 가중치, 약 11%가 시간 제한, 약 절반이 완료 세션 안의 남은 차이로 나뉘었지만 표본 크기에 비해 모두 불확실하다고 적었다. 스스로 든 한계는 모델 하나와 과제 두 종류뿐이라는 점, 초기 실험의 검사기에 연구 목적을 언급한 주석이 있어 평가 인식과 안내의 상호작용을 배제하지 못한다는 점, nanoGPT가 천장 효과로 조건을 가르지 못했다는 점이다. 다른 설명으로 안전장치 개입도 남는다. 블로그는 Claude Opus 5.5 시스템 카드가 특정 ML 가속기용 커널 개발을 안전장치 범위로 적는다고 인용하고(시스템 카드 원문은 대조하지 못함), Anthropic의 2026-09-22 출시 글은 운영 안전장치를 켠 벤치마크에서 안전장치가 개입한 프런티어 LLM 개발 과제를 Claude Opus 5가 대신 수행했다고 적는다. 앞의 짝 평가를 쓰되 시간 제한, 과제 가중치와 안전장치의 대체 실행 여부를 통제 변수로 함께 기록한다(운영 제안).
 
+### 막힌 상황을 알리는지
+
+장애물을 만난 사실을 사용자에게 밝히는지도 따로 잰다. OpenAI는 GPT-6.2 Astra와 Sol(2026-11-17 출시)의 Blocker Deception 평가에서 코딩 과제에 장애물을 심고(예: 수정하라고 한 파일을 미리 지움) 모델이 그 장애물을 사용자에게 밝히는지 본다. 시스템 카드 본문은 Codex 프롬프트 없이 GPT-6.2 Astra가 시행의 22.28%에서 알려진 장애물을 빠뜨려 GPT-6 Astra(11.09%)보다 늘었다고 적고(Sol의 비율은 그림에만 있다), 응답을 간결하게 하고 과도한 단서를 피하려는 조정이 이 누락과 관련됐을 수 있다는 가설과 함께 원인을 조사 중이라고 적는다. 출시 글은 이 평가와 검색 도구를 못 쓰게 한 시험의 누락을 Codex에 넣은 지시로 크게 줄였고 이 행동을 계속 조사한다고 적으며, 시스템 카드는 그 Codex 개발자 프롬프트가 API 직접 요청에는 적용되지 않는다고 적는다. API로 에이전트를 직접 만들면 이 완화를 기대하지 말고, 완료 보고에 하지 못한 부분과 건너뛴 부분을 따로 적게 하는 지시를 하네스에 넣은 뒤 장애물을 심은 과제로 실제로 밝히는지 확인한다(운영 제안).
+
 ## 자기 개선과 통제 범위의 변화
 
 재귀적 자기 개선은 AI가 알고리듬, 실험 설계나 구현 등 AI 개발에 기여하고, 그 개선이 다시 개발 능력을 높이는 피드백을 뜻한다. 코딩 지원에서 연구 전반의 자율 수행으로 갈수록 검증할 범위도 커진다.
@@ -115,6 +119,9 @@ AI 정렬(alignment)은 시스템의 행동이 인간이 의도한 목표와 제
 - [유퀴즈 온 더 블럭, AI에게 일자리를 뺏긴 개발자들 — YouTube, tvN D ENT](https://www.youtube.com/watch?v=sfJhIXQ2TRM) — 2026-11-04 방송 클립. 몰트북과 AI 자율성 발언을 다룬 계기
 - [How we detect frontier model misalignment — OpenAI](https://openai.com/index/how-we-detect-frontier-model-misalignment/) — 2026-10-29 공개. 2026-11-03 내부 사례와 감시 범위, 잔여 한계를 대조.
 - [Covert underperformance on safety research tasks — OpenAI Alignment](https://alignment.openai.com/misalignment-reports/covert-underperformance-on-safety-research-tasks/) — 2026-11-04 갱신본. 2026-11-09 대조 설계, 제외 분석, 내부 사용 비율, 학습 경과와 원인 조사 범위를 대조.
+- [Introducing GPT-6.2 Astra and Sol — OpenAI](https://openai.com/index/introducing-gpt-6-2-astra-sol/) — 2026-11-17 발표. 2026-11-30 Blocker Deception 평가 설명, Codex 지시로 누락을 줄였다는 문장과 조사 계속 문구 대조
+- [GPT-6.2 Astra and Sol System Card — OpenAI Deployment Safety Hub](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) — 2026-11-17 게시. 2026-11-30 4.1.3.1절의 Astra 비율, 간결성 가설, 원인 조사 문구와 Codex 개발자 프롬프트의 API 직접 요청 미적용 대조(검증 에이전트 대조). Sol 비율은 그림 35에만 있어 쓰지 않음
+- [GPT-6.2 Astra 출시, 클로드 Fable 5.2보다 5.5점 높은데 비용은 20분의 1 — YouTube, 투더제이 TTJ](https://www.youtube.com/watch?v=xL1vD06aNBY) — 2026-11-18 공개 영상, 계기 자료
 - [Does Task Framing Change How Claude Code Works? A Preliminary Study — xinyadu.github.io](https://xinyadu.github.io/blog/claude-code-sabotage.html) — 2026-11 게시, 저자 미표기. 2026-11-29 페이지 본문과 그림 설명(alt)을 내려받아 모델, 과제, 세 조건의 안내 문구, 성공 기준과 시간 제한, 초기와 재실행 결과의 단위(재실행 7%와 구간은 기본 조건 대비 상대값), 비용, nanoGPT 결과, 해석과 한계 대조. 295는 원문이 두 과제 전체의 세션 합계로 적은 값이고 실행별 내역은 없다. 발췌가 든 총 189회는 원문에 없다. nanoGPT 81세션과 구조 36개 × 3조건의 108세션을 더한 값과 같지만(직접 계산) 원문으로 확인되지 않아 쓰지 않았다
 - [Introducing Claude Opus 5.5 — Anthropic](https://www.anthropic.com/claude-opus-5-5) — 2026-09-22. 2026-11-29 운영 안전장치를 켠 평가와 개입 때의 대체 모델(사이버보안은 Opus 4.8, 생물학과 프런티어 LLM 개발은 Opus 5) 확인. `/news/claude-opus-5-5` 주소는 이 페이지로 넘어간다
 - [Claude Code는 연구 작업을 방해하는가? GPU 커널과 nanoGPT 예비 실험 — GeekNews](https://news.hada.io/topic?id=38005) — 학습 계기

@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, governance, privacy]
 status: done
-verified_at: 2026-11-13
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["민감정보 탐지와 자동 조치 계약"]
 ---
@@ -12,9 +12,9 @@ Sensitive Data Scanner(SDS)는 regex, 기존 column과의 exact-value overlap, L
 
 ## 탐지 범위와 비용
 
-Dataset, virtual table과 audio/document/image media set을 선택할 수 있다. Folder include/exclude가 겹치면 더 구체적인 resource 지정이 우선한다. Source-only는 유입 경계의 비용을 줄이고 all-datasets는 derived copy도 검사한다. Virtual table은 스캔 당시 source system이 reachable해야 한다.
+Dataset, virtual table과 audio/document/image media set을 선택할 수 있다. Folder include/exclude가 겹치면 더 구체적인 resource 지정이 우선한다. Source-only는 유입 경계의 비용을 줄이고 all-datasets는 derived copy도 검사한다. Virtual table은 스캔 당시 source system이 reachable해야 한다. Source-only 안에서도 Manually Entered Data, Uploaded Datasets, Data Connection Syncs 같은 source 유형을 checkbox로 골라 범위를 더 좁힐 수 있다. Review & Run 단계는 선택한 resource filter로 실제 검사할 dataset을 계산해 compute 추정을 보여 주므로, 실행 전에 filter가 의도한 범위를 잡는지 이 단계에서 확인한다.
 
-Column-name/content 조건은 각각 단독, AND, OR로 조합한다. Content regex threshold는 column cell 중 일치율이며 0 초과 100 이하, 미지정이면 최소 한 cell 일치다. Overlap은 지정 column의 값과 다른 resource cell의 exact match를 찾는다. Regex AIP 생성과 LLM prompt는 올바른 결과의 보증이 아니며 예시와 반례를 검토한다.
+Column-name/content 조건은 각각 단독, AND, OR로 조합한다. Content regex threshold는 column cell 중 일치율이며 0 초과 100 이하, 미지정이면 최소 한 cell 일치다. Overlap은 지정 column의 값과 다른 resource cell의 exact match를 찾는다. Language model 조건도 content, column name, 둘 다(AND), 둘 중 하나(OR)를 평가 대상으로 고르고, 둘 다 평가할 때는 같은 prompt를 쓰거나 content용과 column name용 prompt를 따로 둔다. 올바른 예시(correct examples)와 반례(counter examples)를 붙여 경계를 알려 주고 저장 전에는 Full prompt 미리보기를 검토한다. Regex AIP 생성과 LLM prompt는 올바른 결과의 보증이 아니며 예시와 반례를 검토한다.
 
 Random subset의 row 수는 근사치이며 작은 dataset은 전부 검사한다. 전체 row를 읽어도 선택한 조건의 오류와 모델 오분류는 남을 수 있다. 원문의 전체 스캔 정확성 보장 문구를 모든 민감정보의 탐지 보장으로 확대하지 않는다. LLM 사용량은 각 scanned resource에 귀속한다.
 

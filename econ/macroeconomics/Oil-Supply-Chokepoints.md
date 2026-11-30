@@ -1,7 +1,7 @@
 ---
 tags: [econ, macro, oil, supply-chain, chokepoint]
 status: done
-verified_at: 2026-10-07
+verified_at: 2026-11-30
 category: "Economics"
 aliases: ["원유 공급 병목과 유가", "Oil Supply Chokepoints"]
 ---
@@ -29,6 +29,8 @@ EIA는 spare capacity를 **30일 이내 가동해 최소 90일 유지할 수 있
 ## 우회로도 경로 전체를 봐야 한다
 
 호르무즈 해협은 페르시아만에서 오만만과 아라비아해로 이어진다. 사우디아라비아와 아랍에미리트 등의 송유관은 일부 원유에 우회 경로를 제공하지만, 해협을 통과하던 모든 물량을 대체하는 것은 아니다. 사우디의 동서 송유관은 원유를 홍해 쪽으로 옮기는 경로다. [EIA의 운송 병목 분석](https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/)
+
+규모로 보면 차이가 크다. 같은 EIA 자료는 2025년 상반기 호르무즈 해협의 석유 통과량을 하루 2,090만 배럴(2024년 2,070만 배럴)로 적고, 이를 세계 석유 액체 소비의 약 20%, 해상 교역 석유의 약 4분의 1로 설명한다. 사우디 동서 송유관과 아랍에미리트의 아부다비 송유관이 해협을 우회해 함께 제공할 수 있는 용량은 하루 약 470만 배럴이고, 이란의 고레-자스크 송유관은 실효 용량 하루 약 30만 배럴이다. 아랍에미리트가 계획한 하루 150만 배럴 규모의 추가 송유관은 2027년 목표의 계획 단계다. 따라서 세 우회 용량을 모두 더해도 하루 약 500만 배럴로 해협 통과량의 약 4분의 1 수준이고(이 문서의 계산), 나머지는 재고 방출, 다른 지역의 증산과 소비 감소로 메워야 한다. 이 수치는 2026-03-03 갱신 자료의 2025년 상반기 실적과 설비 용량이며 이후 실제 우회 물량이나 차단 기간의 공급 부족률을 뜻하지 않는다.
 
 홍해와 아덴만 사이에는 바브엘만데브 해협이 있고, 홍해와 지중해 사이에는 수에즈 운하와 SUMED 송유관이 있다. 어떤 경로를 우회할 수 있는지는 출발지와 목적지에 따라 달라진다. 희망봉 항로는 일부 항로에서 바브엘만데브와 수에즈를 피할 수 있지만 운송 거리와 시간이 늘어난다. **희망봉을 도는 것만으로 페르시아만 안의 원유가 호르무즈 밖으로 나오는 것은 아니다.** 마지막 문장은 항로 연결 구조에서 도출한 구분이다.
 
@@ -99,7 +101,7 @@ A.1106(29)는 AIS를 싣지 않는 선박이나 탑재를 면제받은 선박이
 - [Benchmarks play an important role in pricing crude oil — U.S. Energy Information Administration](https://www.eia.gov/Todayinenergy/detail.php?id=18571) — 가격 기준과 차등 요인 설명, 2014-10-28
 - [Oil prices and outlook — U.S. Energy Information Administration](https://www.eia.gov/energyexplained/oil-and-petroleum-products/prices-and-outlook.php)
 - [What drives crude oil prices: Spot Prices — U.S. Energy Information Administration](https://www.eia.gov/finance/markets/crudeoil/spot_prices.php)
-- [World Oil Transit Chokepoints — U.S. Energy Information Administration](https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/) — 2026-03-03 갱신 자료의 항로와 우회 제약, 2025년 상반기 호르무즈 LNG 통과량, 2026-11-24 대조
+- [World Oil Transit Chokepoints — U.S. Energy Information Administration](https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/) — 2026-03-03 갱신 자료의 항로와 우회 제약, 2025년 상반기 호르무즈 LNG 통과량, 2026-11-24 대조. 2026-11-30 호르무즈 석유 통과량, 소비 대비 비중과 우회 송유관 용량 대조
 - [About one-fifth of global liquefied natural gas trade flows through the Strait of Hormuz — U.S. Energy Information Administration](https://www.eia.gov/todayinenergy/detail.php?id=65584) — 2025-06-24 게시, 2024년 카타르와 아랍에미리트의 LNG 통과량, 2026-11-24 대조
 - [An introduction to crack spreads — U.S. Energy Information Administration](https://www.eia.gov/todayinenergy/detail.php?id=1630) — 2011-06-02 게시, 크랙 스프레드 정의, 3:2:1 계산과 제외 비용, 2026-11-26 대조
 - [Gasoline and diesel refining margins that diverged in March have moved closer together — U.S. Energy Information Administration](https://www.eia.gov/todayinenergy/detail.php?id=44656) — 2020-08-06 게시, 제품별 마진 차이와 수율 전환, 2026-11-26 대조
