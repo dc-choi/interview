@@ -22,6 +22,10 @@ Transform은 input/output 선언, 함수 signature, compute logic을 묶고 Pipe
 
 .using은 transforms≥3.68.0/plugin≥1.978.0, Spark .using은≥3.95.0/plugin≥1.1003.0이 필요하다. 같은 이름의 API가 설치된다는 가정 대신 repository template/library version을 함께 확인한다. API reference index는 연결된 모든 class 본문을 대신하지 않는다.
 
+`Usage of transform.using() on outdated repository`나 `AttributeError: 'function' object has no attribute 'using'`은 새 문법을 지원하지 않는 오래된 transforms library를 쓰고 있다는 신호일 수 있다. 해결책은 repository upgrade로 library와 template을 올리거나, 또는 `@lightweight` + `@transform(...)` legacy 문법으로 바꾸는 것이다. `dataset.pandas()`와 `dataset.polars()`는 해당 library가 environment에 설치되어 있어야 동작한다.
+
+원문이 `TransformContext`로 표기한 context 객체(위 표의 single-node 경로는 LightweightContext)를 받으려면 compute 함수에 `ctx`라는 parameter를 두므로 input이나 output 이름으로 `ctx`를 쓸 수 없다. DuckDB 경로도 이 `ctx`의 `duckdb().conn`을 쓴다. `.with_resources`는 single-node transform의 resource 지정이고, PySpark transform의 resource는 Spark profile로 정한다.
+
 Polars/pandas/DuckDB는 single-node여도 lazy/streaming으로 memory보다 큰 input을 처리할 수 있다. 원문의 pandas<1GB, Polars/DuckDB1~50GB, Spark>50GB 안내는 workload 선택 출발점이며 강제 크기 한도가 아니다. Join/aggregation과 결과 materialization에 따라 peak memory가 달라진다.
 
 ## 지원 기능을 엔진별로 확인

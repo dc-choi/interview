@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, python, transforms]
 status: done
-verified_at: 2026-11-30
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Python 진단, metrics와 test의 증거 범위"]
 ---
@@ -28,7 +28,9 @@ Lightweight Metrics는 emit한 job에서만 표시되고 memory request/usage와
 
 Palantir VS Code extension은 administrator enablement와 local preview 허용이 필요할 수 있으며 VS Code workspace에는 기본 enable이라고 안내한다. Sample-less full dataset preview는 local memory/credential과 데이터 취급 경계를 고려한다. Clone한 source의 변경만으로 JobSpec/artifact가 publish되지는 않아 Foundry push/Checks가 필요하다.
 
-Extension의 .maestro environment와 맞는 interpreter를 사용한다. Local test executable은 .maestro/bin/pytest이고 test discovery는 pytest convention을 따른다. macOS Apple silicon의 legacy Gradle local 개발은 Rosetta 등 별도 prerequisite가 있다. 실제 이 환경을 설치하거나 preview를 실행하지 않았다.
+Extension의 .maestro environment와 맞는 interpreter를 사용한다. Local test executable은 .maestro/bin/pytest이고 test discovery는 pytest convention을 따른다. Broken import 같은 language server 오류는 interpreter 자동 설정이 실패했다는 신호일 수 있다. Command Palette의 `Python: Select interpreter`에서 `.maestro/bin/python` 경로의 interpreter를 고른다. `.maestro` 폴더는 extension의 `Palantir: Install Python environment` 명령이 성공했다면 있어야 한다. 그래서 폴더가 없으면 interpreter 선택보다 environment 설치 여부를 먼저 보는 편이 낫다는 것은 이 문서의 추론이다.
+
+Extension 없이 repository를 clone하는 경로는 전제가 따로 있다. Repository를 최신 template으로 upgrade하고, `CI`, `JEMMA`, `CA` 환경변수가 설정되지 않은 상태여야 하며, Apple silicon Mac에는 Rosetta 2가 필요하다. Clone URL은 repository 메뉴의 **Work locally** dialog에서 복사한다. Clone에 쓰는 token은 수명이 짧아 7일마다 갱신해야 한다. 2026-12-01 local-development 문서 기준이다. 실제 이 환경을 설치하거나 preview를 실행하지 않았다.
 
 ## Test 적용 범위와 isolation
 
