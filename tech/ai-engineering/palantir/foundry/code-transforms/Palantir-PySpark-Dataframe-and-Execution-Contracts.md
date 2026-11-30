@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, pyspark, transforms]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["PySpark DataFrame과 실행의 경계"]
 ---
@@ -38,7 +38,9 @@ Dates guide는 milliseconds를 seconds로 환산하는 예시 뒤 SQL이 subseco
 
 Output column_descriptions는 최대800자이고 실제 DataFrame column과 key의 교집합만 적용한다. Typeclass는 column→list of {name,kind}이며 설명과 함께 write_dataframe에 넘길 수 있다. Repository YAML/CSV를 쓰려면 package_data로 artifact에 포함하고 resource_stream 등 package 경로로 읽는다.
 
-Palantir model input은 AIP enablement와 palantir_models/language-model-service-api가 필요하다. Model-specific 또는 generic chat/embedding input을 transform에 선언하고 SDK request/response를 쓴다. Pandas apply 예시는 data를 driver memory에 모으는 경로이므로 distributed LLM throughput의 보장이 아니다. Ontology vector는 Float array cast를 명시한다. Lightweight에서도 model input을 지원한다.
+Palantir model input은 AIP enablement와 palantir_models/language-model-service-api가 필요하다. Model-specific 또는 generic chat/embedding input을 transform에 선언하고 SDK request/response를 쓴다. 공통 model API로 텍스트 대화를 보내려면 `GenericChatCompletionLanguageModelInput`을 쓴다. Pandas apply 예시는 data를 driver memory에 모으는 경로이므로 distributed LLM throughput의 보장이 아니다. Ontology vector는 Float array cast를 명시한다.
+
+Lightweight에서도 model input을 지원한다. Spark 없이 single node에서 돌며 `@transform.using(...)`에 model input과 Output을 선언하고 pandas DataFrame을 `output.write_table`로 쓴다. 2026-12-01 확인한 문서는 OpenAI GPT, generic chat completion, generic embedding과 Anthropic Claude input을 예로 들며 모든 language model input type을 지원한다고 적는다. Spark 분산 처리가 필요 없을 때 더 빠르고 저렴하다는 설명은 그 조건에서의 문서 주장이며 workload별 측정을 대신하지 않는다. PDF를 vision language model로 추출하는 작업은 transform을 직접 쓰기보다 Document Intelligence에서 추출 전략을 비교한 뒤 배포하도록 권한다. Python transforms로 배포하면 선택한 추출 방법, model과 prompt가 설정된 repository가 생성되지만 output dataset 지정과 build 실행은 남는다([[Palantir-Document-Extraction-Deployment|Document Intelligence 추출 배포]]).
 
 FoundryConnector는 service config/auth header와 alias resolver/fallback으로 input/output을 구성한다. Alias 또는 RID 중 하나를 지정하고 input branch 미지정은 Catalog에 존재하는 첫 fallback, output은 첫 fallback을 선택한다고 구분한다. End transaction/schema 미지정은 latest이므로 반복 run의 고정 snapshot을 보장하지 않는다. Credential을 보호하고 실제 target/range를 확인한다.
 
