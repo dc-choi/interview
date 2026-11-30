@@ -14,15 +14,33 @@ Project는 협업 자원과 discretionary role grant를 묶는 단위다. Organi
 
 사용자는 한 organization의 member이고 다른 organization에는 guest가 될 수 있다. Project에 여러 Org가 적용되면 그중 하나의 member/guest 조건으로 접근 eligibility를 충족한다. Organization, 사용자와 group의 cross-org discovery는 별도 설정이다.
 
-Space는 같은 목적/공통 Ontology의 Project container다. Shared space에 Org 둘을 넣어도 안의 모든 Project가 두 Org에 공개되는 것은 아니며 subset을 선택할 수 있다. Portfolio는 Space의 Project를 정리하는 탐색 단위로 Project 접근 권한을 부여하지 않는다. Project는 하나의 Portfolio에 속하며 이동하면 이전 목록에서 빠진다.
+Organization은 marking처럼 mandatory control이지만 보호 범위가 다르다. Organization은 space, Ontology, Project, 사용자, group, tag category와 collection을 범위로 삼고 개별 resource에는 직접 붙일 수 없다. Marking은 반대로 Project와 resource에만 적용한다. 모든 사용자는 반드시 한 organization의 member지만 marking 접근은 필수가 아니다. Organization 요구는 file hierarchy와 직접 의존 관계를 따라 상속된다.
+
+한 organization 안의 Project와 데이터 접근은 group으로 나눠 관리할 수 있다. 다른 회사 사용자처럼 조직 밖의 사람과 데이터를 공유하면서 그들이 우리 사용자와 group을 보지 못하게 하려면 새 organization을 만든다. 협업 조건은 enrollment 관리자가 Control Panel에서 정한다.
+
+Space는 같은 목적/공통 Ontology의 Project container다. 이전 이름은 namespace이며, Details 패널의 resource 경로 첫 요소가 space다(`space/project/sub-folder/my-file`). 대부분의 organization은 space 하나로 충분하고, Project 안에서 marking과 role로 권한을 더 나눈다. Shared space에 Org 둘을 넣어도 안의 모든 Project가 두 Org에 공개되는 것은 아니며 subset을 선택할 수 있다. Portfolio는 Space의 Project를 정리하는 탐색 단위로 Project 접근 권한을 부여하지 않는다. Project는 하나의 Portfolio에 속하며 이동하면 이전 목록에서 빠진다.
 
 ## Role과 custom operation
 
-Default role은 Owner/Editor/Viewer/Discoverer다. Role은 operation 집합이므로 custom role set에서 상위 이름이 다른 role의 모든 operation을 포함한다고 보장하지 않는다. Group 단위 Project grant를 사용하면 사용자별 resource grant보다 관리가 명확해진다.
+Default role은 Owner/Editor/Viewer/Discoverer다. 각 role은 자신과 같거나 낮은 role만 다른 사용자에게 줄 수 있다(Discoverer는 Discoverer만). Role은 resource 자체의 접근을 다루고, resource에서 읽어 낸 뒤의 데이터에는 미치지 않는다. Derivation을 따라 보호가 이어져야 하는 데이터에는 mandatory control을 쓴다. Role은 operation 집합이므로 custom role set에서 상위 이름이 다른 role의 모든 operation을 포함한다고 보장하지 않는다. Group 단위 Project grant를 사용하면 사용자별 resource grant보다 관리가 명확해진다.
 
-Project-level grant는 child resource로 상속된다. File/folder grant를 비활성화하면 기존 직접 grant와 개별 link-sharing grant가 제거될 수 있고, 해당 Project로 resource를 옮길 때도 영향을 받는다. Toggle을 단순히 이후 신규 공유만 막는 설정으로 오해하지 않는다.
+Project-level grant는 child resource로 상속된다. File/folder grant를 비활성화하면 기존 직접 grant와 개별 link-sharing grant가 제거될 수 있고, 해당 Project로 resource를 옮길 때도 영향을 받는다. Toggle을 단순히 이후 신규 공유만 막는 설정으로 오해하지 않는다. File/folder grant는 기본으로 꺼져 있고 space 관리자가 space 단위 기본값을 바꿀 수 있으며, 문서는 꺼 둔 상태를 권장한다. Toggle은 Project `Owner`가 바꾼다.
 
 Project default role과 Project discovery는 구분한다. 문서의 default Viewer 설명과 예시에서 의도적으로 Discoverer를 선택한 것은 다른 설정이다. 실제 환경/Project의 default와 mandatory requirements를 확인한다. Cover page는 별도 discoverability 설정으로 Project에 접근하지 못하는 같은 Org 사용자에게도 보일 수 있어 민감 내용을 넣지 않는다.
+
+## Project 생성과 접근 요청
+
+Space에 Project를 만들려면 그 space의 `Editor`나 `Owner`가 필요하다. 접근 권한이 없거나 추가 권한이 필요한 사용자는 세 진입점에서 Project 접근을 요청한다. Projects & files의 Project 이름 옆이나 권한 없는 resource를 직접 열었을 때의 Request access, Discoverer role만 있을 때 Project 화면의 Request project access, 이미 접근할 수 있을 때 Actions 메뉴의 Request additional access다. 요청에는 사유, 대신 요청할 사용자와 group, 부여 방식을 적으며, 필요한 marking 변경도 함께 담긴다.
+
+File이나 folder에서 요청해도 요청 대상은 그 resource가 아니라 Project다. 검토 화면에는 요청을 낸 file/folder가 맥락으로 표시된다.
+
+승인 경로는 Project의 group 구성에 따라 갈린다.
+
+- Foundry 내부에서 관리하는 group이 Project에 role을 갖고 있으면 사용자는 가입할 group을 고르고, 요청은 그 group 관리자에게 간다. Custom 요청 흐름으로 고를 group을 안내하거나 특정 group을 요청 양식에서 숨길 수 있다.
+- Foundry 밖에서 관리하는 group이면 Foundry 밖의 요청 위치로 안내하는 메시지와 URL이 표시된다.
+- Project에 배정된 group이 없으면 Project에 직접 role을 요청하고, Project `Owner`의 승인이 필요하다.
+
+요청한 사용자는 Approvals inbox의 My requests에서 상태를 본다. 공유는 Your files에서 직접 하기보다 권한을 설계한 Project로 resource를 옮겨 하라고 권장한다. Your files의 file은 reference할 수 없으므로 먼저 Project로 옮긴다.
 
 ## Reference와 derived data
 

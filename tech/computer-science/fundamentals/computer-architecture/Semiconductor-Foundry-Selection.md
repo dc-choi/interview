@@ -1,7 +1,7 @@
 ---
 tags: [cs, semiconductor, semiconductor-foundry, yield, pdk, eda, computer-architecture]
 status: done
-verified_at: 2026-11-23
+verified_at: 2026-11-30
 category: "CS - 기초"
 aliases: ["Semiconductor Foundry Selection", "파운드리 선택과 전환 비용", "팹리스와 파운드리"]
 ---
@@ -53,6 +53,16 @@ TSMC는 고객 제품의 제조에만 집중하는 순수 파운드리 모델을
 
 회사 전체를 대표하는 수율 하나로 두 파운드리의 제조 실력을 단정하지 않는다.
 
+### 등급 분류(binning)와 결함 회피(harvesting)
+
+이 절의 개념 설명은 출처의 Core Dumped 영상 설명이며 제조사의 1차 자료로 대조하지 않았다. NVIDIA 사양 수치만 공식 백서로 확인했다. 제조사는 다이를 검사해 동작 여부뿐 아니라 안정적으로 낼 수 있는 최고 클럭, 필요한 전압과 발열을 보고 제품 등급별로 나눈다. 이를 binning이라 한다. 같은 코어를 여러 개 반복한 멀티코어 칩에서는 결함이 한 코어에만 있으면 그 코어를 끄고 나머지를 낮은 등급 제품으로 팔 수 있다. 이를 harvesting이라 한다. 캐시도 예비 셀을 두어 결함 셀을 대신하게 설계할 수 있다. 결함이 칩 전체를 버리게 만드는 단일 코어 설계보다 반복 구조가 수율 손실을 줄이는 이유다.
+
+코어가 죽지 않고 조금 느리기만 하면 끄는 대신 전체 클럭을 낮춰 같은 코어 수의 낮은 클럭 제품으로 팔 수도 있다. 영상은 제품 구성을 맞추거나 하위 등급 수요가 많을 때 정상 코어까지 끄는 경우도 있다고 설명하지만, 특정 제품에 이런 다이가 쓰였는지는 제조사가 공개하지 않는 한 확인할 수 없다.
+
+공식 사양으로 확인되는 예(2026-11-30 확인): NVIDIA의 RTX Blackwell 아키텍처 백서는 full GB202 칩이 SM 192개를 담는다고 밝힌다. 같은 GB202를 쓰는 GeForce RTX 5090은 SM 170개(CUDA 코어 21,760개)다. RTX PRO Blackwell 백서는 RTX PRO 6000이 full GB202를 쓴다고 하면서도 RTX PRO 6000 Blackwell Workstation Edition의 활성 SM을 188개(CUDA 코어 24,064개)로 적는다. 최상위 제품도 다이의 모든 유닛을 켜지는 않는 셈이다. 같은 다이를 일부 유닛을 끈 구성으로 제품화한다는 것은 사양에서 보이지만, 꺼진 SM이 결함 때문인지 제품 구성 때문인지는 백서가 말하지 않는다.
+
+읽는 기준: 소프트웨어나 펌웨어 변경으로 하드웨어 성능이 크게 올랐다는 주장은 최적화(같은 하드웨어로 일을 덜 하거나 이미 있는 기능을 더 잘 쓰기)인지, 제조사가 꺼 둔 유닛이나 클럭 제한을 푼 것인지 나눠 본다. 후자라면 꺼진 유닛이 정상이라는 보장이 없어 안정성과 보증 문제가 따를 수 있다(이 문서의 해석).
+
 ## 생산 경험과 설계 생태계가 누적된다
 
 TSMC는 2025년에 534개 고객의 제품 12,682종을 305가지 공정 기술로 생산했다고 밝힌다(공식 회사 소개, 2026-11-23 확인). 다양한 칩을 많이 만들수록 개발 단계에서 보이지 않던 장비별 불량이나 공정 조건별 편차가 드러나고, 생산 데이터를 비교해 원인을 찾을 기회가 늘어난다는 것이 출처 강의의 설명이다. 이 고객 수와 제품 수는 경험의 폭을 보여줄 뿐 특정 공정의 수율이나 품질 우위를 직접 증명하지 않는다.
@@ -100,6 +110,9 @@ AI GPU는 연산 성능뿐 아니라 옆에 둔 여러 HBM과 얼마나 빠르�
 - [ASML, TWINSCAN NXT:2000i](https://www.asml.com/en/products/duv-lithography-systems/twinscan-nxt2000i) — 2026-11-23 DUV 액침 장비의 26 x 33mm 필드 확인
 - [NVIDIA Hopper Architecture In-Depth — NVIDIA Technical Blog](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/) — 2022-03-22 게시, 2026-11-23 GH100의 TSMC 4N 공정과 814mm² 다이 확인
 - [NVIDIA Ampere Architecture In-Depth — NVIDIA Technical Blog](https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/) — 2020-05-14 게시, 2026-11-23 GA100의 TSMC N7 공정과 826mm² 다이 확인
+- [NVIDIA, RTX Blackwell GPU Architecture](https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf) — 2026-11-30 full GB202의 SM 192개와 RTX 5090의 SM 170개, CUDA 코어 21,760개 확인
+- [NVIDIA, RTX Blackwell PRO GPU Architecture v1.1](https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf) — 2026-11-30 RTX PRO 6000의 full GB202 사용과 Workstation Edition의 SM 188개, CUDA 코어 24,064개 확인
+- [What Your Processor Could Have Been — Core Dumped](https://www.youtube.com/watch?v=ogKjlE6EBIk) — 2026-11-17 영상, 음성 전사 기준. binning, harvesting, 클럭 하향과 정상 코어 비활성화 설명은 영상의 설명이며 1차 출처로 대조하지 않음. 영상의 AMD Ryzen 9000 코어 구성 예시는 공식 사양으로 확인하지 못해 쓰지 않았고, RTX PRO 6000 Blackwell이 SM 192개를 모두 켠다는 설명은 공식 백서의 188개와 달라 쓰지 않음
 - [TSMC가 비싸면 삼성에 맡기면 되잖아? 설계부터 검증까지, 파운드리를 바꾸는 데 돈과 시간이 드는 이유 [패치의 칩문학 5강] — 안될공학](https://www.youtube.com/watch?v=I7aC7RHs4kA) — 2026-11-07 강의 영상, 음성 전사 기준. 수율 계산 예시, 공정 편차와 보정, 등급 판매, 듀얼 파운드리의 재설계와 재검증 설명은 강의의 설명이며 1차 출처로 대조하지 않음
 
 ## 관련 문서
