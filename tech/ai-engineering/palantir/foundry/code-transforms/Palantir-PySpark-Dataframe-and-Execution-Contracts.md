@@ -36,13 +36,13 @@ Dates guide는 milliseconds를 seconds로 환산하는 예시 뒤 SQL이 subseco
 
 ## 부가 metadata, 모델과 connector
 
-Output column_descriptions는 최대800자이고 실제 DataFrame column과 key의 교집합만 적용한다. Typeclass는 column→list of {name,kind}이며 설명과 함께 write_dataframe에 넘길 수 있다. Repository YAML/CSV를 쓰려면 package_data로 artifact에 포함하고 resource_stream 등 package 경로로 읽는다.
+Output column_descriptions는 최대800자이고 실제 DataFrame column과 key의 교집합만 적용한다. Typeclass는 column→list of {name,kind}이며 각 typeclass dict는 `name`과 `kind` key만 쓴다. 설명과 함께 write_dataframe에 넘길 수 있다. Input의 `column_descriptions`와 `column_typeclasses` 속성으로 기존 값을 읽어 output에 그대로 넘기면 열 이름이 유지된 output(문서 예시는 행만 줄인 `limit(10)`)에 column metadata를 이어 붙일 수 있다. 설명은 남은 열 이름과의 교집합에만 붙고, typeclass의 교집합 처리는 문서에 없다. Repository YAML/CSV를 쓰려면 package_data로 artifact에 포함하고 resource_stream 등 package 경로로 읽는다.
 
 Palantir model input은 AIP enablement와 palantir_models/language-model-service-api가 필요하다. Model-specific 또는 generic chat/embedding input을 transform에 선언하고 SDK request/response를 쓴다. 공통 model API로 텍스트 대화를 보내려면 `GenericChatCompletionLanguageModelInput`을 쓴다. Pandas apply 예시는 data를 driver memory에 모으는 경로이므로 distributed LLM throughput의 보장이 아니다. Ontology vector는 Float array cast를 명시한다.
 
 Lightweight에서도 model input을 지원한다. Spark 없이 single node에서 돌며 `@transform.using(...)`에 model input과 Output을 선언하고 pandas DataFrame을 `output.write_table`로 쓴다. 2026-12-01 확인한 문서는 OpenAI GPT, generic chat completion, generic embedding과 Anthropic Claude input을 예로 들며 모든 language model input type을 지원한다고 적는다. Spark 분산 처리가 필요 없을 때 더 빠르고 저렴하다는 설명은 그 조건에서의 문서 주장이며 workload별 측정을 대신하지 않는다. PDF를 vision language model로 추출하는 작업은 transform을 직접 쓰기보다 Document Intelligence에서 추출 전략을 비교한 뒤 배포하도록 권한다. Python transforms로 배포하면 선택한 추출 방법, model과 prompt가 설정된 repository가 생성되지만 output dataset 지정과 build 실행은 남는다([[Palantir-Document-Extraction-Deployment|Document Intelligence 추출 배포]]).
 
-FoundryConnector는 service config/auth header와 alias resolver/fallback으로 input/output을 구성한다. Alias 또는 RID 중 하나를 지정하고 input branch 미지정은 Catalog에 존재하는 첫 fallback, output은 첫 fallback을 선택한다고 구분한다. End transaction/schema 미지정은 latest이므로 반복 run의 고정 snapshot을 보장하지 않는다. Credential을 보호하고 실제 target/range를 확인한다.
+FoundryConnector는 service config/auth header와 alias resolver/fallback으로 input/output을 구성한다. Alias 또는 RID 중 하나를 지정하고 input branch 미지정은 Catalog에 존재하는 첫 fallback, output은 첫 fallback을 선택한다고 구분한다. End transaction/schema 미지정은 latest이므로 반복 run의 고정 snapshot을 보장하지 않는다. Output의 `filesystem_id`는 dataset이 아직 없을 때 만들 filesystem을 정하고, `run(transform)`은 Transform을 그 시점의 latest input/output으로 실행하며, connector는 사용 중인 `spark_session`을 노출한다. Credential을 보호하고 실제 target/range를 확인한다.
 
 Velox는 backend=VELOX와 off-heap profile을 쓰며 fractional profile에는 executor-memory profile도 필요하다. HIGH로 시작하라는 안내는 실험 출발점이고 모든 workload의 성능 향상 보장이 아니다. 상세 API index는 class/decorator 링크 목록이며 연결 API 전부를 이28페이지 범위에서 새로 읽은 것으로 세지 않는다. 실제 Spark job/model 호출은 실행하지 않았다.
 
