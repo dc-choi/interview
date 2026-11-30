@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, python, transforms]
 status: done
-verified_at: 2026-11-30
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Python 환경 해석과 라이브러리 수명주기"]
 ---
@@ -54,9 +54,9 @@ Lockfile은 Checks의 resolved environment다. meta.yaml 변경, template upgrad
 
 문서는 resolution을 줄이기 위한 주요 package pin과 dependency conflict를 줄이기 위한 unpin을 모두 권한다. 필요한 호환 범위만 제한하고 security/compatibility update가 막히는지 검토한다. Python build/run version은 같게 맞춘다. 일반 Conda/pip 범위 문법과 Foundry Python version pin 제약은 다르므로 원문 일부의 >= 미지원 표현을 모든 package에 일반화하지 않는다.
 
-## 2026-11-30 기준 version 문서
+## 2026-12-01 기준 version 문서
 
-전용 Python-version 표는 3.9를 2026-01-31부터 미지원, 3.10을 2026-10-31부터 미지원, 3.11/3.12 지원, 3.13 coming soon, 3.14 planning으로 표기한다(2026-10-16 확인 뒤 2026-11-30 재확인에서도 같다). 과거 troubleshooting/template의 3.9 예시는 현재 지원 version 추천이 아니다. 지원 종료 전 campaign과 실제 repository runtime을 확인하며 이 날짜표를 영구 현재 사실로 사용하지 않는다.
+전용 Python-version 표는 3.9를 2026-01-31부터 미지원, 3.10을 2026-10-31부터 미지원, 3.11/3.12 지원, 3.13 coming soon, 3.14 planning으로 표기한다. 2026-11-30 확인 뒤 바뀌어 2026-12-01 확인 시점에는 3.10 행의 지원 여부가 Yes에서 EOL 표시가 붙은 No로 바뀌었고, deprecation 안내도 예정 문구에서 2026-10-31부터 더는 지원하지 않는다는 완료 문구로 바뀌었다. 표에서 EOL에 이른 version은 지원하지 않으며 기능과 호환성을 보장하지 않고, Palantir는 EOL이 지난 version으로 도는 workflow를 지원하지 않는다. 과거 troubleshooting/template의 3.9 예시는 현재 지원 version 추천이 아니다. 지원 종료 전 campaign과 실제 repository runtime을 확인하며 이 날짜표를 영구 현재 사실로 사용하지 않는다.
 
 ## Library publish와 consumer
 

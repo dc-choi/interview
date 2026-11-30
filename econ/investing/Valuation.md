@@ -112,6 +112,22 @@ PER에는 예상 성장 외에 위험과 배당성향도 영향을 준다. 위 �
 
 가상 예시로 과거 평균 영업이익률이 8%, 현재 매출이 200이면 정상 영업이익 추정은 16이다. 이 계산은 8%가 다시 가능한지 증명하지 않으며, 16을 곧바로 주주 현금흐름으로 쓰지도 않는다. 회복 지연과 회복 실패 시나리오를 현재 가격과 비교한다. 이 절의 정상화 방법과 즉시 회복 가정의 한계는 2026-10-07 NYU Stern 자료와 대조했다.
 
+### 일시적 부진은 회복 경로를 나눠 가정을 고친다
+
+성장 기업의 매출이 한동안 기대에 못 미칠 때 일시적이라는 판단만으로 기존 가치 추정을 유지하지 않는다. 충격이 지나간 뒤 어떤 경로로 돌아오는지에 따라 고칠 가정이 다르다.
+
+| 경로 | 뜻 | 고칠 가정 |
+|---|---|---|
+| 이연 뒤 회복 | 고객이 구매를 취소하지 않고 예산 집행이나 인도를 미뤘다 | 밀린 매출 중 실제로 돌아오는 금액과 이익이 늦어지는 기간 |
+| 수준 하락 | 놓친 매출을 전부 만회하지 못하고 낮아진 수준에서 다시 성장한다 | 이후 성장률이 돌아와도 매출 경로 전체를 낮춘다 |
+| 성장 속도 하락 | 제품 채택이나 경쟁력 문제로 장기 성장률 자체가 낮아졌다 | 목표 시점을 미루는 것으로 끝내지 않고 시장 규모와 성장 판단부터 다시 본다 |
+
+가상 예시로 매출 100이 해마다 30% 늘 것으로 봤는데 첫해에 100에 머물고 그 뒤 다시 30%씩 늘면, 3년 뒤 매출은 계획한 약 219.7이 아니라 169로 약 23% 낮다. 성장률이 회복됐다는 설명만으로 이전 가치가 복원되지 않는다. 단순히 늦어진 경우에도 기다리는 동안 연구개발비와 운영비가 나가고 투자자의 회수가 늦어지므로, 일시적인 충격과 가치에 영향이 없는 충격은 같은 말이 아니다.
+
+반대 방향도 같다. 미뤄진 주문이 한 분기에 몰려 인식되거나 비교 시점의 매출이 유난히 낮았으면 한 분기 성장률이 커 보인다. 이 반등을 여러 해의 성장률로 쓰지 않고, 새 고객과 반복 주문이 늘어날 근거가 있는지 확인한다. 고객의 재고 확충 구매와 실제 사용량 증가에 따른 구매도 지금 매출은 비슷해 보여도 이익을 예상할 수 있는 기간이 다르다. 매출이 줄었는데 신규 수주와 수주잔고가 늘었다면 수요 소멸 외에 인도와 매출 인식 지연이라는 대체 가설을 검토할 근거가 되지만, 그 수주가 예정대로 매출이 된다는 예상은 이후 매출 전환으로 따로 확인한다. 분기 중 점검에 쓰는 수출 통계의 범위와 시차는 [[Export-Statistics-Earnings-Check|수출통계로 실적 기대를 조정하는 법]]을 따른다.
+
+가정을 바꿀 때는 이전 가정을 지우지 않고 처음 예상, 새로 확인한 사실과 고친 이유를 함께 남긴다. 최신 숫자만 남으면 판단이 나아진 것인지 주가에 맞춰 설명을 바꾼 것인지 나중에 가릴 수 없다. 주가가 내릴 때도 예상 이익이 줄었는지, 높은 이익의 지속 기간을 짧게 보게 됐는지, 같은 전망의 불확실성이 커졌는지, 금리와 자금 흐름 같은 기업 밖 요인인지를 나눠 어느 가정을 점검할지 정한다. 매수 가격이 수익률을 정하는 비대칭도 함께 본다. 300에 산 주식이 112가 되면 약 63% 하락이고, 다시 300이 되려면 112에서 약 168% 올라야 한다. 같은 기업을 같은 미래 주가로 팔아도 처음 지불한 가격과 기다린 기간에 따라 결과가 갈린다. 이 하위 절의 회복 경로 구분은 LTO Thesis 강의의 방법론 설명을 정리했고 숫자는 가정에 따른 계산 예다.
+
 ## 6. 핵심 개념
 
 - **가격 ≠ 가치**: 투자는 그 차이를 사는 것
@@ -208,6 +224,7 @@ Micron의 2025 회계연도 10-K는 전년 대비 DRAM 매출 62% 증가를 평�
 - [IFRS Foundation, Principal versus Agent: Software Reseller (May 2022)](https://www.ifrs.org/content/dam/ifrs/supporting-implementation/agenda-decisions/2022/principal-versus-agent-software-reseller-may-2022.pdf)
 - [PTC Announces Third Quarter Fiscal 2024 Results — PTC, SEC 공시](https://www.sec.gov/Archives/edgar/data/857005/000095017024088530/ptc-ex99_1.htm) — Operating Measure의 ARR 정의
 - [Updated Investor Bulletin: Investing in an IPO — SEC, Investor.gov](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-17)
+- [LTO Thesis A Week 5: 좋은 기업과 좋은 투자는 다르다 — YouTube, Long-term Optimization](https://www.youtube.com/watch?v=mILRgbXYHts) — 2026-11-18 영상, 일시적 부진 뒤 세 회복 경로, 반등 원인 구분, 가정 변경 기록과 매수 가격의 비대칭(숫자는 가정에 따른 계산 예)
 - [NYU Stern, More on normalizing earnings](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/normearn.htm) — 2026-10-07 경기순환, 기업 규모 변화와 정상화 시점 대조
 - [NYU Stern, PEG Ratios](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/peg.htm) — 2026-10-07 EPS 기준, 예상 성장률의 기간과 위험 및 재투자에 따른 해석 한계 대조
 - [NYU Stern, The Fundamental Determinants of Growth](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/growth.htm) — 2026-10-06 재투자, 평균/한계 자본수익률과 측정 한계 대조
