@@ -28,9 +28,13 @@ Emulation mode(Beta)는 기존 group/marking의 subset으로 session을 제한�
 
 User token은 사용자 문맥의 platform API 권한과 TTL을 갖지만 다른 user token을 만들 수 없다. 생성에는 session token이 필요하다. Session cookie의 기본 TTL 설명은 16시간이며 이것을 모든 정책/환경의 고정값으로 확대하지 않는다.
 
-Data connector deployment archive에도 인증 material이 포함될 수 있고 agent에 source credential이 로컬 저장될 수 있다. Token을 script/명령행 인자/버전 관리에 넣지 않고 storage와 rotation 범위를 정한다. 유출 시 revoke와 incident 대응을 함께 수행한다.
+Data connector deployment archive에도 인증 material이 포함될 수 있고 agent에 source credential이 로컬 저장될 수 있다. Coordinator token의 기본 저장 위치는 `{BOOTVISOR_DIRECTORY}/var/data/coordinator-token.json`이며 agent 단위 접근 권한을 준다. Token을 script/명령행 인자/버전 관리에 넣지 않고 storage와 rotation 범위를 정한다.
 
-GitHub 공개 repo 유출 감지 서비스는 자동 revoke를 시도하지만 설치가 네트워크에서 닿지 않으면 실패할 수 있고 알림을 보장하지 않는다. 자동 서비스가 있으므로 유출 대응이 완료되었다고 판단하지 않는다.
+공식 권장 관행은 다음과 같다. 로컬 작업에서는 환경 변수에 두는 방식을 우선하고, dotfile에 저장하면 그 파일을 버전 관리에서 제외한다. 쓰지 않거나 필요 없는 token은 revoke하고 user token에는 합리적인 TTL을 둔다. 브라우저 cookie 동기화 기술로 다른 기기에 session을 옮기지 않고, 브라우저 확장의 수를 줄인다. Token을 다른 사용자에게 넘기거나 공개하지 않는다.
+
+허가되지 않은 시스템에 노출된 token(공개 repository에 실수로 올린 경우 등)은 spill로 보고 정보보안 incident로 다룬다. 먼저 token을 비활성화한 뒤 보안팀에 알린다. User token은 Foundry UI에서 revoke하고, session token은 해당 Foundry instance에서 로그아웃하면 revoke된다.
+
+GitHub 공개 repo 유출 감지 서비스는 자동 revoke를 시도하지만 설치가 네트워크에서 닿지 않으면 실패할 수 있고, revoke하더라도 사용자에게 알리지 못한다. 자동 서비스가 있으므로 유출 대응이 완료되었다고 판단하지 않는다.
 
 ## HA와 backup
 
@@ -38,7 +42,19 @@ Fully managed cloud는 한 region의 여러 AZ active-active로 single-node/AZ �
 
 Rescue backup은 catalog/Ontology metadata, object edits, code/app configuration 등의 platform state를 보호하고 기본 retention은 7일이며 요청으로 변경할 수 있다. 이 DB metadata backup이 object storage의 모든 customer file을 포함하는 것은 아니다. 해당 파일은 cloud-native durability/versioning 등 별도 수단으로 보호하며 고객 source system의 integrity/backup은 고객 책임이다.
 
-Self-hosted는 physical/network isolation, storage encryption, egress allowlist, bastion/MFA, patching, host monitoring과 encrypted/offline backup을 고객 환경에서 검토한다. 공식 가이드의 TLS/patch interval 수치는 2026-10-16 제품 권고 범위이며 별도 일반 보안 표준을 검증한 문서는 아니다. Apollo 연결 여부에 따라 업데이트 책임도 달라진다.
+Self-hosted는 physical/network isolation, storage encryption, egress allowlist, bastion/MFA, patching, host monitoring과 encrypted/offline backup을 고객 환경에서 검토한다. 공식 가이드가 제시하는 구체 기준은 다음과 같다(2026-11-30 재확인).
+
+| 영역 | 권고 |
+| --- | --- |
+| 저장 암호화 | Foundry의 애플리케이션 수준 암호화와 별개로 서버와 저장 장치 전체를 full-disk 암호화한다. 키는 HSM 같은 하드웨어에 두고 AES-256 또는 AES-128을 쓴다 |
+| 전송 암호화 | 신뢰할 수 있는 CA가 발급한 인증서를 쓰며 수명은 90일을 권하고 최대 1년이다. TLS 1.2 이상만 허용하고 ECDHE와 ChaCha20-Poly1305 또는 AES-GCM(128~256) 조합을 권하며 CBC 계열은 가능한 한 피한다 |
+| Identity | 공유 없는 named account를 쓰고 모든 사용자에게 강한 MFA를 요구하며, 가능하면 FIDO2 같은 최신 방식을 쓴다. SMS나 이메일 MFA는 쓰지 않는다. Passwordless를 강하게 권하고, 비밀번호를 허가되지 않은 도메인에 입력했으면 교체하게 한다 |
+| Network | Inbound는 기본 거부하고 전용 VLAN/subnet에 격리한다. 침입 탐지와 WAF 같은 추가 통제 없이 공용 인터넷에 노출하지 않는다. Egress는 proxy 같은 보안 장치를 거치게 하고 IP나 도메인 allowlist 밖은 거부한다 |
+| Host | CIS나 NIST 기준으로 hardening하고 지원되는 OS만 쓴다. Critical 취약점은 30일 이내에 패치한다. Backend 접근은 전용 bastion이나 jump host로만 하고 MFA를 요구한다 |
+| Backup | 최소한 Rescue service 데이터를, 가능하면 모든 Foundry host를 full-disk backup한다. Backup은 암호화해 내구성 있는 곳이나 오프라인에 두고, 복구 절차는 최소 연 1회 시험한다 |
+| 애플리케이션 패치 | Apollo에 연결된 설치는 보안 업데이트를 자동으로 받으며 대개 고객 조치가 필요 없다. Apollo를 쓰지 않으면 나오는 즉시 적용하고 critical 취약점은 30일 이내에 적용한다 |
+
+이 수치는 제품 권고 범위이며 별도 일반 보안 표준을 검증한 문서는 아니다. 가이드는 랜섬웨어 등 공격자가 다른 악성 행동에 앞서 backup부터 파괴하려는 경우가 많다고 설명한다.
 
 ## 파일, dependency와 대응
 
