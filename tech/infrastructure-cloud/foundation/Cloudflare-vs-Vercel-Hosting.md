@@ -123,3 +123,4 @@ Vercel 같은 관리형 플랫폼의 요금 대신 무료 VM에 자체 호스팅
 - [[Self-Hosting-Small-Server|소형 서버 셀프호스팅]] — 자체 호스팅으로 옮겨 오는 운영 범위
 - [[Fullstack-BaaS-Boundaries|풀스택 프레임워크와 BaaS의 경계]] — Supabase 무료 플랜 조건과 종속 범위
 - [[Deno-Runtime|Deno 런타임]] — Cloudflare 합류 뒤 런타임과 Deno Deploy의 유지 계획
+- [[Platform-Exit-Design|플랫폼 종속과 이탈 설계]] — 종속의 네 층, 어댑터 경계와 데이터 출구, 종료 공지 뒤의 이전 순서

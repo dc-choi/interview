@@ -21,6 +21,7 @@ IaaS/PaaS/FaaS 구분, IaC, 클라우드 전환 전략 — 클라우드 추상�
 - [x] [[Cloud-Service-Models|IaaS/PaaS/FaaS/SaaS (추상화 계층, 책임 공유 모델, 서버리스 범위)]]
 - [x] [[Cloud-Shared-Responsibility-Model|클라우드 공동 책임 모델]] — AWS, Azure, Google의 경계 표현, 모델과 관계없이 남는 고객 몫, 설정 오류 위험과 이전 전 위험 평가, SLA 제외, 모델별 이식성, 무엇을 맡길지 고르는 질문
 - [x] [[Cloud-Migration-Strategies|클라우드 전환 전략 (AWS 7 Rs와 Microsoft CAF 용어 차이, 12 Factor, AI 계획과 cutover 검증, 가상화 플랫폼 유지와 DR 복구 조건)]]
+- [x] [[Platform-Exit-Design|플랫폼 종속과 이탈 설계]] — 런타임, 배포, 트리거, 데이터의 네 층과 이전 난이도, 종속 인벤토리, 얇은 어댑터와 데이터 출구, 복원까지 확인하는 백업, 암묵적 기능, 종료 공지 뒤의 순서와 컷오버 점검, 허용할 종속과 피할 종속
 - [x] [[Cloud-Migration-People-Change|클라우드 전환의 사람 측면]] — AWS CAF People perspective 일곱 역량, 동의의 세 요소와 세 집단, 역할 기준과 반대자의 일, 교육 시점과 사내 강사, 역량을 키운 뒤의 유지
 - [x] [[IaC|IaC (선언형 vs 명령형, 프로비저닝과 구성 관리, 검증 단계와 생략 결과, 드리프트/불변 인프라, GitOps)]]
 - [x] [[CDK-vs-Terraform|CDK vs Terraform (CloudFormation 경유 diff 신뢰성, 드리프트 대응, 투명성, 도구 선택 기준)]]

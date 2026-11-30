@@ -35,3 +35,4 @@ aliases: ["Low Code Platform Exit Boundaries", "로우코드 플랫폼 이탈 �
 
 - [[Legacy-Modernization-Strategies|레거시 현대화 전략]]
 - [[Fullstack-BaaS-Boundaries|풀스택 프레임워크와 BaaS 경계]]
+- [[Platform-Exit-Design|플랫폼 종속과 이탈 설계]] — 서버리스와 PaaS의 종속 층과 종료 공지 뒤의 이전 순서

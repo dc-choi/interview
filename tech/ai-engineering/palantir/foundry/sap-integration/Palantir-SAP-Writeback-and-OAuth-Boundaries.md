@@ -34,11 +34,12 @@ Foundry 쪽 outbound application은 SAP 연결 방식에 따라 둘로 나뉜다
 
 - agent proxy egress 경로: OAuth 2.0 server connection에서 Foundry Worker를 고르고, authorization과 token endpoint URL에 SAP HTTPS 포트를 포함한 `/sap/bc/sec/oauth2/authorize`, `/sap/bc/sec/oauth2/token`을 적은 뒤, SAP에 닿는 agent proxy egress policy를 지정한다.
 - Data Accelerator 경로: 같은 ERP source에 `sap-erp-oauth2-token-webhook-task`와 `sap-erp-oauth2-refresh-webhook-task` webhook을 만들고, 두 webhook의 Function configuration을 꺼야 outbound application에서 고를 수 있다. 두 webhook의 Authorization은 outbound application을 고르지 않은 채 두어 순환 의존을 피한다. 실제 source가 Foundry worker여도 outbound 설정 화면에서는 Legacy 표시가 붙은 On-premise webhook 유형을 고른다. 확인한 문서는 이 경로에 beta 표시를 두지 않는다.
+- Data Accelerator 경로의 두 webhook은 Task type을 고른 뒤 Insert example을 누르면 task body 템플릿과 입출력 매개변수(타입과 응답 key 매핑 포함)가 생성되고, 문서의 매개변수 표와 대조한 뒤 저장한다. 수동으로 구성하면 출력 변수마다 같은 이름의 output parameter를 하나씩 만들어 응답 key에 연결한다. 두 webhook의 Webhook safety는 기본값 Write API로 둔다(2026-11-30 확인).
 - 토큰 요청의 서버 경로와 사용자가 브라우저로 여는 SAP 인증 페이지의 경로는 다르다(해석). 문서는 Data Accelerator 경로에서 토큰 교환과 갱신은 Data Accelerator를 거치지만, 인증 페이지 URL은 사용자 브라우저에서 닿는 SAP 주소여야 한다고 적는다.
 
 Data Accelerator 경로의 token webhook 입력은 client ID, redirect URI, authorization code와 조건부 PKCE code verifier다. Refresh에는 client ID와 refresh token이 쓰인다. 출력 access_token/scope와 선택적 token_type/expires_in/refresh_token은 이 webhook 계약에서 문자열로 선언된다. 일반 OAuth의 expires_in 타입을 보고 임의로 숫자로 바꾸지 않는다.
 
-REST API source에 token/refresh webhook을 직접 만드는 예전 방식은 legacy 단계라 추가 개발이 예정되어 있지 않고, 기존 구성은 계속 동작한다. 이 방식은 SAP source URL이 HTTPS가 아니면 OAuth 흐름의 webhook이 실패한다. legacy token webhook 입력은 code verifier 없는 문자열 세 개(redirect_uri, client_id, authorization_code)이고, 출력 다섯 개는 모두 문자열로 둔다.
+REST API source에 token/refresh webhook을 직접 만드는 예전 방식은 legacy 단계라 추가 개발이 예정되어 있지 않고, 기존 구성은 계속 동작한다. 이 방식은 SAP source URL이 HTTPS가 아니면 OAuth 흐름의 webhook이 실패한다. legacy token webhook 입력은 code verifier 없는 문자열 세 개(redirect_uri, client_id, authorization_code)이고, 출력 다섯 개는 모두 문자열로 둔다. legacy 두 webhook은 모두 POST `sap/bc/sec/oauth2/token`을 호출한다(2026-11-30 확인). token webhook은 Form URL Encoded body에 `grant_type`=`authorization_code`와 redirect_uri, client_id, `code`(authorization_code 입력에 매핑)를 넣고, refresh webhook은 `Content-Type: application/x-www-form-urlencoded` 헤더와 `grant_type`=`refresh_token`, client_id, refresh_token을 보낸다. 기본이 아닌 SAP client를 쓰면 `sap-client` query parameter가 필요할 수 있다.
 
 SAP 서비스별 CSRF 설정 지침은 해당 통합의 전제다. 전체 SAP 서비스의 보호를 일괄 해제하라는 일반 보안 권고로 확대하지 않는다. 문서 예제와 실제 인증/쓰기 실행은 별도로 검증해야 한다.
 
