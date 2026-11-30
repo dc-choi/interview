@@ -1,7 +1,7 @@
 ---
 tags: [aws, lambda, api-gateway, troubleshooting, serverless, http]
 status: done
-verified_at: 2026-10-14
+verified_at: 2026-11-30
 category: "Infrastructure - AWS"
 aliases: ["API Gateway Lambda 프록시 502", "Lambda 프록시 응답 형식", "API Gateway 500 502 Lambda"]
 ---
@@ -10,7 +10,7 @@ aliases: ["API Gateway Lambda 프록시 502", "Lambda 프록시 응답 형식", 
 
 > 상위 문서: [[AWS-Lambda|AWS Lambda]]
 
-REST API의 Lambda 프록시 통합은 클라이언트 요청 전체를 이벤트로 함수에 넘기고, 함수의 반환값으로 HTTP 응답을 만든다. 게이트웨이가 중간에서 응답을 변환하지 않으므로 함수가 정해진 응답 형식을 지키지 않으면 API Gateway가 오류를 돌려준다. 이 문서는 2026-10-14 API Gateway와 Lambda 개발자 가이드 기준이다.
+REST API의 Lambda 프록시 통합은 클라이언트 요청 전체를 이벤트로 함수에 넘기고, 함수의 반환값으로 HTTP 응답을 만든다. 게이트웨이가 중간에서 응답을 변환하지 않으므로 함수가 정해진 응답 형식을 지키지 않으면 API Gateway가 오류를 돌려준다. 제한 시간 절을 뺀 본문은 2026-10-14 API Gateway와 Lambda 개발자 가이드 기준이다.
 
 ## 응답 형식 계약
 
@@ -46,6 +46,15 @@ API Gateway는 Lambda 호출 오류와 함수 오류를 모두 내부 오류로 
 - 통합에 IAM 역할(`credentials`)을 지정하지 않으면 API Gateway의 함수 호출 권한은 함수의 리소스 기반 정책에서 온다. `apigateway.amazonaws.com`에 `lambda:InvokeFunction`을 허용하고, source ARN으로 API 전체나 특정 stage, resource, method만 허용할 수 있다. 콘솔이나 AWS SAM으로 API를 연결하면 정책이 자동으로 갱신되지만, 좁힌 source ARN에 포함되지 않는 stage나 method에서 호출하면 허용되지 않는다. 함수와 API의 리전이 다르면 source ARN의 리전은 API가 아니라 함수의 리전과 맞춘다. 통합에 `credentials` 역할을 지정했다면 그 역할의 정책이 `lambda:InvokeFunction`을 허용하고 신뢰 정책이 API Gateway를 신뢰 주체로 두어야 한다.
 - 클라이언트의 API 접근, API Gateway의 함수 호출, 함수의 AWS 자원 접근은 서로 다른 권한이다. 경계별 설정은 [[AWS-Lambda-Operations-Exam#웹 API의 세 가지 권한 경계|웹 API의 세 가지 권한 경계]]에서 나눠 본다.
 
+## 제한 시간은 안쪽 계층을 더 짧게 둔다
+
+2026-11-30 API Gateway와 Lambda 개발자 가이드 기준이다. 동기 호출에서는 바깥 계층이 기다리는 시간보다 안쪽 계층의 제한 시간을 짧게 두어야, 함수가 API Gateway가 기다리는 동안 결과나 자기 오류를 돌려준다. 다만 함수가 자기 제한 시간에 걸려 끝나면 클라이언트는 일반적인 502를 받는다. 원인을 클라이언트에 알리려면 코드가 잡은 실패(예: SDK 제한 시간 초과)를 위 형식의 오류 응답으로 바꿔 반환해야 한다.
+
+- REST API의 통합 제한 시간은 50밀리초에서 29초 사이로 설정하고, Lambda 문서는 REST API가 기본으로 29초를 기다린다고 적는다. 리전 API와 프라이빗 API는 29초보다 늘릴 수 있지만 계정의 리전 수준 스로틀 할당량을 줄여야 할 수 있고, 엣지 최적화 API는 늘릴 수 없다. HTTP API는 최대 30초를 기다린다.
+- 통합 제한 시간이 먼저 끝나면 API Gateway는 `INTEGRATION_TIMEOUT` gateway response를 돌려주며 기본 상태 코드는 504다. 함수가 먼저 끝나면 그 결과나 함수 오류(위 표의 502)가 클라이언트에 간다.
+- 호출자가 기다림을 멈춰도 함수는 반환하거나 자기 제한 시간에 이를 때까지 계속 실행되고, 그 시간만큼 요금이 나온다. 함수 제한 시간의 기본값은 3초이고 1초 단위로 조정한다.
+- 그래서 함수 제한 시간을 통합 제한 시간보다 짧게 둔다. 같은 규칙을 한 계층 안쪽에도 적용해, 함수 코드의 AWS SDK 연결과 요청 제한 시간을 함수 제한 시간보다 짧게 둔다. 각 계층이 안쪽 계층의 실패를 먼저 듣고 호출자에게 응답할 시간을 남기기 위해서다.
+
 ## 진단 순서
 
 1. stage 대시보드나 CloudWatch `5XXError` 지표로 오류가 늘어난 시점과 stage를 확인한다. method와 resource 단위로 보려면 stage의 상세 지표(detailed metrics)를 켜야 하며 추가 요금이 든다.
@@ -72,6 +81,11 @@ ALB가 Lambda를 대상으로 호출할 때는 함수 응답 형식 오류가 ac
 - [Amazon API Gateway Developer Guide, Amazon API Gateway dimensions and metrics](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-metrics-and-dimensions.html)
 - [AWS Lambda Developer Guide, Troubleshoot deployment issues in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html)
 - [Elastic Load Balancing, Access logs for your Application Load Balancer](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html)
+- [AWS Lambda Developer Guide, Configure Lambda function timeout](https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html)
+- [AWS Lambda Developer Guide, Invoking Lambda with events from other AWS services](https://docs.aws.amazon.com/lambda/latest/dg/lambda-services.html)
+- [Amazon API Gateway Developer Guide, Amazon API Gateway quotas for configuring and running a REST API](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html)
+- [Amazon API Gateway Developer Guide, Gateway response types for API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html)
+- [Set your AWS Lambda timeout inside your Amazon API Gateway timeout — YouTube, Amazon Web Services](https://www.youtube.com/watch?v=-rEm31DFFCM) — 2026-11-18 업로드. SDK 제한 시간을 함수 제한 시간보다 짧게 두라는 권고의 출처
 - [How do I resolve HTTP 502 errors from API Gateway REST APIs with Lambda proxy integration? — YouTube, Amazon Web Services](https://www.youtube.com/watch?v=KL1F2IE4rBs) — 영상은 함수 권한 오류도 502로 설명하지만 Lambda 개발자 가이드는 Lambda API가 호출을 거부한 경우를 500으로 구분하므로 본문은 공식 문서를 따랐다
 
 ## 관련 문서

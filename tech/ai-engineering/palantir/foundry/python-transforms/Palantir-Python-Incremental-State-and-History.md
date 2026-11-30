@@ -63,6 +63,18 @@ Distinct는 delta 내부 dedup+previous 비교, 누적 aggregate는 previous+del
 
 Code Repositories preview는 require_incremental=True도 snapshot으로 실행한다. VS Code preview는 증분 semantics를 존중하므로 history 확인에 더 맞다. 본 문서는 원문 계약과 예제 분석이며 runtime 검증은 수행하지 않았다.
 
+### 누적 확인과 깨지는 조건
+
+2026-11-30 create-historical-dataset 문서 기준이다. 예제는 `@incremental(snapshot_inputs=['input_data'])`로 입력 전체를 current로 읽고, 날짜 column을 붙여 기본 modify(append) mode로 output에 쓴다. 입력이 하루에 여러 번 바뀔 수 있으면 날짜 대신 timestamp를 붙인다.
+
+- 누적은 한 build 안이 아니라 build 사이에서 일어난다. 한 번도 build하지 않은 output은 replace로 실행되므로 첫 build 뒤 snapshot 하나만 보이는 것이 정상이다. 입력에 새 SNAPSHOT transaction이 없는 build는 이력을 더하지 않는다.
+- 증분 실행 여부는 job의 incremental report에서 본다. Build report에서 job을 골라 Spark details의 Snapshot/Incremental 탭을 열면 input별로 읽은 transaction 범위가 나온다. 비증분 실행이면 driver log에 `transforms.api._incremental: Not running incrementally` 경고가 남는다.
+- 서로 다른 입력 transaction으로 두 번 build해도 최신 snapshot만 남으면 두 번째 build가 비증분으로 replace한 것이다. 흔한 원인은 `semantic_version` 변경, 전체를 다시 쓰는 입력을 snapshot input으로 선언하지 않은 것, output의 마지막 transaction을 다른 transform이 만든 것이다.
+- 입력에 column이 추가되거나, 기존 table의 column 수가 입력 schema와 맞지 않거나, column type이 바뀌면(예: integer에서 decimal) 이 방식은 실패한다. 입력 dataset 자체를 바꾸면 schema가 같아도 append가 아니라 output 전체를 입력으로 교체한다.
+- Build 실패 등으로 놓친 snapshot은 되살릴 수 없다. 누락이 문제라면 입력 소유자와 APPEND dataset으로 바꾸는 방안을 협의한다.
+
+작은 file 누적은 file마다 읽기 overhead가 생기고 압축이 file 단위라 build 시간, downstream compute와 disk 사용을 늘린다. 문서의 대응 예제는 `output.filesystem(mode='previous').ls()`로 file 수를 세어 한도(예제는 100)를 넘으면 previous output을 schema와 함께 읽어 새 delta와 합친 뒤 `set_mode('replace')`로 다시 쓰고, 넘지 않으면 modify로 append한다. PySpark 예제는 `coalesce(1)`로 한 file에 모은다. 이 예제의 입력은 snapshot input이 아니라 기본 added로 읽는 append 입력이다.
+
 ## 출처
 
 - [Palantir Python transforms, abort-transactions](https://www.palantir.com/docs/foundry/transforms-python/abort-transactions)

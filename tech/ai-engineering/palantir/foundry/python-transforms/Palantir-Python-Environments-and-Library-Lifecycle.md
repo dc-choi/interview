@@ -14,6 +14,13 @@ Environment는 직접 package뿐 아니라 transitive dependency, channel과 pla
 
 Solve는 channel repodata download/parse, dependency graph pruning, SAT constraint 작성과 solving이다. Install은 package download/extract/verify/link다. 큰 channel, 많은 transitive dependency, 환경 크기와 큰 package는 서로 다른 병목이다. 작은 목적별 환경을 두고 불필요한 package를 줄인다.
 
+2026-11-30 environment-creation-overview 문서 기준으로 병목별 대응을 나눈다.
+
+- Hawk는 Palantir가 다시 구현한 Conda package manager이며, Code Repositories는 commit 뒤 Checks에서 Hawk로 의존성을 푼다. 문서는 Conda 성능 설명이 Mamba와 Hawk에도 비슷하게 적용된다고 본다.
+- 상류 변화: index 처리 시간은 channel의 수와 index 크기에 따라, index 축소 시간은 transitive dependency 수에 따라 늘어난다. Channel이 커지거나 package 새 release가 의존성을 더 선언하면 환경 명세가 같아도 다음 재해석 때 초기화가 갑자기 느려질 수 있고(재해석 조건은 아래 lockfile 절과 첫 문단의 build 시점 fallback), 원인이 외부에 있어 근본 원인 분석이 어렵다.
+- 환경 명세: solve는 환경 크기에 대해 초선형으로 늘어난다. 불필요한 package를 지우고, build가 많은 `python`이나 의존성 그래프가 복잡한 `scipy` 같은 package에 version 제약을 걸면 index를 더 줄여 SAT solve가 볼 version 수가 준다.
+- Package 크기: download, 해제와 검증은 package 크기와 수에 선형으로 늘어난다. 문서 예시로 `pytorch`는 약 460MB이고 해제에 35초 넘게 걸릴 수 있다. 검증은 설정에 따라 checksum이나 file 크기 확인이다.
+
 Missing package/channel/virtual package, direct version conflict, transitive conflict, artifact permission/download, Python ABI, Conda+JAR 쌍 누락을 구분한다. Can be installed라는 문구는 나머지 package와의 동시 설치 가능성을 보장하지 않는다. 느린 resolution과 container OOM을 같은 원인으로 단정하지 않는다.
 
 GraphFrames/Spark NLP처럼 Python wrapper와 JVM JAR가 모두 필요한 library는 호환 Scala/Spark/library version 및 test-time sparkJars도 필요할 수 있다. 원문의 Scala2.12 예제를 Spark4/Scala2.13 환경에 그대로 적용하지 않는다.
