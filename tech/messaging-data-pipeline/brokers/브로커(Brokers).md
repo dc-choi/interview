@@ -30,6 +30,7 @@ SQS, SNS, EventBridge, Kafka, RabbitMQ, Redis — 주요 메시지 브로커.
   - [[Kafka-Partition-Sizing|파티션 개수 산정 (산정식, per-partition 처리량, eCKU 한도, 자동 토픽 생성)]]
   - [[MQ-Kafka-Retry-DLT|재시도와 DLT (non-blocking retry, opt-in 재시도, 공통 DLT envelope)]]
 - [x] [[Kinesis|Kinesis (Data Streams, Firehose, Analytics, Video — Shard, Partition Key, KCL/KPL, vs Kafka/SQS)]]
+  - [[Kinesis-Queues|Kinesis Data Streams queues (stream 위 SQS 기반 queue, visibility timeout, dead-letter, 순서와 중복, quota)]]
 - [x] [[RabbitMQ-Exchange-Routing|RabbitMQ Exchange 라우팅 (AMQP 모델, Exchange 4종, default exchange, unroutable, DLX 조건)]]
 - [x] [[Amazon-MQ|Amazon MQ (RabbitMQ/ActiveMQ 매니지드, 하이브리드 마이그레이션, 표준 프로토콜)]]
 - [x] [[Redis|Redis Messaging (List 큐, Streams, Pub/Sub 선택 기준)]]

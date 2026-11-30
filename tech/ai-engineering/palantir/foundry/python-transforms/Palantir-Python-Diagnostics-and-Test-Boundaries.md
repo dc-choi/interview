@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, python, transforms]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Python 진단, metrics와 test의 증거 범위"]
 ---
@@ -9,6 +9,16 @@ aliases: ["Python 진단, metrics와 test의 증거 범위"]
 # Python 진단, metrics와 test의 증거 범위
 
 Build 실패는 Python traceback, environment setup, engine query와 resource failure를 구분한다. Traceback은 맨 아래가 가장 최근 호출/exception이고 logging은 INFO 이상 저장한다. Print는 lightweight에서 지원하지만 Spark transform의 driver logging 대체로 일반화하지 않는다. UDF log는 driver log에 자동 포함되지 않는다.
+
+## Log와 debugger를 보는 곳
+
+2026-11-30 debugging 문서 기준이다. Log 수단은 둘이다. `print`는 lightweight transform에서만 지원하고 Spark transform에서는 지원하지 않는다. 표준 `logging` module은 모든 transform 유형에서 쓸 수 있지만 `INFO` 이상만 저장되므로 `DEBUG` log에 기대어 원인을 찾지 않는다. 저장된 log는 VS Code의 **Output**과 Builds application의 **Actions > View logs**에서 본다. Spark에서 log를 다루는 방법은 별도 Spark logging 문서가 맡는다.
+
+Traceback은 아래에서 위로 읽는다. 맨 아래 줄의 exception 이름과 message가 가장 직접적인 단서이고, 그 위의 `File ..., line ..., in ...` 줄이 예외까지 이른 호출 순서다. 문서의 예제는 정의한 class `Stats` 대신 없는 이름 `Statistics`를 불러 `NameError`가 난 경우로, message가 이름 오타를 바로 가리킨다.
+
+Log로 좁혀지지 않으면 VS Code나 Code Repositories의 debugger로 breakpoint를 걸고 실행을 멈춰 변수와 DataFrame을 확인한다. 두 IDE의 debugger 사용법은 각 IDE 문서가 따로 설명한다.
+
+Memory나 CPU 같은 resource 문제(OOM, 느린 build)는 build report에서 job을 고른 뒤 **Telemetry > Metrics** 탭으로 본다. Build report는 Dataset Preview, Data Lineage나 Builds application에서 연다. 이 탭은 transform이 memory-bound인지, CPU-bound인지, 할당보다 적게 쓰는지를 graph로 보여 주며 lightweight compute engine에서만 쓸 수 있고 Spark transform에서는 쓸 수 없다.
 
 ## Resource telemetry
 

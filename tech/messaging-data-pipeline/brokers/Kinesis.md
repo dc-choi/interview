@@ -234,6 +234,7 @@ AWS 공개 예제는 MySQL 변경 데이터를 DMS와 KDS로 전달하고, Fireh
 - AWS SAA C03 학습 자료 (로컬)
 
 ## 관련 문서
+- [[Kinesis-Queues|Kinesis Data Streams queues]]
 - [[SQS|SQS]]
 - [[SNS|SNS]]
 - [[MQ-Kafka|Kafka]]

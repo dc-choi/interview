@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, python, transforms]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Python 증분 상태, 삭제와 역사 보존"]
 ---
@@ -43,6 +43,18 @@ strict_append는 실제 증분 때 APPEND transaction으로 기존 file overwrit
 
 ctx.abort_job은 전체 job을 성공적으로 종료하면서 output commit을 막는다. 다음 증분 build에서 미처리 input을 다시 본다. 개별 Spark output만 abort하면 output provenance가 달라져 다음 실행이 snapshot이 되거나 require_incremental로 fail할 수 있다. V2에서 전체 job abort와 부분 output abort를 같게 취급하지 않는다.
 
+2026-11-30 Abort transactions 문서 기준으로 정리한 세부 계약이다.
+
+- Abort는 build 실패의 대안이다. Output이 갱신되면 downstream이 stale이 되어 다음 build에서 다시 계산되므로, 바뀐 것이 없는 실행을 실패가 아닌 성공으로 끝내 downstream 갱신과 compute를 아낀다. 실제 실패와도 구분된다.
+- 쓰임새는 input 내용에 따른 사용자 정의 갱신 조건, input dataset 대신 API를 호출해 stale이 되지 않아 강제 build하는 dataset, schedule마다 늘 갱신되는 writeback dataset이다. 문서는 writeback 예제를 뒤에서 보인다고 하지만 2026-11-30 본문에는 그 예제가 없다.
+- Abort한 job은 dataset transaction history에서 회색의 성공 job으로 보인다. 성공한 build가 transaction을 commit했는지 이것으로 구분한다.
+- Ignored job과 다르다. Ignored는 Foundry가 output이 stale이 아니라고 판단해 계산 자체를 돌리지 않은 것이고, abort는 job이 실제로 돌아 성공했지만 output을 바꾸지 않고 transaction을 commit하지 않은 것이다.
+- 증분 transform은 input과 output의 view를 commit된 transaction으로만 읽으므로 abort한 transaction을 무시한다. Job 전체를 abort하면 다음 build는 그 transaction이 없었던 것처럼 input을 다시 읽어 증분을 이어 간다.
+- Multi-output 증분 transform에서 일부 output만 abort하면 다음 build는 `Provenance records for the previous build are inconsistent` 검사 실패로 snapshot이 되고, `require_incremental=True`면 `InconsistentProvenanceRecords` 오류로 실패한다. `v2_semantics`에서는 `ctx.abort_job()`만이 다음 build의 증분을 유지하는 abort 방법이다.
+- 행이 없는지만 볼 때는 전체 `count()`보다 `head(1)`의 길이를 보는 편이 대개 빠르다고 문서가 권한다.
+
+문서의 DuckDB 예제는 `fetchdf()` 결과에 `.height`를 확인한다. DuckDB의 `fetchdf()`는 `df()`의 옛 이름으로 pandas DataFrame을 돌려주고 `height`는 Polars DataFrame의 속성이므로, 그대로 쓰면 행 수 확인에서 속성 오류가 날 것으로 보인다(실행하지 않은 문서 대조 판단). pandas 결과라면 `len(df)`나 `shape[0]`으로 확인한다. 예제는 `date.today()`만 문자열 format으로 SQL에 끼우지만, 그 값이 외부 입력에서 오는 코드로 옮길 때는 parameter binding을 검토한다(적용 제안).
+
 ## History를 쌓을 때
 
 가능하면 ingest 단계의 APPEND와 ingestion date로 history를 보존한다. snapshot_inputs를 full로 읽고 append하는 pattern은 build가 관찰한 snapshot만 쌓는다. 사이에 지나간 모든 source snapshot, deletion, schema/identity 변경을 자동 복구하는 이력 저장소가 아니다. Semantic-version snapshot이 기존 history를 지울 수도 있고 작은 file 누적으로 후속 비용이 커진다.
@@ -59,6 +71,8 @@ Code Repositories preview는 require_incremental=True도 snapshot으로 실행�
 - [Palantir Python transforms, incremental-overview](https://www.palantir.com/docs/foundry/transforms-python/incremental-overview)
 - [Palantir Python transforms, incremental-reference](https://www.palantir.com/docs/foundry/transforms-python/incremental-reference)
 - [Palantir Python transforms, incremental-usage](https://www.palantir.com/docs/foundry/transforms-python/incremental-usage)
+- [DuckDB, Conversion between DuckDB and Python](https://duckdb.org/docs/stable/clients/python/conversion)
+- [Polars, DataFrame.height](https://docs.pola.rs/api/python/stable/reference/dataframe/api/polars.DataFrame.height.html)
 
 ## 관련 문서
 
