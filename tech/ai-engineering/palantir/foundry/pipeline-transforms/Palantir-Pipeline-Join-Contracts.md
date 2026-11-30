@@ -1,14 +1,14 @@
 ---
 tags: [palantir, foundry, pipeline-builder, join, cardinality]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Pipeline Builder 조인과 행 수 계약"]
 ---
 
 # Pipeline Builder 조인과 행 수 계약
 
-Join의 핵심은 매칭 조건, 남길 입력 행과 매칭 한 건당 출력 행 수다. 열을 적게 선택했다고 매칭 수가 줄어드는 것은 아니다. 아래는 2026-10-16 공식 transform 설명과 예시 기준이며 실제 join은 실행하지 않았다.
+Join의 핵심은 매칭 조건, 남길 입력 행과 매칭 한 건당 출력 행 수다. 열을 적게 선택했다고 매칭 수가 줄어드는 것은 아니다. 아래는 2026-10-16 공식 transform 설명과 예시 기준이고 Mapping join 보강만 2026-12-01 기준이며 실제 join은 실행하지 않았다.
 
 ## 행 보존 조건
 
@@ -41,7 +41,7 @@ Right prefix로 이름 충돌을 구분할 수 있다. Full outer 예시에서 �
 
 Streaming Left lookup join은 왼쪽 행을 보존하며 하나의 왼쪽 행에 붙일 수 있는 오른쪽 행 수의 상한을 지정한다. 공개 상한은 10이고 값이 높으면 성능에 영향을 줄 수 있다. 상한 초과 시 어떤 결과를 선택하거나 오류 처리하는지는 이 페이지의 예시로 확인되지 않는다.
 
-Mapping join은 source의 여러 target 열 값을 mapping table의 값으로 바꾼다. 매핑이 없고 default가 비어 있으면 원래 값을 유지한다. `Assume unique mappings`는 기본적으로 mapping key에 distinct를 적용하며, 끄면 중복 key의 각 매핑에 따라 행이 늘어날 수 있다.
+Mapping join은 source의 여러 target 열 값을 mapping table의 값으로 바꾼다. 매핑이 없고 default가 비어 있으면 원래 값을 유지한다. `Assume unique mappings`는 기본적으로 mapping key에 distinct를 적용하며, 끄면 중복 key의 각 매핑에 따라 행이 늘어날 수 있다. 2026-12-01 확인한 문서는 이 옵션을 끄면 성능이 나아질 수 있다고 적으므로, 끄기 전에 mapping key의 유일성을 먼저 검증한다. 지원 모드는 Batch와 Faster이며 Streaming은 목록에 없다. Default value를 주면 매핑이 없는 값이 그 값으로 바뀐다. 문서 예시는 `flight_no`와 `next_flight` 두 target 열을 같은 key 열로 각각 매핑하고, mapping table에 없는 222를 default `unknown`으로 바꾼다.
 
 서로 다른 mapping value가 같은 key에 들어 있는 경우 어떤 값을 남기는지 이 계약만으로 확정하지 않는다. Mapping은 단순한 열 타입 변환이 아니라 값 대응과 다대일/일대다 관계의 문제다.
 
