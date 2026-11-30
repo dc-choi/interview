@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, operations]
 status: done
-verified_at: 2026-11-14
+verified_at: 2026-11-30
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["SAP writeback과 OAuth 실행 경계"]
 ---
@@ -14,7 +14,8 @@ SAP Function writeback은 원격 부작용이다. Foundry 데이터셋 트랜잭
 
 - Webhook task 형식은 function-name, inputs와 output을 사용하며 단일/배열 입력과 단일/복수 출력의 모양이 다르다. 단일 출력은 행 목록, 복수 출력은 출력 이름별 객체다.
 - Parallel 응답은 입력별 ROWNO(1부터), OUTPUT과 MSG를 포함한다. 메시지에는 성공, 오류, 경고와 중단 등이 구분된다. HTTP 성공만 검사하면 SAP 업무 오류를 놓칠 수 있다.
-- Webhook writeback의 commit 기본값 true와 batch Function 추출의 호출 후 commit 기본값 off를 혼동하지 않는다. 비어 있는 parallel 설정 블록도 병렬 실행을 활성화할 수 있다.
+- 응답 모양은 병렬 여부로도 바뀐다(2026-11-30 확인). 입력이 하나여도 parallel 경로면 입력별 원소를 담은 배열이 오고, 각 원소의 OUTPUT이 단일 레코드 응답과 같은 모양이다. 단일 입력 호출에 빈 parallel 블록만 더해도 하류의 응답 파싱이 달라진다(해석).
+- Webhook writeback의 commit 기본값 true와 batch Function 추출의 호출 후 commit 기본값 off를 혼동하지 않는다. 비어 있는 parallel 설정 블록도 병렬 실행을 활성화한다(api-version 2 기준, v1에는 parallel 블록이 없다).
 - Raw REST의 function writeback은 input과 output 배열, parallel_writeback은 bulkinput과 병렬 매개변수를 사용한다. Webhook task DSL과 키를 서로 복사하지 않는다.
 - API v2 전제와 재시도 설정은 애드온 버전에 의존한다. bulk/parallel 방식은 문서상 OAuth를 지원하지 않는다. driver collect 예제를 대량 처리의 확장성 보장으로 해석하지 않는다.
 
@@ -49,6 +50,7 @@ SAP 서비스별 CSRF 설정 지침은 해당 통합의 전제다. 전체 SAP �
 - [Palantir sap, authorization-roles](https://www.palantir.com/docs/foundry/sap/authorization-roles)
 - [Palantir sap, backup-restore](https://www.palantir.com/docs/foundry/sap/backup-restore)
 - [Palantir sap, configure-bex-query](https://www.palantir.com/docs/foundry/sap/configure-bex-query)
+- [Palantir available-connectors, sap-erp](https://www.palantir.com/docs/foundry/available-connectors/sap-erp)
 - [Palantir sap, configure-custom-authorizations](https://www.palantir.com/docs/foundry/sap/configure-custom-authorizations)
 - [Palantir sap, configure-extractors](https://www.palantir.com/docs/foundry/sap/configure-extractors)
 - [Palantir sap, configure-functions](https://www.palantir.com/docs/foundry/sap/configure-functions)
