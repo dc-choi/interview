@@ -60,6 +60,7 @@ Equal opportunity와 Equalized odds는 실제 라벨에 조건을 둔다. 라벨
 ## 관련 문서
 
 - [[AI-Hiring-Discrimination-Liability|채용 AI의 차별 책임]]
+- [[Credit-Decision-Model-Explanation|신용 심사 모델의 결정 설명과 재현성]]
 - [[Evaluation-Driven-Development|평가 주도 개발]]
 - [[Recommendation-System-Ranking-Reranking|추천시스템 랭킹과 리랭킹]]
 - [[Recommendation-System-Feedback-Data|추천시스템 피드백 데이터]]

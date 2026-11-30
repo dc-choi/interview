@@ -12,6 +12,10 @@ PySpark DataFrame은 local Python list가 아니라 lazy query plan이다. Colum
 
 ## Column, schema와 행수
 
+DataFrame은 row 위치로 수정하거나 삭제할 대상이 아니라 column 규칙을 적용해 새 DataFrame을 만드는 단위다. Build 결과는 SQL view가 아니라 실체화된 output dataset으로 쓰이고, 같은 output을 다시 build한 이전 결과는 version history로 남는다(retention 정책이 지우기 전까지). 이와 별개로 lineage는 input dataset과 그로부터 파생된 dataset을 parent-child로 잇는다. 정렬은 비싸므로 row 순서를 가정하지 않는다. 정렬 결과의 순서도 그 연산 직후에만 의미가 있고 이후 shuffle이나 dataset 재읽기에서는 보장되지 않는다.
+
+PySpark는 type-safe하지 않다. 문서는 type 불일치가 runtime에 드러나며 충돌하는 type의 동작은 예측하기 어렵다고 경고한다. Spark의 ANSI 설정이 꺼져 있으면 잘못된 cast가 실패 대신 null을 돌려줄 수 있어 오류 없이 지나갈 수도 있다. 문자열이나 날짜에 산술, 숫자에 문자열 함수, 정수에 날짜 함수를 쓰지 말고 연산 전에 맞는 type으로 cast한다. Foundry dataset column 이름은 소문자와 숫자, 단어 구분 underscore를 쓴다. 공백은 허용되지 않고, camelCase는 관례상 피하며, `(`, `)`, `&` 같은 특수문자는 쓰지 말라고 안내한다. Aggregation 함수가 특수문자가 든 column 이름을 자동으로 만들 수 있으므로 반환 전에 alias나 rename으로 고친다.
+
 F.col은 현재 연산의 column을 참조하고 df.column은 특정 DataFrame에 묶인다. Join처럼 이름이 겹칠 때는 alias로 구분하고 output 전 ambiguity를 없앤다. Select는 column subset/순서를 고정하고 alias/cast로 contract를 드러낸다. Literal은 F.lit, missing value는 typed F.lit(None)로 표현한다.
 
 Python and/or는 Column을 single boolean으로 평가할 수 없어 &/|/~와 괄호를 쓴다. Filter의 True 여부, when의 first-match와 otherwise 없는 null, null과 NaN을 따로 고려한다. Between는 양끝 inclusive, substring은1-based, SQL LIKE의 %/_와 regex는 다른 matching 언어다.
@@ -115,6 +119,10 @@ Velox는 backend=VELOX와 off-heap profile을 쓰며 fractional profile에는 ex
 - [Palantir Python transforms, transforms-python-foundry-connectors](https://www.palantir.com/docs/foundry/transforms-python/transforms-python-foundry-connectors)
 
 - [Palantir Python transforms, velox-overview](https://www.palantir.com/docs/foundry/transforms-python/velox-overview)
+
+- [Palantir Foundry, retention overview](https://www.palantir.com/docs/foundry/retention/overview/)
+
+- [Apache Spark, ANSI Compliance](https://spark.apache.org/docs/latest/sql-ref-ansi-compliance.html)
 
 ## 관련 문서
 

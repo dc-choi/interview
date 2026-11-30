@@ -14,6 +14,7 @@ LLM 출력의 평가와 모른다고 말하는 능력, 비전 모델의 합성 �
 - [x] [[Route-Travel-Time-Prediction|경로 선택과 통행시간 예측 평가]] — 계산 지연, ETA 오차와 실제 주행, 추천 채택 뒤 경로 집중의 구분
 
 - [x] [[ML-Proxy-Discrimination|대리변수와 모델 공정성]] — 민감 속성 제외의 한계, 집단별 평가 기준과 적용 순서
+- [x] [[Credit-Decision-Model-Explanation|신용 심사 모델의 결정 설명과 재현성]] — 결정 경로 고정, 실제 요인에서 뽑는 거절 사유, 미국 ECOA와 Regulation B 통지 요건과 철회된 CFPB 지침, 승인 확대와 손실 비교의 조건, 트랜스포머 기반 심사 모델 사례
 - [x] [[Crowdsourced-Human-Evaluation|크라우드소싱 사람 평가]] — 평가자 자격과 응답 검수, 주의력 검사와 Mechanical Turk 종료
 - [x] [[AI-Consciousness-Evidence|AI 의식의 증거]] — 자기보고와 행동, 내부 구조 지표와 기능 검증의 구분, 계산적 기능주의에 대한 생물학적 자연주의의 반론
 - [x] [[Benchmark-Coverage-and-Workplace-Performance|벤치마크 평가 범위와 업무 성과]] — 업무 과업 매핑, AAII v5 구성 변경과 비공개 평가, 날짜와 제공 상태의 비교, 새 버전의 제3자 점수 하락을 읽는 조건(SimpleBench의 9명 사람 기준선, 이름에 없는 추론 강도와 출력 토큰, 문항 수의 오차, Agent Duel 자료의 추론 토큰 감소), 변형 과제로 본 일반화와 숨은 테스트 추정, 느린 에이전트 실행의 단계당 시간과 단계 수 분해
