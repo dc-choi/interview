@@ -11,6 +11,7 @@ aliases: ["Performance Fundamentals", "성능 기초 개념"]
 
 - [[CPU-Bound-Vs-IO-Bound|CPU-Bound vs I/O-Bound]]: 병목 구분, 언어 선택, 최적화 전략 매트릭스, 직렬화 hot path
 - [[Portable-SIMD|이식성 있는 SIMD]]: 벡터 폭 독립 설계, Go의 실험 패키지 경계, 부분 벡터와 dispatch
+- [[Latency-Numbers-and-Estimation|지연 시간 숫자표와 봉투 뒷면 계산]]: 연산별 자릿수의 출처와 시점, 사람 시간 환산, 설계 후보 어림 절차, 캐시 도입 판단의 경로 비교
 - [[Throughput-vs-Latency|처리량과 지연시간]]: 응답 시간, 서비스 시간과 대기, 부하 곡선, knee point, Little's Law, SLO 기준 처리량
 - [[Scale-Up-vs-Out|Scale Up vs Scale Out]]: 수직, 수평 확장 비교, 혼합 패턴, Scale Cube 세 축, 단계적 확장 경로
 - [[Cache-vs-Queue|캐시와 큐]]: 값 재사용 vs 작업 전달, 접수와 완료, 선택 기준, burst 흡수와 backlog 소진 시간

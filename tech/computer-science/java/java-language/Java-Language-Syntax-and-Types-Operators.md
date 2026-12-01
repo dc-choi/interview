@@ -1,7 +1,7 @@
 ---
 tags: [java, operator, numeric-promotion, type-conversion, overflow, compound-assignment]
 status: done
-verified_at: 2026-09-30
+verified_at: 2026-12-01
 category: "CS&프로그래밍(CS&Programming)"
 aliases: ["Java Operators and Numeric Promotion", "Java 연산자와 숫자 연산"]
 ---
@@ -56,6 +56,14 @@ long fixed = 24L * 60 * 60 * 1000 * 1000;       // 86400000000
 - 정수 나눗셈은 0 쪽으로 버린다(JLS 15.17.2). `-7 / 2`는 `-3`이고, 음의 무한대 쪽 내림이 필요하면 `Math.floorDiv`를 쓴다(결과 `-4`).
 - 정수 `%`의 결과는 0이 아니면 피제수의 부호를 따른다(JLS 15.17.3). `-7 % 2`는 `-1`이라 `n % 2 == 1`로 홀수를 판정하면 음수 홀수를 놓친다. 홀수 판정은 `n % 2 != 0`으로 하고, 원형 버퍼 인덱스처럼 0 이상인 나머지가 필요하면 `Math.floorMod`를 쓴다(`floorMod(-7, 2)`는 1).
 
+## 부동소수점의 0 나눗셈과 NaN
+
+정수와 달리 부동소수점 나눗셈은 실행 시간 예외를 던지지 않는다(JLS 15.17.2). `0.0 / 0.0`은 NaN(Not-a-Number), `1.0 / 0.0`처럼 0이 아닌 유한값을 0으로 나누면 부호 있는 무한대, 유한값을 무한대로 나누면 부호 있는 0이다. 그래서 `int` 평균 계산을 `double`로 바꾸면 빈 목록에서 나던 `ArithmeticException`이 사라지고 NaN이 조용히 결과로 흘러간다.
+
+NaN은 순서가 없다(JLS 4.2.3). `<`, `<=`, `>`, `>=`는 한쪽이라도 NaN이면 `false`, `==`는 `false`, `!=`는 `true`이며 `x != x`는 `x`가 NaN일 때만 참이다. 따라서 `x == Double.NaN`으로는 NaN을 찾지 못하고 `Double.isNaN(x)`나 `Float.isNaN(x)`를 쓴다. 반대로 `0.0 == -0.0`은 `true`다.
+
+박싱한 값의 `equals`와 `compareTo`는 다른 규칙을 쓴다. `Double` 문서 기준 `equals`는 `doubleToLongBits` 표현이 같은지로 판단해 NaN끼리를 같다고 보고 `+0.0`과 `-0.0`은 다르다고 본다. `compareTo`는 NaN을 자기 자신과 같고 `POSITIVE_INFINITY`를 포함한 모든 값보다 크다고 정한다. NaN과 부호 있는 0에서 기본형 `==`와 박싱 값의 `equals`가 서로 반대 결과를 내므로, 부동소수점 키와 정렬 결과를 다룰 때는 어느 비교 규칙이 적용되는지 확인한다.
+
 ## 복합 대입과 증감 연산자의 암시적 축소
 
 `E1 op= E2`는 `E1 = (T) ((E1) op (E2))`와 같고, `T`는 `E1`의 타입이며 `E1`은 한 번만 평가된다(JLS 15.26.2). 그래서 `x += 10`은 `x = x + 10`의 단순 축약이 아니다.
@@ -77,10 +85,13 @@ long fixed = 24L * 60 * 60 * 1000 * 1000;       // 86400000000
 - `(double) a / b`와 `(double) (a / b)`의 차이
 - `x += y`와 `x = x + y`가 다른 경우
 - 음수 나머지의 부호와 `Math.floorMod`
+- `0.0 / 0.0`이 예외 대신 NaN인 이유와 `Double.isNaN`이 필요한 이유
 - `==`와 `equals`, 단락 평가, 정수 오버플로
 
 ## 출처
 
+- [JLS 4.2.3, Floating-Point Types and Values](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2.3) — 2026-12-01 SE 21 판으로 NaN 비교와 부호 있는 0 대조(다른 JLS 항목은 SE 26 판 링크)
+- [Double, Java SE 21 API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Double.html) — 2026-12-01 `isNaN`, `equals`, `compareTo` 대조
 - [JLS 5.2, Assignment Contexts](https://docs.oracle.com/javase/specs/jls/se26/html/jls-5.html#jls-5.2)
 - [JLS 5.6, Numeric Contexts](https://docs.oracle.com/javase/specs/jls/se26/html/jls-5.html#jls-5.6)
 - [JLS 15.14.2, Postfix Increment Operator ++](https://docs.oracle.com/javase/specs/jls/se26/html/jls-15.html#jls-15.14.2)
@@ -91,6 +102,7 @@ long fixed = 24L * 60 * 60 * 1000 * 1000;       // 86400000000
 - [JDK-8244681, Add a warning for possibly lossy conversion in compound assignments — OpenJDK](https://bugs.openjdk.org/browse/JDK-8244681)
 - 인프런, [기본자료형](https://www.inflearn.com/courses/lecture?courseId=182835&unitId=13680)
 - 인프런, [연산자](https://www.inflearn.com/courses/lecture?courseId=182835&unitId=13682)
+- [What is NaN? Cracking the Java Coding Interview — YouTube, Java](https://www.youtube.com/watch?v=p_ZJnGwcTtY)
 
 ## 관련 문서
 

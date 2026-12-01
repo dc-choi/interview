@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, operations]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Transform runtime와 다중 output의 경계"]
 ---
@@ -18,9 +18,9 @@ Transform source version과 실제 Spark/Java/Scala runtime은 별도다. Foundr
 
 ## Preview의 실행 위치
 
-Python extension preview는 일부 dataset을 로컬로 stream할 수 있다. Gradle local-preview는 명령을 로컬에서 실행해도 실제 compute는 Foundry 안에서 수행한다. 원문은 heading을 Java로 구분하면서 본문에는 Python/Java를 언급하므로 현재 template/extension 경로를 확인한다.
+2026-12-01 local-preview 문서 기준으로 경로는 언어별로 갈린다. Palantir VS Code extension의 preview는 Python 전용이며 실행하면 dataset 일부가 로컬로 stream된다. Java는 Gradle 기반 local preview를 쓰며 명령을 로컬에서 실행해도 preview 계산은 Foundry 안에서 수행한다. 2026-10-16 대조 때 heading은 Java로 나누면서 본문에 Python/Java를 함께 적었던 모호함은 현재 문서에서 이렇게 정리됐다.
 
-Gradle 경로는 remote tracking branch로 최소 한 번 push된 local branch와 최신 template가 필요하다. Preview URI는 실행한 사용자만 일시적으로 볼 수 있고 table mode는 처음 10 row, input/output file path를 별도로 지정한다. Preview 결과가 전체 input이나 production permission을 입증하지는 않는다.
+Gradle 경로는 remote branch를 추적하며 최소 한 번 push된 local branch와 최신 template 버전으로 upgrade한 repository가 필요하다. `./gradlew displayTransformsList`로 transform ID를 확인하고 `./gradlew datasetPreview --transformId=<transformId>`를 실행하면 이미 계산된 preview의 Foundry 링크가 나온다. `--printMode=table`은 링크 대신 previewed dataset마다 처음 10 row를 terminal에 출력하고, `--inputFiles=<datasetAlias>:<path>`와 `--outputFiles=<datasetAlias>:<path>`는 input/output dataset 안의 파일을 preview에 포함한다. Preview URI는 실행한 사용자만 일시적으로 볼 수 있다. Preview 결과가 전체 input이나 production permission을 입증하지는 않는다.
 
 ## 하나의 job으로 묶을 때
 

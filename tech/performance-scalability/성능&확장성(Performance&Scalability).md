@@ -20,6 +20,7 @@ aliases: ["성능&확장성(Performance&Scalability)", "Performance & Scalabilit
 - [x] [[Traffic-Workload-Patterns|대규모 트래픽 워크로드 패턴 폴더 인덱스 (선착순, 대기열, 알림 팬아웃, 위치 매칭)]]
 - [x] [[Capacity-and-Load-Testing|캐퍼시티와 부하 검증 폴더 인덱스 (캐퍼시티 플래닝, 예측 불가 폭증, 성능 테스트 도구)]]
 - [x] [[Latency-Optimization|레이턴시 최적화 개관 (캐싱, DB, 비동기, 네트워크, 계산과 데이터의 지역 배치, P99/SLO 측정, wall-clock 프로파일링)]]
+- [x] [[Latency-Numbers-and-Estimation|지연 시간 숫자표와 봉투 뒷면 계산 (Dean과 Norvig 표의 시점, 자릿수 환산, 설계 후보 어림, 캐시 판단의 경로 비교)]]
 - [x] [[Throughput-vs-Latency|처리량과 지연시간 (부하 곡선, knee point, Little's Law, SLO 기준 처리량)]]
 - [x] [[Read-Write-Performance-Strategies|읽기와 쓰기 성능 전략 (계층별 병목, 상충 관계, 측정과 검증)]]
 - [x] [[Cache-vs-Queue|캐시와 큐 (값 재사용 vs 작업 전달, 접수와 완료, 선택 기준, burst 흡수와 backlog 소진 시간)]]

@@ -46,7 +46,7 @@ Loading state의 Has failed transform은 입력 변수나 앞선 transform이 lo
 
 Numeric input의 percent suffix는 entered value/100을 출력하고 min/max는 clamp한다. Decimal은 최대10자리다. Date-time picker는 millisecond/second/minute precision과 IANA timezone을 사용하며 GMT offset code와 다르다. String selector single은 string, multi는 array이며 default는 output variable에서 정한다. User-created option은 storage/action persistence와 별개다.
 
-Text input Enter event는 single-line에서만 지원한다. Markdown mode는 Markdown string을 저장하고 image syntax가 rich-text load error를 낼 수 있다. User Select는 display name이 아니라 Multipass ID를 출력하며 group filter에는 View group membership 권한이 필요하다.
+Text input Enter event는 single-line에서만 지원한다. Markdown mode는 Markdown string을 저장하고 image syntax가 rich-text load error를 낼 수 있다. User Select는 선택한 사용자의 ID를 출력하며, 이름 표시용 문자열이 아니라 식별자로 다뤄야 한다(group 필터가 Multipass group ID를 받으므로 Multipass 사용자 ID로 해석한다). Single은 user ID string, Multiple은 ID string array이며 선택 해제(Allow clear) 토글은 Single에만 있다. Multipass group ID string array로 후보를 거를 때는 보는 사람의 권한에 따라 결과가 갈린다. Group을 discover할 수 없으면 그 group은 목록에 사용자를 보태지 않고(원문은 이 경우 오류를 적지 않는다), discover는 되지만 membership을 볼 수 없으면 permission error가 난다. 두 권한이 모두 있어도 보는 사람이 discover할 수 있는 사용자만 목록에 나온다. 따라서 module 작성자 화면의 목록을 다른 viewer도 똑같이 본다고 가정하지 않는다.
 
 원문의 Does not contain 설명이 Contains와 동일한 문장이고 array Is null은 variable reference에서 empty로 표시된다는 제한이 있다. Null/empty/undefined와 실제 runtime 결과를 검증 없이 동일시하지 않는다. 실제 module event는 실행하지 않았다.
 

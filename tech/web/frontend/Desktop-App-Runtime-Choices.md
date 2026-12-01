@@ -1,7 +1,7 @@
 ---
 tags: [web, frontend, desktop, electron, webview, rust, gpu-ui]
 status: done
-verified_at: 2026-11-16
+verified_at: 2026-12-01
 category: "웹&네트워크(Web&Network)"
 aliases: ["Desktop App Runtime Choices", "데스크톱 앱 런타임 선택", "Electron 대안"]
 ---
@@ -31,6 +31,10 @@ Tauri는 Rust로 컴파일한 바이너리에서 OS의 WebView로 HTML을 그리
 ### 네이티브 GPU UI는 웹 엔진을 빼는 대신 프레임워크를 떠안는다
 
 GPUI는 Zed 편집기를 만든 팀의 Rust UI 프레임워크로, 즉시 모드와 유지 모드를 섞은 GPU 가속 방식을 쓴다. 2026-11-09 README 기준 pre-1.0이며 버전 사이에 호환성이 깨지는 변경이 잦을 수 있다고 밝힌다. macOS는 Metal로 그리고, Linux와 FreeBSD는 Wayland나 X11 backend를, Windows는 Win32와 DirectWrite를 쓴다. 당분간 Zed 개발과 묶여 있어 기여도 Zed 저장소에서 맞춘다.
+
+README는 매 프레임 시작에 창의 root view에서 `render`를 호출하고, view가 만든 element 트리를 배치하고 스타일을 입혀 GPUI가 픽셀로 바꾼다고 설명한다. Better Stack 영상은 여기서 더 나아가 앱 상태는 프레임 사이에 남지만 화면 기술은 프레임마다 다시 만들어지므로 큰 앱에서는 이 비용이 커질 수 있고, 바뀌지 않은 부분을 표시하면 이전 프레임의 것을 재사용한다고 설명한다. 이 재사용 수단은 README로는 확인하지 못했다.
+
+그리는 방식은 2023-03-07 Zed 블로그가 macOS(Metal) 경로를 기준으로 설명한다. 화면을 사각형, 그림자, 텍스트, 아이콘과 이미지 같은 소수의 기본 도형으로 나누고 도형마다 전용 shader를 둔다. 사각형과 glyph는 instanced rendering으로 여러 개를 한 번의 draw call에 그린다. 둥근 모서리는 signed distance function으로 픽셀마다 경계까지의 거리를 계산해 그린다. 그림자는 Evan Wallace의 기법으로 별도 blur 패스 없이 계산한다. 사각형은 erf로 닫힌 형태 해를 쓰고, 닫힌 형태 해가 없는 둥근 사각형은 한 축을 erf로 정확히 계산하고 다른 축을 몇 번(shader에서 4단계) 샘플링해 근사한다. 텍스트는 OS(macOS의 Core Text)가 shaping과 rasterize를 맡고, 결과를 GPU의 glyph atlas에 오래 두어 이후에는 atlas에서 복사해 그린다. 서브픽셀 위치를 위해 glyph마다 최대 16개 변형을 만든다. 이 글은 2023년의 macOS 구현 설명이라 현재 Windows(Win32, DirectWrite)와 Linux 경로나 지금의 batching 방식과 같다고 가정하지 않는다.
 
 ## Electron이 엔진을 번들하는 근거
 
@@ -66,6 +70,10 @@ Slack Engineering의 2016-10-25 글에 따르면 초기 Mac 앱은 MacGap v1으�
 
 초기 빌드의 스크린샷 한 장은 방향을 보여 줄 뿐 같은 조건의 벤치마크가 아니다.
 
+### 사례: 같은 채팅 앱을 세 런타임으로 만든 비교 측정 (2026-11)
+
+Better Stack은 작은 채팅 앱을 GPUI, Tauri, Electron으로 각각 만들어 한 대의 Mac에서 비교했다. 유휴 메모리는 GPUI 88MB, Tauri 142MB, Electron 150MB였고 디스크 크기는 4.6MB, 6.7MB, 259MB였다. 메시지 500개 스크롤, 0.1초마다 새 메시지, 초당 채널 전환 4회를 건 부하에서 GPUI와 Tauri는 60 fps를 유지했고 메모리는 약 120MB와 200MB 이상, Electron은 최대 320MB에 약 50 fps까지 떨어졌다. 반면 스크롤 중 CPU는 GPUI가 Tauri의 약 두 배였다. 측정 지표(어느 메모리 열인지, 하위 프로세스 합산 여부), 반복 횟수와 하드웨어 사양을 공개하지 않은 단일 영상의 측정이라 위 비교 조건을 채우지 못한다. 메모리와 크기의 이점이 CPU 사용량의 이점까지 뜻하지는 않는다는 반례로만 읽는다.
+
 ## 코드 공유와 업데이트 경계
 
 웹 UI를 버리면 웹, 데스크톱과 모바일이 화면 코드를 공유하던 이점도 줄어든다. 대신 상태 관리, 네트워크, 동기화 같은 앱 로직을 Rust 같은 공통 코어로 두고 플랫폼마다 UI만 따로 두는 구성이 가능하다. 이때는 공통 코어의 API 경계와 각 플랫폼 UI의 접근성, 입력기와 텍스트 렌더링을 별도로 시험한다.
@@ -96,7 +104,9 @@ Discord 공동창업자이자 CTO는 2026-11-04 X 게시물에서 클라이언�
 - [Tauri, Webview Versions](https://v2.tauri.app/reference/webview-versions/)
 - [Microsoft Learn, Process model for WebView2 apps](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/process-model)
 - [GPUI — Zed Industries](https://www.gpui.rs/)
-- [GPUI README — GitHub, zed-industries/zed](https://github.com/zed-industries/zed/blob/main/crates/gpui/README.md) — 2026-11-09 상태와 플랫폼 확인
+- [GPUI README — GitHub, zed-industries/zed](https://github.com/zed-industries/zed/blob/main/crates/gpui/README.md) — 2026-11-09 상태와 플랫폼 확인, 2026-12-01 프레임마다 render를 호출하는 구조 확인
+- [Leveraging Rust and the GPU to render user interfaces at 120 FPS — Zed Blog, Antonio Scandurra](https://zed.dev/blog/videogame) — 2023-03-07, macOS 렌더링 경로(도형별 shader, SDF, 그림자 근사, glyph atlas)
+- [Rust Desktop Framework Generates UI Without A Browser (GPUI) — Better Stack](https://www.youtube.com/watch?v=YjCsu1m6fJE) — 2026-11-20, 세 런타임 비교 측정과 프레임마다 화면을 다시 만드는 구조 설명
 - [Every Windows 11 app should kill Electron, and Discord just showed why — Windows Latest](https://www.windowslatest.com/2026/11/06/every-windows-11-app-should-kill-electron-and-discord-just-showed-why-no-starting-screen-and-70-less-ram-even-with-two-accounts-signed-in/) — 2026-11-06, CTO 계정에 올라온 영상의 분석이며 독자 벤치마크가 아님
 - [Discord CTO confirms the desktop and mobile apps are being rebuilt in Rust — Inven Global](https://www.invenglobal.com/articles/28182/discord-cto-confirms-the-desktop-and-mobile-apps-are-being-rebuilt-in-rust) — 2차 보도
 

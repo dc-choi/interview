@@ -1,7 +1,7 @@
 ---
 tags: [ai, llm, model-selection, benchmark, open-weights, license]
 status: done
-verified_at: 2026-11-21
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Model Release Claims", "모델 발표 수치 읽기", "벤더 벤치마크 읽기", "Vendor Benchmark Reading", "자체 보고 벤치마크", "Muse Ember", "Qwen4-Max", "MAI Code 2", "Work360", "MAI Cyber 2 Flash", "MAI Image 2.7", "Hy4 flash", "WorkIndex"]
 ---
@@ -76,7 +76,7 @@ FLUX 3 Image Klein 발표는 생성기 가중치를 BF16 11.2GB, FP8 5.6GB로 �
 | Raon-1 mini preview | 공개 | 가중치와 설정 Apache 2.0. 학습 데이터, 학습 방법과 호스팅 API는 대상이 아니다. 정식판 전에 사양과 결과가 바뀔 수 있다고 안내 |
 | FLUX 3 Image Klein | 공개, 동의 후 접근 | FLUX Kommunity License. 연 환산 총매출 500만 달러 미만 이용자의 상업적 출력 생성 허용, 상업적 미세조정과 배포까지 일괄 허용하지 않음, 출력을 비슷한 기능의 다른 AI 모델 개선에 쓰는 것을 제한 |
 | Timestral 1.0 | 공개 | Modified MIT. 직전 달 연결 월매출 2천만 달러 초과 조직은 권리 없음, 파생물에도 적용([[Time-Series-Foundation-Models\|시계열 파운데이션 모델]]) |
-| MiniMax M3.1 Flash | 미공개 | 발표는 가중치를 나중에 공개한다고만 적고 라이선스를 밝히지 않음. 직전 MiniMax-M3는 MiniMax Community License의 공개 가중치(Artificial Analysis 표시) |
+| MiniMax M3.1 Flash | 공개 | 2026-10-27에는 미공개였고 발표는 가중치를 나중에 공개한다고만 적었다. 2026-12-01 확인 결과 Hugging Face `MiniMaxAI/MiniMax-M3.1-Flash` 저장소가 공개되어 라이선스 태그 `minimax-community`를 표시한다(발표 글의 나중에 공개한다는 문장은 그대로 남아 있다). 모델 카드 본문은 총 약 428B, 토큰당 23B 활성으로 적지만 저장소 메타데이터는 220B params로 표시해 둘이 어긋난다. 메타데이터는 저장된 텐서의 원소 수라 텐서 타입(F32, BF16, F8_E4M3, U8)에 저비트 가중치를 U8에 묶어 저장한 부분이 있으면 적게 잡힐 수 있다(해석이며 원인은 미확인). 라이선스 전문은 대조하지 않았다 |
 | Ultramarine 1 Flash | 미공개 | 공식 페이지가 가중치를 곧 공개한다고 표시, 라이선스 미표기. 기반 GLM-5.3-Flash는 MIT |
 | Mercury 3 | 미표기 | API 제공. 가중치 공개 여부를 밝히지 않음 |
 | Voxtral 3 | 미표기 | Mistral API(EU, 미국, 글로벌 엔드포인트). 전체 스택의 온프레미스 배치는 문의. 문서 변경 이력은 2026-10-20 Public Preview로 표시 |
@@ -119,6 +119,7 @@ Mistral은 Low, Medium, High 추론 모드를 안내한다. 공개 라이선스�
 - [DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression — arXiv, DeepSeek-AI](https://arxiv.org/abs/2609.19969) — 백본과 활성 파라미터
 - [DeepSeek V4.1 Flash 1017 (Max) Intelligence, Performance & Price Analysis — Artificial Analysis](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017) — 2026-10-27 열람
 - [MiniMax M3.1 Flash — MiniMax](https://www.minimax.io/blog/minimax-m31f) — 2026-10-19, 비용과 속도 주장, 가격과 캐시 입력 단가, 가중치 공개 계획
+- [MiniMax-M3.1-Flash 모델 카드 — Hugging Face, MiniMaxAI](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash) — 2026-12-01 가중치 공개, 라이선스 태그와 파라미터 표기 확인
 - [MiniMax-M3.1-Flash Intelligence, Performance & Price Analysis — Artificial Analysis](https://artificialanalysis.ai/models/minimax-m3-1-flash) — 2026-10-27 열람, 캐시 할인율과 혼합 단가 포함
 - [MiniMax-M3 Intelligence, Performance & Price Analysis — Artificial Analysis](https://artificialanalysis.ai/models/minimax-m3) — 2026-10-27 열람, 캐시 할인율과 혼합 단가 포함
 - [Intelligence Benchmarking — Artificial Analysis](https://artificialanalysis.ai/methodology/intelligence-benchmarking) — 2026-10-27 열람, 토큰 수와 실측 캐시 적중률을 결합한 비용 산정, v4.1의 캐시 단가 반영
