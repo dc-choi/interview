@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, workshop]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Workshop design, mobile과 localization"]
 ---
@@ -13,6 +13,8 @@ Workshop은 Object layer를 읽고 Actions/Functions/derived property를 조합�
 ## Design과 reuse
 
 중요한 navigation/action, filter/content/detail의 hierarchy를 드러내고 과밀 화면을 줄인다. 원문의 primary action≤5, component≤10, whitespace30~40%는 heuristic이며 모든 제품의 강제 UI 규칙이 아니다. Header는 지속 navigation, page/section은 내용, modal은 집중 입력, drawer는 보조 context에 사용하되 background reference가 필요한 form에는 modal 방해를 고려한다.
+
+Widget은 서로를 직접 참조하지 않고 module 변수로 데이터를 주고받는다. Filter List가 출력한 filter를 object set 변수에 적용하고 Object Table이 그 변수를 표시하는 식이라, 변수 계약만 유지하면 widget을 더하거나 옮기거나 바꿔도 나머지 module을 다시 만들 필요가 없다. 설정은 Widget setup(입력/출력 변수와 표시 옵션), Metadata(widget 이름과 raw JSON 설정), Display 탭으로 나뉜다. Widget 이름은 Layout 패널의 표시와 기본 변수 이름에 쓰인다. Display의 크기 모드 중 Auto (max)는 내용에 맞춰 높이를 늘리되 최대 높이를 두며 column layout의 width에는 쓸 수 없다. Absolute는 고정 pixel, Flex는 다른 widget과의 비율이다. 복사한 widget은 Layouts의 Unused widgets 영역에 붙여 넣은 뒤 + Add widget의 Unused widgets 탭에서 배치한다. 설정이 자주 바뀔 widget은 복사본 대신 embedded module을 검토한다. Value/conditional formatting은 해당 module에만 적용되고 Ontology 전역 설정이 아니다.
 
 Copy-paste same input은 shared state를, duplicate input은 복제 state를 만든다. 자주 재사용하는 widget logic은 Embedded Module로 중앙 관리한다. Font custom name은 viewer device에 설치돼 있어야 하고 font upload/storage는 미지원이라 fallback으로 사용자별 표시가 달라질 수 있다.
 

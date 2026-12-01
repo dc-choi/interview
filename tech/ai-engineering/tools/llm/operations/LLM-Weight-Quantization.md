@@ -1,9 +1,9 @@
 ---
 tags: [ai, llm, quantization, local-llm, inference, evaluation]
 status: done
-verified_at: 2026-11-25
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
-aliases: ["LLM Weight Quantization", "가중치 양자화", "GGUF 양자화", "Bits per Weight", "Ternary Weights", "삼진 가중치", "NariQ", "Ternary Bonsai", "Unsloth Desktop"]
+aliases: ["LLM Weight Quantization", "가중치 양자화", "GGUF 양자화", "Bits per Weight", "Ternary Weights", "삼진 가중치", "NariQ", "Ternary Bonsai", "Unsloth Desktop", "LittleBit", "Sub-1-bit Quantization"]
 ---
 
 # LLM 가중치 양자화: 비트 수, 보정 데이터와 품질 평가
@@ -51,6 +51,14 @@ Ternary Bonsai 2 27B와 2.5 27B는 형식(ternary g128, 5.93GB)이 같은데 에
 - **과한 사고와 반복 루프의 감소**: 발표 글이 2.5의 개선점으로 내세우지만 백서에는 이를 잰 수치가 없다.
 - **같은 백서 안의 다른 값**: 일반 능력 다섯 범주 평균을 요약 문장은 82.3 대 84.4로, 표는 82.12 대 84.32로 적는다.
 
+## 1비트 아래: 저랭크 분해 뒤 인자를 이진화한다
+
+가중치마다 독립된 부호를 저장하는 스칼라 양자화는 이진화(1비트)가 바닥이라, 그보다 낮추려면 다른 구조가 필요하다. 기존 STBLLM은 이진화에 N:M 구조적 희소성(2:8~6:8)을 더해 0.3~0.8bpw를 만든다. LittleBit(Samsung Research, NeurIPS 2025)은 가중치 행렬을 두 얇은 행렬의 곱 W ≈ UVᵀ로 근사하고, 두 인자를 부호(±1)로 이진화한 뒤 행, 열, 잠재 차원마다 학습하는 FP16 스케일 세 묶음으로 크기 정보를 되살린다. 첫 근사의 오차로 초기화한 병렬 잔차 경로를 더하고, 두 경로를 양자화를 고려한 학습(QAT)에서 원본 모델의 지식 증류와 함께 학습한다. 랭크를 줄일수록 가중치당 평균 비트가 줄어 0.1bpw까지 내려간다. 2026-12-01 두 논문의 초록과 본문 대조 기준이며 수치는 모두 저자 측정이다.
+
+- **붕괴 여부**: Llama2-7B의 WikiText-2 perplexity가 0.3bpw에서 LittleBit 12.00, 기존 1비트 미만 방법 STBLLM 약 1.8×10³였다. LittleBit 0.1bpw(15.92)가 STBLLM 0.7bpw(19.17)보다 낮았다. Llama2-70B는 FP16 138.04GB가 0.1bpw에서 1.98GB가 된다고 적는다.
+- **LittleBit-2(ICML 2026)**: SVD로 초기화한 특이벡터는 값이 일부 원소에 몰리고 나머지가 0 근처라, 이진화하면 0 근처 값의 부호가 작은 변화에도 뒤집힌다. 두 인자에 같은 직교 회전 R을 곱해도 (UR)(VR)ᵀ = UVᵀ로 곱이 같으므로, 이진 꼭짓점에 가까워지는 R을 Joint-ITQ로 찾는다. 회전은 학습 전에 한 번 계산해 추론 구조와 비용이 그대로다. Llama-3 8B 1bpw의 WikiText-2 perplexity는 LittleBit 16.30, LittleBit-2 11.53이었다(같은 표의 1비트 방법 OneBit 13.09).
+- **읽는 법(적용 제안)**: 두 결과는 보정 데이터 절이 지적한 perplexity 중심 평가라 장기 에이전트 과제나 도구 호출의 손실은 따로 재야 한다. 0.1bpw는 사후 양자화가 아니라 GPU로 다시 학습해서 얻는 값이다. 논문의 FP16 대비 11.6배는 A100에서 Llama2-70B의 MLP 층 하나에 맞춤 1비트 GEMV 커널을 돌린 커널 단위 최고값(0.1bpw)이라 모델 전체의 생성 속도가 아니다. llama.cpp나 Ollama 같은 범용 런타임에서 이 형식을 읽는지는 확인하지 못했다. 논문의 arXiv 라이선스는 CC BY-NC-ND 4.0, 공개 저장소 SamsungLabs/LittleBit의 라이선스는 CC BY-NC 4.0(비상업)이다(2026-12-01 확인).
+
 ## 같은 하네스로 잰 원본과만 비교한다
 
 같은 Qwen3.8-27B 원본도 하네스와 설정이 다르면 점수가 크게 달랐다.
@@ -97,6 +105,10 @@ Ternary Bonsai 2 27B와 2.5 27B는 형식(ternary g128, 5.93GB)이 같은데 에
 - [Ternary Bonsai 2.5 27B whitepaper — PrismML](https://github.com/PrismML-Eng/Bonsai-demo/blob/main/bonsai-2-5-27b-whitepaper.pdf) — 2026-11 게시. 2026-11-25 Table 2~4의 도구 호출, 에이전트 코딩, 일반 능력 점수, bpw 정의, 부록 A의 평가 조건과 한계 대조
 - [Ternary Bonsai 2 27B whitepaper — PrismML](https://github.com/PrismML-Eng/Bonsai-demo/blob/main/bonsai-2-27b-whitepaper.pdf) — 2026-11-25 학습 과정 설명이 없음을 확인
 - [Introducing Ternary Bonsai 2.5 27B — PrismML](https://prismml.com/news/bonsai-2-5-27b) — 2026-11-24 발표. 개선 항목과 벤치마크 표 확인
+- [LittleBit: Ultra Low-Bit Quantization via Latent Factorization — arXiv, Banseok Lee 외](https://arxiv.org/abs/2506.13771) — NeurIPS 2025. 2026-12-01 이진 인자와 세 스케일, 잔차 경로, QAT와 증류, Table 1과 Table 3, 커널 속도 대조
+- [LittleBit-2: Maximizing the Spectral Energy Gain in Sub-1-Bit LLMs via Latent Geometry Alignment — arXiv, Banseok Lee, Youngmin Kim](https://arxiv.org/abs/2603.00042) — 2026-12-01 특이벡터의 coherence, 공유 직교 회전과 Joint-ITQ, Llama-3 8B 결과 대조
+- [LittleBit-2 — PMLR 306 (ICML 2026)](https://proceedings.mlr.press/v306/lee26y.html) — 게재 학회 확인
+- [Samsung Found a Way to Store AI in 0.1 Bits Per Weight — Better Stack](https://www.youtube.com/watch?v=urog0oiJ2H4) — 학습 계기
 - [Unsloth, LAN access](https://unsloth.ai/docs/basics/lan) — 2026-11-25 LAN 활성화, 암호화 없는 HTTP, 기본 도구와 `--disable-tools`, 포트 노출 검사 확인
 - [A beginner's guide to Local AI with Inkling, Qwen, and Unsloth — GPU Partner, Jerry James](https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth) — 2026-11-22 게시. 설치 순서, VRAM 구간별 권장과 128K 메모리 계산, LAN 공유 절차 확인. 하드웨어 판매사의 글이다
 - [Inkling, Qwen, Unsloth로 시작하는 로컬 AI 입문 가이드 — GeekNews](https://news.hada.io/topic?id=37670) — 학습 계기

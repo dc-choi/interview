@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, workshop]
 status: done
-verified_at: 2026-11-14
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Workshop 변수와 이벤트의 실행 순서"]
 ---
@@ -23,6 +23,14 @@ View/edit mode의 lazy loading은 보이는 widget, layout이나 필요한 다�
 Event 목록은 설정 순서대로 실행을 시작한다. Set variable은 source의 현재 값을 즉시 target에 복사해 다음 event가 그 target을 읽을 수 있지만, target에 의존한 계산 완료는 기다리지 않는다. Recompute 다음 Set variable을 붙여도 새 결과 대신 이전 값/loading state를 복사할 수 있다. Downstream 완료를 기다리는 강제 barrier는 지원하지 않아 사용자 단계나 계산 구조를 나눈다.
 
 Recompute는 Automatic, event-only, module-load+event 세 mode다. 마지막 mode의 초기 계산도 lazy loading에 따라 처음 필요할 때 실행될 수 있다. Event-only input이 stale하면 downstream recompute가 input까지 강제로 갱신하지 않는다. Widget/Set variable이 computed 값을 바꿔도 다음 recompute는 definition 결과로 덮어쓴다. User input은 static 별도 변수에 두는 선택을 검토한다.
+
+Event 종류는 widget마다 다르며 Button Group, Object Table row 선택, String Dropdown 선택/해제, Tabs 등에서 걸 수 있다. 2026-12-01 concepts-events 문서 기준 목록이다.
+
+- **Layers/Layout:** overlay(drawer, modal) Open/Close, page 전환, collapsible section의 Expand/Collapse/Toggle, tab 전환.
+- **Variables:** Set variable value의 동작은 위 실행 순서를 따른다. Reset은 static 변수를 definition의 기본값으로 되돌린다. Recompute는 non-static 변수에 제공된다. Stream LLM response into variable은 string 변수에 응답을 실시간으로 흘려 넣고 prompt(string 변수나 string 반환 함수), 모델, temperature(0~1), 갱신 간격(ms)을 받는다. 원문이 적은 모델 선택지는 GPT-3, GPT-4, GPT-4 32K뿐이라 실제 환경의 선택지를 확인한다.
+- **AIP Assist:** Send to AIP Assist는 static text나 string 변수 prompt를 보내 sidebar를 열고 바로 실행한다. 기본 agent는 선택 사항이고 사용자가 sidebar에서 다른 agent를 고를 수 있다. 변수 prompt는 event 시점에 최신인지 먼저 확인한다.
+- **Applications:** Workshop module, Quiver analysis, Object view, Object Explorer, Notepad(읽기 전용), Vertex exploration을 새 browser tab(Carbon workspace에서는 새 Carbon tab)으로 연다. Open Workshop module은 현재 변수를 대상의 module interface 변수에 mapping한다.
+- **Module:** Refresh data in module은 module 전체 data를 다시 load한다. Auto-refresh update의 enable/disable과 light/dark mode toggle도 event다.
 
 Object-set definition 자체에는 recompute setting이 없고 입력 filter/함수 등의 동작으로 제어한다. Object set을 반환하는 함수의 recompute를 멈추어도 widget이 보여주는 object data가 freeze되지는 않는다. 숨긴 section의 visibility 계산도 필요하면 계속 실행된다.
 

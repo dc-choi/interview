@@ -88,6 +88,19 @@ DB 트랜잭션으로 business row와 Outbox 테이블의 이벤트를 함께 �
 
 이 절은 이전 판단의 점검 항목이며 특정 클러스터의 무손실 전환을 검증한 실행 절차는 아니다.
 
+### MSK Standard에서 Express로: 같은 클러스터 안의 in-place upgrade
+
+2026-12-01 Amazon MSK 개발자 가이드 대조 기준이다. 문서 전체의 검증일은 유지한다. 위 Replicator 방식은 새 클러스터로 데이터를 복제하고 클라이언트 접속 대상을 바꾸는 이전이다. In-place upgrade는 같은 MSK Provisioned 클러스터에 Express broker를 더하고 파티션을 그쪽으로 옮긴다. 그래서 클러스터 ARN과 endpoint가 유지되고 클라이언트는 기존 bootstrap string을 그대로 쓰며, 각 메시지는 원래의 토픽, 파티션과 offset을 유지한다. 앞 절의 offset 변환과 근사 재개 위치 문제가 생기지 않는 이유다.
+
+- **대상 조건:** Kafka 3.9와 KRaft(ZooKeeper나 다른 버전은 먼저 3.9 KRaft로 옮긴다), 3개 AZ 배포, tiered storage 미사용, M5, M7g, M8g Standard broker(T3 제외)다. 모든 토픽의 replication factor 3과 `min.insync.replicas` 2, broker당 파티션 수가 Express 한도 안인지도 본다. 평가는 `segment.ms` 60,000 미만과 `max.compaction.lag.ms` 1일 미만도 막는다.
+- **사전 평가:** `CreateAssessment`(assessment type `UPDATE_BROKER_TYPE`)는 권장이지 필수가 아니다. 업그레이드를 시작하면 MSK가 설정을 다시 검증한다. `ERROR` finding은 업그레이드를 막고 `WARNING`과 `INFO`는 막지 않는다.
+- **진행:** `UpdateBrokerType`을 부르면 Standard broker와 같은 수, 같은 크기의 Express broker가 추가된다. 토픽 재배치는 전체를 자동으로 옮기는 Automatic(`AUTO`)과 토픽을 하나씩 또는 묶음으로 옮기는 Controlled(`MANUAL`) 중에서 고른다. 업그레이드 중에도 produce와 consume, 토픽 생성과 삭제, broker 재부팅은 계속할 수 있고, scaling 중에는 토픽 이동이 멈췄다가 끝나면 자동으로 재개된다. Kafka 버전 업그레이드, broker 설정 변경, 인증과 모니터링 변경 같은 다른 클러스터 변경은 막힌다.
+- **되돌리기:** Standard broker는 사용자가 Complete upgrade를 고를 때까지 남는다. 그 전에는 토픽을 Standard로 되돌리고 Express broker를 정리할 수 있다. 완료하면 Standard broker가 폐기되어 이 클러스터에서는 되돌릴 수 없고, 돌아가려면 새 클러스터와 MSK Replicator를 써야 한다.
+- **비용:** 업그레이드가 끝날 때까지 두 종류의 broker가 모두 과금되고, 업그레이드 자체의 별도 요금은 없다. 문서는 M8g Express가 M7g Express보다 compute 비용이 최대 15% 낮고, broker 쪽 AZ 간 전송 비용이 없어져 전체 AZ 간 전송 비용이 50% 줄어든다고 적는다. 공급자 수치이며 workload별로 다시 계산한다.
+- **완료 뒤:** 업그레이드한 클러스터는 intelligent rebalancing이 기본으로 켜져 있지 않아 따로 켠다. `KafkaDataLogsDiskUsed`처럼 Standard 전용 경보는 정리한다.
+
+운영 검증 제안: Controlled 방식으로 작은 토픽부터 옮기고, 재배치 중 생산자 지연과 소비 지연, 클라이언트의 실제 접속 성공을 확인한 뒤 Complete upgrade를 누른다. 되돌릴 수 있는 기간은 Standard 비용이 함께 나가는 기간이므로 검증 기간과 비용 한도를 미리 정한다.
+
 ### 새 토픽 생성 직후의 복제 공백
 
 2026-10-13 Amazon MSK 공식 문서 대조 기준이다. MSK Replicator는 비동기로 복제하며, `Detect and copy new topics`를 켜도 새 토픽이나 파티션의 발견과 대상 생성에 최대 30초가 걸릴 수 있다. 기본 `latest` 시작 조건에서는 대상 토픽이 만들어지기 전에 원본에 쓴 메시지가 복제되지 않는다. 기존 메시지까지 필요하면 Replicator 생성 시 `earliest` 시작을 선택한다.
@@ -122,6 +135,9 @@ Mirror topic은 원본 레코드의 바이트와 offset을 보존하는 **비동
 - [Amazon MSK, Consumer group offset synchronization](https://docs.aws.amazon.com/msk/latest/developerguide/msk-replicator-bidirectional-offset-sync.html)
 - [Amazon MSK, Create a replicator using the AWS console](https://docs.aws.amazon.com/msk/latest/developerguide/msk-replicator-create-console.html)
 - [Amazon MSK, How replication works](https://docs.aws.amazon.com/msk/latest/developerguide/msk-replicator-how-replication-works.html)
+- [Amazon MSK, Upgrade Standard brokers to Express brokers](https://docs.aws.amazon.com/msk/latest/developerguide/msk-upgrade-standard-to-express.html) — 2026-12-01 대상 조건, 평가, 재배치 방식, 완료와 되돌리기, 과금 대조
+- [Amazon MSK, Complete the upgrade](https://docs.aws.amazon.com/msk/latest/developerguide/msk-upgrade-complete.html) — 2026-12-01 업그레이드 중 허용과 차단 작업, 완료 뒤 조치 대조
+- [Amazon Web Services — Amazon MSK: In-Place Upgrade from Standard to Express Broker](https://www.youtube.com/watch?v=kyWIT7O-8UI)
 
 - [Debezium, Outbox Event Router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html)
 - [Debezium, Exactly once delivery](https://debezium.io/documentation/reference/configuration/eos.html)
