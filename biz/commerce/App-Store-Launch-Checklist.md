@@ -21,6 +21,7 @@ aliases: ["App Store Launch Checklist", "앱 스토어 첫 출시 준비", "1인
    - 국내 개인사업자가 D-U-N-S 번호로 Google 조직 계정을 열 수 있는지는 2026-11-08 대조한 도움말에도 명시 문장이 없고, 관련 안내는 양쪽으로 읽힌다. Google 결제 센터의 계정 유형 안내는 조직으로 등록되지 않은 프리랜서나 컨설턴트 같은 대부분의 1인 사업자를 개인에 넣고, 조직은 인증 서류로 조직 등록 사실을 보여 주게 하며, 유형을 맞게 설정해야 신원 인증을 통과한다고 적는다. 사업자등록이 여기서 말하는 조직 등록에 해당하는지는 적지 않는다. 한국판 필수 서류 안내는 사업자등록증을 조직의 등록 서류로 들고(아래 주소지 증빙 항목), 일본판에는 개인사업자가 개업 신고서로 조직 인증을 할 수 있다는 문장이 있지만 한국판에는 같은 문장이 없다. 한국 판매자 인증 양식은 법인에 사업자등록증과 주주명부 등을 요구하고, 개인사업자(sole trader)는 그 양식으로 인증이 완료되지 않는다며 Google Play 판매자 지원으로 안내한다. D&B는 개인사업자에게도 D-U-N-S 번호를 부여하므로 번호 보유가 조직 자격을 뜻하지 않는다. 결제 프로필 유형은 만든 뒤 바꿀 수 없고 조직 개발자 계정도 개인으로 바꿀 수 없으므로(아래 결제 프로필 변경 절), 조직 계정을 만들기 전에 Google에 유형을 확인한다(가입 전 문의 경로는 확인하지 못했다). 잘못 고르면 새 개인 계정과 앱 이전이 필요해질 수 있다.
 2. **테스트와 심사 기간을 일정에 넣는다.** Google 도움말은 2023-11-13 이후 만든 개인 계정에 12명 이상이 14일 이상 연속으로 참여한 비공개 테스트를 요구하고, 그 뒤 프로덕션 접근을 신청하게 한다. 신청 심사는 보통 7일 이내지만 더 걸릴 수 있다([[App-Monetization-Models|앱 수익 모델의 스토어 조건]]). Apple TestFlight의 내부와 외부 테스트, Beta App Review 조건은 [[Expo-TestFlight-Distribution|TestFlight 배포]]를 따른다.
 3. **유료 앱이나 인앱결제를 붙이면 판매 계약과 정산 정보를 넣는다.**
+   - Google Play에서 한 번 무료로 제공한 앱은 유료로 바꿀 수 없다. 앱 자체에 값을 받으려면 새 패키지 이름으로 새 앱을 만들어 가격을 정해야 하며, 유료에서 무료로는 바꿀 수 있다(2026-12-01 대조). 같은 규칙에 따라 무료로 바꾼 앱은 다시 유료로 되돌릴 수 없다고 해석된다. 그래서 다운로드 가격을 받을 앱인지는 테스트 트랙을 포함한 첫 출시 전에 정한다. 비공개나 내부 테스트 배포가 무료 제공에 해당하는지는 도움말에 적혀 있지 않다.
    - Apple은 유료 앱과 인앱결제 대금을 받으려면 Paid Apps Agreement에 동의하고 미국 세금 양식을 내며 은행 정보를 입력하게 한다. 미국 밖 개발자는 질문에 답하면 W-8BEN, W-8BEN-E 또는 W-8ECI 중 맞는 양식으로 안내된다. 미국 세금 정보는 제출 뒤 App Store Connect에서 고칠 수 없어 수정은 Apple에 문의한다.
    - 국내 개발자는 Apple에 한국 세금 정보로 사업자등록번호와 90일 안에 발급한 영문 사업자등록증명을 낸다(비영리 단체는 국세청 고유번호와 고유번호증). 최신 정보가 없으면 수익금 지급이 늦어지고 전자세금계산서 대신 현금영수증이 발급될 수 있다. 한국 세금 정보는 검증 대기 중이 아니면 App Store Connect에서 고칠 수 있다.
    - Google은 Play Console 결제 설정에서 결제 프로필을 만든다. 결제 프로필의 법적 상호는 고객과 영수증에 표시되고, 웹사이트, 상품 범주, 고객 지원 이메일과 카드 명세서 표시명 같은 공개 사업 정보도 넣는다. 은행 계좌는 1달러 미만의 소액 입금(처리에 최대 3영업일)으로 확인한다.
@@ -77,7 +78,7 @@ aliases: ["App Store Launch Checklist", "앱 스토어 첫 출시 준비", "1인
 
 - **Apple 빌드 환경:** 2026-04-28부터 App Store Connect에 올리는 iOS, iPadOS, tvOS, visionOS, watchOS 앱은 Xcode 26 이상과 각 플랫폼의 26 SDK로 빌드해야 하고, 2026-09-09부터 올리는 iOS와 iPadOS 앱은 iOS 13 이상을 대상으로 해야 한다. Xcode는 macOS에서만 실행된다. 업로드는 Transporter 명령줄 도구(macOS, Windows 11, Red Hat Enterprise Linux. Windows와 Linux에서는 Xcode에서 내보낸 AppStoreInfo.plist가 필요하다)나 App Store Connect API로도 할 수 있지만, 올리는 바이너리는 위 빌드 요건을 충족해야 한다. Apple의 Xcode Cloud도 첫 workflow는 Xcode에서 설정한다. Apple은 iPad의 Swift Playground로 SwiftUI 앱을 제출할 수 있다고 안내한다. macOS 빌드를 대신 돌려 주는 서비스의 예는 [[Expo-EAS-Build-Overview|EAS Build]]와 [[Expo-EAS-Submit-iOS|EAS iOS 제출]]을 본다.
 - **Google 대상 API 수준:** 2026-08-31부터 새 앱과 업데이트는 Android 16(API 36) 이상을 대상으로 해야 제출할 수 있다. Wear OS와 Android Automotive OS는 API 35, Android TV와 Android XR은 API 34가 기준이다. 이 폼 팩터들을 뺀 기존 앱은 API 35 이상을 대상으로 해야 앱의 대상 API보다 높은 Android 버전을 쓰는 새 사용자에게 계속 제공되며, 폼 팩터별 기존 앱 기준은 더 낮다. 기존 설치 사용자에게는 영향이 없다. Play Console 정책 상태 페이지에서 기한을 2026-11-01까지 늘리는 연장을 신청할 수 있다.
-- **방치된 앱과 계정:** Apple은 3년 동안 업데이트하지 않았고 최근 12개월 다운로드가 최소 기준에 못 미치는 앱에 90일 안에 업데이트를 요구하며, 기한을 넘기면 업데이트가 승인될 때까지 App Store에서 내린다. 실행 즉시 종료되는 앱은 바로 내린다. 멤버십이 만료되면 앱을 내려받을 수 없고 새 앱과 업데이트도 제출할 수 없지만, 이미 설치한 사용자의 앱은 계속 동작한다. Google은 만든 지 1년이 넘은 계정 중 앱을 심사에 제출한 적이 없거나, 누적 설치 1,000 미만이면서 연락처를 인증하지 않고 180일 동안 Play Console을 쓰지 않은 계정을 폐쇄하며 등록비는 환불하지 않는다. 안내된 기한까지 연락처를 인증하고 앱이나 업데이트를 게시하면 피할 수 있다.
+- **방치된 앱과 계정:** Apple은 3년 동안 업데이트하지 않았고 최근 12개월 다운로드가 최소 기준에 못 미치는 앱에 90일 안에 업데이트를 요구하며, 기한을 넘기면 업데이트가 승인될 때까지 App Store에서 내린다. 실행 즉시 종료되는 앱은 바로 내린다. 멤버십이 만료되면 앱을 내려받을 수 없고 새 앱과 업데이트도 제출할 수 없지만, 이미 설치한 사용자의 앱은 계속 동작한다. 만료 뒤 늦게 갱신하면 다시 제출하지 않아도 무료 앱은 24시간 안에 다시 내려받을 수 있게 되고, 유료 앱은 App Store Connect에서 Paid Applications Agreement(위의 Paid Apps Agreement)에 동의한 뒤 돌아온다(2026-12-01 대조, 유료 앱의 복구 소요 시간은 적혀 있지 않다). Google은 만든 지 1년이 넘은 계정 중 앱을 심사에 제출한 적이 없거나, 누적 설치 1,000 미만이면서 연락처를 인증하지 않고 180일 동안 Play Console을 쓰지 않은 계정을 폐쇄하며 등록비는 환불하지 않는다. 안내된 기한까지 연락처를 인증하고 앱이나 업데이트를 게시하면 피할 수 있다.
 
 외주로 앱을 만든다면 출시 이후 이런 요건 대응을 누가, 언제, 어떤 비용으로 맡는지 계약에 정해 두기를 제안한다. 새 기능이 없어도 Google 대상 API 기준에 못 미치면 최신 Android 기기의 새 사용자에게 제공되지 않고, 두 스토어 모두 다음 업데이트를 올릴 때 그 시점의 빌드 기준을 맞춰야 하기 때문이다.
 
@@ -159,7 +160,8 @@ aliases: ["App Store Launch Checklist", "앱 스토어 첫 출시 준비", "1인
 - [Apple Developer, Configuring your first Xcode Cloud workflow](https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow)
 - [Apple Developer, Swift Playground](https://developer.apple.com/swift-playground/)
 - [Apple Developer, App Store Improvements](https://developer.apple.com/support/app-store-improvements/)
-- [Apple Developer, Program Renewal](https://developer.apple.com/help/account/membership/renewal/)
+- [Apple Developer, Program Renewal](https://developer.apple.com/help/account/membership/renewal/) — 2026-12-01 만료 뒤 갱신 시 무료 앱과 유료 앱의 복구 조건 추가 대조
+- [Play Console Help, Set up your app's prices](https://support.google.com/googleplay/android-developer/answer/6334373?hl=en) — 2026-12-01 무료와 유료 전환 방향의 제한
 - [국가법령정보센터, 게임산업진흥에 관한 법률 제21조](https://www.law.go.kr/법령/게임산업진흥에관한법률/제21조)
 - [국가법령정보센터, 게임산업진흥에 관한 법률 제21조의2](https://www.law.go.kr/법령/게임산업진흥에관한법률/제21조의2)
 - [국가법령정보센터, 게임산업진흥에 관한 법률 제25조](https://www.law.go.kr/법령/게임산업진흥에관한법률/제25조)
