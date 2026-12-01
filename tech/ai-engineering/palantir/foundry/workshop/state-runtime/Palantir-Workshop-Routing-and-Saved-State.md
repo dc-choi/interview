@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, workshop]
 status: done
-verified_at: 2026-11-14
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Workshop URL, navigation과 저장 상태"]
 ---
@@ -36,6 +36,8 @@ Stepper는 같은 event와 규칙으로 active step을 정한다. Step을 눌렀
 State saving은 opt-in variable 현재 값과 선택적으로 page를 사용자가 명시 저장하고 다시 여는 기능이다. 자동 per-user preference persistence는 아니다. Default saved state를 지정하면 saved-state URL이 없는 방문에 적용할 수 있지만 다른 사용자의 설정이나 data 권한을 부여하지 않는다.
 
 State는 external ID로 값을 찾으므로 ID 변경은 과거 state를 깨뜨린다. Widget을 교체해도 호환 type과 같은 ID를 유지하는 migration을 검토한다. Supported types는 Boolean/date/numeric/string/timestamp와 그 array, object set/filter다. Derived-property object set, struct와 기타 type은 일반 지원으로 가정하지 않는다.
+
+Builder는 module 설정에서 사용자에게 보일 state 이름(기본 module state, 예를 들어 inbox로 바꾸면 saved inbox로 표시)과 복수형을 정한다. 저장 위치로는 특정 Project folder shortcut을 추가하고(각각 표시 이름 선택), 사용자 private home folder와 사용자가 고르는 임의 Compass 위치를 켜거나 끈다. Folder shortcut은 공유할 state를 같은 위치에 모으기 쉽게 하지만, 다른 위치 옵션이 켜져 있으면 다른 곳에도 저장될 수 있다. 한곳에 모아야 하면 나머지 위치 옵션을 끈다(설계 제안). Default로 지정한 state를 지우면 default 지정이 풀리고 경고 알림이 뜬다.
 
 View mode state menu에는 platform access와 visible module header가 필요하다. Embedded child의 routing/state setting은 상속되지 않아 parent variable을 interface로 map한다. 저장 링크는 현재 data snapshot이나 권한을 고정하지 않는다. 실제 saved state load는 수행하지 않았다.
 

@@ -99,7 +99,9 @@ R-Tree 인덱스는 **MBR(Minimum Bounding Rectangle)** 단위로 후보를 빠�
 - 각 배송 영역이 **자신이 포함하는 육각형 ID 집합**을 보유 (H3 압축으로 메모리 효율화)
 - 좌표 입력 → 14레벨 육각형 ID 변환 → 어느 영역에 속하는지 O(1) 가까이 판별
 
-평면 정육각형은 이웃 방향별 중심 거리가 같다는 장점이 있지만, 실제 H3에서는 구면 투영에 따른 크기와 거리 차이가 있다. 이 성질 하나로 H3가 S2보다 모든 공간 질의에서 우수하다고 판단하지 않는다.
+평면 정육각형은 이웃 방향별 중심 거리가 같다는 장점이 있다. 정사각형 격자는 대각선 이웃의 중심 거리가 변 방향 이웃의 √2배(약 1.4배)라 이웃 거리가 두 종류다. 다만 실제 H3에서는 구면 투영에 따른 크기와 거리 차이가 있다. 이 성질 하나로 H3가 S2보다 모든 공간 질의에서 우수하다고 판단하지 않는다.
+
+구면은 육각형만으로 덮을 수 없어 H3는 모든 해상도에 오각형 12개를 둔다. 오각형은 icosahedron 꼭짓점마다 하나씩 중심을 두고, H3는 icosahedron 꼭짓점 12개가 모두 바다에 오도록 방향을 정했다. 따라서 육상 배송 영역에서는 오각형을 만날 일이 드물지만, 해양이나 전 지구 데이터를 다루면 이웃 수가 5인 셀을 처리해야 한다. 해상도 14의 평균 육각형 면적은 6.267m²이고 오각형은 3.162m²이며, 셀 면적은 꼭짓점과의 상대 위치에 따라 달라진다(H3 공식 해상도 표 기준).
 
 이 방식은 **MySQL의 SPATIAL INDEX 대신 격자 ID 기반 정수 인덱스**로 검색을 단순화한 사례. 공간 색인을 직접 쓰지 않고도 공간 검색의 본질(영역 분할 + 빠른 조회)을 달성.
 
@@ -133,6 +135,7 @@ R-Tree 인덱스는 **MBR(Minimum Bounding Rectangle)** 단위로 후보를 빠�
 - [H3, Indexing](https://h3geo.org/docs/highlights/indexing/)
 - [H3, Hierarchical grid functions](https://h3geo.org/docs/api/hierarchy/)
 - [H3, Overview of the H3 Geospatial Indexing System](https://h3geo.org/docs/core-library/overview/)
+- [H3, Tables of Cell Statistics Across Resolutions](https://h3geo.org/docs/core-library/restable/)
 - [H3로 실시간 공간 타겟팅하기 — 당근 팀](https://www.youtube.com/watch?v=bNw33qn__Jk)
 - [MySQL 8.0 — Geometry Property Functions](https://dev.mysql.com/doc/refman/8.0/en/gis-property-functions.html)
 - [MySQL 8.0 — Point Property Functions](https://dev.mysql.com/doc/refman/8.0/en/gis-point-property-functions.html)
