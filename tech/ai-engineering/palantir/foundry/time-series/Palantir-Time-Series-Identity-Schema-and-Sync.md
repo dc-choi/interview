@@ -1,14 +1,14 @@
 ---
 tags: [palantir, foundry, time-series]
 status: done
-verified_at: 2026-10-26
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Foundry 시계열 identity, schema와 sync"]
 ---
 
 # Foundry 시계열 identity, schema와 sync
 
-Foundry 시계열은 관측점, 시계열을 찾는 참조와 Ontology 객체 metadata를 분리한다. Sync가 존재한다는 것만으로 객체의 시계열이 올바르게 연결되거나 모든 최신 관측이 조회된다고 보장하지 않는다. 아래는 2026-10-16 공식 문서 기준이며 조회 오류 진단, TSP formatter 위치와 Measures 전환은 2026-10-26에 확인했다. 실제 sync를 생성하지 않았다.
+Foundry 시계열은 관측점, 시계열을 찾는 참조와 Ontology 객체 metadata를 분리한다. Sync가 존재한다는 것만으로 객체의 시계열이 올바르게 연결되거나 모든 최신 관측이 조회된다고 보장하지 않는다. 아래는 2026-10-16 공식 문서 기준이며 조회 오류 진단, TSP formatter 위치와 Measures 전환은 2026-10-26에, TSP 설정 경로, default TSP, primary key 식별자 열 복제, formatter의 property 참조, sync 생성 위치와 기본 schedule 같은 운영 설정은 2026-12-01에 확인했다. 실제 sync를 생성하지 않았다.
 
 ## 세 가지 데이터 계약
 
@@ -18,7 +18,7 @@ Foundry 시계열은 관측점, 시계열을 찾는 참조와 Ontology 객체 me
 | Sync | dataset/stream을 색인해 series ID로 조회하는 resource |
 | Object backing dataset/TSP | object primary key와 series ID 참조, label/unit 등의 metadata |
 
-일반 TSP는 object type의 string property를 시계열 참조로 설정한다. TSP 자체를 primary key나 title로 사용할 수 없다. 업무 ID와 series ID가 같더라도 별도 property로 매핑한다. 빈 참조나 sync와 다른 series ID는 해당 객체의 series를 불러오지 못한다. 조회 시 `no time series data exists` 오류는 time series dataset/sync와 object backing dataset 사이의 series ID 매핑 불일치에서 올 수 있다. 두 dataset의 series ID 집합은 교집합이 있어야 하고 같은 집합이 이상적이다. Object type의 series ID property 구성도 함께 확인한다.
+일반 TSP는 object type의 string property를 시계열 참조로 설정한다. TSP 자체를 primary key나 title로 사용할 수 없다. 업무 ID와 series ID가 같더라도 별도 property로 매핑한다. 시계열이 객체 자신을 추적해 series ID가 primary key와 같으면 backing dataset에 식별자 열을 복제한다. 예를 들어 `tool_id`와 `tool_id_ts`에 같은 값을 채우고 `tool_id`를 primary key, `tool_id_ts`를 별도 string property로 매핑한 뒤 그 property를 TSP로 고른다. 빈 참조나 sync와 다른 series ID는 해당 객체의 series를 불러오지 못한다. 조회 시 `no time series data exists` 오류는 time series dataset/sync와 object backing dataset 사이의 series ID 매핑 불일치에서 올 수 있다. 두 dataset의 series ID 집합은 교집합이 있어야 하고 같은 집합이 이상적이다. Object type의 series ID property 구성도 함께 확인한다.
 
 모든 객체에 같은 종류의 관측이 있으면 root object의 TSP, 일부만 가지거나 sensor 구성이 다양한 경우 linked sensor object가 적합하다. Sensor type은 default TSP 하나, root link와 sensor name이 필요하며 한 root에 연결된 sensor 이름은 고유해야 한다. Primary key와 sensor name, series ID는 서로 다른 책임이다.
 
@@ -34,7 +34,13 @@ Glossary는 정확히 세 열을 설명하지만 sync reference에는 optional s
 
 여러 sync를 받는 TSP는 OSv2가 필요하고 `seriesId`와 `syncRid`를 가진 JSON string 참조를 사용한다. 문서의 형식 계약은 newline/space 없는 JSON이다. Series ID만으로 우연히 다른 sync의 series와 연결되지 않도록 한다. Optimized sync builds는 TSP/qualified-ID 조회만 사용할 때 권장되며 global series-ID uniqueness를 요구하지 않는다.
 
-Sensor TSP가 numeric/categorical sync를 함께 사용하면 sensor별 `Is categorical` Boolean이 필요하다. Sensor object type의 unit/interpolation은 base formatter가 아니라 sensor object type configuration에서 지정한다. 일반 TSP의 unit/interpolation은 TSP별 formatter로 설정하며, Ontology Manager에서 time series object type의 Capabilities 탭 Time Series Properties 절에서 찾거나 다른 value formatter처럼 Properties 탭에서 편집한다. Unit formatter는 주로 axis label 등의 표시 설정이므로 자동 수치 변환이라고 생각하지 않는다.
+Sensor TSP가 numeric/categorical sync를 함께 사용하면 sensor별 `Is categorical` Boolean이 필요하다. Sensor object type의 unit/interpolation은 base formatter가 아니라 sensor object type configuration에서 지정한다. 일반 TSP의 unit/interpolation은 TSP별 formatter로 설정하며, Ontology Manager에서 time series object type의 Capabilities 탭 Time Series Properties 절에서 찾거나 다른 value formatter처럼 Properties 탭에서 편집한다. Unit formatter는 주로 axis label 등의 표시 설정이므로 자동 수치 변환이라고 생각하지 않는다. 한 TSP 안의 series마다 unit이나 interpolation이 다르면 formatter가 같은 object type의 다른 string property를 가리키게 해 객체별로 값을 줄 수 있고, 그럴 필요가 없으면 표준 값 목록에서 고른다.
+
+## TSP 설정 경로와 default TSP
+
+TSP는 Ontology Manager에서 object type의 Capabilities 탭에 구성한다. Setup assistant는 `https://<domain>/workspace/ontology/home/overview/time-series-setup`으로 직접 열거나, timestamp 열이 있는 dataset preview의 Analyze data 메뉴에서 Set up time series를 골라 시작한다. 중간에 닫았으면 Ontology Manager에서 object type의 Capabilities 탭으로 가거나, 같은 두 경로로 setup assistant를 다시 열어 이어서 진행한다. TSP 추가 대화상자는 series ID를 담은 string property 선택, sync 선택(여러 sync면 qualified series ID 필요), sensor object type 여부 결정 순서다.
+
+Object type마다 TSP 하나를 default TSP로 지정할 수 있고, 처음 구성한 TSP가 default가 된다. 일부 application은 default TSP를 사용자 조작 없이 표시한다. 예를 들어 Quiver의 object property time series card는 따로 지정하지 않으면 default TSP를 가리킨다. Sensor object type의 유일한 TSP는 default여야 한다. Quiver card처럼 지정이 없으면 default를 쓰는 화면이 있으므로, TSP가 여럿이면 어느 것을 default로 둘지 확인한다(문서의 권고가 아닌 적용 판단).
 
 ## Measures에서 sensor object type으로
 
@@ -54,7 +60,9 @@ Backing sync를 확실히 모르면 전환을 권장하지 않으며, 그래도 
 
 Sensor tutorial은 series ID를 primary key로 재사용할 수 있다고 표현하지만 현재 TSP setup은 TSP property를 primary key로 금지한다. 값 자체가 같은 별도 비-TSP key property를 두는 방식과 property 매핑 제약을 구분한다.
 
-## 구성 소유권
+## 구성 소유권과 sync 운영 설정
+
+Time Series Catalog에서 sync를 만들 때 저장 위치는 time series dataset을 담거나 reference로 가져온 Project여야 한다. 기본 설정은 input dataset이 갱신되면 sync build를 예약하며 문서도 최신 유지를 위해 이를 권한다. Streaming sync의 Monitors 탭은 기본으로 checkpoint dataset의 metric을 보여 준다. Spark나 Flink compute profile 지정은 가능하지만 필요한 경우가 드물다고 안내한다.
 
 Pipeline Builder에서 만든 sync는 Builder가 관리 가능한 설정을 다음 pipeline 실행 때 덮어쓴다. Catalog에서 mapping을 직접 수정했더라도 영구히 유지된다고 가정하지 않는다. Sync를 저장/빌드한 것과 Ontology mapping을 저장하고 초기 indexing이 끝난 것은 다른 단계다.
 
