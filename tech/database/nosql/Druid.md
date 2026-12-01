@@ -43,6 +43,10 @@ Rollup은 적재할 때 같은 차원 값과 `queryGranularity`로 절삭한 같
 
 2024년 공개된 당근 광고 플랫폼 발표는 타기팅 차원이 늘면서 사전 집계만으로 성과 조회를 제공하기 어려워진 사례를 다룬다. 당시 도입 이유를 설명하는 사례이며 현재 구성이나 성능을 확인한 기록은 아니다.
 
+## 비교 자료의 시점
+
+실시간 분석 DB를 비교한 오래된 자료에는 Druid, ClickHouse와 함께 Rockset이 나오기도 한다. OpenAI는 2024-06-21 Rockset 인수를 발표하며 그 기술을 자사 제품의 retrieval 인프라에 통합하겠다고 밝혔다. 2026-12-01 확인 시 rockset.com은 이 인수 발표로 이동했고 docs.rockset.com은 DNS 조회가 되지 않았다. 기존 고객 서비스의 종료 시점은 1차 출처로 확인하지 못했다. 비교 자료에 Rockset이 있어도 지금 독립 제품으로 도입할 후보로 두지 않는다(적용 판단).
+
 ## 출처
 
 - [Apache Druid, Architecture](https://druid.apache.org/docs/latest/design/architecture/)
@@ -51,6 +55,7 @@ Rollup은 적재할 때 같은 차원 값과 `queryGranularity`로 절삭한 같
 - [Apache Druid, Data rollup](https://druid.apache.org/docs/latest/ingestion/rollup/)
 - [Apache Druid, Schema design tips](https://druid.apache.org/docs/latest/ingestion/schema-design/)
 - [Imply Druid를 활용한 실시간 데이터 분석과 당근마켓 사례 — Amazon Web Services Korea](https://www.youtube.com/watch?v=RE7G_mnFOVE) — 2024-09-23 공개, 도입 배경만 반영
+- [OpenAI acquires Rockset — OpenAI](https://openai.com/index/openai-acquires-rockset/)
 
 ## 관련 문서
 
