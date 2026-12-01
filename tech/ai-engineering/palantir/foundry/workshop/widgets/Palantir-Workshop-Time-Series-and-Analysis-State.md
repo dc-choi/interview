@@ -30,6 +30,19 @@ Relative time의 now는 처음 필요할 때 정해져 page reload 전까지 고
 
 같은 지표를 Workshop transform과 Quiver card로 따로 만들면 window 정렬, interpolation과 범위 설정이 달라질 수 있다. 두 결과가 같다고 가정하지 말고 기준이 될 계산을 정하거나 차이를 확인한다(문서의 주장이 아닌 적용 판단). 예시 안에서도 Workshop은 Weekly Avg Dep delay를 All time 범위로, Quiver는 Daily Avg Dep Delay에서 출발해 parameter로 정한 범위로 계산한다. 공개 예시에는 Quiver 절 번호가 Part II 다음 Part IV로 건너뛰고, Filter List 입력을 설명문은 `Flight` object set, 단계는 `Airport` object type으로 적는 등 편집 흔적이 있어 화면과 대조한다. 실제 module이나 분석은 만들지 않았다.
 
+## 예시: sensor 객체로 두 객체의 같은 센서 비교
+
+Sensor object type 예시(2026-12-01 확인)는 `Flight` 객체 두 개를 골라 같은 이름의 센서 시계열을 한 차트에 겹쳐 비교한다. Sensor object type 자체의 구성은 [[Palantir-Time-Series-Identity-Schema-and-Sync|시계열 식별과 sync]]에 있다. 핵심은 Workshop이 객체를 고르고, 비교할 값은 문자열 변수로 Quiver dashboard에 넘긴다는 점이다.
+
+- Workshop 선택: Filter List가 sensor가 연결된 `Flight` object set에 `Route Id` filter를 건다. 같은 filter 결과를 입력으로 받는 Object Table 두 개에서 Enable active selection을 켜 각각 선택 객체 변수를 낸다. String Selector에는 `heading`, `vertical_speed`, `speed` 같은 sensor 이름을 선택지로 두고, 선택 값을 series 이름 변수에 담는다.
+- 문자열 변수: Variables에서 String 변수를 Object property 방식으로 만들어 각 선택 객체의 `Flight Id`를 꺼낸다. Dashboard로 넘기는 값은 객체가 아니라 flight ID와 sensor 이름 문자열이다.
+- Quiver 필터: `Flight Sensor` object set에 flight ID 두 개와 sensor 이름에 해당하는 String parameter 세 개를 만든다. Filter object set card에 flight id가 첫 parameter와 같다는 조건과 series name이 sensor 이름 parameter와 exact match라는 조건을 건다. 두 번째 flight ID도 같은 방식의 filter card를 둔다. 각 filter 결과는 sensor 객체 하나로 좁혀지는 것이 기대값이다.
+- Plot: Filter card마다 Grouped time series plot을 만들고 Batch Time Series Options의 Time series column을 Default time series property로 둔다. 그래야 plot이 series ID 열 이름이 아니라 객체 이름으로 표시된다.
+- 겹치기: 두 plot에 Relative time series transform을 걸고 한쪽 색을 바꾼 뒤 한 plot을 다른 plot 위로 끌어 합친다. 합친 직후에는 plot이 사라져 보일 수 있어, 절차는 마지막 단계로 Relative Time Options의 Use source extent를 켜고 Relative to를 Start로 둔다. 서로 다른 시각에 운항한 두 비행을 각자의 시작점 기준으로 맞추는 설정으로 볼 수 있다(적용 판단). Quiver 문서는 별도 Relative time card를 sunset 단계로 두고 plot의 toggle을 권하므로([[Palantir-Quiver-Events-Ranges-and-Reference-Profiles|Quiver 이벤트와 기준 구간]]) 새 구성에서는 그 경로를 먼저 확인한다.
+- 게시와 embed: Dashboard 설정에서 세 String parameter를 input으로 노출하고 검색하기 쉬운 이름으로 publish한 뒤 Workshop에 Quiver Dashboard widget을 추가해 그 dashboard를 고른다. 위 공항 예시처럼 widget 입력에 Workshop의 문자열 변수를 연결해야 선택이 반영된다는 것은 적용 판단이며, 이 예시 문서는 연결 단계를 따로 적지 않는다.
+
+공개 예시도 이름이 단계마다 어긋난다. Filter 출력 변수를 만들 때와 Object Table에서 고를 때 이름이 다르고(`Flights filtered by route id`와 `Filter by route`), flight ID 변수와 parameter도 `Flight Id`, `Flight Id 1`처럼 섞여 쓰인다. Part III 도입부의 metric card와 dashboard 정리 단계의 object selection card, rolling 10 minute aggregate card도 이 예시에서 만들지 않는 card다. 단계를 따라 할 때는 변수 이름보다 어느 widget의 출력을 어느 입력에 연결하는지로 대조한다. 실제 module이나 분석은 만들지 않았다.
+
 ## 저장 분석과 copy
 
 Free-form analysis는 object filters/linked sets/table/pivot/chart/annotation cards를 조합한다. Time Series Analysis는 series/event set과 derived plot을 여러 canvas에 구성한다. Controlled source series는 사용자가 data configuration을 지우거나 바꾸지 못해도 display는 바꿀 수 있다. View-range 통계는 해당 visible range의 min/max/mean이다.
@@ -45,6 +58,7 @@ Open in Quiver는 duplicate/new analysis를 만들고 이후 Quiver 변경이 Wo
 - [Palantir Workshop, widget-free-form-analysis](https://www.palantir.com/docs/foundry/workshop/widget-free-form-analysis)
 - [Palantir Workshop, widget-time-series-analysis](https://www.palantir.com/docs/foundry/workshop/widget-time-series-analysis)
 - [Palantir Time series, time-series-properties-use-case-operational](https://www.palantir.com/docs/foundry/time-series/time-series-properties-use-case-operational)
+- [Palantir Time series, sensor-object-end-to-end-operational](https://www.palantir.com/docs/foundry/time-series/sensor-object-end-to-end-operational)
 - [Palantir Quiver, analysis-global-identifiers](https://www.palantir.com/docs/foundry/quiver/analysis-global-identifiers)
 - [Palantir Quiver, card-shift-time-series](https://www.palantir.com/docs/foundry/quiver/card-shift-time-series)
 

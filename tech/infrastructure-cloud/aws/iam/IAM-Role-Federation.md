@@ -1,7 +1,7 @@
 ---
 tags: [infrastructure, aws, iam, security, identity]
 status: done
-verified_at: 2026-08-21
+verified_at: 2026-12-01
 category: "Infrastructure - AWS"
 aliases: ["AssumeRole과 STS", "IAM Federation과 Permission Boundary"]
 ---
@@ -39,6 +39,7 @@ Role의 특징:
 - 직접 STS를 호출해 응답을 저장하는 방식은 별개다. `AccessKeyId`, `SecretAccessKey`, `SessionToken`을 함께 사용하고 `Expiration`을 확인한다. 반환값을 정적 프로필에 복사했다고 역할 프로필의 자동 재발급 동작이 생기지는 않는다.
 - SAML은 `AssumeRoleWithSAML`에 SAML assertion을, web identity는 `AssumeRoleWithWebIdentity`에 IdP 토큰을 전달한다. 일반 역할 프로필에 SAML 응답을 넣는 방식과 혼동하지 않는다.
 - `aws sts get-caller-identity --profile <역할-프로필>`로 실제 `Account`와 `Arn`을 확인한다. 이 API는 호출 주체 확인용이며 별도 권한 없이 호출할 수 있으므로, 성공이 S3나 다른 업무 API의 허용을 증명하지는 않는다.
+- 만료 토큰 오류 점검(2026-12-01 STS, CLI, SigV4 문서 대조): `AssumeRole`의 `DurationSeconds` 기본값은 3600초라 수동으로 받은 자격증명은 별도 지정이 없으면 1시간 뒤 쓸 수 없다. 먼저 `aws configure list`로 실제 선택된 프로필과 각 값의 출처를 보고, 수동 복사 대신 `role_arn`과 `source_profile` 역할 프로필로 바꿔 CLI가 만료 뒤 다시 위임받게 한다. 수동 경로를 유지하면 `aws sts assume-role` 응답의 세 값을 환경 변수나 프로필에 넣은 뒤 `get-caller-identity`가 돌려준 `assumed-role` ARN에서 역할 이름과 세션 이름을 확인한다(IAM 역할 ARN과 형식이 다르다). 역할 프로필 경로에서 CLI가 받아 둔 자격증명이 취소되면 자동 갱신되지 않으므로 캐시 `~/.aws/cli/cache`(Windows는 `%UserProfile%\.aws\cli\cache`)를 지워 새로 받게 한다. 손으로 복사한 자격증명은 이 캐시에 없다. 시스템 시계도 확인한다. SigV4 문서는 대부분의 경우 요청이 timestamp로부터 5분 안에 AWS에 도달해야 한다고 적고, 시각 검증에 실패하면 `Signature expired`나 `Signature not yet current` 오류가 난다.
 
 ## 계정 간 Bedrock 호출 — 역할 위임과 추론 권한
 
@@ -198,6 +199,9 @@ IdP 속성을 session tag로 전달해 ABAC에 쓴다면 trust policy의 `sts:Ta
 - [GitHub Docs, Configuring OpenID Connect in Amazon Web Services](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
 - [AWS STS API Reference, AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) — DurationSeconds 900초(15분)~43200초(12시간)
 - [AWS IAM User Guide, IAM roles, Roles terms and concepts](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html) — role chaining 최대 1시간
+- [AWS IAM User Guide, AWS Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html)
+- [AWS IAM User Guide, Troubleshoot Signature Version 4 signing for AWS API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-troubleshooting.html)
+- [AWS CLI Command Reference, configure list](https://docs.aws.amazon.com/cli/latest/reference/configure/list.html)
 
 ## 관련 문서
 - [[IAM|IAM (인덱스)]]
