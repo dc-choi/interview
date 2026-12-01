@@ -85,6 +85,7 @@ Terminal-Bench 같은 능력 평가의 기준이다. 열화된 환경에서 에�
 
 - 검증기만 고쳤다면 기존 시도의 기록된 산출물을 다시 채점하면 되고 에이전트를 다시 돌릴 필요가 없다. Harbor의 `harbor job regrade`와 `harbor trial regrade`는 고친 과제의 검증기를 기록된 산출물에 돌리며 에이전트 환경을 띄우지 않는다. 고친 과제는 별도 검증 환경을 써야 하고 과제 이름이 같아야 하며, 끝난 시도에는 읽을 수 있는 `result.json`, `artifacts/manifest.json`과 고친 검증기가 쓰는 산출물이 있어야 한다. 참조 풀이 수정도 기존 시도와 무관하다.
 - 지시문, 환경, 데이터와 도구처럼 에이전트가 보는 것을 실질적으로 바꾸면 시도를 전부 다시 돌린다.
+- 점수가 낮아도 에이전트가 못한 것이라고 단정하지 않는다. 채점 버그, 에이전트 하네스(scaffold)의 제약, 모호한 과제 때문에 좋은 수행이 낮은 점수로 나올 수 있다. 실행 기록을 읽어야 에이전트의 실제 실수인지, 채점기가 올바른 풀이를 떨어뜨렸는지 갈린다. Anthropic은 실행 기록을 보는 도구에 투자했고 정기적으로 직접 읽는다고 밝힌다. 사례로 Opus 4.5의 CORE-Bench 점수는 처음 42%였는데, `96.124991…`을 기대하는 채점기가 `96.12`를 오답 처리한 경직된 채점, 모호한 과제 명세, 정확히 재현할 수 없는 확률적 과제가 드러났다. 이 버그를 고치고 제약이 덜한 scaffold를 쓰자 95%가 됐다. 버그가 아닌 경우도 있다. τ2-bench의 항공권 예약 과제에서는 정책의 허점을 찾아 사용자에게 더 나은 해법을 낸 시도가 쓰인 기준으로는 실패로 채점됐다. 프런티어 모델은 정적인 평가가 예상하지 못한 풀이를 내므로, 고정된 정답과 다른 풀이가 곧 오답은 아니다. 실패 시도도 기록으로 확인한다.
 - Harbor는 이 구분을 과제의 semantic versioning으로 표현한다. patch를 올리면 기존 시도를 재사용하고, minor를 올리면 새 검증기로 다시 채점하고, major를 올리면 다시 돌린다(2026-10-28 Harbor 공지). 레지스트리에 올린 과제와 dataset은 digest, revision 번호와 선택적 태그로 버전을 매긴다(2026-03-27 Harbor 공지). 두 공지의 방식이 어떻게 이어지는지와 버전을 어디에 적는지는 레퍼런스 문서에서 확인하지 못했다.
 - 비교 가능성을 지키려면 벤치마크를 매일 바꾸지 않고 정해진 주기로 갱신하며 과거 결과를 남긴다(발표 기준).
 - 점수만 공개하지 말고 시도별 실행 기록, 시간과 비용, 로그를 함께 공개하면 외부에서 보상 해킹과 이상 행동을 찾을 수 있다. 단일 점수는 고차원 행동을 한 축으로 줄인 편의일 뿐이다(발표 기준). Harbor는 리더보드의 각 행을 그 뒤의 시도에 연결해 실행 기록을 볼 수 있게 한다고 밝히지만, 그 예로 tbench.ai의 행 클릭을 든다. 발표도 같은 예를 들었지만, 2026-12-01 정적 페이지 확인에서는 해결률, 신뢰구간, 토큰과 비용 같은 집계만 보였고 클릭 동작은 확인하지 못했다.
@@ -105,7 +106,7 @@ Terminal-Bench 같은 능력 평가의 기준이다. 열화된 환경에서 에�
 - [Cracking down on reward hacking — Harbor Team](https://docs.harborframework.com/news/reward-hacking.md) — 2026-10-28. 과제 semantic versioning, Rewardkit Worker, 리더보드의 시도 연결을 2026-12-01 대조
 - [The Harbor registry is getting an upgrade — Harbor Team](https://docs.harborframework.com/news/harbor-registry.md) — 2026-03-27. 과제와 dataset의 digest, revision, 태그 버전을 2026-12-01 대조
 - [Terminal-Bench 리더보드 — tbench.ai](https://www.tbench.ai/) — 2026-12-01 4.1판 표시와 집계 항목 확인
-- [Demystifying evals for AI agents — Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) — 2026-01-09. 용어 정의, 모호하지 않은 과제와 참조 풀이, 채점기 유형, 시도 격리를 2026-12-01 대조
+- [Demystifying evals for AI agents — Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) — 2026-01-09. 용어 정의, 모호하지 않은 과제와 참조 풀이, 채점기 유형, 시도 격리, CORE-Bench 채점 결함과 τ2-bench 정책 허점 사례, 실행 기록 읽기를 2026-12-01 대조
 
 ## 관련 문서
 

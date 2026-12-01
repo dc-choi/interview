@@ -8,7 +8,7 @@ aliases: ["Foundry 시계열 identity, schema와 sync"]
 
 # Foundry 시계열 identity, schema와 sync
 
-Foundry 시계열은 관측점, 시계열을 찾는 참조와 Ontology 객체 metadata를 분리한다. Sync가 존재한다는 것만으로 객체의 시계열이 올바르게 연결되거나 모든 최신 관측이 조회된다고 보장하지 않는다. 아래는 2026-10-16 공식 문서 기준이며 조회 오류 진단, TSP formatter 위치와 Measures 전환은 2026-10-26에, TSP 설정 경로, default TSP, primary key 식별자 열 복제, formatter의 property 참조, sync 생성 위치와 기본 schedule 같은 운영 설정은 2026-12-01에 확인했다. 실제 sync를 생성하지 않았다.
+Foundry 시계열은 관측점, 시계열을 찾는 참조와 Ontology 객체 metadata를 분리한다. Sync가 존재한다는 것만으로 객체의 시계열이 올바르게 연결되거나 모든 최신 관측이 조회된다고 보장하지 않는다. 아래는 2026-10-16 공식 문서 기준이며 조회 오류 진단, TSP formatter 위치와 Measures 전환은 2026-10-26에, TSP 설정 경로, default TSP, primary key 식별자 열 복제, formatter의 property 참조, sync 생성 위치와 기본 schedule 같은 운영 설정, 고급 setup의 object type 구성 단계는 2026-12-01에 확인했다. 실제 sync를 생성하지 않았다.
 
 ## 세 가지 데이터 계약
 
@@ -38,7 +38,9 @@ Sensor TSP가 numeric/categorical sync를 함께 사용하면 sensor별 `Is cate
 
 ## TSP 설정 경로와 default TSP
 
-TSP는 Ontology Manager에서 object type의 Capabilities 탭에 구성한다. Setup assistant는 `https://<domain>/workspace/ontology/home/overview/time-series-setup`으로 직접 열거나, timestamp 열이 있는 dataset preview의 Analyze data 메뉴에서 Set up time series를 골라 시작한다. 중간에 닫았으면 Ontology Manager에서 object type의 Capabilities 탭으로 가거나, 같은 두 경로로 setup assistant를 다시 열어 이어서 진행한다. TSP 추가 대화상자는 series ID를 담은 string property 선택, sync 선택(여러 sync면 qualified series ID 필요), sensor object type 여부 결정 순서다.
+TSP는 Ontology Manager에서 object type의 Capabilities 탭에 구성한다. Setup assistant는 `https://<domain>/workspace/ontology/home/overview/time-series-setup`으로 직접 열거나, timestamp 열이 있는 dataset preview의 Analyze data 메뉴에서 Set up time series를 골라 시작한다. 중간에 닫았으면 Ontology Manager에서 object type의 Capabilities 탭으로 가거나, 같은 두 경로로 setup assistant를 다시 열어 이어서 진행한다. TSP 추가 대화상자는 series ID를 담은 string property 선택, sync 선택(여러 sync면 qualified series ID 필요), sensor object type 여부 결정 순서다. 항공 use case 예시는 Capabilities 탭의 Time series property 절에서 + Add를 누르고, 기존 property를 고른 뒤 Set as default time series property를 선택해 Quiver에 자동으로 나타나게 하고, Pipeline Builder에서 만든 sync를 연결한다. 하나의 sync가 필요한 series ID를 모두 담고 있으면 새 TSP에도 같은 sync를 고를 수 있어 TSP마다 sync를 새로 만들 필요가 없다.
+
+Code Repository로 직접 구성하는 고급 경로에서는 object type backing dataset도 직접 만든다. Time series dataset을 만드는 같은 transform에서 series ID의 distinct 집합을 뽑아 metadata를 붙일 수 있고, incremental pipeline이면 merge and append 패턴을 쓸 수 있다. 문서의 단계 번호는 입력 데이터, sync 생성과 TSP data source 추가, backing dataset, object type 순이며 아래는 각 단계의 요점이다. Object type은 표준 생성 절차나 dataset preview의 All actions, Create object type으로 만들고 이때 TSP로 쓸 property를 지정한다. Sync를 TSP의 data source로 추가한 뒤 Ontology Manager에서 Save해야 하며, 새 object type을 처음 저장했으면 초기 indexing이 끝나기 전까지 TSP를 분석할 수 없다. Index 상태는 그 object type의 Datasources 탭에서 확인한다.
 
 Object type마다 TSP 하나를 default TSP로 지정할 수 있고, 처음 구성한 TSP가 default가 된다. 일부 application은 default TSP를 사용자 조작 없이 표시한다. 예를 들어 Quiver의 object property time series card는 따로 지정하지 않으면 default TSP를 가리킨다. Sensor object type의 유일한 TSP는 default여야 한다. Quiver card처럼 지정이 없으면 default를 쓰는 화면이 있으므로, TSP가 여럿이면 어느 것을 default로 둘지 확인한다(문서의 권고가 아닌 적용 판단).
 
@@ -71,6 +73,7 @@ Pipeline Builder에서 만든 sync는 Builder가 관리 가능한 설정을 다�
 ## 출처
 
 - [Palantir Time series, time-series](https://www.palantir.com/docs/foundry/time-series)
+- [Palantir Time series, advanced-setup](https://www.palantir.com/docs/foundry/time-series/advanced-setup)
 - [Palantir Time series, create-or-select-ts-ot](https://www.palantir.com/docs/foundry/time-series/create-or-select-ts-ot)
 - [Palantir Time series, create-sensor-ot](https://www.palantir.com/docs/foundry/time-series/create-sensor-ot)
 - [Palantir Time series, faqs](https://www.palantir.com/docs/foundry/time-series/faqs)
