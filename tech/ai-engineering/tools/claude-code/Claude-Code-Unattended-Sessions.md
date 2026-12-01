@@ -82,3 +82,4 @@ aliases: ["Claude Code Unattended Sessions", "Claude Code 무인 장기 세션",
 - [[Claude-Code-Workflows|개발 워크플로우]] — 완료와 중단 조건, Hook 강제
 - [[Harness-Gate-Placement|게이트 배치]] — 요청 층과 강제 층
 - [[Code-Review-AI-Agent-Operations|AI 에이전트 코드 리뷰 운영]]
+- [[Self-Hosted-Agent-Dev-Environment|자체 호스팅 에이전트 개발 환경]] — 프로젝트별 VM, 비밀 프록시와 정기 작업의 출력 중개

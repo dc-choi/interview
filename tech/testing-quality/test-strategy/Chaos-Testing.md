@@ -133,3 +133,4 @@ Kubernetes에서 Chaos Mesh Workflow로 여러 장애의 시점을 고정하고 
 - [[N-1-Capacity-Headroom|N-1 헤드룸 (노드 상실 실험의 용량 전제)]]
 - [[DR-Strategy|DR 전략 (정기 DR 드릴과의 관계)]]
 - [[Nodejs-Production-Readiness|Node.js 운영 준비 상태]]
+- [[Failover-Readiness|페일오버 준비 상태 (평소 전환으로 대기 경로 검증)]]

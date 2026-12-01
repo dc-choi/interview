@@ -66,6 +66,7 @@ NIST SP 800-38D는 인증 암호화 모드인 GCM과, 암호화하지 않는 데
 - **웹훅과 결제 콜백 서명**: 공유 secret과 원문 body로 HMAC-SHA256을 계산해 헤더 값과 비교한다([[Checksum-and-Hash#실무에서 만나는 곳|웹훅 서명]], [[Payment-System-Principles|결제 시스템 원칙]]).
 - **JWT HS256**: RFC 7518은 HMAC SHA-256을 쓰는 `HS256`을 정의하고, 해시 출력과 같은 크기 이상의 키를 쓰도록 요구한다. 발급자와 검증자가 같은 키를 가지므로 검증하는 서비스도 토큰을 만들 수 있다. 검증만 하는 쪽이 여럿이면 비대칭 서명(RS256, ES256)을 검토한다([[JWT|JWT]]).
 - **키 유도**: RFC 5869의 HKDF는 HMAC으로 추출과 확장 단계를 만든 키 유도 함수다.
+- **일회용 비밀번호(HOTP, TOTP)**: RFC 4226의 HOTP는 공유 비밀과 카운터로 계산한 HMAC-SHA-1 값을 잘라 최소 6자리 숫자로 만들고, RFC 6238의 TOTP는 카운터 자리에 시간 step(기본 30초, X)을 넣는다. MAC처럼 키를 가진 쪽은 누구나 같은 코드를 만들 수 있어 증명자끼리 키를 나누면 서로를 구분할 수 없으므로, RFC 6238은 증명자마다 고유한 비밀 키를 요구한다(R5). 이 요구를 일부러 벗어나 가족이 한 비밀 키를 나눠 서로 확인하는 응용과 그 한계는 [[Targeted-Social-Engineering#가족과 지인 사칭: 공유 TOTP로 서로 확인한다|공유 TOTP]]에 있다.
 
 ## 트레이드오프
 
@@ -89,6 +90,8 @@ NIST SP 800-38D는 인증 암호화 모드인 GCM과, 암호화하지 않는 데
 - [NIST, SP 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC](https://csrc.nist.gov/pubs/sp/800/38/d/final)
 - [IETF, RFC 7518: JSON Web Algorithms (JWA)](https://www.rfc-editor.org/rfc/rfc7518.html)
 - [IETF, RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF)](https://www.rfc-editor.org/rfc/rfc5869.html)
+- [IETF, RFC 4226: HOTP: An HMAC-Based One-Time Password Algorithm](https://www.rfc-editor.org/rfc/rfc4226.html) — 2026-12-01 절단과 최소 자릿수 대조
+- [IETF, RFC 6238: TOTP: Time-Based One-Time Password Algorithm](https://www.rfc-editor.org/rfc/rfc6238.html) — 2026-12-01 시간 step 기본값과 증명자별 고유 키 요구 대조
 - [Node.js Documentation, Crypto: crypto.timingSafeEqual(a, b)](https://nodejs.org/api/crypto.html)
 - [정보관리기술사 필기 토픽 메시지 인증 코드 (MAC, HMAC) 1교시 답안 — 길리랩](https://www.youtube.com/watch?v=A9WpI81CvSU)
 

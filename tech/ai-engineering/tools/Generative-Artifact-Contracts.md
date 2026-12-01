@@ -97,6 +97,8 @@ Space 안에서 요소를 편집할 수 있다는 사실을 내보낸 모든 요
 
 영상 한 번의 생성 시간과 장수는 일반 성능 기준이 아니다. 여기서는 기능 안내만 대조했으며 파일 생성, 내보내기와 편집 보존은 실행하지 않았다.
 
+**사례: 디자인을 통째로 맡긴 발표에도 내용 계약은 남는다.** The Last Boring Slide는 흰 배경의 평범한 슬라이드에서 시작해 화면 속 커서가 슬라이드를 직접 고치기 시작하는 인터랙티브 3D 발표다(Three.js로 만든 13개 장면, 자동 재생 약 8분). 제작자가 공개한 설명은 AI의 미래와 지능 폭발을 주제로 인상적인 발표를 만들어 달라는 다섯 문장 요청 한 번으로 약 40분 만에 만들었고, 디자인과 장면 구성은 모델에 맡겼으며, 비용은 Opus 5.5 API 요금으로 환산해 약 90달러였다고 적는다. 밝힌 모델 이름(Opus 5.6)은 공식 발표로 확인되지 않았고 시간과 비용도 확인하지 못했다. 디자인을 맡겨도 발표에는 수치와 인용이 많이 들어간다. 이 발표는 METR의 50% 시간 지평 추세, AI 개발 가속을 모델링한 시나리오, 기업 내부의 코드 작성 비율 같은 수치를 싣고, 2027년 7월의 200시간 점은 측정이 아닌 추세 연장의 점선으로 표시한다. 그중 한 모델의 시간 지평 약 40시간(범위 13~2,645시간)이라는 값은 2026-12-01 METR의 시간 지평 페이지에 없으며, 그 페이지는 2026-09-08 이후 적극적으로 갱신하지 않고 16시간이 넘는 측정은 현재 과제 세트로 믿을 수 없다고 적는다. 생성된 발표는 디자인 검수와 별도로 수치마다 출처와 기준일을 확인하고, 측정값, 추세 연장과 시나리오를 화면에서 구분했는지 본다(적용 제안). 발표에 쓰인 도미노와 1도 오차 비유의 가정은 [[AI-Alignment-and-Control#자기 개선과 통제 범위의 변화|AI 목표 정렬과 행동 통제]], 시간 지평을 읽는 조건은 [[AI-Capability-and-Cost-Trends#시간 지평은 AI의 연속 실행 시간이 아니다|시간 지평의 단위]]에 있다.
+
 ## 산출물별 검수 기준
 
 | 산출물 | 검수 |
@@ -121,6 +123,9 @@ Space 안에서 요소를 편집할 수 있다는 사실을 내보낸 모든 요
 - [AesCode: Aesthetic Code Generation with Decoupled Cross-Modal Rewards — Microsoft](https://github.com/microsoft/AesCode)
 - [Introducing Krea 3 — Krea](https://www.krea.ai/blog/introducing-krea-3)
 - [Anatomy — GitHub, wheresryan22](https://github.com/wheresryan22/anatomy) — 2026-10-22 출력 형식, 검수 도구와 3D beta 범위 대조
+- [The Last Boring Slide](https://thelastboringslide.com/) — 2026-12-01 장면 13개의 구성, 시간 지평 장면의 수치와 범위, 추세 연장 표시 확인. 제작자, 사용 모델, 제작 시간과 비용은 페이지에서 찾지 못함
+- [Task-Completion Time Horizons of Frontier AI Models — METR](https://metr.org/time-horizons/) — 2026-12-01 최종 갱신일(2026-09-08), 적극 갱신 중단 안내와 16시간 초과 측정의 한계 확인. 발표에 실린 모델과 약 40시간 값은 이 페이지에 없음
+- [The Last Boring Slide - 스스로 고쳐 쓰는 AI 발표 자료 — GeekNews](https://news.hada.io/topic?id=38172) — 학습 계기. 제작자의 공개 게시물과 제작 과정 분석은 이 요약으로만 봄
 - 사용자 제공 GeekNews 발췌: 2026-10-14 AesCode, 2026-10-16 Krea 3. 참조 이미지 수의 차이와 미대조 내부 설명을 본문에 남겼다.
 - [Open Intelligent UI — GitHub, CopilotKit](https://github.com/CopilotKit/OpenIntelligentUI) — 2026-10-27 README(main 8391a94c1c)로 렌더러 라우팅, 샌드박스와 브리지, 키 처리와 출시 검증 대조
 - [OpenUI](https://www.openui.com/) — 2026-11-09 예시 문장과 Thesys 관계 대조

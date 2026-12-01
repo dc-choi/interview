@@ -153,3 +153,4 @@ AI Credits(AIC)는 1 AIC가 0.01 USD인 비용 단위이고, models.dev 가격 �
 - [[Agent-Swarm-Containment|에이전트 군집 격리 (이그레스 허용 목록과 공유 자원 통제)]]
 - [[MCP-Security-Boundaries|MCP 보안 경계 (게이트웨이와 서버 자격 증명)]]
 - [[Supply-Chain-Security|공급망 보안]]
+- [[Self-Hosted-Agent-Dev-Environment|자체 호스팅 에이전트 개발 환경 (safe outputs를 옮긴 정기 작업 중개, CI 밖 배포 키)]]

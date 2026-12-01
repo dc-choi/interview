@@ -9,9 +9,10 @@ aliases: ["보안(Security)", "Security Index"]
 
 ## 목차
 
-- [[Targeted-Social-Engineering|표적형 사회공학: 채용 위장과 AI로 개인화한 사기]] — 공개 정보로 만든 신뢰, 사전 채용 과제와 개발 도구 교체를 통한 단말 침해, 내부 도구를 거친 확산과 서명 서비스 접근, 위장 지원자의 원격 채용 침투, 공개 문장을 되비춘 사기 메일, 조직과 구직자의 점검
+- [[Targeted-Social-Engineering|표적형 사회공학: 채용 위장과 AI로 개인화한 사기]] — 공개 정보로 만든 신뢰, 사전 채용 과제와 개발 도구 교체를 통한 단말 침해, 내부 도구를 거친 확산과 서명 서비스 접근, 위장 지원자의 원격 채용 침투, 공개 문장을 되비춘 사기 메일, 가족 사칭과 딥페이크 화상회의, 공유 TOTP의 양방향 확인과 한계, 조직과 구직자의 점검
 - [[Filename-Like-TLD-Confusion|파일 이름과 겹치는 최상위 도메인의 혼동]] — 파일 이름이 도메인으로 해석될 때의 위협 범주, .zip 수동 DNS와 허니팟 측정, 메신저 자동 링크와 미리보기, userinfo 표기의 미리보기 불일치, 2026 .php 신청의 반대 의견과 ICANN 의견, 이의 제기 절차, 링크 규칙 점검
 - [[Personal-Knowledge-Graph-Privacy|기기 안 개인 지식 그래프와 추론 데이터의 프라이버시]] — 메타데이터로 추정한 관계, macOS 지식 그래프의 저장과 보호 범위, 근거보다 오래 남는 결론, 추론 기능의 삭제와 정정 점검
+- [[Windows-Usage-Artifacts|Windows 사용 흔적: 썸네일 캐시, 실행 기록, USB 이력과 클립보드]] — 원본 삭제와 따로 남는 파생 기록, 흔적별 위치와 근거 수준, 지우기의 한계, 사고 조사와 공용 기기의 관점
 - [[Smart-Device-Data-Collection|스마트 기기의 데이터 수집과 거부의 범위]] — TV의 자동 콘텐츠 인식(ACR)과 수집 주체, 기본값과 동의 단위, 끈 뒤에도 남는 전송과 오프라인 버퍼, 같은 네트워크의 기기 탐색, 음성 저장, 설정을 바꿀 수 없는 주변인
 - [[Smart-Contract-Price-Feed-Validation|스마트 컨트랙트 가격 피드 검증]] — 부호, 자릿수와 최신성, 누적값과 TWAP, 장애 시 기능 경계
 - [[IoT-Device-and-Firmware-Security|IoT 기기 인증과 펌웨어 보안]] — 식별과 개인키 보유 증명, 인증서 교체, secure boot와 OTA 검증, 업데이트 복구와 지원 기간, 클라우드 의존 기기의 평문 신뢰 앵커와 로컬 동작
@@ -61,7 +62,7 @@ aliases: ["보안(Security)", "Security Index"]
 - [[Linux-Host-Security-Checks|Linux 호스트 보안 점검]] — 해시 기준선과 보관 위치, 수정 시각의 한계, utmp/wtmp와 process accounting, UID 0과 RID 500, umask 비트 계산과 default ACL, pam_pwquality 음수 credit
 - [[Access-Control-Models|접근 제어 모델 (RBAC, ABAC, PBAC)]] — 역할, 속성, 정책의 관계, PAP/PDP/PIP/PEP, 하이브리드 설계와 운영
 - [[tech/security/auth/인증(Auth)|인증 (Auth)]] — Session과 비밀번호 변경 재인증, JWT, OAuth2, Token Exchange, FIDO, Refresh Token, Spring Security의 자동 로그인 저장소와 검증
-- [[tech/security/crypto/암호(Crypto)|암호 (Cryptography)]] — 패스워드 해싱, 공개키, RSA, 난수와 파일 키, 저장장치 인증과 휴대폰 잠금 상태, 이메일 암호화, 인터넷 투표의 검증, 양자내성암호 전환, PQC 전환 실행(암호 인벤토리 레코드, 수명주기별 발견, 에이전트 기반 전환), 기관용 디지털자산 월렛의 자격증명과 키 관리
+- [[tech/security/crypto/암호(Crypto)|암호 (Cryptography)]] — 패스워드 해싱, 공개키, RSA, 난수와 파일 키, 저장장치 인증과 휴대폰 잠금 상태, 이메일 암호화, 인터넷 투표의 검증, 양자내성암호 전환, PQC 전환 실행(암호 인벤토리 레코드, 수명주기별 발견, 에이전트 기반 전환), 격자 기반 암호의 구조와 공격 평가 읽기, 기관용 디지털자산 월렛의 자격증명과 키 관리
 - [[Certificate-Lifecycle-Management|인증서 수명주기 관리]] — 인벤토리, 공인 TLS 유효기간 단축, 갱신 후 적용 확인과 복구 경계
 - [[tech/security/web-attacks/웹공격(WebAttacks)|웹 공격 (Web Attacks)]] — 아카이브 파서 차이, 정규식 엔진의 공격면, CORS, CSRF, XSS와 프레임 메시지, SQL/Command Injection, 파일 업로드, IDOR, SSRF, 공유 링크
 - [[Actuator-Exposure|Actuator 노출 (Security Misconfiguration)]] — 운영 엔드포인트 노출, 필요한 것만 열기

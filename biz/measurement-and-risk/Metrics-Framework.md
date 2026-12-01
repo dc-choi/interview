@@ -207,3 +207,4 @@ Q. 어떤 지표를 추적하고 왜 그 지표를 선택했는가?
 - [[Data-Driven-Decision|데이터 기반 의사결정]]
 - [[Commerce-Pricing|커머스 가격 도메인]] — 쿠폰의 비용 효과 측정
 - [[AI-Search-Visibility|AI 검색 가시성 측정]] — 재배분이 증분으로 읽히는 최신 사례
+- [[Metric-Definition|지표 정의서]] — 세는 대상, 행의 단위, 기준 날짜, 환불과 귀속 기준을 적어 보고서 간 숫자를 맞추기

@@ -22,6 +22,7 @@ LLM은 학습 단계에서 데이터의 통계적 패턴을 가중치에 반영�
 - [[LLM-Scaling-Laws|LLM 스케일링 법칙]]: 손실의 거듭제곱 법칙, 6ND 연산 어림, Chinchilla의 연산 최적 배분과 추론 비용을 넣은 과학습, 작은 실험으로 큰 학습 정하기
 - [[LLM-Post-Training|사후학습]]: SFT의 손실과 데이터 양, 보상 모델과 PPO의 KL 벌점, DPO 유도, 길이 편향과 판정 일치율, 따로 미세조정한 모델의 가중치 병합(평균, 과제 벡터, 간섭)
 - [[LLM-Training-Throughput|LLM 학습 처리량]]: 연산량에서 GPU 시간으로, MFU와 HFU, 활성값 체크포인팅의 메모리와 연산 교환, 메모리에 묶인 연산과 커널 융합, 혼합 정밀도 학습
+- [[Volunteer-Distributed-Training|자원 기여형 분산 학습]]: 연합 평균과 DiLoCo의 적은 통신, 공개 데이터 조각 배정과 가중치 델타 전송, 평균 전 검증(NaN, 크기, 노름, 참여자 간 거리)과 비잔틴 내성의 한계, 범위 안에 맞춘 오염, 회차 손실과 고정 검증 손실의 구분(CrowdGPT 사례)
 - [[AI-Generated-Text-Readability|AI 생성 글의 처리 난도]]: 처리 난도 대리 지표, 왕복 번역 기준선과 검증 가능한 보상의 정보 밀도 압력 가설, 명료성 결함 세 가지(숨은 행위자, 모호한 표현, 빈 문장)와 AI 탐지의 구분
 - [[Linear-Attention|선형 어텐션]]: 특징 맵, 정규화 분모, 인과 누적 상태와 softmax와의 차이, 공개 모델의 하이브리드 층 배치와 KV 캐시
 - [[Transformer-Residual-Connections|트랜스포머 잔차 연결]]: 고정 덧셈의 희석과 항등 사상, Hyper-Connections와 mHC, Attention Residuals, DeepCrossAttention의 층 라우팅과 깊이 방향 어텐션, 학습 스텝과 시간, 대역폭 비용, 사전학습 모델 적용과 채택 주장의 확인 범위

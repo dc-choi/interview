@@ -1,9 +1,9 @@
 ---
-tags: [web, frontend, storybook, design-system, component, testing, accessibility, web-components]
+tags: [web, frontend, storybook, design-system, component, testing, accessibility, web-components, astro]
 status: done
-verified_at: 2026-11-15
+verified_at: 2026-12-01
 category: "웹&네트워크(Web&Network)"
-aliases: ["Storybook", "스토리북", "Component Workshop", "컴포넌트 워크숍"]
+aliases: ["Storybook", "스토리북", "Component Workshop", "컴포넌트 워크숍", "Astrobook"]
 ---
 
 # Storybook
@@ -109,6 +109,18 @@ export const StatusRequestFailed: Story = {
 
 부수 효과가 없는 표현 컴포넌트일수록 story로 고립시키기 쉽다. 데이터 조회 책임을 상위 계층에 두는 이유와 맞닿아 있다([[Atomic-Design|Atomic Design]]의 순수 컴포넌트 계층).
 
+## 가벼운 대안: Astrobook
+
+Astrobook은 Astro integration으로 붙는 컴포넌트 플레이그라운드다. 별도 워크숍 앱을 두지 않고 Astro 프로젝트 안에서 컴포넌트의 상태별 모습을 모아 본다. 아래는 2026-12-01 저장소 README 기준이다(MIT).
+
+- **여러 프레임워크:** React, Vue, Preact, Svelte, Solid, Lit, Astro 컴포넌트를 한 카탈로그에 둔다. 쓰는 프레임워크의 Astro integration을 함께 설치한다.
+- **스토리 파일:** `.stories.{ts,tsx,js,jsx,mts,mjs}` 파일을 찾아 사이드바에 보여 준다. CSF 3의 일부만 호환하며 README가 지원한다고 밝힌 속성은 `args`와 `decorators`다. 앞 절의 Controls, Autodocs와 `play` 함수에 해당하는 기능은 README에 없다.
+- **decorator의 한계:** decorator는 자식을 그릴 slot을 가진 컴포넌트와 그 props의 묶음이다. 스타일만 바꿀 수 있고 컴포넌트의 context나 클라이언트 동작은 바꾸지 못하며, Astro가 HTML로 렌더링해 보낸다.
+- **배치:** 독립 앱으로 배포하거나 기존 Astro 사이트에 `subpath` 옵션(예: `/playground`)으로 붙인다. 이 경로는 Astro의 `base` 아래에 놓인다. 개발 환경에서만 integration을 넣어 운영 빌드에서 뺄 수도 있다.
+- **스타일:** `css` 옵션으로 프로젝트 CSS를, `head` 옵션으로 폰트 같은 `<head>` 요소를 넣는다. Tailwind CSS, UnoCSS, Panda CSS 예제가 있다.
+
+적용 판단: 상태별 렌더링을 빠르게 모아 보는 용도라면 설정이 가볍다. story에서 상호작용 테스트, 접근성 검사, 네트워크 mock이나 자동 문서가 필요하면 Storybook의 기능 범위를 먼저 확인한다. 같은 `.stories` 파일을 두 도구가 똑같이 읽는다고 가정하지 않고, 파일이 쓰는 CSF 속성을 대조한다.
+
 ## 면접 체크포인트
 
 - Story, args, argTypes의 관계와 Controls가 값을 추론하는 근거를 설명할 수 있는가.
@@ -133,6 +145,8 @@ export const StatusRequestFailed: Story = {
 - [MSW Storybook Addon MIGRATION — mswjs](https://github.com/mswjs/msw-storybook-addon/blob/main/MIGRATION.md)
 - [카페 관리도구 개편기: 문서는 낡았고, 사람은 떠났고, 코드만 남았다 — NAVER D2](https://www.youtube.com/watch?v=RnRZR-rz5ks) — 2026-11-16 업로드, 페이지 story와 MSW 적용 사례
 - [프론트 스택 2편. 개발 스택 선정: Lit과 Storybook을 선택한 이유 — 하찮은오후](https://www.youtube.com/watch?v=TEFl9Y3bFDQ) — 2026-11-04 업로드, 정리의 계기. 사실은 위 1차 출처로 대조
+- [Astrobook README — ocavue](https://github.com/ocavue/astrobook) — 2026-12-01 지원 프레임워크, CSF 3 일부 호환, decorator 한계와 subpath 옵션 대조
+- [Astrobook - Astro 기반의 가벼운 Storybook 대안 — GeekNews](https://news.hada.io/topic?id=38159) — 정리의 계기
 
 ## 관련 문서
 

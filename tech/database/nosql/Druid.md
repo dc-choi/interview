@@ -20,7 +20,7 @@ Apache Druid는 스트리밍과 배치 데이터를 적재해 분석하는 분�
 | Broker | 외부 클라이언트의 조회 처리 |
 | Coordinator | 클러스터의 데이터 가용성 관리 |
 
-적재 결과는 세그먼트로 만들어 deep storage에 저장한다. 스트리밍 적재 프로세스는 들어오는 데이터를 조회에 제공하고, Historical은 적재된 세그먼트를 제공한다. 최신 데이터의 적재 지연과 쿼리 응답 시간은 별도로 측정한다(운영 제안).
+적재 결과는 세그먼트로 만들어 deep storage에 저장한다. 데이터소스는 항상 시간 단위의 time chunk(`segmentGranularity`)로 나뉘고 chunk마다 세그먼트가 하나 이상 있으며, 필요하면 차원으로 한 번 더 나눈다(2026-12-01 Partitioning 문서 대조). 스트리밍 적재 프로세스는 들어오는 데이터를 조회에 제공하고, Historical은 적재된 세그먼트를 제공한다. 최신 데이터의 적재 지연과 쿼리 응답 시간은 별도로 측정한다(운영 제안).
 
 Kafka와 Kinesis indexing service는 각각의 스트림 처리에 exactly-once 보장을 제공한다. Supervisor가 적재 작업의 상태, handoff와 실패를 관리한다. 이 보장을 원천 애플리케이션이 같은 업무 이벤트를 두 번 발행해도 제거된다는 뜻으로 확대하지 않는다. Druid datasource에는 primary key나 unique key가 없으므로, 업무 ID 기준 중복 제거가 필요하면 별도 처리와 재처리 검증을 설계한다.
 
@@ -45,7 +45,9 @@ Rollup은 적재할 때 같은 차원 값과 `queryGranularity`로 절삭한 같
 
 ## 비교 자료의 시점
 
-실시간 분석 DB를 비교한 오래된 자료에는 Druid, ClickHouse와 함께 Rockset이 나오기도 한다. OpenAI는 2024-06-21 Rockset 인수를 발표하며 그 기술을 자사 제품의 retrieval 인프라에 통합하겠다고 밝혔다. 2026-12-01 확인 시 rockset.com은 이 인수 발표로 이동했고 docs.rockset.com은 DNS 조회가 되지 않았다. 기존 고객 서비스의 종료 시점은 1차 출처로 확인하지 못했다. 비교 자료에 Rockset이 있어도 지금 독립 제품으로 도입할 후보로 두지 않는다(적용 판단).
+실시간 분석 DB를 비교한 오래된 자료에는 Druid, ClickHouse와 함께 Rockset이 나오기도 한다. OpenAI는 2024-06-21 Rockset 인수를 발표하며 그 기술을 자사 제품의 retrieval 인프라에 통합하겠다고 밝혔다. 2026-12-01 확인 시 rockset.com은 이 인수 발표로 이동했고 docs.rockset.com은 DNS 조회가 되지 않았다. 기존 고객 서비스의 종료 시점은 1차 출처로 확인하지 못했다. 2차 자료로는 Apache Superset이 2025-06-27 Rockset 지원을 제거하면서 온라인 서비스가 2024-09-30 무렵 중단됐다고 적었다. 비교 자료에 Rockset이 있어도 지금 독립 제품으로 도입할 후보로 두지 않는다(적용 판단).
+
+같은 비교표에 Druid와 나란히 나오는 Imply는 Druid의 원 개발자들이 세운 회사로, 관리형 Druid인 Imply Polaris를 제공한다(2026-12-01 Imply 홈페이지 확인). 오픈소스 DB와 그 DB의 서비스, 운영 지원을 파는 회사를 구분해 읽는다([[Realtime-Analytics-Pipeline#제품과 회사를 구분한다|제품과 회사의 구분]]).
 
 ## 출처
 
@@ -56,9 +58,13 @@ Rollup은 적재할 때 같은 차원 값과 `queryGranularity`로 절삭한 같
 - [Apache Druid, Schema design tips](https://druid.apache.org/docs/latest/ingestion/schema-design/)
 - [Imply Druid를 활용한 실시간 데이터 분석과 당근마켓 사례 — Amazon Web Services Korea](https://www.youtube.com/watch?v=RE7G_mnFOVE) — 2024-09-23 공개, 도입 배경만 반영
 - [OpenAI acquires Rockset — OpenAI](https://openai.com/index/openai-acquires-rockset/)
+- [feat(db): remove Rockset DB support — Apache Superset GitHub](https://github.com/apache/superset/pull/33929) — 2025-06-27 병합, 서비스 중단 시점의 2차 자료
+- [Imply 홈페이지 — Imply](https://imply.io/) — 2026-12-01 설립 배경과 Imply Polaris 설명 확인
+- [Apache Druid, Partitioning](https://druid.apache.org/docs/latest/ingestion/partitioning/)
 
 ## 관련 문서
 
 - [[OLTP-vs-OLAP|트랜잭션 처리와 분석 처리]]
 - [[ClickHouse|컬럼 지향 분석 저장소]]
 - [[Polyglot-Persistence|저장소별 정본과 재구축]]
+- [[Realtime-Analytics-Pipeline|실시간 분석 파이프라인]] — 이벤트 전달, 상태 계산과 분석 DB의 역할 분담

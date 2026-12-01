@@ -156,3 +156,4 @@ OpenAI는 Codex의 감시가 모델 요청을 처리하는 서비스 안에서 �
 - [[Access-Control-Models|접근 제어 모델]]
 - [[Security-Incident-Response|사고 대응]]
 - [[Agent-Swarm-Containment|에이전트 군집 격리]]
+- [[Self-Hosted-Agent-Dev-Environment|자체 호스팅 에이전트 개발 환경]] — 에이전트가 수정할 수 있는 CI 워크플로가 비밀정보 유출 경로가 되는 문제와 배포 키 분리

@@ -178,3 +178,4 @@ pool의 사용 중 connection 수와 DB의 활성 세션 수는 같은 값이 �
 - [[MySQL-Connection-Management|MySQL Connection 관리]]
 - [[Prepared-Statement-Cache|Prepared Statement Cache]]
 - [[Blue-Green|Blue-Green 배포]]
+- [[Failover-Readiness|페일오버 준비 상태]] — 유휴 대기 환경에서 낡는 연결과 자격 증명

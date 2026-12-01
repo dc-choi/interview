@@ -31,6 +31,7 @@ aliases: ["Delivery Semantics", "전달 보장"]
 - 실무에서는 At-Least-Once + 멱등성, 중복 제거, 트랜잭션을 조합해 effectively-once 효과를 구현
 - 높은 구현 복잡도와 성능 비용
 - Kafka의 Exactly-Once Semantics (EOS): Kafka 토픽에서 읽어 Kafka 토픽으로 쓰는 경계에서 transactional producer가 출력과 소비 offset을 원자적으로 묶는다. downstream consumer는 `read_committed`여야 abort된 레코드를 보지 않는다. 외부 DB나 API 효과는 그 시스템과의 조정 또는 멱등성, 중복 제거가 별도로 필요하다 ([[Idempotent-Consumer|멱등 컨슈머]])
+- 스트림 처리 엔진의 정확히 한 번: Flink는 체크포인트로 원천의 읽기 위치와 연산자 상태를 함께 되돌려, 모든 이벤트가 엔진이 관리하는 상태에 한 번 반영되게 한다. 기록을 한 번만 처리한다는 뜻은 아니며, 외부 결과까지 맞추려면 다시 읽을 수 있는 원천과 트랜잭션 또는 멱등 sink가 필요하다(2026-12-01 Flink 2.3 문서 대조, [[Realtime-Analytics-Pipeline#체크포인트와 정확히 한 번|체크포인트와 정확히 한 번]])
 
 ## 시스템별 구성 예와 보장 경계
 
@@ -64,9 +65,11 @@ SQS는 FIFO를 exactly-once processing이라고 설명하지만, 구체적인 �
 - [Apache Kafka 4.3, Design](https://kafka.apache.org/43/design/design/)
 - [RabbitMQ, Reliability Guide](https://www.rabbitmq.com/docs/reliability)
 - [Redis, Streams](https://redis.io/docs/latest/develop/data-types/streams/)
+- [Apache Flink 2.3 Documentation, Fault Tolerance](https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/fault_tolerance/)
 
 ## 관련 문서
 - [[At-Least-Once]]
 - [[Idempotency-Key]]
 - [[Transactional-Outbox|Transactional Outbox]]
 - [[MQ-Kafka|Kafka]]
+- [[Realtime-Analytics-Pipeline|실시간 분석 파이프라인]]

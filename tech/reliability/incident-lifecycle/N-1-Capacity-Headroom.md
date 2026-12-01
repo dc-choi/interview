@@ -119,6 +119,7 @@ Auto Scaling은 평시 수요 변화 대응에 쓸 수 있지만, 장애 중 신
 - [[Alert-Fatigue|Alert Fatigue 방지]] — 경보 거짓 양성 관리
 - [[SLI-SLO|SLI/SLO/에러 버짓]] — 가용성 목표의 표준 프레임
 - [[DR-Strategy|DR 전략]] — 다중, 리전 단위 손실 시나리오
+- [[Failover-Readiness|페일오버 준비 상태]] — 액티브-액티브에서 남은 환경이 전체 부하를 받는지 평소 전환으로 확인
 - [[Cell-Based-Failure-Isolation|셀 기반 장애 격리]] — 셀 배포와 제어 계층의 장애 경계
 - [[Load-Shedding|Load Shedding]] — 과부하 때 admission 제한과 요청 버리기
 - [[Load-Test-Automation|부하 테스트 자동화]] — 시험 환경과 운영 장비의 차이가 만드는 거짓 통과

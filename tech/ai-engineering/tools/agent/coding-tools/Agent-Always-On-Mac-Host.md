@@ -136,3 +136,4 @@ Mac mini에서 Rex 서버를 돌리고 노트북 앱으로 붙으면 노트북�
 - [[Agent-Terminal-Workspaces|에이전트 터미널과 작업 공간]] — 상태 표시와 완료 판정
 - [[Agent-Skills|에이전트 스킬]] — 외부 스킬 설치의 신뢰
 - [[Self-Hosting-Small-Server|소형 서버 셀프호스팅]] — 운영 범위와 외부 관측 경로
+- [[Self-Hosted-Agent-Dev-Environment|자체 호스팅 에이전트 개발 환경]] — 서버 한 대에 프로젝트별 VM을 두는 배치, 비밀 프록시와 배포 키 분리

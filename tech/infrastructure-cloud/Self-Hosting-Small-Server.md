@@ -154,3 +154,4 @@ BookOrbit는 도서, import 폴더, 앱 데이터와 PostgreSQL을 포함한 모
 - [[컨테이너(Container)|컨테이너]]
 - [[Single-Host-SPA-API-Deployment-SSH-Workflow|GitHub Actions에서 SSH로 단일 서버 배포하기]] — runner의 서버 접근 경계
 - [[Dependency-Release-Cooldown|의존성 릴리스 쿨다운]] — 업데이트 PR을 여는 시점 늦추기
+- [[Self-Hosted-Agent-Dev-Environment|자체 호스팅 에이전트 개발 환경]] — 홈 서버의 프로젝트별 VM, VLAN과 비밀정보 프록시

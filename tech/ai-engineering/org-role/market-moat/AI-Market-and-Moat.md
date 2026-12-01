@@ -14,6 +14,7 @@ aliases: ["AI Market and Moat", "AI 시장 구도와 해자"]
 - [[AI-Frontier-Regulation-Debate|프론티어 AI 규제 논쟁]]: 속도 조절과 그 전제, 경쟁이 불가피하다는 전제를 결정으로 나누기, 규제 포획, 평가 독립성, 공개 모델의 검증 접근권과 해악의 문턱, 통제의 위치를 둘러싼 개인 주장을 읽는 법
 - [[Distribution-As-Moat|도달력(Distribution)이 새 해자]]: 빌더+GTM, Viral Fit>PMF, 플랫폼 시차, tech+도달 교집합 인재
 - [[Data-Flywheel-Moat|데이터 플라이휠과 제품 해자]]: 문제 복잡도와 도입 난이도, 검증 신호, 대화형 제품의 명시적과 암묵적 피드백 신호, 고객별 맥락, 해자의 조건과 실패 패턴
+- [[AI-Training-Data-Copyright|AI 학습 데이터 저작권 소송]]: 학습, 취득, 배포의 세 층, Anthropic 합의와 Meta 판결의 갈린 지점, NVIDIA 수정 소장의 토렌트 업로드와 협력사 제공 주장, 데이터셋 출처 기록
 
 ## 함께 볼 문서
 

@@ -48,6 +48,7 @@ aliases: ["웹&네트워크(Web&Network)", "Web & Network"]
 - [x] [[Frontend-Rendering-Models|프런트엔드 렌더링과 상호작용 모델]] — hydration, islands, resumability와 서버 HTML 조각 교체의 실행 비용
 - [x] [[Fine-Grained-Reactivity|세밀한 반응성: 시그널 그래프와 비동기]] — 식 단위 갱신, Solid 2.0의 비동기 보류, 낙관적 갱신, 서버 함수와 진단 코드
 - [x] [[Application-Layer-Protocols#SMTP 수락과 최종 배달은 다르다|SMTP 성공의 경계]] — 수신자 수락, 본문 수락과 배달 실패 반송
+- [x] [[HTML-Email-Rendering|HTML 이메일 렌더링]] — Gmail의 CSS 처리 기준, 표와 인라인 스타일, 한 디자인의 다중 출력과 로컬 클라이언트 미리보기의 한계
 - [x] [[HTTP-3#스트림별 멀티플렉싱 (HOL 블로킹 제거)|QUIC의 손실 격리 범위]] — 여러 스트림을 담은 패킷, 공유 제어와 QPACK 대기
 - [x] [[Foldable-Web-Layout|폴더블 웹 레이아웃]] — Device Posture, 구획 수와 CSS 환경 변수, 미지원 환경의 기본 화면
 - [x] [[HTTP-Status-Code#HTTP 성공과 업무 완료를 구분한다|HTTP 성공과 업무 완료]] — 200 응답과 결제 상태, 421의 의미, 결과 미확인과 재시도 경계

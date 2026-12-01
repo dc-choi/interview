@@ -67,6 +67,7 @@ aliases: ["App Subscription Paywall Conversion", "구독 앱의 페이월 전환
 - [State of App Monetization 2026: How Apps Climb From $500 to $1M a Month — Superwall, Nick Godwin](https://superwall.com/blog/state-of-app-monetization-2026) — 2026-11-16, NY App Week 발표를 글로 옮긴 것. 2026-11-29 표본, 구간별 수치, 실험 결과와 방법별 보고값 대조
 - [Apple Developer Documentation, Retention Messaging API](https://developer.apple.com/documentation/retentionmessaging) — 2026-11-29 메시지 네 종류, 표시 시점과 사전 공개 상태 확인
 - [2026 앱 수익화 현황: 앱이 월 500달러에서 100만 달러까지 성장하는 방법 — GeekNews](https://news.hada.io/topic?id=37866) — 학습 계기
+- [GN#386 누구나 만들 수 있는 시대, 어떻게 성장시킬 것인가? — GeekNews Weekly](https://news.hada.io/weekly/202648) — 2026-11-23~29 주간 호의 편집자 글. 이 보고서를 만들고 버리는 앱이 늘어난 경쟁과 이미 확보한 사용자의 가치 전달이라는 관점으로 소개. 아낀 제작 시간의 사용처는 [[Solo-Business-First-Revenue-Paths#AI 이후에는 제작이 짧아지고 배포가 병목이 된다|AI 이후의 배포 병목]]에 정리
 
 ## 관련 문서
 

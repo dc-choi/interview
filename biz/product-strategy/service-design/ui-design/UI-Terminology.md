@@ -80,6 +80,8 @@ AI로 만든 화면을 고칠 때도 컴포넌트 이름이 요청의 정확도�
 
 공식 컴포넌트 목록을 한 번 훑어 두면 어떤 구성 요소가 있는지 모르는 채 AI의 기본 선택을 그대로 받는 일을 줄일 수 있다. 같은 화면 안의 패널을 탭으로 바꿀지 내비게이션으로 다른 화면으로 보낼지는 이름과 별개의 판단이므로 스펙에 함께 적는다.
 
+컴포넌트 이름뿐 아니라 상황별 화면(로딩, 삭제 확인, 빈 화면)과 동작 패턴(스크롤을 내리면 숨고 올리면 나타나는 헤더)의 이름도 요청을 짧게 만든다. 이름을 모르면 UI 패턴 사전에서 생김새로 찾아 이름을 확인한다. UI Pattern Atlas(MIT, 2026-11 Show GN 소개)는 한국어와 영어 이름, 생김새 키워드(고정 헤더, 바텀시트)와 서비스명으로 패턴을 검색하고, 패턴마다 직접 조작하는 미리보기, 쓸 때와 피할 때, 대안 패턴, 접근성 확인점과 단일 파일 구현 예시를 보여 준다(2026-12-01 저장소 README 기준). 개인이 만든 초기 프로젝트이므로 패턴 이름은 플랫폼 지침과 대조해 쓴다.
+
 ## 면접 체크포인트
 
 - 스펙 리뷰에서 모달인지 팝업인지의 구분은 단순 용어 문제가 아니라 동작 차이다 — 모달은 블로킹이므로 그 뒤 화면의 상태 갱신, 포커스 처리까지 영향을 준다.
@@ -95,6 +97,8 @@ AI로 만든 화면을 고칠 때도 컴포넌트 이름이 요청의 정확도�
 - [shadcn/ui, Button Group](https://ui.shadcn.com/docs/components/button-group) — Button Group과 Toggle Group의 용도 구분
 - [shadcn/ui, Tabs](https://ui.shadcn.com/docs/components/tabs)
 - [shadcn/ui, Card](https://ui.shadcn.com/docs/components/card)
+- [UI Pattern Atlas README — ydj515 (GitHub)](https://github.com/ydj515/ui-pattern-atlas) — 2026-12-01 확인
+- [Show GN: UI Pattern Atlas - UI 패턴 사전 — ydj515 (GeekNews)](https://news.hada.io/topic?id=38052)
 - [YouTube, 양실장의 바이브코딩대학, 직장인 2시간 필수 투자) 평생 써먹는 바이브코딩 자동화 대시보드 설계부터 구축까지](https://www.youtube.com/watch?v=sozxBiyc3qQ) — 2026-08-20 공개 강의, 2:00:47~2:04:32의 컴포넌트 이름 익히기 조언. 화면의 컴포넌트는 확인하지 않았다.
 
 ## 관련 문서

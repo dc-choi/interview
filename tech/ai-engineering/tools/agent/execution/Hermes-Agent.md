@@ -24,7 +24,7 @@ Nous Research는 README와 공식 문서에서 Hermes Agent를 학습 루프가 
 - 공식 문서는 agentskills.io 오픈 표준과 호환된다고 밝히고, agentskills.io의 지원 클라이언트 목록에도 Hermes Agent가 있다. agentskills.io는 이 형식을 Anthropic이 처음 개발해 오픈 표준으로 공개했다고 설명한다. 표준의 스킬은 최소 `name`과 `description` 메타데이터와 지침을 담은 `SKILL.md` 폴더이며 스크립트, 참조 문서와 템플릿을 함께 둘 수 있다. 호스트별 관례와 점진적 공개의 원리는 [[Agent-Skills]]에서 다룬다.
 - 로딩은 단계적이다. `skills_list()`는 이름, 설명과 카테고리만 돌려주고 `skill_view(name)`은 본문 전체를, `skill_view(name, path)`는 참조 파일을 읽는다.
 - 에이전트는 `skill_manage` 도구로 스킬을 만들고(`create`), 부분 수정하고(`patch`), 삭제한다(`delete`). `write_file`과 `remove_file`로 부속 파일도 다룬다.
-- 공식 문서는 시스템 프롬프트가 비자명한 작업 절차를 `skill_manage`로 기록하도록 요청한다고 설명하고, 반복할 가치가 있는 여러 단계 작업 흐름을 알아냈을 때, 오류나 막다른 길 끝에 작동하는 경로를 찾았을 때, 사용자가 접근 방식을 교정했을 때를 든다. 도구 호출 횟수 같은 고정 조건은 문서에 정의돼 있지 않다.
+- 공식 문서는 시스템 프롬프트가 비자명한 작업 절차를 `skill_manage`로 기록하도록 요청한다고 설명하고, 반복할 가치가 있는 여러 단계 작업 흐름을 알아냈을 때, 오류나 막다른 길 끝에 작동하는 경로를 찾았을 때, 사용자가 접근 방식을 교정했을 때를 든다. 도구 호출 횟수 같은 고정 조건은 문서에 정의돼 있지 않다. 2026-11-30 공개된 하네스 비교 글(커밋 `0e427d7` 스냅숏)은 도구를 10회 넘게 호출한 세션이 끝나면 검토 에이전트가 실행 기록을 보고 스킬을 만들거나 고친다고 설명하지만 소스 위치를 인용하지 않았고, 이 문서는 소스 코드로 확인하지 않았다. 다른 하네스와의 설계 비교는 [[Harness-Design-Comparison|하네스 설계 비교]]에 있다.
 - Skills Hub는 공식 선택 스킬, GitHub 저장소, skills.sh, ClawHub, LobeHub 같은 출처에서 스킬을 설치하며 `builtin`, `official`, `trusted`, `community` 신뢰 등급을 둔다. 허브에서 설치하는 스킬은 보안 스캐너를 거치고, `--force`로도 `dangerous` 판정은 무시할 수 없다.
 
 ## 메모리와 세션 간 회상 — 사실과 선호를 따로 둔다
@@ -128,6 +128,7 @@ Nous Research는 README와 공식 문서에서 Hermes Agent를 학습 루프가 
 
 ## 출처
 
+- [A Visual Guide to Agent Harnesses — Exploring Language Models, Maarten Grootendorst](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses) — 2026-12-01 스킬 검토 기준 설명 확인, 소스 미대조
 - [hermes-agent — Nous Research (GitHub)](https://github.com/NousResearch/hermes-agent)
 - [Hermes Agent Documentation](https://hermes-agent.nousresearch.com/docs/)
 - [Hermes Agent Docs, Security](https://hermes-agent.nousresearch.com/docs/user-guide/security)
@@ -146,3 +147,4 @@ Nous Research는 README와 공식 문서에서 Hermes Agent를 학습 루프가 
 - [[MCP-Security-Boundaries|MCP 보안 경계 (자격 증명 전달과 게이트웨이 정책)]]
 - [[Harness-Engineering|하네스 엔지니어링 (제약, 검증과 HITL 배치)]]
 - [[Agent-Loop-Engineering|루프 엔지니어링 (정지 조건과 가드)]]
+- [[Harness-Design-Comparison|하네스 설계 비교 (Pi, OpenCode, OpenClaw와의 문맥, 세션, 기억 설계 비교)]]

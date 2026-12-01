@@ -192,3 +192,4 @@ Salesforce Data 360 팀이 2026-10-08 공개한 사례이며, 수치는 회사�
 - [[MQ-Kafka-Streams|Kafka Streams]]
 - [[Backfill-Resource-Isolation|데이터 백필과 자원 격리]]
 - [[Aggregate-Summary-Table-Patterns|집계 테이블과 재계산 가능한 통계]]
+- [[Realtime-Analytics-Pipeline|실시간 분석 파이프라인]] — Flink 체크포인트와 정확히 한 번, window의 늦은 결과 갱신, 분석 DB의 신선도와 조회 지연

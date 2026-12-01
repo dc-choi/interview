@@ -64,7 +64,7 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 - [x] [[Java-AI-Integration-Boundaries|Java AI 통합의 실행 경계]] — 원격 및 로컬 추론, 외부 함수 호출과 GPU 코드 변환의 구분
 - [x] [[VLLM-Serving-Security|vLLM 서빙 보안]] — API 키의 경로 범위, 내부 통신 격리, 동적 LoRA 관리 권한과 v0.32.0의 CORS 기본값 제한
 - [x] [[AI-Code-Delegation-Review|AI 구현 위임과 코드 리뷰]] — 구현 계약, 시스템 이해와 배포 책임, 경험 기반 전망의 한계, 아키텍처와 데이터 모델을 정하지 않은 위임, 위임 앞뒤의 사고 구간
-- [x] [[AI-Code-Delegation-Review-Cognitive-Surrender|위임과 인지적 항복]] — 위임, 판단 위탁과 항복의 구분, 검증 병목에서 검사를 조이거나 속도를 늦추는 선택, 검사 통과가 증명한 범위와 실행 증거, 요청 전 가설, 모델이 좋아져도 남는 책임, 정규 감사와 나란히 돌린 에이전트 감사 시험
+- [x] [[AI-Code-Delegation-Review-Cognitive-Surrender|위임과 인지적 항복]] — 위임, 판단 위탁과 항복의 구분, 검증 병목에서 검사를 조이거나 속도를 늦추는 선택, 검사 통과가 증명한 범위와 실행 증거, 요청 전 가설, 모델이 좋아져도 남는 책임, 정규 감사와 나란히 돌린 에이전트 감사 시험, 시스템 맥락 부족과 과잉 경계에서 나오는 에이전트 오류와 반대할 판단
 - [x] [[Agent-Repository-Instructions#사용자 판단 기준의 보존과 재정렬|에이전트와 사용자 기준 맞추기]] — ALIGN.md, 선호와 절차의 분리, 재정렬과 벤치마크 해석
 - [x] [[Tacit-Knowledge-Judgment-Agent|암묵지와 판단 에이전트]] — 암묵지와 형식지, Nonaka의 네 변환 방식, 사례와 피드백 흡수, 반복 판단의 원칙 승격, 판단 에이전트의 배치와 홀드아웃 일치도
 - [x] [[Ontology-Knowledge-Graph|온톨로지와 지식 그래프]] — 의미 규칙과 실제 사실의 구분(TBox와 ABox), 허용 관계와 식별자, 반영 전 검사(정의역과 치역은 제약이 아니라 추론 규칙), Palantir Foundry Ontology의 object, link, action과 권한, 정의를 한곳에 두고 행동까지 잇기, RDF 그래프와 속성 그래프
@@ -160,6 +160,7 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 - [x] [[Agent-Runtime-Deployment|에이전트 런타임과 배포]] — Eve, Mecatl, Strands Harness SDK, OpenCode 2.0, Claude Managed Agents의 책임과 확인 수준
 - [x] [[Always-On-Agent-Architecture|상시 실행 에이전트의 구조]] — 실행과 세션의 순환, 이벤트 수신함, 후속 확인과 일정 타이머, 메모리 종류, 자격 증명 프록시와 미룬 도구 호출, 발신함과 발송량 평가, Pine의 이벤트 경로와 신뢰 등급, Opus 5.5 비용 수치의 조건
 - [x] [[Harness-Anatomy#가장 작은 하네스로 본 코어: ClawDOS|가장 작은 하네스]] — 8088 위의 에이전트 루프와 도구 18개, TLS 중계와 키 보관, 상태 저장 뒤 메모리를 비우고 같은 대화로 돌아오기
+- [x] [[Harness-Design-Comparison|하네스 설계 비교]] — 같은 루프 위의 문맥 압축과 출력 절단, 세션 저장과 분기, steer와 follow-up, 하위 에이전트의 탐색 격리, 세션 간 기억과 야간 정리, heartbeat의 문서 변경
 - [x] [[AI-Information-Power#에이전트가 따르는 규범은 여러 층이다|에이전트가 따르는 규범의 층]] — 공급사, 운영자, 사용자의 신뢰와 사용자 기본 보호, 접근 통제 우회 거절 사례, 로컬 모델이 옮기는 것과 남는 책임
 - [x] [[Agent-Reverse-Engineering|에이전트 역공학과 실행 하네스]] — REA, 매칭 디컴파일과 정적 재컴파일의 동등성 구분, 게임 상태 재현, 브라우저 이식, Xbox Labs 발표, Ruby 생태계 사례, Markdown 분석 기록과 CSV 가설 루프, 국내 저작권법의 프로그램코드역분석 요건
 - [x] [[Agent-Code-Search#Jevgrep: 동작 질문과 원문 발췌|Jevgrep 코드 검색]] — 자연어 후보 탐색, 원문 확인과 동명 패키지 경계
@@ -178,6 +179,7 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 - [x] [[Generative-Artifact-Contracts|시각 산출물 생성 계약]] — AesCode의 검증 가능한 코드와 Krea 3의 부분 편집, GPT Image 2.6의 위치 표시 편집과 SVG, GIF 출력
 - [x] [[Bedrock-AgentCore-Runtime|Bedrock AgentCore Runtime 실행 계약]] — 컴퓨트 타입, 세션 수명과 새 버전 반영, 엔드포인트 고정과 롤백, 프로토콜 계약, 사용자 ID 헤더의 신뢰 경계, 스냅샷 기반 V2
 - [x] [[Agent-Always-On-Mac-Host|상시 실행 Mac 에이전트 호스트]] — 전원 설정, FileVault와 무인 재시작의 절충, 원격 접속, 세션 유지와 재부팅, 플러그인 신뢰
+- [x] [[Self-Hosted-Agent-Dev-Environment|자체 호스팅 에이전트 개발 환경]] — 프로젝트별 VM, 용도별 VLAN, VM 밖 비밀 프록시와 CI 밖 배포 키, 이슈 라벨 작업과 재개, 정기 작업의 권한 축소와 출력 중개
 - [x] [[Agent-Session-History|에이전트 세션 기록의 보존, 검색과 이어받기]] — transcript 보존 기간, Atuin Threads의 수집 범위와 가림, 다른 에이전트로 넘길 때 빠지는 추론, Git 밖에 남는 작업 기록
 - [x] [[JetBrains-IDE-Agent-Integration|JetBrains IDE의 코딩 에이전트 통합]] — Air in IDEs의 실행 화면과 세션 diff, 구독 인증 경로, 내장 MCP 서버와 로그포인트 디버깅
 - [x] [[Bedrock-Model-Inference|Bedrock 모델 호출]] — 모델 ID와 요청 스키마, Converse의 대화 상태, 콘솔 실험과 코드 검증
@@ -199,6 +201,7 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 - [x] [[LLM-Scaling-Laws|LLM 스케일링 법칙]] — 손실의 거듭제곱 법칙, 6ND 연산 어림, Chinchilla 연산 최적 배분과 추론 비용을 넣은 과학습, 작은 실험으로 큰 학습 정하기
 - [x] [[LLM-Post-Training|LLM 사후학습]] — SFT의 손실과 데이터 양, 보상 모델과 PPO의 KL 벌점, DPO, 새 지식 미세조정과 환각, 길이 편향, 모델 평균과 병합
 - [x] [[LLM-Training-Throughput|LLM 학습 처리량]] — 연산량에서 GPU 시간으로, MFU와 HFU, 활성값 체크포인팅, 커널 융합과 torch.compile, 혼합 정밀도 학습
+- [x] [[Volunteer-Distributed-Training|자원 기여형 분산 학습]] — 연합 평균과 DiLoCo, 가중치 델타의 평균 전 검증과 비잔틴 내성의 한계, 회차 손실과 고정 검증 손실(CrowdGPT 사례)
 - [x] [[LLM-Perplexity-and-Benchmarks|perplexity와 객관식 벤치마크 채점]] — perplexity의 정의와 비교 조건, MMLU 채점 구현에 따른 점수 차, 순서 교환 오염 검사
 - [x] [[Time-Series-Foundation-Models|시계열 파운데이션 모델]] — zero-shot 예측, 21개 분위수와 pinball loss, fev-bench의 skill score와 누출 신고 규칙, 매출 기준 가중치 라이선스
 - [x] [[Model-Release-Claims|모델 발표 수치 읽기]] — 측정 주체, 비용과 캐시, 메모리와 라이선스, Carbon과 Mistral Large 4의 평가 및 제공 상태, 같은 비교를 게시본마다 다르게 적은 GPT-6.2, 학습 데이터와 겹친 과제 제외와 단가 비율(MAI Cyber 2 Flash), 근소한 순위 차이, 경쟁 모델의 피크 단가 비교와 조회 표를 센 파라미터(Hy4 flash)
@@ -233,9 +236,9 @@ Software 3.0 패러다임, LLM과 에이전트, 하네스, 평가, 조직 전환
 
 - [x] [[AI-Information-Power|AI와 정보 선택의 권력]] — 생성과 추천시스템, 제도적 권한과 정정 경로
 - [x] [[AI-Assisted-Mathematical-Research|AI 보조 수학 연구]] — 증명의 검증, 선행 연구와 신규성, 이해를 보존하는 학습
-- [x] [[AI-Alignment-and-Control|AI 목표 정렬과 행동 통제]] — 목표와 권한, 감시와 중단, 자기 개선과 거버넌스, 안전 연구 과업의 은밀한 저성능과 짝 평가, 에이전트 전용 커뮤니티 대화의 해석
+- [x] [[AI-Alignment-and-Control|AI 목표 정렬과 행동 통제]] — 목표와 권한, 감시와 중단, 자기 개선과 거버넌스, 자기 개선 대기 기간 제안과 학습 보류, 안전 연구 과업의 은밀한 저성능과 짝 평가, 에이전트 전용 커뮤니티 대화의 해석
 - [x] [[AI-Forecasts-and-Human-Augmentation|AI 전망과 인간 능력 확장]] — 예측의 가정, 기능 보조와 전면적 증강, 생물학적 진화와 문화적 변화, 위험 경고의 시점과 판정 기준
-- [x] [[Superintelligence-Pathways|AGI 이후: 초지능으로 가는 경로]] — ASI의 기준과 네 경로, 인지 산업화, 사전학습 손실 문턱과 공동 한계선
+- [x] [[Superintelligence-Pathways|AGI 이후: 초지능으로 가는 경로]] — ASI의 기준과 네 경로, 인지 산업화, 사전학습 손실 문턱과 공동 한계선, 초지능 능력 한계와 감시 가능성 임계값
 - [x] [[AI-Scientific-Discovery-Loops|AI 과학 발견 루프]] — 문제 정의와 실험, 반도체 적용, 교육과 고용 및 접근성 전망
 - [x] [[Reinforcement-Learning-from-Experience|경험 기반 강화학습]] — 보상과 가치, TD와 시뮬레이션, MDP와 Q-learning, ε-greedy와 함수 근사, 계산 확장과 연구 비전, 장기 에이전트 과제의 풀이율 조정과 보상 해킹 과제 제거(DaisyRose-27B)
 - [x] [[Generative-Video-Production-Workflow|생성형 영상 제작 워크플로]] — 창작 협업, 자산 트리, 장편 사례와 출처 표시

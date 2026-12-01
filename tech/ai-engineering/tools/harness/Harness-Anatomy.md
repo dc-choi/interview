@@ -176,3 +176,4 @@ aliases: ["Harness Anatomy", "하네스 구성도", "에이전트 = 모델 + 하
 - [[Production-Agent-Architecture|프로덕션 에이전트 아키텍처 (분업, Defense in Depth, 루프 가드레일)]]
 - [[AI-Native-System|AI 네이티브 시스템 (부탁 대 강제, 결정론적 제어 4계층)]]
 - [[Evaluation-Driven-Development|평가 주도 개발 (Generator와 Evaluator 두 축)]]
+- [[Harness-Design-Comparison|하네스 설계 비교 (같은 루프 위의 문맥 압축, 세션 저장, 세션 간 기억)]]

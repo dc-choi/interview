@@ -3,7 +3,7 @@ tags: [gpu, inference, memory, kv-cache, intel, nvidia, tensor-core, tpu, npu, p
 status: done
 verified_at: 2026-10-16
 category: "인프라&클라우드(Infrastructure&Cloud)"
-aliases: ["GPU Inference Hardware", "추론용 GPU 선택", "Intel D270", "GeForce Tensor Rate", "gpu-unlock", "RTX PRO 6000 Blackwell", "Max-Q", "DGX Spark", "TPU 8tx", "TPU 8i Max", "DX-M2", "PIM", "메모리 내 연산"]
+aliases: ["GPU Inference Hardware", "추론용 GPU 선택", "Intel D270", "GeForce Tensor Rate", "gpu-unlock", "nvdriver", "NVIDIA 대체 커널 드라이버", "RTX PRO 6000 Blackwell", "Max-Q", "DGX Spark", "TPU 8tx", "TPU 8i Max", "DX-M2", "PIM", "메모리 내 연산"]
 ---
 
 # 추론용 GPU: 메모리 용량과 서비스 성능
@@ -88,6 +88,17 @@ GeForce는 FP32 누산 경로를 FP16 누산의 절반으로 표기하고, 전�
 - **전력과 냉각:** 향상폭이 전력 한도에 크게 좌우된다. 성능과 함께 전력 한도, 온도와 클럭을 기록한다. 일부 카드는 450W까지 올려야 효과가 크다는 사용자 의견이 있으므로 냉각 여유도 확인한다(커뮤니티 의견).
 - **서빙 효과:** GEMM 향상률을 서비스 처리량으로 옮기지 않는다. 배치를 채운 vLLM 서빙에서 실제 향상이 7~8%였다는 사용자 보고도 있다(미검증). 같은 모델, 배치와 입출력 길이로 첫 토큰 지연과 토큰 간 지연을 따로 잰다.
 
+### 대체 커널 드라이버 nvdriver
+
+2026-12-01 저장소 README를 대조했다. nvdriver(`nvidia_rs.ko`)는 NVIDIA 독점 커널 드라이버를 그대로 갈아 끼우는 것을 목표로 한 MIT 라이선스의 Rust 커널 드라이버로, CUDA, PyTorch, `nvidia-smi`, NVENC/NVDEC 같은 사용자 공간을 수정 없이 쓰려 한다. gpu-unlock이 정식 드라이버가 카드를 잡기 전에 레지스터를 바꾸는 방식이라면, 이 프로젝트는 커널 드라이버 자체를 바꿔 여러 제한을 한꺼번에 푼다. 수치와 동작은 모두 프로젝트의 주장이며 재현하지 않았다.
+
+- **구조:** `#![no_std]` Rust 코어를 최소 C 연결 계층에 정적으로 링크한다. GSP 이전 세대인 Maxwell, Pascal, Volta는 Rust로 직접 다루고 Turing 이후는 GSP-RM 펌웨어 경로(기본 620.70.06, 580 호환 모드)를 쓴다. NVIDIA 공식 오픈 커널 모듈은 Turing 이후만 지원하고 GSP 펌웨어와 같은 릴리스의 사용자 공간 구성요소를 요구하므로(README 620.73.04 기준), NVIDIA 독점 사용자 공간과 CUDA를 그대로 쓰면서 GSP 이전 카드까지 다루는 오픈 커널 드라이버라는 점이 차이다(해석). 메인라인 오픈 드라이버 nouveau도 Maxwell, Pascal, Volta를 지원하므로 nouveau와는 CUDA 호환 여부로 구분된다.
+- **푸는 제한:** 소비자용 GPU의 PCIe P2P와 동적 BAR1 P2P, NVENC 세션 제한과 텔레메트리, CMP 채굴 카드의 연산 제한(프로젝트 표현으로 전체 연산 해제), Ada 계열 텐서 속도 선택(선택 기능), 관리자가 아닌 사용자의 성능 카운터 접근, 재부팅 없는 ECC 끄기(선택 기능), vGPU와 SR-IOV의 라이선스 타이머와 허용 목록이다. NVIDIA 지원 표(2026-12-01 확인)는 GeForce의 NVENC 최대 동시 세션을 12로, 데이터센터 제품 다수를 Unrestricted로 적는다. CMP 카드에서 퓨즈로 막힌 SM 수까지 바뀌는지는 README로 확인되지 않는다([[Voltage-Glitching-eFuse-Segmentation#사례: 채굴 카드의 GA100에서 제한을 푼 실험|퓨즈 기반 제품 구분]]).
+- **성능 수치 읽기:** 같은 VFIO VM의 V100-SXM2-32GB에서 독점 드라이버 580.178.04와 비교해 STREAM Triad 821.85→1,041.72GB/s(+26.8%), FP16 텐서 GEMM +9.7%, llama.cpp pp512 +12.3%를 보고했고, CUDA Graph 재생처럼 느려진 항목도 있다. 이 기본 설정은 HBM2 클럭을 877.5MHz에서 V100S 출하 사양인 1107MHz로 올린다. NVIDIA V100 데이터시트의 메모리 대역폭도 V100 900GB/s, V100S 1,134GB/s로 비율이 약 1.26이고 두 측정 모두 정격 대역폭의 약 91~92%이므로, 대역폭 향상 대부분은 드라이버 효율이 아니라 메모리 클럭 상향에서 온다(해석). 클럭을 올리지 않은 비교는 프로젝트의 별도 문서에 있다고 하며 열람하지 않았다.
+- **검증 범위:** 실물 검증은 V100-SXM2-32GB 8장뿐이다. Maxwell, Pascal과 Turing 이후는 에뮬레이터나 오프라인 검사만 거쳤고, 디스플레이를 연결한 GPU도 실물 검증 전이다. Tegra 통합 SoC는 지원하지 않고, 1290MHz를 넘는 GPC 전압과 주파수 조정은 미완성이다.
+
+도입 전 확인은 앞의 gpu-unlock 목록(약관, 보안과 유지보수, 전력과 냉각, 서빙 효과)이 그대로 적용된다. 커널 드라이버 전체를 바꾸므로 DMA와 메모리 관리 전부가 제3자 코드가 되고, NVIDIA 사용자 공간과 맞추는 ABI 브리지와 GSP-RM 버전 고정이 새 유지보수 부담이 된다. HBM 클럭 상향은 그 카드의 출하 사양을 넘는 운용이라 장기 신뢰성과 보증 영향을 따로 본다(해석).
+
 ## 같은 GPU도 에디션마다 전력과 냉각 방식이 다르다
 
 2026-11-16 NVIDIA 제품 페이지와 대조했다. RTX PRO 6000 Blackwell의 세 에디션은 모두 96GB GDDR7 ECC 메모리와 PCIe Gen 5 x16을 쓰지만, 전력 한도와 냉각 방식, 의도한 장착 구성이 다르다.
@@ -161,9 +172,15 @@ GeForce는 FP32 누산 경로를 FP16 누산의 절반으로 표기하고, 전�
 - [DeepX Tapes Out Second-Gen Chip, Projects 6.7× Performance Gain With LPDDR5x-PIM — EE Times, Sally Ward-Foxton](https://www.eetimes.com/deepx-tapes-out-second-gen-chip-projects-6-7x-performance-gain-with-lpddr5x-pim/) — 2026-11-09 게시. 2026-11-16 사양, 시뮬레이션 조건, 전력과 일정 대조
 - [Google, 8세대 TPU에 기밀 추론용 8tx와 긴 컨텍스트용 8i Max 추가 — GeekNews](https://news.hada.io/topic?id=36918)
 - [DeepX, 2세대 AI 칩 DX-M2 테이프아웃 완료 - 5W 미만에서 최대 1,000억 파라미터 모델 추론 목표 — GeekNews](https://news.hada.io/topic?id=36920) — 소개 글과 Hacker News 의견 번역
+- [nvdriver README — GitHub, QuixiAI](https://github.com/QuixiAI/nvdriver) — 2026-12-01 목표, 구조, 해제 목록, V100 비교 표와 검증 범위 대조. 수치는 프로젝트 자체 측정이다. 새 절만 대조했으므로 frontmatter 날짜를 유지한다.
+- [open-gpu-kernel-modules README — GitHub, NVIDIA](https://github.com/NVIDIA/open-gpu-kernel-modules) — 2026-12-01 620.73.04, Turing 이후 지원, GSP 펌웨어와 사용자 공간 버전 일치 요구 확인
+- [NVIDIA, Video Encode and Decode GPU Support Matrix](https://developer.nvidia.com/video-encode-and-decode-gpu-support-matrix-new) — 2026-12-01 제품별 최대 동시 인코딩 세션 확인
+- [NVIDIA, NVIDIA V100 Tensor Core GPU Datasheet](https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet-update-us-1165301-r5.pdf) — JAN20판. 2026-12-01 V100과 V100S의 메모리 대역폭 확인
+- [nvdriver - Rust로 만든 NVIDIA GPU용 리눅스 커널 드라이버 — GeekNews](https://news.hada.io/topic?id=38134)
 
 ## 관련 문서
 
 - [[Linux-Laptop-GPU-Power-Management|Linux 노트북의 GPU 전력 관리]]
 - [[GPU-Server-Infrastructure|GPU 서버 인프라]]
 - [[LLM-Inference-Bottlenecks|LLM 추론 병목과 메모리 예산]]
+- [[Voltage-Glitching-eFuse-Segmentation|전압 글리칭과 eFuse 기반 제품 구분 (CMP 카드의 퓨즈 제한)]]

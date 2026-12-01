@@ -18,6 +18,7 @@ aliases: ["Measurement and Risk", "측정과 리스크", "Analytics", "분석", 
 - [x] [[Correlation-and-Simpsons-Paradox|상관관계와 심슨의 역설]] — 피어슨과 스피어만 상관의 한계, 이상값, 공통 원인, 집계 역전과 자기상관
 - [x] [[Product-Carbon-Footprint|제품 탄소발자국]] — 제품과 기업 단위, 산정 경계, 활동자료와 배출계수, 측정 이력, 포장 비용과 파손 및 배출량의 구분
 - [x] [[Metrics-Framework|지표 설계 & North Star Metric (AARRR, 증분과 가치 구분, 분자와 분모, 실험 해석, 업무 날짜와 제품 사용 시각, 파워 유저 곡선)]]
+- [x] [[Metric-Definition|지표 정의서]] — 사람과 주문의 분모, 행의 단위, 기준 날짜와 환불 반영, 광고 성과 귀속, 정의서 항목과 두 화면의 숫자가 다를 때의 점검
 - [x] [[Balanced-Scorecard|균형성과표(BSC)]] — 재무, 고객, 내부 프로세스, 학습과 성장의 네 관점과 관점 사이 연결의 가설성
 - [x] [[Marketing-Mix-Modeling|마케팅 믹스 모델링(MMM)]] — 플랫폼 기여, 리프트 실험과 MMM의 구분, 이월 효과와 포화, 실험 보정, 데이터 양과 예산 최적화의 한계
 - [x] [[App-Analytics-Event-Tracking|앱 분석과 이벤트 설계 (GA4와 Firebase, 권장 이벤트, 퍼널과 코호트, 테스트 구분값과 필터 상태)]]

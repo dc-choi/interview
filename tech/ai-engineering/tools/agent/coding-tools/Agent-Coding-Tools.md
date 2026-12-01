@@ -22,6 +22,7 @@ aliases: ["Agent Coding Tools", "코딩 에이전트 작업 도구"]
 - [[Agent-Terminal-Workspaces-Human-Bottleneck|사람이 병목이 될 때의 위임 계층과 판단 대기열]]: 오케스트레이터와 PM 계층의 사례, Orca orchestration의 Run, Task, Dispatch와 Decision gate, 한 사람이 돌리는 병렬 세션의 비용과 저장소에 두는 판단 대기열
 - [[JetBrains-IDE-Agent-Integration|JetBrains IDE의 코딩 에이전트 통합]]: Air in IDEs의 실행 화면과 세션 diff, ACP registry, 구독 인증 경로, 내장 MCP 서버의 도구 노출과 Brave mode, 로그포인트와 에이전트 디버깅, 스킬 설치 위치, ThinkRail의 pi 호스트와 worktree, SPEC.md 그래프와 승인
 - [[Agent-Always-On-Mac-Host|상시 실행 Mac 에이전트 호스트]]: 잠자기 방지와 정전 뒤 시동, FileVault와 자동 로그인의 재시작 절충, Remote Login과 Tailscale SSH, 세션 유지 방식의 재부팅 한계, Corgi의 화면/대화 복원과 에이전트 훅, 플러그인과 업데이트 소유
+- [[Self-Hosted-Agent-Dev-Environment|자체 호스팅 에이전트 개발 환경]]: 프로젝트별 VM과 구성의 코드화, 용도별 VLAN과 남는 횡이동 위험, VM 밖 비밀 프록시, 에이전트가 고칠 수 있는 CI 밖으로 옮긴 배포 키, 이슈 라벨 작업과 이슈 ID로 재개하는 세션, 신뢰하지 않는 입력을 받는 정기 작업의 권한 축소와 출력 중개, VM보다 오래 남는 저장소 지식
 - [[Agent-Session-History|에이전트 세션 기록의 보존, 검색과 이어받기]]: 제품별 transcript 보존 기간, Atuin Threads의 수집 범위와 가림, 다른 에이전트로 넘길 때 빠지는 추론, DeltaDB와 Entire 체크포인트처럼 Git 밖에 남는 기록
 
 - [[Agent-Reverse-Engineering|에이전트 역공학과 실행 하네스]]: Markdown 분석 기록과 CSV 가설 루프로 맴돌기를 막는 작업 방식, REA의 연결 도구와 공식 배포 경로, 하드웨어 버스 기록 비교(hw-harness), 문서 없는 MP3 플레이어의 Rockbox 이식에서 기기 밖에 만든 관찰 채널과 양방향 개발 셸, 매칭 디컴파일과 정적 재컴파일의 동등성 구분, 게임 상태 재현, 브라우저 이식의 검증, Xbox Labs 발표, Ruby 생태계 보강과 국내 저작권법의 프로그램코드역분석 요건

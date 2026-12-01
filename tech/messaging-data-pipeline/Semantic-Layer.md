@@ -1,7 +1,7 @@
 ---
-tags: [data-infrastructure, semantic-layer, metrics, bi, ai-agent, text-to-sql, governance]
+tags: [data-infrastructure, semantic-layer, metrics, bi, ai-agent, text-to-sql, governance, looker, power-bi]
 status: done
-verified_at: 2026-11-23
+verified_at: 2026-12-01
 category: "메시징&파이프라인(Messaging&Pipeline)"
 aliases: ["Semantic Layer", "시맨틱 레이어", "Universal Semantic Layer", "유니버설 시맨틱 레이어", "지표 계층", "Metrics Layer"]
 ---
@@ -68,6 +68,10 @@ dbt의 MetricFlow는 두 번째 방식이다. 시맨틱 모델과 지표를 YAML
 
 설계 판단: 보고와 KPI처럼 정답 정의가 있는 질문은 질의 생성 위임형으로 처리하고, 정의 밖의 탐색 질문은 맥락 제공형으로 시도하되 결과에 정의 밖이라는 표시와 검토 경로를 붙인다. 질문이 정의된 지표로 매핑되는지를 먼저 판정해 두 경로를 나눈다. 산식과 조인을 엔진이 맡으면 LLM의 일이 의도 해석과 선택으로 줄어 작은 모델이나 사내 구축 모델로도 감당할 여지가 커진다(해석).
 
+## BI 제품의 모델과 도구 밖의 계층
+
+BI 제품도 자체 모델 계층을 가진다. 2026-12-01 각 공식 문서 기준 Looker는 LookML로 차원, 집계, 계산과 테이블 관계를 정의하면 그 모델로 SQL을 만들고, Power BI는 시맨틱 모델에 관계와 DAX 측정값을 두며 이미 게시한 모델에 live connection으로 붙은 보고서들이 같은 모델을 다시 쓴다. 제품 밖 소비자가 같은 정의를 쓰려면 그 제품이 여는 경로(Power BI의 XMLA 엔드포인트, Looker의 SQL 인터페이스와 BI 커넥터 등)를 거쳐야 하고, 에디션이나 연결 조건이 맞지 않거나 원천 테이블에 직접 질의하는 경로는 이 정의를 우회한다(해석, 외부 연결 경로는 이번에 공식 문서로 대조하지 않았다). dbt Semantic Layer와 Cube는 정의를 도구 밖에 두고 SQL이나 API로 여러 소비자에게 내준다. 처음에는 공통 SQL 뷰와 지표 문서로 시작할 수 있고, BI 하나만 쓰는 동안은 그 제품의 모델로 충분할 수 있다. 같은 지표를 다른 화면과 에이전트도 읽게 될 때 도구 밖 계층을 검토한다(설계 판단). 정의서에 담을 결정은 [[Metric-Definition|지표 정의서]], 화면별 활용 방식과 연결 방식은 [[BI-Output-Layer|BI와 분석 결과의 활용]]에 있다.
+
 ## 정의를 강제하는 운영 조건
 
 1. **질의 경로에서 강제한다.** 정의를 문서로 공유하는 데 그치지 않고 BI, 에이전트와 스프레드시트가 모두 같은 정의를 거쳐 실행되게 한다. 직접 DB 접속이나 개인 SQL 같은 우회 경로가 남아 있으면 그 경로의 숫자는 다를 수 있다고 표시한다.
@@ -120,6 +124,11 @@ BI의 비정형 리포트로 하려면 11월 구매 고객과 12월 구매 고�
 - [기업 데이터를 이해하는 Agentic AI: Ontology 기반 AI 에이전트로 구현하는 데이터 중심 의사결정 — 삼성SDS REAL Summit 2026 발표 자료, 비아이매트릭스](https://image.samsungsds.com/kr/real/2026/assets/uploads/sessionPDF/Track%208-6%20%EA%B8%B0%EC%97%85%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC%20%EC%9D%B4%ED%95%B4%ED%95%98%EB%8A%94%20Agentic%20AI%20%EC%98%A4%EC%83%81%EB%AF%BC%20fn.pdf) — 2026년 9월 발표. 논리 모델, 물리 모델, 용어 사전, 계산식과 권한 연계의 구성
 - [dbt Developer Hub, dbt Semantic Layer](https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl) — 2026-11-23 지표 정의의 모델링 계층 이동, 변경 반영, MCP 서버 연결 대조
 - [dbt Developer Hub, About MetricFlow](https://docs.getdbt.com/docs/build/about-metricflow) — 2026-11-23 SQL 생성, 시맨틱 그래프의 경로 탐색, Apache Ossie 호환과 dbt v1.12 대조
+- [GeekCast, 최신 데이터 인프라 이해하기 시즌2, EP07 BI와 지표 정의: Tableau, Power BI, Looker로 같은 숫자 읽기](https://www.youtube.com/watch?v=YcaYuReFKwE) — 2026-11-26 공개, 2026-12-01 한국어 수동 자막 전체 확인
+- [Looker, Introduction to LookML](https://docs.cloud.google.com/looker/docs/what-is-lookml) — 2026-12-01 모델로 SQL을 만드는 방식과 Git 버전 관리 대조
+- [Microsoft Learn, DirectQuery in Power BI](https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about) — 2026-12-01 게시한 시맨틱 모델에 live connection으로 붙는 재사용 대조
+- [Microsoft Learn, DAX overview](https://learn.microsoft.com/en-us/dax/dax-overview)
+- [Cube, Introduction](https://docs.cube.dev/docs/introduction) — 2026-12-01 SQL, REST와 GraphQL API, 시맨틱 레이어의 접근 제어 대조
 - [Gartner Announces Top Predictions for Data and Analytics in 2026 — Gartner](https://www.gartner.com/en/newsroom/press-releases/2026-03-11-gartner-announces-top-predictions-for-data-and-analytics-in-2026) — 2026-03-11 보도자료, 2030년 핵심 인프라 예측과 AI debt
 - [Gartner Says Lack of Semantics Causes Inaccurate AI Agents and Wasted Spending — Gartner](https://www.gartner.com/en/newsroom/press-releases/2026-05-11-gartner-says-lack-of-semantics-causes-inaccurate-artificial-intelligence-agents-and-wasted-spending) — 2026-05-11 보도자료, 2027년 정확도 최대 80%와 비용 최대 60% 예측
 - [Gartner Identifies Three Pillars for Deriving Value from AI — Gartner](https://www.gartner.com/en/newsroom/press-releases/2026-03-09-gartner-identifies-three-pillars-for-deriving-value-from-ai) — 2026-03-09 보도자료, 5분의 4가 AI 배포 도입률임을 대조
@@ -137,6 +146,8 @@ BI의 비정형 리포트로 하려면 11월 구매 고객과 12월 구매 고�
 - [[Data-Agent-Analysis-Scenarios|데이터 분석 에이전트의 단계와 분석 시나리오]] — 조회 다음의 원인 분석과 조치 제안
 - [[Data-Infrastructure-Layers|데이터 인프라의 계층과 계약]]
 - [[Data-Infrastructure-Workloads|분석과 머신러닝의 데이터 인프라]]
+- [[Metric-Definition|지표 정의서]] — 세는 대상, 행의 단위, 기준 날짜, 환불과 귀속 기준
+- [[BI-Output-Layer|BI와 분석 결과의 활용]] — 대시보드, 고객용 분석, 분석 앱과 자연어 질문
 - [[Ontology-Knowledge-Graph|온톨로지와 지식 그래프]] — 지표를 넘어 대상, 관계와 행동까지 정의하는 의미 모델
 - [[OLTP-vs-OLAP|OLTP와 OLAP]]
 - [[AI-Marketing-Analysis|AI 마케팅 분석의 판단 경계]]

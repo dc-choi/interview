@@ -108,3 +108,4 @@ Kevin Kelly의 2016년 책을 10년 뒤 돌아본 공개 글은 Google의 검색
 - [[AI-Native-System|AI 네이티브 시스템]]
 - [[Recommendation-System-Industry-Ad-Bidding|실시간 입찰 광고 추천 산업 사례]] — 입찰 결과가 예측과 예산 배분으로 되돌아가는 광고 시스템의 루프
 - [[Recommendation-System-Feedback-Data|추천 시스템 피드백 데이터]] — explicit와 implicit feedback, 미관측과 부정 신호의 구분
+- [[AI-Training-Data-Copyright|AI 학습 데이터 저작권 소송]] — 학습, 취득, 배포로 나눈 쟁점과 데이터셋 출처 기록

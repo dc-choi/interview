@@ -110,6 +110,7 @@ ORDER BY (created_at, service_id, event_type);
 - INSERT 트리거로 동작 — 원본 테이블에 INSERT되면 MV에도 자동 반영
 - `AggregatingMergeTree` + `*State` 집계 함수와 짝지어 사용하면 부분 집계 누적 가능
 - 단점: 원본 데이터 수정 시 MV는 자동 갱신되지 않음 → 재구성 필요
+- 2026-12-01 공식 문서 대조: 위 방식은 증분 MV다. 집계는 새로 들어온 블록에만 적용되고 원본의 update, delete와 파티션 삭제는 뷰에 반영되지 않는다. 정한 주기마다 전체 질의를 다시 실행해 대상 테이블을 원자적으로 바꾸는 refreshable MV(`REFRESH EVERY|AFTER`, 덧붙이려면 `APPEND`)가 따로 있다. 두 방식의 선택과 취소 반영은 [[Realtime-Analytics-Pipeline#ClickHouse: 읽을 양과 반복 계산을 줄인다|실시간 분석 파이프라인]]에 있다
 
 ## 운영 패턴 — 적재 파이프라인
 
@@ -168,6 +169,8 @@ ORDER BY (created_at, service_id, event_type);
 - [ClickHouse 공식 문서 — Sparse Primary Indexes](https://clickhouse.com/docs/optimize/sparse-primary-indexes)
 - [ClickHouse Documentation, ReplacingMergeTree](https://clickhouse.com/docs/engines/table-engines/mergetree-family/replacingmergetree)
 - [ClickHouse 공식 문서 — Observability](https://clickhouse.com/docs/get-started/use-cases/observability)
+- [ClickHouse 공식 문서 — CREATE VIEW](https://clickhouse.com/docs/sql-reference/statements/create/view) — 2026-12-01 증분 MV의 insert 트리거 동작과 원본 변경 미반영, refreshable MV 대조
+- [ClickHouse 공식 문서 — Refreshable materialized view](https://clickhouse.com/docs/materialized-view/refreshable-materialized-view)
 - [ELK 대신 ClickHouse로 전환하는 흐름 — Threads, nchime72](https://www.threads.com/@nchime72/post/Dc5ikTkGmAc)
 
 ## 관련 문서
@@ -179,3 +182,4 @@ ORDER BY (created_at, service_id, event_type);
 - [[Network-Traffic-Monitoring|네트워크 트래픽 모니터링 (SQLite와 이중 쓰기 도입 사례)]]
 - [[Centralized-Logging-with-OpenSearch|OpenSearch 중앙 로깅]]
 - [[Log-Pipeline|로그 파이프라인]]
+- [[Realtime-Analytics-Pipeline|실시간 분석 파이프라인]] — 이벤트 전달, 상태 계산과 분석 DB의 역할 분담

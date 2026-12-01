@@ -27,6 +27,8 @@ AI가 후보 실험을 많이 생성하거나 시뮬레이션하는 능력은 �
 
 외삽은 두 방향으로 틀릴 수 있다. 과거 성장률을 그대로 연장하는 과대 외삽과 함께 지금 관찰한 능력을 마지막 수준으로 보는 과소 외삽도 있다. OpenAI CEO는 2026-10-21 공개된 Stanford GSB 대담에서 두 방향을 함께 경고했다. 같은 해 앞서 한 모델의 취약점 발견 능력이 화제가 됐을 때(그는 Mythos 소동이라 불렀다) 조직들은 찾아낸 버그를 고친 뒤 넘어갔지만 모델은 계속 좋아졌으므로, 버그를 하나씩 고치는 방식으로는 따라갈 수 없고 같은 기술을 쓰는 방어로 바꿔야 한다고 봤다. 반대로 지금까지 정렬이 예상보다 쉬웠다는 관찰을 다음 세대 모델에 그대로 연장하는 쪽을 걱정했다. 딥러닝이 규모와 함께 좋아진다는 초기 관찰에 계속 건 판단도 언젠가 벽에 부딪힐 수 있다는 불확실성 아래의 내기였고, 규모에 따른 향상이 얼마나 예측 가능한지는 몇 년 뒤에야 알았다고 회고했다(화자의 견해와 회고). 그래서 추세 하나를 연장할지만 묻지 않고 능력 쪽과 위험 쪽 관찰에 같은 외삽 기준을 쓰는지를 함께 본다(이 문서의 해석). 보안 쪽 대응은 [[AI-Accelerated-Threat-Defense|악용 시간 단축과 AI 공격 대비]], 단계별 안전 보장에 관한 같은 대담의 견해는 [[AI-Alignment-and-Control#능력이 오르면 안전 보장 수단이 바뀐다|AI 목표 정렬과 행동 통제]]에 있다.
 
+과소 외삽을 스스로 철회한 기록도 있다. tinygrad를 만든 George Hotz는 2026-11-30 글에서 GPT-5.4와 Opus 4.8 시기에는 데이터가 평범하니 모델도 평범할 수밖에 없고 지금 기법의 S자 곡선이 곧 꺾일 것으로 봤지만 돌아보면 틀렸다고 적었다. 철회의 근거는 직접 겪은 코딩 역량의 도약(모델과 결과는 그의 경험 서술이며 [[Vibe-Coding-and-Agentic-Engineering#숙련 개발자의 입장은 그럴듯한 오류를 어디서 잡느냐로 갈린다|숙련 개발자의 입장]]에 있다)과 모델이 마침내 Pokemon Red를 깼다는 관찰이고, 강화학습 환경은 결국 개선될 것이며 뇌가 받는 데이터가 적다는 점에서 데이터 효율에 아직 큰 여지가 있다고 본다(압축은 지능이라는 관점). 같은 글은 이 경험으로 재귀적 자기 개선과 한 주체가 결정적 우위를 쥐는 싱글턴을 더 두려워하게 됐지만 현실의 개발 중단 조치는 권력 집중으로 이어질까 걱정한다고 하고, 모든 일이 잘 풀리면 1~2년 안에 자기보다 확실히 똑똑한 로컬 AI를 갖게 될 것으로 기대한다. 날짜가 있는 개인 예측이므로 2026-11-30 발언, 판정 시점 2027-11~2028-11, 확인할 조건(비교 과제와 측정 방법, 장비 사양, 모든 일이 잘 풀린다는 전제)으로 기록한다(이 문서의 판단).
+
 ## 날짜가 있는 예측의 취급
 
 다음은 커즈와일의 EBS 07, 08회 발언을 예측으로 기록한 것이다. 2026-11-03 기준 실현된 사실이나 학계 합의로 표시하지 않는다.
@@ -153,6 +155,8 @@ AI의 후보물질 탐색, 디지털 생물학과 체내 나노기계가 질병�
 - [일라이 릴리 CEO, 다리오 아모데이의 ‘10년 내 주요 질환 극복’ 전망에 반박 — GeekNews](https://news.hada.io/topic?id=37115) — 학습 계기.
 - [State of AI 2026: The Biggest Stories of the Year (and AGI in 2027?) — The MAD Podcast, Matt Turck, Nathan Benaich](https://www.mattturck.com/podcast/state-of-ai-2026-the-biggest-stories-of-the-year-and-agi-in-2027-nathan-benaich) — 2026-10-29 공개(1시간 8분). 2026-11-29 에피소드 페이지를 내려받아 장 목록과 전사로 AGI 기준, 2027 예측의 근거, 연구 안목, 사이버 위험, Hugging Face 사건의 언급과 방어 제품 발언 확인. 영상 전체는 듣지 않았고, 진행자가 Anthropic 자료로 소개한 연구 비중 수치는 출처를 확인하지 못해 옮기지 않음
 - State of AI 2026: 올해의 가장 큰 이슈와 2027년 AGI 가능성 — GeekNews, 2026-11-27 게시. 학습 계기이며 글 주소는 확인하지 못함
+- [AI is Now Smarter than Me — George Hotz](https://geohot.github.io/blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html) — 2026-11-30 게시. 2026-12-01 요약 도구로 원문을 읽어 S자 곡선 정체 예상과 철회, Pokemon Red와 데이터 효율, RSI와 싱글턴 우려, 중단 조치의 권력 집중 우려, 1~2년 안의 로컬 AI 기대 대조
+- [AI는 이제 나보다 똑똑하다 — GeekNews](https://news.hada.io/topic?id=38148) — 학습 계기
 - [EBS, 넥스트 비전, 07. 레이 커즈와일 <특이점이 온다> - 마침내 특이점이 시작된다](https://www.ebssw.kr/edc/cultursens/cultursensMvpView.do?alctcrSn=59337&cntntsSn=33468&stepSn=58322&lctreSn=1879155&pageIndex=1)
 - [EBS, 넥스트 비전, 08. 레이 커즈와일 <특이점이 온다> - 영생은 가능한가](https://www.ebssw.kr/edc/cultursens/cultursensMvpView.do?alctcrSn=59337&cntntsSn=33469&stepSn=58322&lctreSn=1879156&pageIndex=1)
 - [EBS, 넥스트 비전, 09. 레이 커즈와일 <특이점이 온다> - AI와 인간의 융합](https://www.ebssw.kr/edc/cultursens/cultursensMvpView.do?alctcrSn=59337&cntntsSn=33470&stepSn=58322&lctreSn=1879157&pageIndex=1)

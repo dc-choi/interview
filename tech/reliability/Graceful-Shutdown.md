@@ -164,3 +164,4 @@ Q. Graceful shutdown을 넣으면 작업 유실과 중복 처리가 사라지는
 - [[Idempotent-Consumer|멱등 컨슈머]]
 - [[SQS-Consumer-Lambda-vs-ECS|SQS 컨슈머 선택 (NestJS 워커의 graceful shutdown)]]
 - [[NestJS-Queues|NestJS 큐 (BullMQ)]]
+- [[Power-Button-Forced-Shutdown|전원 버튼과 강제 종료 (하드웨어 수준의 종료 요청과 강제 차단)]]

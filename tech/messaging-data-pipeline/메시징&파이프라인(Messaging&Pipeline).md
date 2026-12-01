@@ -19,7 +19,8 @@ aliases: ["메시징&파이프라인(Messaging&Pipeline)", "Messaging & Data Pip
 - [[Event-Driven-Architecture|Event-Driven Architecture (EDA) — 결정 프레임워크]] (아키텍처 카테고리) — 신뢰성, 결합도, 일관성 3축 트레이드오프 + **8개 결정 층** + 패턴 매핑 그림
 
 - [[Data-Infrastructure-Layers|데이터 인프라의 계층과 계약]] — 저장과 계산, 웨어하우스와 레이크, 객체 저장소의 경계, Snowflake, BigQuery와 Redshift 비교, 파일과 테이블, 카탈로그, BI 지표와 AI 데이터 권한
-- [[Semantic-Layer|시맨틱 레이어]] — 업무 용어, 지표 산식, 조인과 권한을 한 번 정의해 BI와 에이전트의 질의 경로에서 강제, 흔한 오해 네 가지, 원시 스키마 질의의 다섯 문제, SQL 생성을 시맨틱 엔진에 맡기는 방식(dbt MetricFlow), 대화형 집합 분석, 운영 관측, 공급사 벤치마크의 조건
+- [[Semantic-Layer|시맨틱 레이어]] — 업무 용어, 지표 산식, 조인과 권한을 한 번 정의해 BI와 에이전트의 질의 경로에서 강제, 흔한 오해 네 가지, 원시 스키마 질의의 다섯 문제, SQL 생성을 시맨틱 엔진에 맡기는 방식(dbt MetricFlow), BI 제품의 모델(LookML, Power BI 시맨틱 모델)과 도구 밖 계층, 대화형 집합 분석, 운영 관측, 공급사 벤치마크의 조건
+- [[BI-Output-Layer|BI와 분석 결과의 활용]] — 사내 대시보드, 고객용 분석, 분석 앱과 자연어 질문의 구분, Tableau, Power BI, Looker 등의 초점, Import와 DirectQuery의 최신성과 부하, signed embedding과 고객별 행 권한, Streamlit과 Dash, AI가 만든 대시보드의 경계
 
 ## 목차 (메시징 인프라 — 어떻게 안전하게 전송)
 
@@ -32,6 +33,7 @@ aliases: ["메시징&파이프라인(Messaging&Pipeline)", "Messaging & Data Pip
 
 - [[Customer-Data-Activation-Pipeline|고객 데이터 통합과 활성화]] — 고객 식별, 프로필과 세그먼트 갱신, 시간 조건과 큐 재시도, 발송 결과의 경계
 - [[Realtime-Tracking-Analytics|실시간 추적 데이터 파이프라인]] — 센서 수집, Kafka 처리 단계, 원본과 파생 통계 저장, 대시보드와 외부 API의 완료 조건
+- [[Realtime-Analytics-Pipeline|실시간 분석 파이프라인]] — 전달, 상태 계산과 빠른 조회의 역할과 완료 시각, Kinesis 과금 항목, 워터마크와 늦은 결과 갱신, Flink 체크포인트와 정확히 한 번(Kafka sink 트랜잭션 조건), ksqlDB와 관리형 Flink, 신선도와 조회 지연, ClickHouse 증분과 새로 고침 뷰, 분석 DB와 공급사의 구분, 대시보드 지연 진단
 - [[MSK-Streaming-Tables|MSK Streaming Tables]] — Express에서 Iceberg 적재, 백필과 스키마 변경 제약, DLQ 원문 미보존
 - [[Kinesis#KDS에서 S3 Tables로 직접 적재|Kinesis Streaming tables]] — Iceberg 직접 적재, 스키마, 암호화 키 제약과 DLQ의 원문 보존 경계
 - [[Stream-and-Batch-Processing|스트림과 배치 처리]] — bounded/unbounded 입력, event time/window, 실시간 표시와 확정 결과, AppSync 알림 조건, Spark JDBC 병렬 추출과 source 부하, Spark executor 할당과 실사용 비교(dynamic allocation 제거 예외)

@@ -131,3 +131,4 @@ EBS 14강의 인지적 풍요와 인지적 비만은 값싼 답이 많아져도 
 - [[AI-Tutoring-and-Mastery-Learning|AI 튜터링과 완전학습]]
 - [[AI-Capability-Transfer|AI 역량 전이의 조건]]
 - [[AI-Intellectual-Community#증명 소식을 받아들이는 방식: 주체성과 상실감|증명 소식을 받아들이는 방식]] — 같은 발표에 대한 상실감과 주체성의 반응
+- [[Lattice-Based-Cryptography|격자 기반 암호]] — AI가 낸 격자 문제 결과를 표준 매개변수에 비춰 읽는 사례

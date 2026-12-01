@@ -39,3 +39,4 @@ aliases: ["OS Fundamentals"]
 
 ## 전원과 상태 추정
 - [x] [[Battery-State-of-Charge|배터리 잔량 추정과 시스템 종료]] — 전하량 적산, 전압과 부하, 종료 전압과 예비 용량의 구분
+- [x] [[Power-Button-Forced-Shutdown|전원 버튼과 강제 종료]] — OS의 종료 요청과 펌웨어의 강제 차단, 기기마다 다른 차단 시간, Windows의 종료 직전 덤프(0x1C8, LPBH)와 손을 떼라는 화면, 진단 수집의 시한

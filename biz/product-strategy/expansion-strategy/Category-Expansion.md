@@ -183,6 +183,7 @@ CJ대한통운은 2026-09-30 토스와 물류 사업 협업 업무협약을 맺�
 - [Introducing Vercel CI — Vercel](https://vercel.com/blog/introducing-vercel-ci) — 2026-10-28, 2026-11-29 베타 공개 확인
 - [The most flexible way to build your software factory — Warp](https://www.warp.dev/oz) — 2026-11-29 클라우드 에이전트 제품 소개 확인
 - [모두가 모든 것을 만들고 있다 — GeekNews](https://news.hada.io/topic?id=37978) — 학습 계기
+- [GN#386 누구나 만들 수 있는 시대, 어떻게 성장시킬 것인가? — GeekNews Weekly](https://news.hada.io/weekly/202648) — 2026-11-23~29 주간 호의 편집자 글. 개발 도구 회사의 영역 확장을 어제의 비경쟁사가 오늘의 경쟁사가 되는 흐름으로 소개하고, 기존 회사는 확보한 고객에게 새 제품을 내밀 수 있다는 점을 짚음
 
 ## 관련 문서
 

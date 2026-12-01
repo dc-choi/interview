@@ -79,6 +79,7 @@ aliases: ["Solo Game Steam Launch Operations", "1인 게임의 스팀 출시 운
 - [Slotbound 사례 연구 발표 자료 — revfactory](https://revfactory.github.io/slotbound-case-study/) — 2026-11-17 조회 기준의 공개 자료를 묶은 제3자 정리. 2026-11-29 리뷰 언어 비중과 언어별 긍정률, 동시 접속자(Steam Charts 인용), 장수 역산, 유튜브 영상 시점과 itch.io의 AI 표기 대조. 이 값들은 이 정리를 거쳐서만 확인했다. 판매와의 인과는 확인되지 않았다고 스스로 밝힌다
 - [Half of new Steam games now disclose AI — Sulka Haro](https://fragwyz.substack.com/p/half-of-new-steam-games-now-disclose) — 2026-11-04, 스팀 게임 65,287개 전수 집계. 2026-11-29 10월 공개 비율, 직전 분기의 출시 비중과 리뷰 수 대용의 판매 비중, 매출 추정 방식, 평균 긍정률, 코딩 보조 도구 제외 서술 대조. 12%는 요약 문장으로 확인했고 차트 이미지는 보지 못함
 - [슬롯바운드 - AI로 만들고 약 20억 매출을 낸 1인 개발 게임 — GeekNews](https://news.hada.io/topic?id=38029) — 학습 계기. 제목의 약 20억 원은 개발자가 밝힌 일주일 총매출 약 18억 원과 다르다
+- [GN#386 누구나 만들 수 있는 시대, 어떻게 성장시킬 것인가? — GeekNews Weekly](https://news.hada.io/weekly/202648) — 2026-11-23~29 주간 호의 편집자 글. 이 사례를 출시 전부터 알리고 반응을 보며 고친 과정으로 소개했다. 데모를 출시 126일 전에 열었다는 서술은 위 공지 날짜(데모 07-11, 출시 11-13 한국시간)로 세면 125일이라 넉 달쯤으로만 옮겼다
 
 ## 관련 문서
 

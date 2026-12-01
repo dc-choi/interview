@@ -28,7 +28,7 @@ DR은 **정의한 재해 범위에서 서비스를 복구하는 계획**이다. 
 - **데이터 복제**: 크로스 리전 Read Replica 승격, **Aurora Global Database**, S3 CRR, DynamoDB Global Table. Aurora의 계획된 switchover는 정상 클러스터를 먼저 동기화해 RPO 0을 제공하지만, 비계획 failover는 장애 당시 리전 간 복제 지연만큼 손실이 생길 수 있다. DB 승격 시간과 전체 서비스 복구 시간도 구분한다. [[RDS-Aurora]], [[RDS-Migration-Scenarios]]
 - **트래픽 전환**: Route 53 헬스체크 기반 DNS failover. **TTL을 낮춰둬야** 전환이 빠르다([[RDS-Zero-Downtime-Migration|엔드포인트 전환]]).
 - **재프로비저닝**: 인프라를 코드로(IaC) 두어 DR 리전에 동일하게 재현. 수동 구성은 재해 때 못 따라간다.
-- **런북 + 정기 DR 드릴**: 절차 문서화 + 주기적 실제 전환 훈련. 안 돌려본 DR은 작동하지 않는다.
+- **런북 + 정기 DR 드릴**: 절차 문서화 + 주기적 실제 전환 훈련. 안 돌려본 DR은 작동하지 않는다. 대기 환경이 쉬는 동안 낡는 경로와 배포 때마다 전환하는 방법은 [[Failover-Readiness|페일오버 준비 상태]]에 있다.
 
 ## 전략 선택
 
@@ -170,3 +170,4 @@ Restore testing의 복원 작업이 `COMPLETED`가 되면 EventBridge로 별도 
 - [[N-1-Capacity-Headroom|N-1 가용량 헤드룸 (정적 안정성, 복구 경로의 제어 기능 의존)]]
 - [[Public-Sector-AI-Infrastructure-Placement|공공 AI 인프라의 배치 판단 (데이터 등급별 처리 영역, 민간 클라우드 이관 방향, 2025년 국정자원 화재)]]
 - [[DR-Tier-Classification|DR 등급 분류 (영향도 점수, 등급별 목표와 훈련, 공공 정보시스템 안정성 고시)]]
+- [[Failover-Readiness|페일오버 준비 상태 (웜 스탠바이의 잠복 결함, 배포 경로의 정기 전환)]]
