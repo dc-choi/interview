@@ -77,6 +77,29 @@ OSPF는 링크 상태 광고(LSA)를 flooding해 같은 area의 라우터가 lin
 
 BGP는 TCP 연결 위에서 network reachability와 path attribute를 교환한다. 대표 속성인 AS_PATH는 경로가 거친 AS를 담고 loop 탐지에도 쓰인다.
 
+### 세션과 메시지
+
+BGP 스피커는 TCP 179 포트로 피어와 연결한다(RFC 4271). 이 연결은 경로 정보를 주고받는 control plane 세션이고, 사용자 패킷은 그렇게 만든 라우팅 테이블을 따라 data plane에서 따로 전달된다. RFC 4271이 정의한 기본 메시지는 네 종류이고, RFC 2918이 경로 재전송을 요청하는 ROUTE-REFRESH(타입 5)를 더했다.
+
+| 메시지 | 타입 코드 | 역할 |
+|---|---|---|
+| OPEN | 1 | TCP 연결 뒤 각 쪽이 첫 메시지로 AS 번호, Hold Time, BGP 식별자 등을 보낸다. 받아들일 수 있으면 KEEPALIVE로 확인한다 |
+| UPDATE | 2 | 새 경로를 광고하거나 더 이상 쓸 수 없는 경로를 철회한다 |
+| NOTIFICATION | 3 | 오류를 알린다. 보낸 뒤 연결을 닫는다 |
+| KEEPALIVE | 4 | UPDATE가 없을 때 상대가 살아 있음을 확인한다 |
+
+Hold Time은 0이거나 3초 이상이어야 하고, 실제 값은 자기 설정값과 상대가 보낸 값 중 작은 쪽이다. 0이면 주기적 KEEPALIVE와 Hold Timer를 쓰지 않는다. 0이 아니면 Hold Time 안에 KEEPALIVE나 UPDATE를 받지 못할 때 세션을 끊고, RFC 4271 기본 동작으로는 그 피어에게 받은 경로를 거둬들이므로 세션 장애가 경로 철회로 이어진다. Graceful Restart(RFC 4724, RFC 8538)를 협상한 세션은 경로를 stale로 표시해 잠시 유지할 수 있다.
+
+### AS 연결 형태
+
+RFC 1772는 다른 AS와의 연결과 실어 나르는 트래픽으로 AS를 나눈다. 출발지나 목적지가 자기 AS 안에 있는 트래픽이 local traffic, 나머지가 transit traffic이다.
+
+- **stub AS**: 다른 AS 하나와만 연결되며 local traffic만 나른다.
+- **multihomed AS**: 둘 이상의 AS와 연결되지만 transit traffic을 나르지 않는다. 여러 통신사에 회선을 둔 기업망이 이 형태다.
+- **transit AS**: 둘 이상의 AS와 연결되고 정책에 따라 다른 AS의 transit traffic도 나른다. 통신사 백본이 대표적이다.
+
+통신사 하나에만 연결된 사이트가 자기 AS 번호를 가져야 하는 것은 아니다. RFC 1930은 single-homed 사이트의 prefix를 사업자의 AS에 넣으면 되고, 별도 AS는 둘 이상의 사업자에 연결되는 multihomed 사이트에 필요하다고 안내한다. multihomed 기업망이 두 사업자에게 받은 경로를 서로에게 다시 광고하면 두 사업자 사이의 트래픽이 자기 망을 지나는 transit 경로가 생긴다. RFC 7908은 이를 route leak Type 1로 분류하므로, 자기 prefix만 내보내도록 export 정책을 둔다.
+
 BGP의 best path는 단순한 최단 hop 계산이 아니다. LOCAL_PREF, AS_PATH, MED, eBGP/iBGP 여부 등 여러 속성과 구현별 선택 절차가 관여한다. 따라서 BGP는 **정책 기반 inter-domain routing**으로 이해하는 편이 정확하다.
 
 잘못된 prefix 광고는 넓게 전파될 수 있다. prefix filter, max-prefix, RPKI 기반 route-origin validation과 변경 절차 같은 운영 통제가 프로토콜 이해만큼 중요하다.
@@ -111,6 +134,10 @@ BGP의 best path는 단순한 최단 hop 계산이 아니다. LOCAL_PREF, AS_PAT
 - [RFC 904 — Exterior Gateway Protocol Formal Specification](https://www.rfc-editor.org/rfc/rfc904.html)
 - [RFC 1105 — A Border Gateway Protocol (BGP)](https://www.rfc-editor.org/rfc/rfc1105.html)
 - [RFC 1930 — Guidelines for creation, selection, and registration of an Autonomous System](https://www.rfc-editor.org/rfc/rfc1930.html)
+- [RFC 1772 — Application of the Border Gateway Protocol in the Internet](https://www.rfc-editor.org/rfc/rfc1772.html)
+- [RFC 2918 — Route Refresh Capability for BGP-4](https://www.rfc-editor.org/rfc/rfc2918.html)
+- [RFC 8538 — Notification Message Support for BGP Graceful Restart](https://www.rfc-editor.org/rfc/rfc8538.html)
+- [RFC 7908 — Problem Definition and Classification of BGP Route Leaks](https://www.rfc-editor.org/rfc/rfc7908.html)
 - [Review OSPF Frequently Asked Questions — Cisco](https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/9237-9.html)
 - [그림으로 쉽게 배우는 네트워크 — 라우팅 프로토콜, 감자 강사](https://www.inflearn.com/courses/lecture?courseId=331036&unitId=160809)
 - [그림으로 쉽게 배우는 네트워크 — 스태틱 라우팅, 감자 강사](https://www.inflearn.com/courses/lecture?courseId=331036&unitId=160811)
