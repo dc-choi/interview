@@ -23,6 +23,14 @@ LLM, 에이전트 시스템은 같은 입력에도 출력이 흔들린다. 결�
 
 이는 [[Production-Agent-Architecture]]의 고가용성(워커 풀 교체), Closure-loop과 같은 사고다. 한 번에 맞히게 만들기보다, 틀려도 루프 안에서 회복하게 만든다.
 
+### Pass@k 추정과 샘플링 온도
+
+과제마다 k 이상(n≥k)의 n개를 생성해 테스트를 통과한 c개를 센 뒤, 과제별 `1 - C(n-c, k) / C(n, k)`를 과제 전체에 평균한다. n개 중 k개를 중복 없이 뽑았을 때 모두 실패할 확률을 1에서 뺀 값이다. 실패 후보를 하나 뽑으면 남은 실패 후보도 하나 줄기 때문에 `(n-c)/n`을 k번 곱하지 않고 `(n-c)/n × (n-c-1)/(n-1) × ...`로 k개 항을 곱하며, 이 곱이 이항계수의 비가 된다. k=1이면 c/n, 곧 성공 비율이다. Codex 논문은 n=200, k≤100으로 이 불편 추정량을 쓰고, Pass@1의 추정치 p̂로 `1-(1-p̂)^k`를 계산하는 방식은 편향된다고 밝힌다.
+
+Pass@k는 샘플링 온도에 따라 달라진다. 후보가 모두 같으면(이론상 탐욕적 디코딩) Pass@k는 같은 설정의 Pass@1과 같아 후보를 늘려도 오르지 않는다. 온도를 올리면 후보가 다양해져 Pass@k가 오르지만, 너무 높이면 후보의 질이 떨어진다. Codex 논문은 k가 클수록 높은 온도가 유리하다고 보고했다. 한 모델(679M 파라미터)에서 Pass@1의 최적 온도는 0.2, Pass@100은 0.8이었다. 그러므로 Pass@k를 비교할 때는 k와 온도를 함께 적고, 모델마다 k에 맞춘 온도인지 확인한다.
+
+추론 시점에 정답을 판정할 테스트가 없는 수학 문제 같은 과제에서는 후보 중 합격 후보를 골라낼 수 없어 Pass@k가 운영 성능을 대변하지 못한다. 이때는 k번 생성한 답 중 가장 많이 나온 답을 고르는 다수결 지표 cons@k(consensus@k)를 쓴다. self-consistency 논문의 방식으로, 여러 추론 경로를 샘플링한 뒤 가장 일관된 최종 답을 고른다. cons@k라는 이름은 이 논문이 아니라 뒤의 추론 모델 보고서들이 쓰는 표기다. Pass@k는 정답을 아는 판정자(oracle)가 고를 때의 성공률이라 어떤 선택 절차도 넘지 못하는 상한이고, cons@k는 그중 다수결로 고른 답의 정확도이며 최종 답을 서로 비교할 수 있는 형태일 때 쓴다. 투표 방식과 제약은 [[Self-Consistency-Voting|자기 일관성과 샘플 투표]]를 본다.
+
 ## pass^k: k번 모두 성공할 가능성
 
 Pass@k가 k번 중 한 번이라도 성공할 확률이라면, pass^k(pass hat k)는 같은 과제를 독립적으로 k번 실행했을 때 k번 모두 성공할 확률을 과제 전체에 평균한 값이다. 2024년 6월 Sierra 연구진의 τ-bench 논문이 고객 응대처럼 매번 올바르게 동작해야 하는 에이전트의 신뢰성 지표로 제안했다.
@@ -178,6 +186,8 @@ Q. 데이터 품질은 어떻게 지키나?
 - [How Amazon uses Amazon Nova models to automate operational readiness testing for new fulfillment centers — AWS](https://aws.amazon.com/blogs/machine-learning/how-amazon-uses-amazon-nova-models-to-automate-operational-readiness-testing-for-new-fulfillment-centers/) — 2026-02-10 공개 사례의 ORT 절차와 평가 결과. 2026-10-09 확인.
 - [Anthropic’s Transparency Hub — Anthropic](https://www.anthropic.com/transparency) — Claude Sonnet 4.5의 Model Alignment and Evaluation Awareness 절
 - [InfoQ AI, ML and Data Engineering Trends Report - 2026 — InfoQ, Srini Penchikala 외](https://www.infoq.com/articles/ai-ml-data-engineering-trends-2026/) — 2026-10-30, 2026-11-09 에이전트 평가 범위와 지표, 운영 단계로의 관심 이동 대조
-- [OpenAI, Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374)
+- [OpenAI, Evaluating Large Language Models Trained on Code](https://arxiv.org/abs/2107.03374) — 2026-12-01 2.1절의 불편 추정량(n=200, k≤100)과 단순 추정의 편향, 3.3절의 k별 최적 온도(679M 모델, Pass@1 0.2, Pass@100 0.8) 대조
+- [Self-Consistency Improves Chain of Thought Reasoning in Language Models — arXiv, Xuezhi Wang 외](https://arxiv.org/abs/2203.11171) — ICLR 2023. 2026-12-01 초록의 추론 경로 샘플링과 가장 일관된 답 선택 대조
+- [YouTube, Stanford CME295 Transformers & LLMs, Lecture 7 LLM Evaluation](https://www.youtube.com/watch?v=uoSynlTDyMs) — 2026-11-21 업로드. Pass@k 추정식 유도, 온도와의 관계, cons@k의 정리 계기
 - [AI ENGINEER NIGHT Q&A 총정리 — 채널톡 Tech](https://tech.channel.io/ko/articles/4052f1f4)
 - [LLM 에이전트 실무 사례 (물어보세, 스마트 마이 노트, Skill Universe) — 개발 컨퍼런스 (YouTube)](https://www.youtube.com/watch?v=wEVPnYOuAf8&list=PLgXGHBqgT2TtGi82mCZWuhMu-nQy301ew)
