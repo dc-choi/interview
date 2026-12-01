@@ -14,6 +14,8 @@ Chart 선택은 raw object, grouped aggregate, time series와 function-return sh
 
 2026-11-14 개요 문서를 대조한 절이다. Visualization widgets 개요 본문은 chart(Pie, XY, Vega, Waterfall), Map, Free-form Analysis, Time Series Analysis, Gantt Chart, Timeline, Pivot Table, Metric Card, Markdown, Media Preview, PDF Viewer, Image Annotation, Resource List, Linked Compass Resources, Status Tracker, Action Log Timeline을 나열한다. 같은 이름의 사이드바 그룹은 Spreadsheet Display, Video Display, Audio and Transcription Display, Data Freshness, Edit History 등을 더 담고 Status Tracker와 Waterfall은 빠져 있어 두 목록이 일치하지 않는다. Stepper는 2026-10 하순 수집본의 개요 본문 목록에 있었으나 2026-11-14에는 빠졌고, Tabs, Button Group과 함께 Event-trigger & navigational widgets에 속한다. Widget 선택 근거는 범주 목록보다 각 widget 문서의 입력 shape와 event 계약으로 확인한다(설계 제안). 다만 Status Tracker와 Waterfall은 2026-11-14 기준 개요에서 연결된 문서가 없어 Workshop에서 직접 확인해야 한다.
 
+같은 URL의 XY chart 문서는 2026-10 하순 수집본에서 widget 이름을 Chart XY로, 2026-12-01 수집본에서 XY Chart로 적고, 새 수집본은 widget selector에 Chart: XY로 표시된다고 밝힌다. 개명 공지는 원문에 없고 두 수집본을 비교해 확인한 차이다. 옛 문서, 사내 가이드나 검색어가 Chart XY를 쓰더라도 같은 widget으로 보고, 편집 화면에서 찾을 때는 selector 표기인 Chart: XY를 쓴다(설계 제안).
+
 ## Function aggregation 언어 차이
 
 TSv1 2D는 {buckets:[{key,value}]},3D inner는 value array다. TSv2는 bare bucket array,3D inner는 groups다. Python은 SingleBucket/NestedBucket과 wrapper를 사용한다. Declared return type의 serialization은 호환돼도 TSv1 literal을 TSv2 함수에 남기면 type error다.
