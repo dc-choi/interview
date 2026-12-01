@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, operations]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Java transform과 UDF의 실행 계약"]
 ---
@@ -43,7 +43,9 @@ Definition YAML의 name/inputSchema/outputSchema/arguments로 typed class를 생
 
 Custom type은 customTypes.types 아래에서 정의하며 같은 struct를 input/output 양쪽에 재사용하면 별도 generated class 변환이 필요하지 않다. Example framework는 row-map만 지원하고 name이 UDF와 같아야 등록된다. Flat-map은 자체 JUnit으로 검증하며 PB documentation에 자동 표시되지 않는다.
 
-PB publish에는 generateEddieLockfile, commit/tag와 성공 checks가 필요하다. Lockfile ID는 UDF 이름을 바탕으로 무작위로 생성되며 rename/삭제 후 재생성은 기존 것의 갱신이 아니라 새 UDF 등록을 만든다. 이미 publish한 UDF는 unpublish할 수 없다고 설명한다. 새 버전은 PB에서 Edit version, deployment repository에서는 dependency tag를 갱신해야 하며 자동 latest로 보장하지 않는다.
+PB publish에는 generateEddieLockfile, commit/tag와 성공 checks가 필요하다. Lockfile ID는 UDF 이름을 바탕으로 무작위로 생성되며 rename/삭제 후 재생성은 기존 것의 갱신이 아니라 새 UDF 등록을 만든다. 이미 publish한 UDF는 unpublish할 수 없다고 설명한다. 새 버전은 PB에서 Edit version, deployment repository에서는 dependency tag를 갱신해야 하며 자동 latest로 보장하지 않는다. Deployment repository는 tag check가 통과한 뒤 streaming과 batch로 나뉜 별도 template(Foundry Streaming UDF Deployment, Foundry Batch UDF Deployment)으로 만든다.
+
+Code generation은 definition YAML이나 FactoryImpl/Impl class를 고칠 때마다 다시 돌린다(로컬은 `./gradlew idea` 또는 `./gradlew eclipse`, Code Repositories는 Java Task Runner의 `generateUdfResources`). 재생성은 Java package를 compile해 check 오류도 알려 준다. Code Repositories에서는 생성 파일이 보이지 않지만 code completion은 제공된다. 생성이 돌지 않으면 대개 파싱할 수 없는 definition YAML이 원인이다. Task Runner에서 generateEddieLockfile이 실행되지 않으면 repository template 0.517.0 이상, workspace 연결, Eclipse Java가 아닌 Java tab 선택을 확인한다. 로컬 open 명령의 Unsupported class file major version은 대개 JVM과 Gradle 버전이 맞지 않아 생기므로 `./gradlew --version`으로 두 버전을 Gradle 호환표와 대조한다.
 
 ## 개발과 시험의 조건
 
