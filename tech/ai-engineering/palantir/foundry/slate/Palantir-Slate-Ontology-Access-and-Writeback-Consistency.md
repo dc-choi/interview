@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, operations]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-12-01
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Slate Ontology 접근과 쓰기 일관성"]
 ---
@@ -49,8 +49,12 @@ return dataset.name;
 - 앞부분의 Storage 보장과 뒤의 동기화 개선 예정 설명은 문서 안에서 섞인다. 이후 개선이 실제 적용되었다고 추가 추정하지 않는다.
 - null 값 누락을 설명하는 문장은 행과 컬럼을 혼용하고 예제에도 오기가 있다. 결과 키가 모두 존재한다는 가정을 피한다.
 - Unregister table은 cache 데이터를 영구 삭제할 수 있다. 입력/출력 dataset 보존과 cache 편집 보존은 다르다.
+- **색인 조건:** writeback 색인은 `struct` 컬럼 타입을 지원하지 않아 `DateTime` 컬럼이 있는 dataset은 색인에 실패한다. 색인 전에 Contour나 SQL, Python transform으로 `Timestamp`로 바꾼다.
+- **조회 endpoint:** `Get All Rows`는 deprecated다. Table Search Service의 `Search`(`matchAll` 필터)로 옮기고, 결과는 `results.rows` 대신 `hits`의 각 `row`에서 읽는다. Search의 기본 정렬은 행 문서의 마지막 갱신 시각이라 편집한 행이 결과의 뒤로 옮겨 가므로 `sort`를 명시한다.
+- **검색 의미:** text 컬럼은 기본 Elasticsearch indexer가 단어 문자가 아닌 곳에서 토큰으로 나눈다. 그래서 하이픈이나 공백이 섞인 값의 정확 일치 검색이 예상과 다를 수 있으며, 정확 일치는 `queryString` 검색에서 검색어를 이스케이프한 따옴표로 감싸 찾는다.
+- **집계:** Search의 집계는 Elasticsearch 2.0 aggregation 문법의 일부만 지원하고 일부 집계 결과는 근사값일 수 있다. 쓰기 전에 그 집계가 정확한지 Elasticsearch 문서로 확인한다. 문자열 필드로 집계하려면 raw 필드(예: `visits.raw`)를 쓰고 sync에서 Exact Match를 켜야 한다. 집계 값만 필요하면 `pageSize`를 0으로 두어 개별 행 hit를 응답에서 뺀다.
 
-문서 계약 대조만 수행했으며 실제 bundle 생성, Action 제출과 read-after-write 시험은 수행하지 않았다.
+문서 계약 대조만 수행했으며 실제 bundle 생성, Action 제출과 read-after-write 시험은 수행하지 않았다. 2026-12-01 references-writeback 본문을 다시 대조해 색인 조건, 조회 endpoint, 검색과 집계 항목을 더했다.
 
 ## 출처
 

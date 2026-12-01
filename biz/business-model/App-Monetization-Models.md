@@ -123,7 +123,7 @@ AdMob 콘솔 설정으로도 사용자당 노출 상한을 둘 수 있다. 2026-
 
 ## 스토어 조건 (2026-10-02 확인)
 
-- **Apple App Store Small Business Program:** 전년도 모든 앱의 proceeds가 100만 달러 이하인 기존 개발자와 신규 개발자가 신청할 수 있고, 유료 앱과 인앱결제에 15% 수수료가 적용된다. proceeds는 Apple 수수료와 일부 세금, 조정액을 제외한 금액으로 매출 총액과 다르다. 연관 개발자 계정의 proceeds를 합산하며, 당해 100만 달러를 넘으면 이후 판매에는 표준 수수료가 적용된다. 신청과 승인 뒤 정해진 효력 발생일에 적용된다.
+- **Apple App Store Small Business Program:** 전년도 모든 앱의 proceeds가 100만 달러 이하인 기존 개발자와 신규 개발자가 신청할 수 있고, 유료 앱과 인앱결제에 15% 수수료가 적용된다. proceeds는 Apple 수수료와 일부 세금, 조정액을 제외한 금액으로 매출 총액과 다르다. 연관 개발자 계정의 proceeds를 합산하며, 당해 100만 달러를 넘으면 이후 판매에는 표준 수수료가 적용되고, 뒤의 어느 해에 다시 기준 아래로 내려가면 그다음 해에 다시 자격을 얻을 수 있다. 자동 적용이 아니라 신청해야 한다. Apple Developer Program의 Account Holder가 App Store Connect에서 최신 Paid Apps agreement(Apple Developer Program License Agreement의 Schedule 2)에 동의하고, 해당하면 연관 개발자 계정을 모두 적어 신청한다. 낮은 수수료는 신청이 승인된 Apple 회계월이 끝나고 15일 뒤부터 proceeds에 반영된다. 공식 예시는 2022-02-10 승인, 2022-03-14부터 조정이다. 그 반영일 전의 판매에 낮은 수수료를 가정하지 않고, 유료 출시 일정에 신청과 반영일을 함께 넣는다(적용 제안).
 - **Google Play 신규 개인 개발자 계정:** 2023-11-13 이후 만든 개인 계정은 앱마다 신청 직전 14일 이상 연속으로 참여 중인 테스터 12명 이상의 비공개 테스트를 거친 뒤 프로덕션 접근을 신청한다. 테스트와 출시 준비에 관한 답변을 Google이 심사하며, 숫자 요건 충족만으로 자동 승인되는 것은 아니다. 추가 테스트를 요구받을 수도 있다.
 - **Google Play 서비스 수수료:** 새 구조가 아직 적용되지 않은 시장에서는 15% service fee tier에 가입한 개발자의 연 수익 첫 100만 달러까지 15%, 초과분 30%이며 자동 갱신 구독은 15%다. 15% tier는 결제 프로필, 연관 계정을 포함한 Account Group과 약관 동의가 필요하고 계정 그룹의 수익을 합산한다. EEA, 영국, 미국은 2026-06-30, 호주와 일본은 2026-09-30부터 서비스 수수료와 Google Play 결제 수수료를 나눈 새 구조가 적용된다. 새 구조는 설치 시점, 거래 유형과 프로그램 참여에 따라 달라지므로 기존 15%/30%를 그대로 적용하지 않는다. 한국은 2026-12-31 전환 예정이며 현재 대체결제 조건은 [[In-App-Purchase|인앱결제]]를 본다.
 
@@ -153,12 +153,12 @@ AdMob 콘솔 설정으로도 사용자당 노출 상한을 둘 수 있다. 2026-
 
 ## 출처
 
-스토어 조건과 공헌이익 개념의 대조 기준은 2026-10-02다. 2026-10-07에는 ARPU와 최초 실행 코호트의 분모, 광고 크레딧 조건만 다시 확인했다. 2026-11-03에는 게임형 반복 결제 절의 스토어 상품 유형, 심사 지침 3.1.1, EU 원칙과 CPC 공동성명, 게임산업법 제33조와 시행령 별표 3의2만 대조했다.
+스토어 조건과 공헌이익 개념의 대조 기준은 2026-10-02다. 2026-10-07에는 ARPU와 최초 실행 코호트의 분모, 광고 크레딧 조건만 다시 확인했다. 2026-11-03에는 게임형 반복 결제 절의 스토어 상품 유형, 심사 지침 3.1.1, EU 원칙과 CPC 공동성명, 게임산업법 제33조와 시행령 별표 3의2만 대조했다. 2026-12-01에는 Apple Small Business Program의 신청 요건, 재자격과 수수료 반영일만 다시 대조했다.
 
 - [Create new ad units and set up frequency capping in AdMob — Firebase Documentation](https://firebase.google.com/docs/tutorials/optimize-ad-frequency/step-1) — 2026-11-15 실험군이 광고 단위별 상한이라는 점 대조
 - [Set up an A/B test in the Firebase console — Firebase Documentation](https://firebase.google.com/docs/tutorials/optimize-ad-frequency/step-2) — 2026-11-04 주지표와 보조 지표 설정 대조
 - [Start the A/B test and review the test results in the Firebase console — Firebase Documentation](https://firebase.google.com/docs/tutorials/optimize-ad-frequency/step-4) — 2026-11-04 승자 판단과 보조 지표 검토의 구분 대조
-- [App Store Small Business Program — Apple Developer](https://developer.apple.com/app-store/small-business-program/)
+- [App Store Small Business Program — Apple Developer](https://developer.apple.com/app-store/small-business-program/) — 2026-12-01 신청 자격자, Paid Apps agreement, 재자격과 수수료 반영일 재확인
 - [App Review Guidelines — Apple Developer](https://developer.apple.com/app-store/review/guidelines/) — 3.1.3(e)는 2026-10-02, 3.1.1의 게임 내 화폐 인앱결제, 만료 금지와 확률 공개는 2026-11-03 대조
 - [Business Models and Monetization — Apple Developer](https://developer.apple.com/app-store/business-models/) — 소모성 상품의 목숨과 보석 예시, 비갱신 구독의 스트리밍 시즌 패스 예시
 - [Apple In-App Purchase — Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase) — 비갱신 구독의 게임 배틀패스 예시
