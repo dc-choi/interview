@@ -30,6 +30,16 @@ Object pivot은 single type, 최대7row group/1column group이다. Total은 raw 
 
 Grouping field omission은 total, explicit undefined는 null bucket, empty string은 subtotal처럼 해석될 수 있다고 원문이 구분한다. JSON 직렬화가 undefined key를 제거할 수 있으므로 custom type/runtime serialization을 검증해야 한다. 예제의 세미콜론 object literal과 합계 불일치를 실행 보장으로 복사하지 않는다. Function pivot selection은 struct output, object pivot selection은 object-set filter다.
 
+## Pivot 구성, 선택과 표시
+
+2026-12-01 Pivot Table 문서를 대조한 절이다.
+
+- Object pivot의 aggregation metric은 count, cardinality, average, max, min, sum이다. Date와 timestamp grouping은 exact date/time, week, month 같은 time interval로 bucket을 나눈다. Aggregation은 기본적으로 column에 놓이고 Aggregation placement로 row에 둘 수 있다.
+- Row grouping 7개 상한을 넘겨야 하면 hidden grouping을 구성해 사용자가 UI에서 grouping을 바꿔 끼우게 하라고 문서가 권한다. 문서는 이를 성능을 유지하며 상한보다 많은 grouping을 다루는 방법으로 설명하며, 한 화면에 동시에 표시되는 grouping 수가 7개를 넘는다는 설명은 없다.
+- 사용자는 셀 하나, 셀 묶음, row나 column 전체를 선택할 수 있고 Selected filter가 그 grouping 조건을 하류 widget과 object set에 넘긴다. 선택한 셀은 `Cmd+C`/`Ctrl+C`로 tab-separated values로 복사되며, 선택 범위에 따라 row grouping, aggregation 값 또는 둘 다 들어간다. `Shift+Left`/`Shift+Right`는 선택을 전체 row, row grouping만, aggregation 값만으로 좁히거나 바꾼다. 복사 결과는 화면의 집계 값이므로 원본 object export를 대신하지 않는다(운영 제안).
+- Function pivot은 group-by field, value field와 expandable row를 따로 고른다. 문서 예시는 펼침 수준마다 region만, region과 productType, 세 field를 모두 채운 row를 따로 보여 준다. 함수가 수준별 row를 한 번에 함께 반환해야 하는지와 비운 field가 위 totals의 omission 규칙과 겹치는지는 실제 렌더링에서 확인한다(미검증). TSv1은 class method의 `@Function()`과 `@foundry/functions-api`의 `Integer`를, TSv2는 파일의 default export와 `@osdk/functions`의 `Integer`를 쓴다.
+- Layout의 Stacked는 모든 row grouping을 한 column으로 합치고, 최상위 grouping 값을 한 번만 보여 준 뒤 하위 grouping을 들여 쓴다. Tabular가 기본이다. Table style은 Basic, Outlined, Banded rows이고, Color는 header 색을 Minimal(연한 색)이나 Prominent(선택한 색 그대로)로 칠한다. Fill Width를 켜면 부모 container 크기에 맞춰 늘어난다.
+
 ## Vega와 temporal display
 
 Vega는 JSON spec과 named data를 사용하며 Vega-Lite selection은 widget parameter 이름과 spec params를 모두 설정해야 한다. 자동 주입되지 않는다. Object/group source로 filter translation이 안 되면 JSON string output을 사용한다. Source 기준 Vega-Lite5.18은 해당 snapshot의 version이지 무기한 최신 보장이 아니다.

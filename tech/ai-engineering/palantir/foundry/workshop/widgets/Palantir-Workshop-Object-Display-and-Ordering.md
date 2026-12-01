@@ -26,7 +26,16 @@ Excel export의 Use custom column names in export를 켜면 table에 구성된 c
 
 Accessibility label에 비어 있지 않은 static text나 string variable을 주면 screen reader가 table을 식별하고, table의 내부 구현도 접근성을 강화한 구현으로 바뀐다. 문서는 두 구현의 기능 차이를 밝히지 않으므로 라벨을 넣은 뒤 기존 설정의 동작을 다시 확인한다(운영 제안).
 
-Scenario to load data from은 값뿐 아니라 표시되는 object와 순서에도 영향을 준다. Compare against Scenarios는 scenario array variable의 값을 수정된 column에 나란히 보여 준다. 이미지 URL을 담은 property에 type class `hubble:icon`을 붙이면 object type icon 대신 그 이미지를 보여 준다. 이 절은 2026-11-14 Object Table 문서 기준이다.
+Scenario to load data from은 값뿐 아니라 표시되는 object와 순서에도 영향을 준다. Compare against Scenarios는 scenario array variable의 값을 수정된 column에 나란히 보여 준다. 이미지 URL을 담은 property에 type class `hubble:icon`을 붙이면 object type icon 대신 그 이미지를 보여 준다. 이 절의 위 내용은 2026-11-14 Object Table 문서 기준이다.
+
+## 표시 옵션, 편집 제출과 right-click 메뉴
+
+2026-12-01 Object Table 문서를 대조한 절이다. 아래 기능은 2026-11-14 수집본에도 있던 내용이며, 두 수집본을 대조한 범위에서 아래 기능 설명의 의미 있는 변경은 찾지 못했다. 페이지 전체로는 Time series 서식 링크가 formatting 페이지 대신 concepts-widgets의 formatting 절을 가리키도록 바뀌었다.
+
+- Enable value wrapping은 셀 안 텍스트 줄바꿈을 켜고 struct property와 struct array도 감싼다. 다 보이지 않는 struct 값은 말줄임표로 자르고 hover tooltip에 전체 값을 보여 준다. Enable narrow headers는 header 높이를 50px에서 30px로 줄인다.
+- Show security markings는 property security marking을 회색 pill로 압축해 보여 주고 선택하면 펼친다. Empty state message는 backing object set이 비었을 때의 아이콘과 문구(기본은 No objects found)를, Custom No value display는 값이 없는 셀의 기본 문구 No value를 바꾼다. 빈 결과와 값 없음은 서로 다른 설정이다.
+- Inline edit를 켜면 사용자는 footer의 Edit table 버튼(Custom button text로 문구 변경)으로 편집 모드에 들어가고, Enable edit mode by default를 켜면 항상 편집 모드다. Submit은 기본적으로 확인 dialog를 한 번 더 거치며, One-click submit을 켜면 그 확인 없이 바로 제출된다. 여러 row를 한꺼번에 writeback하는 화면에서는 확인 단계를 없애기 전에 되돌리기 경로를 먼저 정한다(운영 제안). Stage 한도와 Action 조건은 [[Palantir-Workshop-Actions-and-Export-Contracts]]에 있다.
+- Customize right-click menu를 켜면 우클릭한 object를 출력하는 right-clicked object variable을 만들라는 안내가 나오고, Add item으로 만든 메뉴 항목마다 On click에서 Action이나 Event를 고른다. 그 Action과 Event에는 right-clicked object를 넘길 수 있다. Active object나 Selected objects와는 다른 output이므로, 우클릭 대상과 선택 대상을 같은 variable로 가정하지 않는다(설계 제안).
 
 ## 큰 property와 view
 

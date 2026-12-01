@@ -3,7 +3,7 @@ tags: [web, network, routing, rip, ospf, bgp, l3]
 status: done
 category: "웹&네트워크(Web&Network)"
 aliases: ["Routing Protocols", "라우팅 프로토콜", "RIP OSPF BGP", "정적 동적 라우팅"]
-verified_at: 2026-09-30
+verified_at: 2026-12-01
 ---
 
 # 정적 라우팅과 RIP, OSPF, BGP
@@ -29,6 +29,16 @@ Autonomous System(AS)은 하나의 관리 정책 아래 운영되는 라우팅 �
 - **EGP**: AS 사이의 도달 가능성과 정책을 교환한다. 오늘날 대표 프로토콜은 BGP다.
 
 IGP는 내부 비용으로 빠르게 도달할 경로를 찾는 데 초점이 있고, BGP는 인터넷 규모에서 어떤 AS 경로를 받아들이고 광고할지 정책을 적용한다.
+
+EGP라는 이름은 AS 사이 프로토콜의 분류이기도 하고, 같은 이름의 초기 프로토콜(Exterior Gateway Protocol, RFC 827, 정식 명세 RFC 904는 현재 Historic)이기도 하다. 그 프로토콜은 세 부분으로 동작했다(메시지 이름은 RFC 904 기준).
+
+- **이웃 획득**: Request에 Confirm이나 Refuse로 답해 이웃 관계를 맺고, Cease와 Cease-ack로 끝낸다.
+- **이웃 도달성**: Hello와 I-H-U(I Heard You)로 상대가 살아 있는지 확인한다.
+- **망 도달성**: Poll로 요청하면 Update로 도달 가능한 네트워크 목록을 받는다. 도달성이 바뀌면 Poll 사이에 한 번까지 요청 없이 Update를 보낼 수 있다.
+
+단계와 관계없이 형식, 내용이나 순서가 잘못된 명령이나 응답을 받으면 Error로 답한다.
+
+이 프로토콜은 AS들이 순환 없이 트리로 연결된 구성을 전제했고, 순환이 있으면 루프를 막을 만큼의 정보를 전달하지 못했다(RFC 827). Update의 hop count도 AS 사이에서 비교할 routing metric이 아니었다(RFC 904). 이 경험을 바탕으로 만든 BGP는 경로가 거친 AS 목록을 실어 같은 AS가 두 번 나오는 경로를 루프로 걸러 낸다(RFC 1105, 현재는 AS_PATH). 옛 장비 문서의 EGP가 분류를 뜻하는지 이 프로토콜을 뜻하는지 문맥으로 구분한다.
 
 AS를 나눠 내부와 외부에 다른 프로토콜을 쓰는 이유는 둘이다.
 
@@ -97,6 +107,9 @@ BGP의 best path는 단순한 최단 hop 계산이 아니다. LOCAL_PREF, AS_PAT
 - [RFC 2453 — RIP Version 2](https://www.rfc-editor.org/rfc/rfc2453.html)
 - [RFC 2328 — OSPF Version 2](https://www.rfc-editor.org/rfc/rfc2328.html)
 - [RFC 4271 — Border Gateway Protocol 4](https://www.rfc-editor.org/rfc/rfc4271.html)
+- [RFC 827 — Exterior Gateway Protocol (EGP)](https://www.rfc-editor.org/rfc/rfc827.html)
+- [RFC 904 — Exterior Gateway Protocol Formal Specification](https://www.rfc-editor.org/rfc/rfc904.html)
+- [RFC 1105 — A Border Gateway Protocol (BGP)](https://www.rfc-editor.org/rfc/rfc1105.html)
 - [RFC 1930 — Guidelines for creation, selection, and registration of an Autonomous System](https://www.rfc-editor.org/rfc/rfc1930.html)
 - [Review OSPF Frequently Asked Questions — Cisco](https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/9237-9.html)
 - [그림으로 쉽게 배우는 네트워크 — 라우팅 프로토콜, 감자 강사](https://www.inflearn.com/courses/lecture?courseId=331036&unitId=160809)

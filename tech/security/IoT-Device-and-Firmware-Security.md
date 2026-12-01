@@ -1,7 +1,7 @@
 ---
 tags: [security, iot, firmware, device-authentication, secure-boot]
 status: done
-verified_at: 2026-11-03
+verified_at: 2026-12-01
 category: "보안(Security)"
 aliases: ["IoT Device and Firmware Security", "IoT 기기 인증과 펌웨어 보안"]
 ---
@@ -53,6 +53,19 @@ NISTIR 8259A의 기본 역량은 기기 식별, 구성 변경, 데이터 보호,
 
 운영 제안: 클라우드 의존 기기를 들일 때 네트워크 없이 남는 기능, 지원 기간(위 점검 5번)과 서비스 종료 정책, 로컬 제어 경로를 함께 확인한다. 직접 로컬 서버로 옮긴다면 제조사 약관과 계정 정책, 펌웨어 갱신으로 연동이 깨질 가능성도 본다. 2026-11-16 ETSI 5.4-4, 5.5-1, 5.9-2 원문을 대조했고 기기 동작은 재현하지 않았다. 집 안 기기가 무엇을 수집하고 보내는지는 [[Smart-Device-Data-Collection|스마트 기기의 데이터 수집과 거부의 범위]]에서 다룬다.
 
+## 설비 제어기의 관리 화면 노출
+
+소비자 기기만 IoT가 아니다. 슈퍼마켓, 냉장 창고와 상업 건물의 냉장 설비는 진열대마다 따로 관리하지 않고 시스템 관리자(system manager)가 설비 전체의 냉장 제어기를 한곳에서 조정하며, 원격 유지보수를 위해 웹 관리 화면을 네트워크에 연결하기도 한다. 이 화면을 장악하면 정보 유출을 넘어 설정 온도와 제상 일정 변경으로 냉장품 손실 같은 물리적 피해로 이어질 수 있다. 같은 장비군의 실제 침해와 경계 보안 관점은 [[Network-Perimeter-Security|네트워크 경계 보안]]의 원격 제어 장비 절에서 다룬다.
+
+Danfoss AK-SM 800A 계열 시스템 관리자의 공개 권고가 이 위험의 구조를 보여 준다.
+
+- **숨은 인증 경로:** CVE-2025-41450은 기기의 현재 날짜와 시각에서 내부적으로 만든 비밀번호를 받아 주는 숨은 code-of-the-day 경로로 인증을 우회한다. Claroty Team82는 이 경로를 벤더 지원이나 유지보수용으로 추정했으며 제조사가 밝힌 이유는 아니다. 관리자 비밀번호를 몰라도 유효한 인증값을 만들 수 있으므로 비밀번호 교체로는 막히지 않는다(해석).
+- **인증 뒤 명령 실행:** CVE-2025-41451은 메일(SMTP) 설정의 비밀번호 값을 검증 없이 OS 셸 명령에 넣는 command injection이다. Team82는 인증 우회로 관리자 세션을 얻은 뒤 이 취약점으로 원격 코드 실행까지 이어지는 연쇄를 보고했다. CISA는 CVE-2025-41450을 release R4.2에서, CVE-2025-41451과 CVE-2025-41452(CISA 분류로는 인증 뒤 서비스 거부, Team82 분석으로는 nginx 설정 주입)를 R4.3.1에서 고쳤다고 안내한다.
+- **노출 규모:** Team82는 Shodan과 Censys에서 관리 화면의 특징(signature)으로 기기를 찾았고, 노출 기기 다수가 Danfoss StoreView 관리 화면 제목을 보였다. 그림에 실린 Censys 기준 노출 기기는 2,765대다. 스캔 시점과 중복 처리는 밝히지 않았다.
+- **패치가 없는 기간:** 2026-11-24 CISA ICSA-26-328-03은 같은 계열 5.4.0 이하에서 인증 없이 CGI handler에 보낸 HTTP 요청으로 stack buffer overflow를 일으키는 CVE-2026-129713을 공개했다. 수정은 앞으로 나올 5.5.x 릴리스에서 할 예정이고, 그때까지 Danfoss는 인터넷 직접 노출과 공인 IP 할당 금지, VPN 같은 보호된 경로로만 원격 접속, Strict Mode 사용, 계정별 강한 고유 비밀번호를 권고한다.
+
+운영 제안: 설비 제어기는 비밀번호 교체나 패치만으로 충분하다고 보지 않는다. 숨은 인증 경로와 아직 고치지 못한 취약점이 있을 수 있으므로 관리 화면을 인터넷에서 떼고 원격 유지보수 경로를 VPN과 접근 통제로 좁히는 것을 먼저 한다. 외부 검색 엔진에 자기 장비가 보이는지 주기적으로 확인하고, 설정 온도 같은 물리 변수의 변경 경보를 사람이 바로 볼 수 있게 둔다. 이 절은 2026-12-01 CISA 권고 두 건과 Team82 글을 대조했다. 2026년 하반기 유럽의 냉장 제어기 침해는 CERT-FR이 다수 침해로 확인했지만 침투 경위와 피해 규모는 밝히지 않았으며, 그 기록은 위 경계 보안 문서에 있다.
+
 ## 검증 범위
 
 2026-11-03 NISTIR 8259A, ETSI EN 303 645 V3.1.3과 AWS IoT Core의 인증서 문서를 대조했다. 특정 기기, 펌웨어나 인증서 교체 동작을 시험하지 않았다. 영상의 공격 비중, 영구 신원 보장과 공격 완전 차단 주장은 채택하지 않았다.
@@ -62,6 +75,9 @@ NISTIR 8259A의 기본 역량은 기기 식별, 구성 변경, 데이터 보호,
 - [NIST, IoT Device Cybersecurity Capability Core Baseline (NISTIR 8259A)](https://nvlpubs.nist.gov/nistpubs/ir/2020/NIST.IR.8259A.pdf) — Table 1의 식별, 업데이트와 여섯 기본 역량
 - [ETSI, EN 303 645 V3.1.3](https://www.etsi.org/deliver/etsi_en/303600_303699/303645/03.01.03_60/en_303645v030103p.pdf) — 5.1, 5.3과 5.7의 비밀번호, 업데이트, 지원 기간과 secure boot. 2026-11-16 5.4-4, 5.5-1, 5.9-2 추가 대조
 - [AWS IoT Core, X.509 client certificates](https://docs.aws.amazon.com/iot/latest/developerguide/x509-client-certs.html) — 개인키 보유 증명, 인증서 상태, 만료와 교체
+- [ICSA-25-140-03 Danfoss AK-SM 8xxA Series (Update A) — CISA](https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-03) — CVE-2025-41450~41452, 수정 릴리스와 권고 완화책
+- [ICSA-26-328-03 Danfoss AK-SM 8xxA Series — CISA](https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-03) — 2026-11-24 공개, 5.4.0 이하 미수정 취약점과 임시 완화책
+- [Freeze the Controller, Defrost the Food: Uncovering Vulnerabilities in Danfoss Refrigeration Controllers — Claroty Team82](https://claroty.com/team82/research/freeze-the-controller-defrost-the-food-uncovering-vulnerabilities-in-danfoss-refrigeration-controllers) — 인증 우회와 command injection 연쇄, 노출 기기 수
 - [IoT 인증 & 펌웨어 보안 90초 총정리 — 길리랩](https://www.youtube.com/watch?v=7bRPyeAOBdA) — 학습 계기. 기술 주장은 위 공식 자료로 대조
 - [Reverse Engineering My Coway Air Purifier to Ditch the Cloud — Scott J. Goldman](https://scottjg.com/posts/2026-11-11-reverse-engineering-my-coway-air-purifier-to-ditch-the-cloud/) — 2026-11-11 게시, 연결 구조, 평문 루트 CA 수신, 키 재료와 연동이 깨진 이유 확인. 재현 절차는 옮기지 않음
 
@@ -70,5 +86,6 @@ NISTIR 8259A의 기본 역량은 기기 식별, 구성 변경, 데이터 보호,
 - [[Certificate-Lifecycle-Management|인증서 수명주기 관리]]
 - [[CA-Compromise-and-Trust-Stores|CA 침해와 신뢰 저장소]] — 신뢰 앵커의 배포와 교체
 - [[Smart-Device-Data-Collection|스마트 기기의 데이터 수집과 거부의 범위]]
+- [[Network-Perimeter-Security|네트워크 경계 보안]] — 원격 냉장 제어기 침해와 관리 화면 노출 제거
 - [[Public-Key-Cryptography|공개키 암호]]
 - [[Security-Architecture-and-Threat-Modeling|보안 아키텍처와 위협 모델링]]
