@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, quiver, event-set, range, reference-profile]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-12-02
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Quiver 이벤트, 시간 범위와 기준 프로파일"]
 ---
@@ -14,7 +14,11 @@ Event set은 start/end timestamp가 정한 구간의 집합이다. 단순 highli
 
 Object set/transform table/dataset에서 start/end 열을 골라 event set을 만들 수 있다. Ontology event capability가 있으면 필드가 자동 선택되지만 capability가 없는 object도 timestamp 속성으로 만들 수 있다. Linked event set은 single object 또는 series의 root object에서 link를 탐색한다. 수동 range나 time-series search 결과도 event set으로 만든다.
 
-Event set의 backing transform table은 event당 한 행을 가지며 score, label, tooltip과 색상을 보강할 수 있다. Object tooltip은 object column이 있어야 한다. Display aggregation은 많은 event를 화면에서 묶는 기능이며 실제 dedup과 구분한다. Deduplicate event set은 겹친 event를 dedup하지만 property 보존/우선순위의 상세 계약은 짧은 reference에 없다.
+Event set의 backing transform table은 event당 한 행을 가지며 score, label, tooltip과 색상을 보강할 수 있다. Deduplicate event set은 겹친 event를 dedup하지만 property 보존/우선순위의 상세 계약은 짧은 reference에 없다.
+
+Event set은 Events plot으로 차트 하단의 시간축에 그려지며, 여러 event로 그리려면 입력에 date/timestamp 속성이나 열이 있어야 한다. Backing transform table은 next actions menu의 Convert > New transform table로 연다. Event set을 여러 time series chart에 켜서 같은 event 기준으로 series를 비교할 수 있지만, Events plot 자체는 한 chart에만 있으므로 그 chart에서 끄면 plot이 분석에서 제거된다. Zoom 수준에 따라 event가 group으로 묶이며, group에 hover하면 묶인 event 목록이 나온다. 이 grouping은 화면 표시이며 실제 dedup과 구분한다.
+
+Display 설정의 색은 single, 속성이나 열이 hex 색 문자열을 주는 variable, 속성이나 열 값마다 자동으로 색을 배정하는 cycle 중에서 고른다. Render in chart는 opacity를 조절한 highlight로, Render on X axis는 event 축과 tooltip으로 보여 준다. Tooltip은 항상 event range와 duration을 보여 주고, Ontology 설정의 title/prominent property를 쓰는 object view는 object set 기반이거나 object column이 있을 때만 쓸 수 있다. Custom tooltip은 event set의 열로 title, description과 추가 필드를 정한다.
 
 Time shift는 start/end를 앞뒤로 이동한다. Event indicator는 시점별 동시 event 수를 series로 만들고 duration이 0인 event는 plot하지 않는다. 이벤트가 화면에 보이지 않는 것만으로 원천에 없다고 결론 내리지 않는다. Timeline은 object set만 받고 coloring은 single-event threshold 안에서 지원되므로 큰 범위의 표시를 확인한다.
 

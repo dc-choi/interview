@@ -101,6 +101,12 @@ NestJS에서는 팩토리를 기본 스코프 provider로 등록하고, 요청�
 
 내재 상태를 네트워크나 파일에서 읽어 와야 할 때 `constructor`는 `async`일 수 없어 생성자 안에서 로딩을 기다릴 수 없다. 팩토리가 완성된 객체 대신 준비 중인 `Promise`를 키별로 보관하면 로딩이 끝나기 전에 들어온 호출도 같은 로딩을 기다린다. 거부된 `Promise`는 항목에서 지워 다음 호출이 다시 시도하게 한다. 대상 하나에 같은 기법을 쓰는 예는 [[Proxy패턴이란#Virtual Proxy의 생성 책임과 시점|Virtual Proxy의 지연 생성]]에 있다. 동시 호출을 합치는 원리는 [[Cache-Stampede|Single-Flight]]와 같지만, Single-Flight는 완료 뒤 진행 중 항목을 지우고 이 팩토리는 이행된 `Promise`를 공유 인스턴스로 계속 보관한다.
 
+## 게임 데이터의 공유 에셋
+
+게임의 몬스터와 유닛 데이터는 Flyweight를 적용하는 대표 예다. 같은 종류의 몬스터나 유닛은 최대 체력, 공격 속도, 이름, 스킬 목록, 이미지와 사운드 연결 정보를 똑같이 가진다. 이런 고정 데이터를 개체마다 복사하면 개체 수만큼 사본이 쌓이므로 종류별로 하나의 데이터 객체를 두고 모든 개체가 참조하게 한다. 현재 체력, 버프와 디버프를 반영한 현재 공격 속도, 위치처럼 개체마다 실시간으로 바뀌는 값은 각 개체에 둔다.
+
+Unity에서는 ScriptableObject 에셋을 종류별 공유 데이터로 만들고 개체의 스크립트가 같은 인스턴스를 참조하게 하는 방식으로 적용한다. Unity 안내는 이 구조가 값 복사를 피해 메모리 사용을 줄이는 Flyweight 최적화라고 설명한다. 공유 에셋을 고치면 그 변경이 프로젝트 전체에 반영되는 것도 설계 시점의 이점이다. 다만 모든 개체가 같은 인스턴스를 참조하므로 현재 체력 같은 개체별 값을 공유 에셋에 넣으면 같은 에셋을 참조하는 개체 하나가 맞을 때 모두의 체력이 함께 깎인다. 아래 적용 판단의 공유 대상 불변 조건을 어긴 사례다.
+
 ## 적용 판단
 
 다음 조건이 모두 맞을 때 유용하며, 메모리 조건은 측정으로 확인한다.
@@ -134,6 +140,7 @@ NestJS에서는 팩토리를 기본 스코프 provider로 등록하고, 요청�
 - [MDN, FinalizationRegistry](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/FinalizationRegistry)
 - [ECMAScript 명세, InitializeEnvironment](https://tc39.es/ecma262/multipage/ecmascript-language-scripts-and-modules.html#sec-source-text-module-record-initialize-environment)
 - [NestJS, Injection scopes](https://docs.nestjs.com/fundamentals/injection-scopes)
+- [Separate Game Data and Logic with ScriptableObjects — Unity](https://unity.com/how-to/separate-game-data-logic-scriptable-objects)
 - [node-postgres, pg.Pool](https://node-postgres.com/apis/pool)
 - [PostgreSQL, SET](https://www.postgresql.org/docs/current/sql-set.html)
 
