@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, operations]
 status: done
-verified_at: 2026-11-14
+verified_at: 2026-12-02
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Slate 의존성 그래프와 이벤트 실행"]
 ---
@@ -30,6 +30,17 @@ Slate JavaScript 함수와 이벤트 코드는 DOM, 외부 앱 상태를 직접 
 Slate Function은 Slate 안에서만 쓰는 함수이고(라이브러리는 문서 단위로 정의한다), 플랫폼 전체에서 쓰는 Foundry Function과 다르다. Foundry Function은 Slate의 Platform Editor로 불러온다. Slate Function에서 Platform SDK(PSDK)로 Foundry API를 부를 수도 있다. Slate는 지원하는 SDK 버전에 한해 설정된 client와 코드 완성을 준다. 코드 완성에 보이는 endpoint를 모두 호출할 수 있다는 뜻은 아니므로 허용 범위는 PSDK 문서에서 따로 확인한다. 함수 라이브러리를 고친 뒤 **Rerun All Functions**로 그 라이브러리에 의존하는 함수를 다시 실행할 수 있다.
 
 기본 제공 외부 라이브러리는 Lodash, Math.js, Moment, Numeral과 es6-shim이다. 원문은 모든 사용자에게 ES6 지원 브라우저를 쓰게 하지 않는 한 ES6 문법을 쓰지 말라고 한다. 같은 문서가 async/await 지원과 화살표 함수 예제도 싣고 있으므로, 사용자 브라우저의 지원 범위를 확인한 뒤 문법을 정한다. 추가 라이브러리는 범위가 두 가지다. Functions 패널에서 올린 application library는 그 앱에서만 쓰고, Admin Panel에서 올린 platform-wide library는 Foundry 인스턴스의 모든 사용자와 앱이 쓸 수 있다. 원문에 적힌 규칙은 아니지만, platform-wide library를 바꾸면 그것을 쓰는 여러 앱이 함께 영향을 받을 수 있어 인스턴스 단위의 변경으로 다루는 편이 안전하다.
+
+## 오류 점검과 디버거
+
+UI에서 보이는 증상(표에 기대한 데이터가 없거나 버튼이 반응하지 않음)의 원인은 백엔드(query, function 등)에 있을 수 있다. 편집 모드로 앱을 열면 Slate가 모든 query와 function의 실행 성공 여부를 자동 점검하고, 오류와 경고를 상단 action bar의 health check dialog에 모은다. 거기서 문제 노드로 canvas나 dependency graph에서 바로 이동한다. 조건이 붙은 query는 기본 상태에서 조건이 거짓이면 실행되지 않을 수 있으므로, health check에 오류가 없다는 사실이 모든 경로의 정상을 뜻하지 않는다.
+
+- Queries 패널은 실패한 query를 모두 강조하지만 Functions 패널은 실패한 function을 모두 강조하지 않는다. 의심 함수는 **Test**로 직접 실행해 상세 오류를 본다.
+- OSDK를 쓰면 로드 실패가 health check의 **OSDK** 탭에 나오고 구성 패널로 가는 링크가 있다. PSDK를 켜면 **Foundry SDK** 탭이 생기며, SDK 로드 실패는 SDK를 import한 함수마다가 아니라 한 건으로 보고된다. 상세 메시지는 Functions 패널 Libraries의 Foundry SDK 옆 오류 아이콘에서 본다.
+
+Dependencies 탭 오른쪽 위의 **Debugger**를 켜면 그래프 아래 drawer가 열려 왼쪽에 breakpoint가 걸린 노드, 오른쪽에 선택 노드의 현재 값을 보여 준다. Breakpoint는 그래프에 올라간 노드에 걸 수 있고, 실행이나 refresh 때 그 노드가 실행되기 직전에 멈춘다. 노드의 play 버튼은 그 노드부터 다음 breakpoint까지 실행한다. Drawer의 refresh는 페이지를 다시 읽지 않고 모든 이벤트를 다시 발생시키며, 앱 화면에서 query를 실행하거나 버튼을 누르는 것도 노드를 수동 실행한 것과 같다. 공식 문서는 디버거가 변경의 하류 영향 파악에 도움이 된다고만 설명한다. 위 play와 breakpoint 규칙을 적용하면, 영향받는 노드에 breakpoint를 걸고 상류부터 실행해 값을 단계별로 확인할 수 있다(해석).
+
+## 동적 클릭 이벤트
 
 HTML/Table의 동적 클릭 요소는 `slClickEvent`와 선택적 `slClickEventValue`를 쓰더라도 이벤트 이름 목록을 정적으로 등록해야 한다. 화면에서 해당 요소가 안 보인다는 이유로 이벤트가 등록되지 않아도 된다고 해석하지 않는다.
 

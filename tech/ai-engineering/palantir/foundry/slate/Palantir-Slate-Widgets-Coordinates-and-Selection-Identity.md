@@ -14,6 +14,8 @@ Table은 columnData의 평행 배열과 selectionIdentityColumnId의 고유 키�
 
 currentOffset 표는 0기반 현재 페이지라고 설명하지만 SQL 예제는 OFFSET에 직접 넣는다. 페이지 번호인지 행 offset인지 실제 출력을 확인한 뒤 SQL 계약과 맞춘다. totalServerItems도 현재 필터와 일치해야 한다. selectionRequired는 초기 선택이 없을 때 선택을 강제로 만들지 않고 첫 선택 뒤 마지막 해제를 막는다.
 
+클라이언트 sort/page(serverEnabled 기본값 false)는 query가 돌려준 행을 미리 모두 받아 두는 방식이라 서버 호출이 적고 빠르지만 그만큼 브라우저 메모리를 쓴다. 여기서 모두는 query 결과 전체이며, query에 LIMIT이 있으면 정렬과 페이지도 그 부분집합 안에서만 일어난다. 문서는 브라우저 메모리에 5~10k행 정도를 안정적으로 올릴 수 있다고 하면서도 사용자 브라우저 탭의 자원에 따라 제한된다고 덧붙이고, 대부분은 server paging/sorting을 권장한다. 이 수치는 상한 보장이 아니라 설계 휴리스틱이다. Server paging에서는 전체 결과 수(totalServerItems)를 넣어야 페이지 수와 전체 건수 표시가 맞는다. 튜토리얼은 별도 COUNT query를 만들어 그 값을 Server Total 입력에 Handlebars로 연결한다.
+
 ## 차트와 시간
 
 X/Y/series/radius 등 같은 index의 배열을 일치시킨다. Gantt는 start/end/y와 선택적 label의 길이가 같고 timeseries X/category Y가 필요하다. 일반 timeseries 축은 epoch milliseconds를 요구하지만 Gantt 예제는 날짜 문자열을 사용하므로 입력을 임의 혼합하지 않는다. Scatter radius는 예제상 픽셀 반지름에 직접 대응해 원본 count의 크기와 시각 면적을 구분한다.
@@ -35,6 +37,12 @@ Image, Card, List, HTML 위젯은 기본 코드가 들어 있는 Text 위젯이�
 Card는 `#each`로 collection을 순회해 카드를 만들고 끝의 `/each` 주석을 풀어야 한다. 카드를 선택 가능하게 하려면 item key를 `this`로 두고, 다른 query 열은 `lookup`과 `@index`로 같은 위치의 값을 읽는다. 따라서 collection과 lookup 대상 배열의 순서와 길이가 같아야 한다. List도 같은 구조에서 div class만 `lists`로 다르다. 선택 모드(selectionType)는 none, single, multiple이며 선택한 item key는 selectedValues에 담긴다. selectionRequired의 의미는 Table과 같다.
 
 Tooltip은 tooltipsEnabled를 켠 뒤 내용 안의 `sl-tooltip` 요소에 hover할 때 나타난다. tooltipText는 HTML을 받으며, 태그의 hover 속성 값과 태그 안 텍스트는 ITextHover의 hoverValue와 textContent로 노출된다. clickEvents 속성은 설명상 click event 이름 목록이지만 문서 표의 타입 칸은 boolean이므로 실제 편집기에서 형식을 확인한다.
+
+## 알림과 계층 위젯
+
+Toast는 message, intent, timeout과 선택적 action 버튼(hasAction, actionText)을 갖는다. timeout은 자동으로 닫히기까지의 밀리초이며 0 이하로 두면 자동 닫힘이 꺼진다. 다른 이벤트에서 open, close action으로 열고 닫으며, 다 열렸을 때 didOpen, 다 닫혔을 때 didClose, action 버튼을 누르면 click 이벤트가 난다. 이 이벤트 목록을 적용하면, 저장 성공 알림처럼 후속 동작을 묶을 때 버튼 click과 닫힘 이벤트를 구분해 연결할 수 있다(해석).
+
+Tree는 Blueprint의 `ITreeNode` 구조로 계층(contents의 id, label, iconName, childNodes)을 받고, selectionType(none, single, multiple)과 선택한 node ID를 갖는다. 표의 속성 이름은 selected지만 기본값 예제는 selectedNodes를 쓰므로 Handlebars로 참조하기 전에 실제 widget 상태의 키를 확인한다.
 
 ## 지도 좌표와 공간 규모
 
