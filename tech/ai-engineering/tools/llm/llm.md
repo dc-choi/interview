@@ -22,4 +22,5 @@ aliases: ["LLM 원리와 운영", "LLM 운영", "LLM Fundamentals and Operations
 - [x] [[Event-Log-Highlight-Generation|이벤트 로그 기반 하이라이트]] — 로그 정규화, SQL 템플릿, 사실 검증과 검토 처리량
 - [x] [[LLM-Product-Attribute-Extraction|상품 이미지의 속성 추출]] — OCR 후보 선별, 형식과 의미 검증, 보류 비율과 정확도
 - [x] [[LLM-Search-Query-Understanding|LLM 검색 쿼리 이해]] — 카테고리 후보 재순위와 유사도 guardrail, 목적별 쿼리 재작성, 오프라인 teacher와 캐시, LoRA student의 지연 예산
+- [x] [[LLM-Search-Relevance-Distillation|LLM 검색 관련성 판정과 증류]] — 5등급 관련성 지침, 이미지 콘텐츠의 텍스트 입력, cross-encoder 교사와 확률 라벨 증류, 학생 입력과 라벨 규모, 사람 평가와 A/B 지표 구분
 - [x] [[LLM-Provider-Usage-Policy|LLM 제공자 이용 정책과 제품 설계]] — Anthropic Usage Policy 2026 개정, 챗봇 AI 고지, 에이전트 준수 책임, 높은 위험 권고의 사람 검토, 물리 행동 요건, 제품 개발 체크포인트

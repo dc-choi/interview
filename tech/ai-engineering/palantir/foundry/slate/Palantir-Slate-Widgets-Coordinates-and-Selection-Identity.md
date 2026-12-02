@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, operations]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-12-02
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Slate 시각화 좌표와 선택 식별자"]
 ---
@@ -20,7 +20,21 @@ X/Y/series/radius 등 같은 index의 배열을 일치시킨다. Gantt는 start/
 
 Data selection, area selection과 pan/zoom은 상호 제약이 있다. Category 축, 다중 축에서 area selection이 제한된다. Pan/zoom scale은 저장에 영속되지 않는다. Tree map의 size는 면적, density는 색 농도, category는 그룹이므로 서로 다른 의미의 수치를 같은 값처럼 제시하지 않는다.
 
+SQL의 날짜는 Slate에 문자열로 들어오는 경우가 많아 시간 차트가 동작하지 않으면 query에서 epoch milliseconds 정수 열을 만들고 xValues를 그 열로 바꾼다. 문서 예시는 MySQL `UNIX_TIMESTAMP(date_column)*1000`, Postgres `EXTRACT(epoch FROM date_column)*1000`이다. `zeroBoundYAxisEnabled`는 0을 지나지 않는 데이터에서도 Y축을 0에 묶는다. 문서는 이 옵션을 끄면 시각적으로 오해를 부르는 차트가 될 수 있다고 경고한다. 0이 아닌 하한은 작은 차이를 크게 보이게 할 수 있으므로 축 하한은 데이터 해석 문제로 다룬다(해석).
+
+Hover 값을 다른 widget이나 tooltipText에서 참조하려면 먼저 `"hover": { "xValue": null, "yValue": null }`처럼 선언해야 한다. stackedArea에서는 hover가 동작하지 않는다. tooltipText를 비우면 horizontal bar는 xValue를, 나머지 차트는 yValue를 표시한다. 공통 차트 속성의 static label(labelsEnabled)은 bar 차트에서만 쓸 수 있고, Heat grid와 Pie는 각자의 labelsEnabled로 cell과 slice에 라벨을 붙인다.
+
+Dataset의 `name`은 series 값이 없을 때 범례 라벨이 되고 그래프 요소의 CSS class로도 쓰인다. Pie slice는 index나 정리된 라벨 이름 class로 CSS를 고를 수 있으므로 dataset이나 key 이름을 바꾸면 전역 stylesheet의 선택자도 함께 확인한다. Heat grid의 colorScale은 두 색 이상의 선형 그라데이션이고, Pie의 innerPadding은 반지름 비율만큼 구멍을 내 도넛으로 만든다. Tree map의 cell 배치는 d3의 tiling 전략(Binary, Dice, Resquarify, Slice, Slice Dice, Squarify) 중에서 고른다.
+
 Calendar의 all-day 표시/선택은 경계를 자정으로 조정할 수 있다. List view와 Timeline은 제공 순서대로 표시하므로 날짜 정렬을 자동 가정하지 않는다. Date picker의 표시 format과 value format은 별개이며 기본 min/max는 현재 연도에 상대적이다.
+
+## 텍스트 계열 위젯
+
+Image, Card, List, HTML 위젯은 기본 코드가 들어 있는 Text 위젯이다. Text 위젯은 Markdown과 HTML 모드를 지원하고 Handlebars로 query나 다른 widget의 선택값을 표시한다. Foundry에 올린 이미지는 `https://<FOUNDRY_URL>/blobster/api/salt/<RID>` 주소를 `img`의 `src`로 쓴다.
+
+Card는 `#each`로 collection을 순회해 카드를 만들고 끝의 `/each` 주석을 풀어야 한다. 카드를 선택 가능하게 하려면 item key를 `this`로 두고, 다른 query 열은 `lookup`과 `@index`로 같은 위치의 값을 읽는다. 따라서 collection과 lookup 대상 배열의 순서와 길이가 같아야 한다. List도 같은 구조에서 div class만 `lists`로 다르다. 선택 모드(selectionType)는 none, single, multiple이며 선택한 item key는 selectedValues에 담긴다. selectionRequired의 의미는 Table과 같다.
+
+Tooltip은 tooltipsEnabled를 켠 뒤 내용 안의 `sl-tooltip` 요소에 hover할 때 나타난다. tooltipText는 HTML을 받으며, 태그의 hover 속성 값과 태그 안 텍스트는 ITextHover의 hoverValue와 textContent로 노출된다. clickEvents 속성은 설명상 click event 이름 목록이지만 문서 표의 타입 칸은 boolean이므로 실제 편집기에서 형식을 확인한다.
 
 ## 지도 좌표와 공간 규모
 
