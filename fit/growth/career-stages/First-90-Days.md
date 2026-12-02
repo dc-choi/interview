@@ -86,6 +86,7 @@ aliases: ["First 90 Days", "첫 90일 원칙", "새 직장 온보딩"]
 - **강한 질문**: 확인한 사실, 현재 가설, 조직 맥락과 필요한 판단을 함께 제시하는 질문
 - 질문 전 **본인 가설**을 한 줄 덧붙임 — "이렇게 생각하는데 맞나요?"
 - 답을 받으면 **문서로 기록**해 재질문 방지
+- 무엇을 물어야 할지조차 모를 때는 지금까지 받은 요청과 내가 한 질문을 AI에게 보여 주고 내가 제대로 파악하지 못한 부분을 짚어 달라고 한 뒤, 그 결과로 사람에게 물을 질문을 고른다. 다른 직군 출신 구성원이 질문하기 어려웠던 시기를 넘긴 방법으로 소개된 경험담이며, AI가 짚은 빈칸은 사람의 답으로 확인한다
 
 ## 첫 학습 대상은 팀의 실제 시스템이다
 
@@ -177,6 +178,7 @@ aliases: ["First 90 Days", "첫 90일 원칙", "새 직장 온보딩"]
 - [경력직 입사 후 3개월 안에 무너지는 패턴 — Threads, i.am._.busy](https://www.threads.com/@i.am._.busy/post/DdbLq3PD__3)
 - [이직 후 행동 5가지 — Threads, mr__daniele](https://www.threads.com/@mr__daniele/post/DZ80dOfGuwM)
 - [이직 첫 달 5가지 행동 — Threads, modoosasoo](https://www.threads.com/@modoosasoo/post/Db-XgE9gWmJ)
+- [AI를 써도 시간이 모자란 하루 — YouTube, 인텔리이펙트](https://www.youtube.com/watch?v=Y_0lK3rpa4I) — 2026-11-28 업로드, 2026-12-02 음성 인식 전사 전체 확인. 회사 소개 성격의 짧은 인터뷰이며 질문할 거리를 AI로 찾은 경험담만 옮겼다
 
 ## 관련 문서
 - [[Company-Selection-Criteria|회사 선택 기준]]

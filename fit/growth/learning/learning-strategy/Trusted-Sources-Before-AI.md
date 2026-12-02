@@ -2,7 +2,7 @@
 tags: [fit, growth, learning, ai, textbook, verification]
 status: done
 category: "Growth - 학습"
-aliases: ["Trusted Sources Before AI", "AI보다 먼저 펼칠 자료", "생성형 AI 사용 순서", "AI 생성 퀴즈 검수", "검증 가능한 숙련"]
+aliases: ["Trusted Sources Before AI", "AI보다 먼저 펼칠 자료", "생성형 AI 사용 순서", "AI 생성 퀴즈 검수", "검증 가능한 숙련", "종이와 화면 읽기"]
 ---
 
 # 기초 단계에서 AI보다 먼저 펼칠 자료 (생성형 AI의 사용 순서와 검증 가능한 숙련)
@@ -56,7 +56,12 @@ AI에게 문제를 내게 해 복습하는 방법은 초안을 빨리 얻는 데
 - **계산기의 예**: 계산기가 단순 계산을 맡게 되자 공대 시험은 계산기가 거의 필요 없는 문제로 바뀌었다는 경험담이 있다. 그렇다고 손계산을 한 번도 해 보지 않아도 되는 것은 아니다. 두 자리 곱셈을 실수 없이 해야 점수를 받던 때와 달리 만점까지는 필요 없지만 0점이면 안 되고, 70~80점을 받을 정도의 연습은 필요하다는 것이 이 비유의 요지다(같은 교육자의 견해, 점수는 비유).
 - **코드에 옮기면**: LLM이 쓰는 코드는 효율을 위해 화려한 문법을 쓰는 경우가 많아, 그렇게 직접 쓰지는 못해도 읽어 낼 수는 있어야 한다. 묘하게 틀리거나 방향을 잘못 잡는 경우가 있어 문법이 복잡한 것인지 구조가 틀린 것인지 가려야 하기 때문이다. 단순 코딩을 대량으로 반복시키는 훈련은 의미가 줄었지만 기초 과정은 여전히 필요하고, 다만 예전처럼 고통스러울 필요는 없다고 봤다.
 - **코딩 실력과 검수 능력은 다르다**: 같은 교육자는 예전에 코딩으로 먹고살 수준을 100점 중 90점으로 본다면 이제는 50~70점의 코딩 실력에 AI 결과가 이상하다는 감을 더하면 된다고 봤고, 코딩을 아주 잘한다고 AI가 쓴 코드를 자동으로 잘 검수하게 되지도 않는다고 했다. 이상하다는 감이 오면 그 지점을 AI에게 다시 물어 확인하는 과정이 익숙해지면 쉬워진다는 경험도 덧붙였다. 점수는 측정된 기준이 아니다. 처음 배우는 라이브러리 과제에서 AI 보조 집단의 이해도가 디버깅 문항에서 가장 크게 떨어진 실험은 [[Expertise-Formation-AI#근거 — 새 라이브러리를 배우는 개발자 RCT|새 라이브러리를 배우는 개발자 RCT]]에, 리뷰 질문은 [[AI-Code-Delegation-Review#기본기를 리뷰 질문으로 바꾼다|기본기를 리뷰 질문으로 바꾼다]]에 있다.
+- **질문의 질이 결과의 상한이 된다**: AI는 대개 사용자가 먼저 묻는 것에서 출발하므로, 무엇을 물을지와 받은 답에서 무엇이 빠졌는지를 아는 수준이 결과를 정한다. 인프라처럼 장애 지점(SPOF)을 찾아 예방해야 하는 영역에서는 하드웨어부터 오케스트레이션까지 전체 구조를 볼 수 있어야 AI가 낸 구성의 빈 곳을 알아본다는 것이 한 인프라 엔지니어의 견해다. AI가 짠 스크립트를 직접 처음부터 쓰지는 못해도 읽고 판단할 수 있어야 하며, 분별 없이 복사해 붙이면 사람이 AI의 결과를 옮기는 하청이 된다는 표현을 썼다.
 - **천천히, 제대로**: 기초는 천천히 쌓아도 되고 서두르면 오히려 꼬인다. 여기서 제대로는 스스로 머리를 쓰고, AI 없이도 기초적인 것은 할 수 있으며, 창의적인 작업에서 AI가 돕는 부분과 내가 쥐고 있어야 할 부분을 가를 수 있는 상태다(같은 교육자의 견해).
+
+## 종이로 읽을지 화면으로 읽을지
+
+교재를 먼저 펼친다면 매체도 고를 수 있다. 2000~2017년 연구를 묶은 메타분석(참가자 171,055명)은 같은 글을 종이로 읽을 때 디지털 기기로 읽을 때보다 이해도가 조금 높았다고 보고했다(Hedges g = -0.21, 효과 크기는 작다). 이 차이는 시간 제한이 있을 때 커졌고, 설명문이나 설명문과 이야기글을 섞은 연구에서는 일관됐지만 이야기글만 쓴 연구에서는 나타나지 않았으며, 최근 연구일수록 커졌다(초록 기준). 태블릿보다 종이책으로 공부할 때 집중이 잘 되고 내 것이 된다는 경험담도 같은 방향이다. 기술서처럼 설명이 이어지는 글을 깊게 읽을 때는 종이를 우선하고, 검색과 참조는 화면을 쓰는 식으로 나누는 것을 적용 제안으로 둔다. 개인차와 기기, 글의 길이에 따라 달라질 수 있으므로 자기 이해도를 직접 비교해 본다.
 
 ## 도구로 대하고 판단과 책임은 사람이 진다
 
@@ -84,6 +89,9 @@ AI에게 문제를 내게 해 복습하는 방법은 초안을 빨리 얻는 데
 - [LLM-Generated multiple choice practice quizzes for preclinical medical students — Advances in Physiology Education, Camarata 외](https://doi.org/10.1152/advan.00106.2024) — 49권 3호 758~763쪽(2025). 2026-11-23 PubMed 초록으로 결함과 오류 비율, 결론 확인
 - [AI versus human-generated multiple-choice questions for medical education: a cohort study in a high-stakes examination — BMC Medical Education, Law 외](https://doi.org/10.1186/s12909-025-06796-6) — 25권 208(2025). 2026-11-23 PubMed 초록으로 설계와 수치 확인
 - [ChatGPT prompts for generating multiple-choice questions in medical education and evidence on their validity: a literature review — Postgraduate Medical Journal, Kıyak, Emekli](https://doi.org/10.1093/postmj/qgae065) — 100권 1189호 858~865쪽(2024). 2026-11-23 PubMed 초록으로 검토 범위와 권고 확인
+
+- [Don't throw away your printed books: A meta-analysis on the effects of reading media on reading comprehension — Educational Research Review, Delgado, Vargas, Ackerman, Salmerón](https://doi.org/10.1016/j.edurev.2018.09.003) — 25권(2018). 2026-12-02 Semantic Scholar의 초록으로 연구 범위, 참가자 수, 효과 크기와 세 조절 변수 확인. 본문은 열지 못했다
+- [AI 시대에도 책을 안보면 결국 AI의 하청이 됩니다 — YouTube, minux](https://www.youtube.com/watch?v=YOlDpd8pQhk) — 2026-11-30 업로드, 2026-12-02 사람이 단 자막 전체 확인. 출판사 협찬 도서 이벤트 영상이며 질문의 질, AI 결과를 읽을 수 있는 수준과 종이책 집중에 관한 화자의 견해와 경험만 옮겼다. 도서 소개와 이벤트 안내는 넣지 않았다
 
 ## 관련 문서
 
