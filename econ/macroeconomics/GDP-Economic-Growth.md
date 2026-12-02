@@ -3,7 +3,7 @@ tags: [econ, macro]
 status: done
 category: "Economics"
 aliases: ["GDP와 경제성장", "GDP and Economic Growth"]
-verified_at: 2026-09-30
+verified_at: 2026-12-02
 ---
 
 # GDP와 경제성장
@@ -99,6 +99,7 @@ GDP는 강력하지만 모든 것을 담지는 못한다.
 - **1인당 GDP**: 생활수준의 대략적 프록시
 - **잠재성장률**: 그 나라의 기초 체력
 - **GDP 디플레이터**: 국내에서 생산된 최종산출의 포괄적 가격 지표. 소비자물가와 범위가 다름
+- **세계 성장률의 가중치**: 나라별 성장률을 합칠 때 어떤 GDP로 가중하느냐에 따라 세계 성장률이 달라진다. 2025-04 WEO 집계 규칙 기준으로 IMF 세계경제전망(WEO)의 대표 세계 성장률(World Output, NGDP_RPCH)은 구매력평가(PPP) 기준 GDP로 가중하고, 시장환율 기준 세계 성장률(NGDP_RPCHMK)은 직전 3년 평균 달러 표시 명목 GDP로 가중한 별도 계열로 낸다. PPP 가중은 물가 수준이 낮은 나라의 경제 규모를 시장환율 환산보다 크게 잡으므로, 그런 나라들의 성장률이 다른 나라보다 높은 해에는 PPP 가중 세계 성장률이 시장환율 가중보다 높게 나오기 쉽다(가중 방식에서 끌어낸 설명). 기관별 세계 성장률 전망을 비교할 때는 이 가중 기준부터 맞춘다. 남는 차이에도 가중 연도, 국가 범위와 데이터 시점의 차이가 섞일 수 있다.
 
 ## 9. 흔한 오해
 
@@ -155,6 +156,8 @@ IMF DataMapper의 PPP 기준 1인당 GDP(국제달러, 2026-11-03 조회, 2026�
 - [한국은행 — 2024년도 연차보고서, 국민계정 2020년 기준년 개편 결과](https://www.bok.or.kr/portal/bbs/P0000596/view.do?menuNo=200071&nttId=10090587)
 - [한국은행 — 경제성장률과 GDP갭의 관계](https://www.bok.or.kr/portal/bbs/B0000218/view.do?menuNo=200&nttId=10017531)
 - [e-나라지표 — 국내총생산 및 경제성장률(GDP)](https://www.index.go.kr/unify/idx-info.do?idxCd=2736) — 2026-11-04 실질 GDI와 실질 GNI의 산출(교역조건 변화에 따른 실질 무역손익, 국외순수취 요소소득) 대조
+- [IMF — World Economic Outlook (WEO) Frequently Asked Questions](https://www.imf.org/en/publications/weo/frequently-asked-questions) — 2025-04-22 갱신본. World Output의 PPP GDP 가중, 시장환율 기준 세계 성장률의 3년 평균 달러 명목 GDP 가중, ICP 2017~21 PPP 기반, 2026-12-02 대조
+- [IMF — World Economic Outlook Database April 2025, Groups and Aggregates Information](https://www.imf.org/en/publications/weo/weo-database/2025/april/groups-and-aggregates) — 성장률과 비율 지표는 PPP GDP 비중으로 가중한다는 집계 규칙, 2026-12-02 대조
 - [IMF — World Economic Outlook DataMapper, GDP current prices](https://www.imf.org/external/datamapper/NGDPD@WEO/KOR/JPN/CHN/USA)
 - [IMF — World Economic Outlook DataMapper, Real GDP growth](https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/JPN) — 2026-10-11 일본의 1980~2024년 연도별 값으로 단순 평균 계산, 2026-11-03 2025~2027년 값 조회
 - [IMF — World Economic Outlook DataMapper API, GDP current prices](https://www.imf.org/external/datamapper/api/v1/NGDPD/JPN/DEU/GBR/IND) — 2026-11-03 조회. 일본, 독일, 영국, 인도의 2022~2028년 값으로 순위 계산

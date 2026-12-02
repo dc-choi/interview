@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, ontology, osdk]
 status: done
-verified_at: 2026-11-08
+verified_at: 2026-12-02
 category: "AI엔지니어링(AIEngineering)"
 ---
 
@@ -20,6 +20,8 @@ get은 primary key 단건, page는 data/next_page_token 한 page, iterate는 전
 RID는 include_rid=True로 요청한다. load_property_securities 기본 false, properties는 generated property reference 배열, load_ontology_defined_derived_properties로 해당 derived 값을 제어한다. property는 ExampleRestaurant.object_type.<property> accessor를 사용한다.
 
 `properties`를 생략하면 해당 object type에서 일반적으로 적재하는 property를 받되 vector property는 빠진다. vector property가 필요하면 `properties`에 명시하고 `AllowBetaFeatures` 안에서 읽는다. 요청에 포함된 property(`properties`를 생략하면 기본 선택 전체)는 코드가 나중에 읽지 않아도 요청 시점에 적재되므로, 큰 text나 array 같은 넓은 property가 있는 object type에서 필요 없는 property까지 받으면 훨씬 느리고 network bandwidth를 더 쓸 수 있다. 선택하지 않아도 primary key property는 함께 반환된다.
+
+Ontology-defined derived property는 link를 따라가거나 linked object를 집계해 조회 시점에 계산하며 기본 응답에 들어가지 않는다. 읽으려면 코드가 읽는 다른 property와 함께 `properties`에 명시한다. 명시해 두면 나중에 object type에 derived property가 추가돼도 기존 요청의 지연과 계산 비용이 늘지 않는다. 필요한 목록을 아직 정할 수 없을 때만 `properties`를 생략하고 `load_ontology_defined_derived_properties=True`를 준다. 이 옵션은 모든 ontology-defined derived property의 계산 비용을 요청마다 더하며, `properties`를 넘기면 효과가 없다. 함수가 parameter로 받는 object는 요청이 아니라 platform이 적재하므로 적재 property는 Functions의 object parameter 규칙을 따른다.
 
 ## 페이지 일관성과 snapshot
 
@@ -51,13 +53,13 @@ Python function 안에서 쓰면 함수의 consistent snapshot 설정도 적용�
 
 Beta ApplyModifiers는 applyReducers, extractMainValue와 조합을 configuration이 허용하는 범위에서 받는다. properties를 같이 넘기면 modifier를 준 property도 목록에 포함해야 하며 빠지면 ValueError다.
 
-modifier를 적용하면 일반 property는 None, 변환값은 modified_properties에 있다. source array/struct 저장값이 변경되는 것이 아니다. modifier 없이 선택하면 reducer 설정이 있어도 전체 array를 받는다. TypeScript처럼 원래 accessor에서 element 타입을 받는 형태와 다르다.
+modifier를 적용하면 일반 property는 None, 변환값은 modified_properties에 있다. source array/struct 저장값이 변경되는 것이 아니다. modifier 없이 선택하면 reducer 설정이 있어도 전체 array를 받으며, native property와 ontology-defined derived property 모두 같다. TypeScript처럼 원래 accessor에서 element 타입을 받는 형태와 다르다.
 
 ## link와 query
 
 single/many-to-one instance link method는 object 또는 None, many link는 ObjectSet이다. set에서는 search_around_<link>()를 쓰고 runtime string search_around는 잘못된 link면 RuntimeError다.
 
-where는 typed accessor와 Python 비교, `~`, `&`, `|`를 사용한다. is_null은 인자를 받지 않는다. group_by/aggregate는 타입별 metric과 generated grouping을 사용하며 many-to-one link의 property로 그룹을 만들려면 with_properties와 Beta context 조건을 확인한다.
+where는 typed accessor와 Python 비교, `~`, `&`, `|`를 사용한다. is_null은 인자를 받지 않는다. `order_by`는 `asc()`, `desc()`를 이어 붙이며 문자열 정렬은 대소문자를 구분해 숫자, 대문자, 소문자 순서다(`Cat`이 `bat`보다 앞). group_by/aggregate는 타입별 metric과 generated grouping을 사용하며 many-to-one link의 property로 그룹을 만들려면 with_properties와 Beta context 조건을 확인한다.
 
 Query는 keyword argument이며 Object/ObjectSet/Attachment/2D/3D aggregation/map을 instance로 반환한다. 3D aggregation은 안쪽도 groups 키다. aggregate response는 typed object이고 to_dict로 이전 dict 표현을 얻는다.
 
