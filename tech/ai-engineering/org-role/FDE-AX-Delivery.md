@@ -67,6 +67,12 @@ FDE는 두 세계 사이에서 현업의 말을 실행할 수 있는 기술 과�
 
 한 팀은 비즈니스, 데이터, 도메인과 프로세스 설계, 기술과 AI 전문가에 고객 담당자가 함께 들어가는 구성이다. 이 표는 공급사가 자사 방식을 기존 방식과 대비한 것이므로, 실제 계약이 이 구분을 따르는지는 상주 SI와 가르는 세 질문(언제 시작하는가, 무엇을 책임지는가, 현장 코드는 어디로 가는가)으로 확인한다([[AI-Job-Market-Shifts|AI 시대 직무 변화 읽기]], 적용 제안). 종료 후 계속 발굴은 공급사에게는 후속 매출 기회이기도 하므로 고객 쪽에서는 아래 출구 조건과 함께 본다(해석).
 
+### 공급사가 이익률을 내주고 FDE를 두는 이유
+
+- **해자와 이익률의 교환:** a16z의 2025-06 글은 복잡한 AI 애플리케이션 회사의 온보딩을 FDE나 구현 전문가로 이름을 바꾼 전문 서비스 인력이 채우는 경우가 많다고 보고, 고객 데이터가 들어오는 층을 먼저 차지하는 동안 80% 매출총이익률을 좇는 것은 근시안적이라고 주장한다. 고객 업무에 깊이 자리 잡을수록 다른 공급사로 옮기기 어려워진다는 계산이다. 투자사의 의견이며 확장성 한계와 낮은 이익률이 상품화의 신호라는 반론도 같은 글이 소개한다.
+- **현장에서 제품으로 돌아가는 고리:** Atlassian은 2026-10 글에서 FDE가 고객에게서 얻은 신호를 제품팀에 다시 넣는 field-to-product loop를 두고, 이 고리가 FDE 조직을 서비스 사업이 아닌 전략적 투자로 만든다고 설명한다. 고객별 맞춤 작업만 쌓이면 고객 수만큼 인력이 늘어야 하므로, 위 세 질문 중 현장 코드가 어디로 가는가가 이 고리의 유무를 가린다(해석).
+- **배치 전담 조직:** OpenAI는 2026-05-11 조직이 매일 쓸 AI 시스템을 만들고 배치하도록 돕는 별도 회사(OpenAI Deployment Company)를 세운다고 발표하며 약 150명의 FDE와 배치 전문가를 둔 회사 인수를 함께 밝혔다. Anthropic은 2026-05-04 투자사들과 중견 기업의 핵심 업무에 Claude를 넣는 AI 서비스 회사를 만든다고 발표했다. 모델 회사가 배치 인력을 별도 조직으로 키우는 움직임이다.
+
 ## 수행 단계와 산출물
 
 한 공급사의 방법론은 고객이 어느 단계에서든 시작할 수 있는 네 단계로 짜여 있다.
@@ -140,6 +146,12 @@ Gartner는 2026-09-29 보도자료에서 2028년까지 기업의 70%가 공급�
 - [Beyond Adoption to Action: 구글 클라우드와 삼성SDS가 실현하는 Agentic Enterprise — 삼성SDS REAL Summit 2026 발표 자료, Google Cloud, 삼성SDS](https://image.samsungsds.com/kr/real/2026/assets/uploads/sessionPDF/Track%202-3%20%EA%B5%AC%EA%B8%80%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%20%EC%95%88%EC%98%81%EA%B7%A0%20%EC%B4%9D%EA%B4%84_%EC%82%BC%EC%84%B1SDS%20%EC%9D%B4%EC%9B%90%EB%8F%99%20%EA%B7%B8%EB%A3%B9%EC%9E%A5_Agentic%20Enterprise_20260909_vF_%EB%B0%B0%ED%8F%AC%EC%9A%A9.pdf) — 2026년 9월 발표. 클라우드 공급사 FDE의 투입 조건과 공동 수행 세 단계에 반영했다
 - [Gartner Predicts 70% of Enterprises Will Abandon Agentic AI Built by Vendor Forward-Deployed Engineering by 2028 — Gartner](https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028) — 2026-09-29 보도자료. Gartner 페이지는 HTTP 403이라 2026-11-23 [TechEdge AI의 전문 재게시본](https://techedgeai.com/gartner-predicts-70-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028/)(본문 날짜 표기는 9월 30일)으로 70% 예측과 그 이유, 세 시점의 권고, 20% 미만 전망과 FDE washing 경고를 대조했다
 - [Are forward deployed engineers flirting with failure? — CIO Dive](https://www.ciodive.com/news/can-forward-deployed-engineers-fdes-fix-ai-gartner/831833/) — 2026-10-01, 2026-11-23 대조. Gartner의 사용 사례당 분기 수수료 추정과 예측의 근거 자료 종류(IT 서비스 기업 데이터, 고객 상담, 자체 모델링)
+
+- [Trading Margin for Moat: Why the Forward Deployed Engineer Is the Hottest Job in Startups — a16z, Joe Schmidt](https://a16z.com/services-led-growth/) — 2025-06-04. 2026-12-02 서비스 주도 성장 주장과 반론 소개 대조
+- [Meet the Forward Deployed Engineer — Atlassian Blog](https://www.atlassian.com/blog/how-we-build/meet-the-forward-deployed-engineer) — 2026-10-07. 2026-12-02 field-to-product loop 설명 대조
+- [OpenAI launches the OpenAI Deployment Company — OpenAI](https://openai.com/index/openai-launches-the-deployment-company/) — 2026-05-11. 2026-12-02 회사 목적과 인수 인력 규모 대조
+- [Building a new enterprise AI services company with Blackstone, Hellman & Friedman, and Goldman Sachs — Anthropic](https://www.anthropic.com/news/enterprise-ai-services-company) — 2026-05-04. 2026-12-02 대상 고객과 목적 대조
+- [현시점 가장 뜨거운 직업 — YouTube, 데이너스](https://www.youtube.com/watch?v=xlTr9AwkGaM) — 2026-12-01 업로드, 2026-12-02 음성 인식 전사 전체 확인. 기업 AI 교육 회사의 채널이며 이 절의 출처 목록을 찾은 계기다. Palantir의 Dev와 Delta 구분 글은 열지 못해 옮기지 않았다
 
 ## 관련 문서
 
