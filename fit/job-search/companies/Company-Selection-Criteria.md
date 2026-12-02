@@ -191,3 +191,4 @@ Offer를 받은 후 **24~48시간 냉정 검토**.
 - [[Career-Description-and-Pivot|경력기술서, 직무 전환]]
 - [[Effort-Value-In-Hiring|채용 시장에서 노력의 가치]]
 - [[Result-Oriented-Career|결과 지향 커리어]]
+- [[First-Job-Company-Screening|신입 첫 회사 거르기]] — 공고, 숫자, 면접, 계약서 단계별 점검
