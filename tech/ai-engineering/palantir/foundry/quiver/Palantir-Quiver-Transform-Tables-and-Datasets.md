@@ -1,7 +1,7 @@
 ---
 tags: [palantir, foundry, quiver, transform-table, dataset, join]
 status: done
-verified_at: 2026-10-16
+verified_at: 2026-12-02
 category: "AI엔지니어링(AIEngineering)"
 aliases: ["Quiver transform table과 dataset의 계산 계약"]
 ---
@@ -24,7 +24,7 @@ Dataset에서 transform table로 전환할 수 있지만 반대 전환은 지원
 
 ## 입력을 바꿀 때 보존되는 것
 
-Object set 입력은 객체당 한 행과 primary key를 만들고 prominent property를 기본 표시한다. Chart나 pivot 입력은 표시된 category/집계 결과를 가져오며 underlying object 연결을 잃는다. Time series plot은 tick 또는 sampled bucket 행으로, time series chart는 plot 하나당 한 행으로 변환한다.
+Object set 입력은 객체당 한 행과 primary key를 만들고 prominent property를 기본 표시한다. Chart나 pivot 입력은 표시된 category/집계 결과를 가져오며 underlying object 연결을 잃는다. Time series plot은 tick 또는 sampled bucket 행으로, time series chart는 plot 하나당 한 행으로 변환한다. Time series plot 입력은 기본으로 전체 시간 범위를 가져오며, 시작과 끝을 직접 입력하거나 range parameter를 참조해 좁힐 수 있다.
 
 Sampled series table에는 bucket의 earliest/latest, min/max, mean과 count를 표시한다. Unsampled는 primary key/timestamp/value를 가진 raw tick이다. Timezone 표시는 기본 UTC이며 column에서 바꿀 수 있다. 표시 형식 변경을 timestamp 값 변경으로 해석하지 않는다.
 
@@ -40,6 +40,14 @@ Cross join은 양쪽 모든 행 조합을 만든다. Group by는 key별 한 행�
 
 Union은 기본적으로 column ID로 열을 맞춘다. 표시 이름을 rename해도 column ID는 바뀌지 않는다. 수동 mapping은 ID/타입 호환 문제를 조정할 수 있다. Manual entry는 기본 random key를 만들며 사용자 지정 key도 가능하다. Row selector의 key 선택과 0부터 시작하는 row index 선택은 재정렬/갱신에 대한 의미가 다르다.
 
+## 시계열 열, 출력과 표시 범위
+
+Transform table에 시계열 열을 넣는 경로는 셋이다. 시계열 객체 집합에는 Time Series Object transform으로 sparkline을 붙인다. 성능 때문에 명시적으로 추가하기 전에는 sparkline을 표시하지 않는다. Ontology에서 시계열 객체가 연결된 root 객체에는 Linked Time Series Sensor로 연결된 series를 붙인다. 날짜와 값 열은 Group by로 array를 만든 뒤 Group to Time Series로 series를 만들며, 이것이 transform table에서 group-by time series를 만드는 경로다.
+
+출력은 time series, chart, table과 value의 네 범주이고 pivot transform table도 만들 수 있다. 시계열 셀의 pop out은 그 series를 새 chart에 그리고, Grouped time series plot은 한 열의 series를 page size만큼 한 chart에 겹친다. Tabular time series는 timestamp와 숫자 열로 series를 만들며 같은 timestamp에 점이 여럿이면 첫 점만 plot한다. Value 출력은 열을 집계한 number나 array를 metric card로 내보낸다.
+
+Sparkline의 view range는 Display 탭에서 고른다. Full data range(기본, 큰 series에서는 성능이 떨어질 수 있다), Fixed range, 오늘 기준의 Relative range(끝 기본값 Now), Global settings가 정하는 initial default time axis range의 네 가지다. 숫자 열의 conditional coloring 임계값은 정적 값으로 두거나 analysis의 다른 숫자 값을 참조할 수 있다.
+
 ## 타입과 피벗의 차이
 
 Geoshape/vector/struct/byte/array property는 transform table에서 문자열로 취급된다. Ontology array `[a,b]`와 native transform array를 구분한다. 문자열 split으로 array를 만들 수 있어도 원래 복합 schema를 자동 복원하는 것은 아니다.
@@ -50,7 +58,7 @@ Segmented category limit의 정렬도 다르다. Object chart는 unsegmented ser
 
 ## SQL과 expression 경계
 
-Ontology SQL(Beta)은 object set과 다른 Ontology SQL 결과를 받아 select/filter/join/aggregate하고 transform table로 바꿀 수 있다. Object set SQL의 권장 경로다. Dataset SQL은 SparkSQL syntax/functions/operators를 사용하며 Ontology SQL이 지원하지 않는 경우의 fallback이다. 두 dialect를 같은 것으로 취급하지 않는다.
+Ontology SQL(Beta)은 object set과 다른 Ontology SQL 결과를 받아 select/filter/join/aggregate하고 transform table로 바꿀 수 있다. 바꾼 table의 열은 query가 반환한 열이다. Object set SQL의 권장 경로다. Dataset SQL은 SparkSQL syntax/functions/operators를 사용하며 Ontology SQL이 지원하지 않는 경우의 fallback이다. 두 dialect를 같은 것으로 취급하지 않는다.
 
 Expression은 Contour expression language로 열 추가/교체, filter, aggregate와 window 연산을 수행하고 dataset을 반환한다. Quiver의 scalar/time-series formula language와 다르다. AIP가 생성한 SQL/expression도 실제 입력, null/중복과 결과 행 수를 검토해야 한다.
 

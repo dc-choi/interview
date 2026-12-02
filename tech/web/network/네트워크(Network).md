@@ -42,6 +42,7 @@ OSI 7계층과 캡슐화, IP 헤더, 스위치와 라우팅, TLS, 패킷 캡처,
 - [x] [[Loopback-And-Localhost|Loopback, Localhost 동작 원리 (127.0.0.1, ::1, loopback NIC, 커널 내 처리, 디버깅, 로컬 서비스 공유 터널)]]
 - [x] [[Browser-URL-Flow|브라우저 URL 입력 프로세스 (DNS→ARP→TCP/TLS→HTTP→렌더링, Core Web Vitals)]]
 - [x] [[Network-Failure-Cases|네트워크 장애 사례로 보는 기본 원리]] — 주소, 포트, TCP와 UDP, DNS의 네 그림, 2021년 Meta 장애와 2008년 YouTube 경로 탈취, 500마일 이메일의 타임아웃, 로컬 이름 해석의 공격 표면, 물리 계층 사례
+- [x] [[SNMP-Network-Management|SNMP와 네트워크 관리 (NMS의 manager와 agent, MIB와 OID 트리, 폴링과 trap/inform, UDP 161/162, v1/v2c community와 SNMPv3 USM, FCAPS 다섯 관리 영역, 경보 기준과 담당자)]]
 - [x] [[Packet-Capture-and-Wireshark|패킷 캡처와 Wireshark (libpcap/Npcap, dumpcap, dissector, promiscuous 모드, 캡처 필터와 디스플레이 필터, TCP 스트림 재조립, SPAN/TAP, TLS 복호화, 법적 범위)]]
 - [x] [[WiFi-Generations|Wi-Fi 세대와 연결 구간 진단 (변조와 QAM, CSMA/CA, Wi-Fi 5/6/6E/7/8과 802.11ac/ax/be/bn, 인증과 승인일 구분, ping과 traceroute 구간 진단, captive portal RFC, 개발 서버 사설 IP 접속)]]
 - [x] [[WiFi-Direct|Wi-Fi Direct (AP 없는 기기 간 연결, 탐색, provision discovery, 그룹 오너 intent 협상과 초대, WPS 프로비저닝, WPA2와 R2의 WPA3, Android P2P API 권한)]]
