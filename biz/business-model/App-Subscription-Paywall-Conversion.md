@@ -1,7 +1,7 @@
 ---
 tags: [business, revenue, mobile-app, subscription, paywall, experimentation]
 status: done
-verified_at: 2026-11-29
+verified_at: 2026-12-02
 category: "비즈니스&제품(Business&Product)"
 aliases: ["App Subscription Paywall Conversion", "구독 앱의 페이월 전환", "페이월 실험"]
 ---
@@ -52,6 +52,14 @@ aliases: ["App Subscription Paywall Conversion", "구독 앱의 페이월 전환
 
 월 10만 달러 미만 앱의 약 3분의 2는 닫을 수 없거나 대부분이 초반에 만나는 페이월로 바로 과금했고(핵심 기능 몇 번만 열어 주는 역체험 포함), 월 100만 달러 이상 앱은 3분의 1만 그랬다. 그런데 설치당 수익은 두 방식이 비슷했다(1만~10만 달러 구간 1.34달러와 1.30달러, 10만~50만 달러 구간 2.12달러와 2.17달러). 큰 앱 일부는 무료가 기본이던 시기에 자랐다는 점도 섞여 있다. 그래서 페이월을 얼마나 강하게 걸지보다 무료 사용자가 업그레이드 경로, 네트워크 가치, 추천, 운영 비용과 팀의 집중에서 무엇을 남기는지를 먼저 판단하라는 것이 출처의 권고다. 무료와 유료의 경계는 [[Pricing-Strategy#Freemium 전략|Freemium 전략]]을 본다.
 
+## 평생 이용권을 함께 팔 때
+
+구독 대신이나 구독과 함께 한 번 사면 계속 쓰는 평생 이용권을 팔 수 있다. 스토어 상품으로는 비소모성(non-consumable) 일회성 구매이고, RevenueCat은 비소모성 상품을 구독과 같은 entitlement에 붙여 접근 권한을 주도록 안내한다. Android에서 비소모성 상품을 다루려면 RevenueCat Android SDK 7.11.0 이상이 필요하고, 7.10.1 이하는 모든 Android 인앱 상품을 구매 즉시 소모 처리한다(2026-12-02 공식 문서 확인).
+
+- **매출 구조:** 평생 이용권 매출은 MRR에 잡히지 않는다. 매출 대부분이 평생 이용권이면 매달 매출이 그달의 신규 구매자 수에 묶여, 유입이 줄면 매출도 바로 준다. 구독 해지율 관리 대신 신규 유입 유지가 과제가 된다.
+- **가격 비교:** 평생 이용권 가격이 연간 구독 1~2년치 수준이면 오래 쓸 사용자는 평생 이용권을 고를 가능성이 크다(해석). 녹음 앱 사례에서 평생 이용권 약 10달러, 연간 이용권 약 7달러로 팔자 결제 대부분이 평생 이용권이었고, 만든 사람도 가격을 낮게 잡았다고 보고 인상 시험을 검토했다(본인 발언). 평생 이용권과 구독을 함께 둘 때는 두 상품의 가격 비율을 실험 변수로 둔다(해석).
+- **장기 비용:** 서버 비용이나 AI API처럼 사용량에 따라 드는 비용이 있는 기능은 평생 이용권 사용자의 누적 비용이 한 번 받은 가격을 넘을 수 있다. 기기 안에서 끝나는 기능이 평생 이용권과 잘 맞는다(해석).
+
 ## 적용 점검
 
 - 페이월 노출, 체험 시작, 체험 뒤 유료 전환, 결제창 이탈과 첫 갱신을 같은 설치 코호트로 나눠 보는가
@@ -66,6 +74,9 @@ aliases: ["App Subscription Paywall Conversion", "구독 앱의 페이월 전환
 
 - [State of App Monetization 2026: How Apps Climb From $500 to $1M a Month — Superwall, Nick Godwin](https://superwall.com/blog/state-of-app-monetization-2026) — 2026-11-16, NY App Week 발표를 글로 옮긴 것. 2026-11-29 표본, 구간별 수치, 실험 결과와 방법별 보고값 대조
 - [Apple Developer Documentation, Retention Messaging API](https://developer.apple.com/documentation/retentionmessaging) — 2026-11-29 메시지 네 종류, 표시 시점과 사전 공개 상태 확인
+- [RevenueCat, Non-Subscription Purchases](https://www.revenuecat.com/docs/platform-resources/non-subscriptions) — 2026-12-02 확인. 비소모성 상품의 entitlement 연결과 Android SDK 버전 조건
+- [RevenueCat, Monthly Recurring Revenue (MRR) Chart](https://www.revenuecat.com/docs/dashboard-and-metrics/charts/monthly-recurring-revenue-mrr-chart) — 2026-12-02 확인. 일회성 구매의 MRR 제외
+- [1인 비즈니스 앱 수익 공개 (실제 대시보드) — YouTube, 84년생 황태석](https://www.youtube.com/watch?v=hhO2tQyVJcc) — 2026-11-30 업로드, 2026-12-02 음성 인식 전사 전체 확인. 녹음 앱의 평생 이용권과 연간 이용권 가격, 매출 구성은 본인 발언
 - [2026 앱 수익화 현황: 앱이 월 500달러에서 100만 달러까지 성장하는 방법 — GeekNews](https://news.hada.io/topic?id=37866) — 학습 계기
 - [GN#386 누구나 만들 수 있는 시대, 어떻게 성장시킬 것인가? — GeekNews Weekly](https://news.hada.io/weekly/202648) — 2026-11-23~29 주간 호의 편집자 글. 이 보고서를 만들고 버리는 앱이 늘어난 경쟁과 이미 확보한 사용자의 가치 전달이라는 관점으로 소개. 아낀 제작 시간의 사용처는 [[Solo-Business-First-Revenue-Paths#AI 이후에는 제작이 짧아지고 배포가 병목이 된다|AI 이후의 배포 병목]]에 정리
 

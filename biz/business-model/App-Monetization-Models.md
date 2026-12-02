@@ -197,4 +197,4 @@ AdMob 콘솔 설정으로도 사용자당 노출 상한을 둘 수 있다. 2026-
 - [[AI-Solo-Software-Business|AI 시대 1인 소프트웨어 사업의 유형과 순서]]
 - [[Side-Project-Asset-Sale|사이드 프로젝트와 디지털 자산 매각]]
 - [[App-Store-Launch-Checklist|앱 스토어 첫 출시 준비]] — 계정, 정산 정보, 정책 문서, 국내 판매자 정보와 게임 규제
-- [[App-Subscription-Paywall-Conversion|구독 앱의 페이월 전환과 실험]] — 매출 구간별 전환, 체험과 결제창 이탈, 실험 횟수
+- [[App-Subscription-Paywall-Conversion|구독 앱의 페이월 전환과 실험]] — 매출 구간별 전환, 체험과 결제창 이탈, 실험 횟수, 평생 이용권을 함께 팔 때
