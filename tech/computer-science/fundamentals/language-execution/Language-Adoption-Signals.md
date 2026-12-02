@@ -80,6 +80,7 @@ aliases: ["Language Adoption Signals", "프로그래밍 언어 채택 지표 읽
 
 - [[Programming-Language-Landscape|프로그래밍 언어 지형과 구분 기준]]
 - [[AI-Infrastructure-Language-Layers|AI 서비스 스택의 언어 계층]]
+- [[Memory-Safety-Migration-Evidence|메모리 안전 언어 전환의 근거와 한계]]
 - [[Legacy-Modernization-Strategies|레거시 현대화 전략]]
 - [[Runtime-Stack-Evolution|런타임 스택 진화]]
 - [[Compile-and-Runtime|컴파일과 런타임]]
