@@ -2,7 +2,7 @@
 tags: [business, gtm, ai, b2b, pricing]
 status: done
 category: "비즈니스&제품(Business&Product)"
-aliases: ["AI B2B GTM Operating System", "AI 기반 B2B GTM 실행 체계"]
+aliases: ["AI B2B GTM Operating System", "AI 기반 B2B GTM 실행 체계", "GTM Engineer", "GTM 엔지니어"]
 ---
 
 # AI 기반 B2B GTM 실행 체계
@@ -46,6 +46,30 @@ ICP, 포지셔닝, 제품이 할 수 있는 일, 금지할 약속과 검증된 �
 공개 사례: Clay가 소개한 Anthropic의 운영에서는 문의 정보를 보강하고 점수를 매긴 뒤 Salesforce에 연결했다. Claude는 자체 산업 분류에 맞춰 잠재 고객을 분류하는 데 쓰였고, 영업 담당자는 관심을 보인 고객과의 대화에 시간을 집중했다(2026-11-04 사례 본문 확인). 공급사가 공개한 당시 고객 사례이며, 현재 영업 조직 전체가 같은 방식이라는 확인이나 모든 고객 상담이 자동 처리된다는 근거는 아니다.
 
 소규모 운영에 적용한다면 적합도, 정보 부족과 담당자 배정을 별도 상태로 두는 방법을 제안한다. 정보가 없다는 이유만으로 부적합으로 확정하지 않고 검토할 항목을 남긴다. 사람이 맡을 기준을 정한 뒤 잘못 분류한 문의와 놓친 기회를 점검한다. 이는 사례에서 도출한 운영 제안이며 해당 회사의 실제 배정 규칙을 재현한 것은 아니다.
+
+## 이 체계를 만드는 역할: GTM 엔지니어
+
+위의 보강, 신호 감지와 배정을 코드와 자동화 도구로 짜는 사람을 GTM 엔지니어라고 부르기 시작했다. 영업 데이터 도구 회사 Clay가 2023년에 만든 직함이라고 밝히며, AI, 데이터 보강과 업무 자동화로 매출을 만드는 시스템을 짓는 일로 정의하고, 첫 연락 담당(SDR), 계약 담당(AE)과 세일즈 엔지니어의 역할을 한 사람에게 접은 직무라고 설명한다(2026-04, 2026-05 자사 블로그).
+
+- **워터폴 보강:** 여러 데이터 공급사를 차례로 조회해 앞에서 찾지 못한 연락처만 다음 공급사에 묻고, 찾은 건에만 돈을 낸다. Clay는 한 공급사만 쓰면 이메일과 휴대전화 커버리지가 약 30%, 워터폴로 약 80% 이상이라고 밝히지만 표본과 방법은 공개하지 않은 자사 수치다.
+- **신호에 반응하는 흐름:** 대상 회사의 채용 공고, 투자 유치, 우리 제품을 쓰던 담당자의 이직 같은 신호가 잡히면 조사, 연락 대상 선정과 메일 초안 작성이 이어서 돈다. 위 회사 신호와 사람 신호를 실행으로 잇는 부분이다.
+- **사람이 확인할 지점:** 초안을 보낼지 정하는 승인, 판단을 사람에게 넘기는 기준과 문제가 생겼을 때의 보고 경로를 에이전트 설계에 함께 넣는다. 담당자가 고친 초안을 다음 학습 자료로 쓰는 방식도 소개된다.
+
+공고로 본 규모와 겹침은 다음과 같다(Incumbently, 2026-11-23 데이터 기준).
+
+| 항목 | GTM 엔지니어 | 영업 운영(RevOps) |
+|---|---|---|
+| 공고 10만 건당 비율 | 2025년 8~10월 1.8건에서 2026년 같은 기간 4.8건(318건) | 같은 집계에 없음 |
+| 공고를 낸 회사(8~10월) | 88곳에서 191곳 | 같은 집계에 없음 |
+| Clay, Zapier, n8n 언급 | 57%, 34%, 32% | 10%, 13%, 9% |
+| Python, JavaScript 또는 TypeScript 언급 | 40%, 30% | 11%, 4% |
+| AI 에이전트 언급 | 47% | 10% |
+| Salesforce, HubSpot 언급 | 48%, 45% | 50%, 53% |
+| 연봉 범위 가운데값의 중앙값 | 15만 달러(330건) | 13만 달러(267건) |
+
+같은 기간 FDE 직함 공고는 2,704건이라 GTM 엔지니어는 아직 작은 직함이고, 월별 건수가 적어 한 달 값은 흔들린다. 고용 규모를 밝힌 고용주의 59%가 직원 11~200명이다. 다른 공고 1,000건을 분석한 Bloomberry는 GTM 엔지니어 공고의 상위 업무 10개 중 9개가 RevOps 엔지니어 공고에도 나온다며 두 직무가 사실상 같다고 봤다. 두 집계를 겹치면 하는 일의 목록은 영업 운영과 비슷하고, 그 일을 코드와 에이전트로 짓는지가 차이로 보인다(해석). 같은 집계에서 SDR 공고 비율은 1년 사이 16% 줄었지만 최근 SDR 공고 1,446건 중 AI SDR을 언급한 것은 1건이었고, 공고만으로는 AI가 그 일을 가져갔는지 알 수 없다고 집계 측이 밝힌다.
+
+영업 담당을 따로 두지 않는 작은 회사에서는 지원할 공고나 입찰을 모아 마감이 지난 것을 거르고 적합도 점수를 매긴 뒤 초안까지 만들어 두고, 보낼지는 사람이 정하는 자동화가 같은 일의 축소판이다(한 교육 회사 대표의 사례). 국내에서는 같은 직함의 공고가 드물고 그로스마케터처럼 다른 이름으로 비슷한 요건을 내는 경우가 있다는 관찰이 있다.
 
 ## 영업 준비 시간과 계약 성과를 나눠 측정한다
 
@@ -111,6 +135,14 @@ AI 답변에 이름이 등장한 횟수, 웹사이트 유입과 실제 계약 �
 - [Thought Leader Ads — LinkedIn Marketing Solutions](https://business.linkedin.com/advertise/ads/sponsored-content/thought-leader-ads) — 2026-11-29 작성자 표시 유지, 후원 브랜드 표시와 FAQ의 작성자 승인 요건 확인
 - [지금 효과를 내는 B2B GTM 전략 5가지와 실제 사례 — GeekNews](https://news.hada.io/topic?id=37868) — 학습 계기
 
+- [GTM Engineering: What It Is and How to Hire in 2026 — Clay](https://www.clay.com/blog/gtm-engineering) — 2026-04-21. 2026-12-02 2023년 직함 도입과 정의 대조
+- [Sales GTM Engineering: How Clay Built the Role in 2026 — Clay](https://clay.com/blog/sales-gtm-engineering) — 2026-05-06. 2026-12-02 SDR, AE, 세일즈 엔지니어를 접은 직무라는 문장 대조
+- [Data Waterfalls: Maximize Contact Coverage in 2026 — Clay](https://www.clay.com/blog/data-waterfalls) — 2026-04-26. 2026-12-02 약 30%와 약 80% 커버리지, 찾은 건에만 과금하는 방식 대조. 자사 수치이며 방법론 없음
+- [GTM Engineer Jobs 2026 — Incumbently](https://www.incumbently.com/research/gtm-engineer-jobs) — 2026-11-24 게시, 2026-11-23 데이터. 2026-12-02 공고 비율, 회사 수, 도구와 언어 언급 비율, 연봉 중앙값, 회사 규모와 집계 한계 대조
+- [SDR Jobs 2026 — Incumbently](https://www.incumbently.com/research/sdr-jobs) — 2026-11-24 게시. 2026-12-02 SDR 공고 비율 감소와 AI SDR 언급 1건, 해석의 한계 대조
+- [I analyzed 1000 GTM Engineering jobs — Bloomberry](https://bloomberry.com/blog/i-analyzed-1000-gtm-engineering-jobs-here-is-what-i-learned/) — 2026-11-10 갱신. 2026-12-02 상위 업무 10개 중 9개 겹침과 결론 대조
+- [영업 자동화 시스템을 만드는 사람들 — YouTube, 데이너스](https://www.youtube.com/watch?v=s6x29oU1RnE) — 2026-12-01 업로드, 2026-12-02 음성 인식 전사 전체 확인. 위 자료를 찾은 계기이며 공고 자동화 사례는 화자 본인의 설명이다. 개별 회사 공고의 연봉 범위와 Anthropic 영업 담당자 사례 수치는 대조하지 않아 옮기지 않았다
+
 ## 관련 문서
 
 - [[GTM-Strategy|GTM 전략]]
@@ -121,3 +153,4 @@ AI 답변에 이름이 등장한 횟수, 웹사이트 유입과 실제 계약 �
 - [[AI-Commoditization-Model-Absorption|기반 모델의 기능 흡수와 방어력]] — 같은 회사의 제품 선택 기준과 생태계
 - [[LinkedIn-Content-Distribution|LinkedIn 콘텐츠 도달]] — 실무자 게시물의 유기적 도달
 - [[Community-Strategy|커뮤니티 전략]] — 행사와 커뮤니티 운영 조건
+- [[AI-Job-Market-Shifts|AI 시대 직무 변화 읽기]] — 직함과 역할의 구분, FDE와 공고 집계 읽기
